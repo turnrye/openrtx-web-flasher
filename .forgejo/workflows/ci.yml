@@ -27,7 +27,8 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, closed]
   schedule:
-    - cron: '17 5 * * *'
+    # Every three hours, as on GitHub.
+    - cron: '17 */3 * * *'
   workflow_dispatch:
 
 concurrency:
