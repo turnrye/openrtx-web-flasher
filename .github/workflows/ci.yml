@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Checks, builds and tests the site, then publishes it:
-#   push to main, nightly, manual  -> https://<owner>.github.io/<repo>/
+#   push to main, every 3 hours, manual  -> https://<owner>.github.io/<repo>/
 #   pull request from this repo    -> https://<owner>.github.io/<repo>/pr-preview/pr-<n>/
 #   pull request from a fork       -> built and tested; download the "site" artifact
-# The nightly run only refreshes the bundled firmware (new releases, latest master build).
+# The scheduled run only refreshes the bundled firmware (new releases, latest master build).
 #
 # ci/build.sh enforces formatting (Prettier), lint (ESLint, stylelint, shellcheck), types
 # and unit tests; ci/e2e.sh runs the browser tests. All of it is shared with
@@ -16,7 +16,8 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, closed]
   schedule:
-    - cron: '17 5 * * *'
+    # Every three hours, at 17 past: a new release or master build is on the site within three hours.
+    - cron: '17 */3 * * *'
   workflow_dispatch:
 
 permissions:

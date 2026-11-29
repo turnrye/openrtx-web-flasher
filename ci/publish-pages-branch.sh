@@ -56,7 +56,7 @@ for attempt in 1 2 3 4 5; do
   git -C "$work" init -q
   git -C "$work" remote add origin "$PAGES_REMOTE"
   # The branch is kept at a single commit: it holds megabytes of firmware that change
-  # nightly, and nobody needs their history. So take the current files, then start a
+  # every few hours, and nobody needs their history. So take the current files, then start a
   # fresh history and replace the branch, but only if nobody else changed it meanwhile.
   lease=""
   if git -C "$work" fetch -q --depth 1 origin "$branch" 2>/dev/null; then

@@ -13,13 +13,13 @@ the same address as the flasher: previews of pull requests from forks are not pu
 for that reason, and should not be.
 
 The firmware in `dist/firmware/` is copied from GitHub at build time, so a host only
-gets new releases when the site is rebuilt. Both workflows rebuild nightly.
+gets new releases when the site is rebuilt. Both workflows rebuild every three hours.
 
 ## GitHub Pages
 
 `.github/workflows/ci.yml` publishes to the `gh-pages` branch:
 
-- push to `main`, nightly, manual run: the site at `https://<owner>.github.io/<repo>/`
+- push to `main`, the three-hourly run, manual run: the site at `https://<owner>.github.io/<repo>/`
 - pull request from the repository: `…/pr-preview/pr-<n>/`, with a comment on the pull
   request; removed when it closes. Each is its own build, made for its own path
   (`ci/site-base.sh`)
