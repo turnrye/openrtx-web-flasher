@@ -5,9 +5,9 @@
  * safeguards: it asks before it writes, it does not talk to a radio nobody has checked
  * it on without being told to, and the flashers refuse a radio in the wrong state.
  */
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { makeBundle } from '../src/backup/bundle.ts';
 import type { RadioBackup } from '../src/backup/types.ts';
 import { COVERAGE_DOC_URL, gapLine, gapsFor, openRtxLimit } from '../src/coverage.ts';
@@ -17,6 +17,7 @@ import { asksForSuccess, reportUrl, type Report } from '../src/feedback.ts';
 import { companionsFor, fileForRadio, sha256Hex, type Build } from '../src/firmware/builds.ts';
 import type { Fetcher } from '../src/firmware/github.ts';
 import type { CskModuleLoader } from '../src/flash/csk.ts';
+import { checkStockSession, flashCs7000Stock, parseStockFile } from '../src/flash/cs7000-stock.ts';
 import {
   flashDevice,
   pickDevice,
@@ -630,6 +631,81 @@ async function flash(radio: Radio, what: string, options: Options, host: Host): 
   return 0;
 }
 
+/**
+ * `stock`: writes Connect Systems' own files back to a CS7000-M17 Plus in robot mode, in
+ * one session. Every file is checked before the radio is looked for.
+ */
+async function stock(radio: Radio, paths: string[], options: Options, host: Host): Promise<number> {
+  const { io } = host;
+  if (radio.method !== 'cs7000-robot') {
+    throw new Error(`"stock" is for the CS7000-M17 Plus (cs7000p) only, not the ${radio.name}.`);
+  }
+  const files = checkStockSession(
+    paths.map((path) => {
+      if (!existsSync(path) || !statSync(path).isFile()) throw new Error(`There is no file ${path}.`);
+      return parseStockFile(basename(path), new Uint8Array(readFileSync(path)));
+    }),
+  );
+  io.say(`Connect Systems files for the ${radio.name}, written in one session in this order:`);
+  for (const file of files) {
+    const size = Math.max(...file.images.map((image) => image.length));
+    io.say(
+      `  ${file.name}: the ${file.kind === 'firmware' ? 'DMR firmware' : file.kind}, ${formatSize(size)}`,
+    );
+  }
+  io.say('  - The radio restarts by itself a few seconds after the last block, and leaves robot mode.');
+  io.say('  - Your channels, settings and the factory calibration are not written.');
+  const needs = options.sim === undefined ? platformNote(radio) : null;
+  if (needs) io.say(needs);
+  io.say();
+  if (options.sim === undefined) {
+    io.say(`Nobody has checked writing Connect Systems files to a real ${radio.name} with this tool yet.`);
+    if (!options.experimental && !(await io.confirm('I can recover my radio: go on?'))) {
+      io.say(
+        `Stopped${io.interactive ? '' : ': add --experimental to go on'}. Nothing was sent to the radio.`,
+      );
+      return 1;
+    }
+  } else {
+    io.say('Simulator: this goes to a simulated radio. Nothing is sent to real hardware.');
+  }
+  io.say('Put the radio in robot mode:');
+  radio.enter.forEach((step, i) => io.say(`  ${i + 1}. ${step}`));
+  if (
+    !options.yes &&
+    !(await io.confirm(`Write ${files.length === 1 ? 'it' : 'them'} to the ${radio.name} now?`))
+  ) {
+    io.say(
+      `Stopped${io.interactive ? '' : ': add --yes to write without being asked'}. Nothing was sent to the radio.`,
+    );
+    return 1;
+  }
+  const devices = devicesFor(options, host);
+  const ctx = contextFor(devices, io, []);
+  const picked = await pick(radio, devices, 'flash', host, options);
+  if (!picked) return 1;
+  try {
+    io.say('Do not unplug or switch off the radio.');
+    await flashCs7000Stock(picked.device as USBDevice, files, ctx);
+  } catch (e) {
+    io.say(`Failed: ${messageOf(e)}`);
+    return 1;
+  }
+  io.say(
+    'Done. Leave the radio alone until it restarts. Switched on with no key held it starts the DMR ' +
+      'firmware; with SK3 held, OpenRTX if it is still in the second slot.',
+  );
+  if (devices.probes) {
+    const probe = devices.probes.__ortxSim;
+    return simVerdict(
+      io,
+      probe?.verifyStock?.(files) ?? ['the simulated radio cannot be asked what it holds'],
+      'the simulated radio holds exactly what was written.',
+    );
+  }
+  return 0;
+}
+
 /** `backup`: reads the radio into a backup zip in --out. */
 async function backup(radio: Radio, options: Options, host: Host): Promise<number> {
   const { io } = host;
@@ -815,6 +891,8 @@ export async function main(argv: string[], host: Host): Promise<number> {
         return await backup(radioNamed(command.radio), options, host);
       case 'flash':
         return await flash(radioNamed(command.radio), command.firmware, options, host);
+      case 'stock':
+        return await stock(radioNamed(command.radio), command.files, options, host);
     }
   } catch (e) {
     io.say(messageOf(e));

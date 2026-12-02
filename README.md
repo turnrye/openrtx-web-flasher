@@ -169,6 +169,16 @@ nightly.link.
 - `backup` stops early when `--out` already holds a backup of the radio that is
   connected, as the page does and for the same radios; `--again` reads it anyway.
 - `--sim` runs any command against the simulated radios, as `?sim=1` does on the page.
+- `stock cs7000p <file>...` writes Connect Systems' own files back to a CS7000-M17 Plus in
+  robot mode, all in one session: the DMR firmware (`.bin`, into the main slot, which
+  OpenRTX needs for its voice codec), strings (`.lang`), pictures (`.pic`) and fonts
+  (`.mpack`), from the Factory Tool's download. It refuses a bootloader (`.boot`) and
+  reset defaults (`.rdbx`) before anything is sent, and it is experimental until someone
+  runs the bench check.
+- In robot mode the tool writes only after the radio was started with PTT and the orange
+  button. A radio that software restarted into robot mode answers differently, and is
+  refused: OpenRTX leaves the radio's memory chip in a mode the bootloader does not
+  expect, and writing then damages what the chip holds. Turning the radio off clears it.
 - The C62 runs LISTENAI's own release of cskburn, the same commit the page compiles to
   WebAssembly. It is downloaded once and checked against `vendor.json`; `--cskburn`
   names another one. There are builds for Linux and macOS (x64, arm64) and Windows x64.
@@ -389,9 +399,10 @@ Ported from or built on other people's work:
 - RT-4D flasher: ported from
   [RT-4D-python-flasher](https://github.com/fagci/RT-4D-python-flasher) by Mikhail Yudin
   (GPL-3.0).
-- CS7000-M17 Plus robot mode (command line): the bootloader protocol and its table from
+- CS7000-M17 Plus robot mode (command line): the bootloader protocol and its tables from
   imostlylurk's [cs7000plus_flasher](https://github.com/imostlylurk/cs7000plus_flasher)
-  (Apache-2.0).
+  (Apache-2.0). Where each Connect Systems file goes was read from the bootloader and
+  the Factory Tool themselves.
 - RT-950 Pro flasher: follows the bootloader protocol in `scripts/rt950_flash.py` of
   Marko13's [RT-950 Pro port of OpenRTX](https://github.com/Marko13-dev/OpenRTX/tree/rt950pro)
   (GPL-3.0-or-later).

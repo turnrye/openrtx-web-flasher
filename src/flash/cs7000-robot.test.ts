@@ -125,6 +125,15 @@ describe('flashCs7000Robot on a simulated radio in robot mode', () => {
     expect(sim.opened).toBe(false);
   });
 
+  it('sends nothing after the connect when software put the radio in robot mode', async () => {
+    const { sim, error } = await flashSim(image(3 * ROBOT_BLOCK), { softwareEntry: true });
+    expect(error).toBeInstanceOf(FlashError);
+    expect((error as Error).message).toMatch(/answered the connect request with 23: software restarted/);
+    expect(sim.frames).toEqual([RobotCommand.CONNECT]);
+    expect(sim.violations).toEqual([]);
+    expect(sim.opened).toBe(false);
+  });
+
   it('goes by the answer’s command, as the Factory Tool does, and says when its contents are unusual', async () => {
     const firmware = image(4 * ROBOT_BLOCK);
     const { sim, error, logs } = await flashSim(firmware, { oddAnswerAt: 2 });

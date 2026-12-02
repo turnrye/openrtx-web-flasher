@@ -439,6 +439,8 @@ export const RADIOS: Radio[] = [
       flashNotes: [
         'OpenRTX goes in the second firmware slot; the Connect Systems bootloader and DMR firmware stay.',
         'The radio cannot be read in this mode, so what was written is not compared afterwards.',
+        'To put back the DMR firmware, or its strings, pictures and fonts, give "openrtx-flasher stock cs7000p" ' +
+          "the Connect Systems Factory Tool's files.",
       ],
       manual: {
         tool: 'Connect Systems Factory Tool',
