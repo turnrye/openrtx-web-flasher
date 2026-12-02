@@ -11,12 +11,18 @@
  * payload length, the payload, the 16-bit sum of the payload bytes and A4, all
  * big-endian; what the host sends is XORed with a 256-byte table that starts over with
  * every frame, and the radio answers in the clear. A session is one connect, the image
- * in 2048-byte blocks, and one commit.
+ * in 2048-byte blocks, and one commit. The commit makes the bootloader restart a few
+ * seconds later and leave robot mode. The Connect Systems files themselves (the DMR
+ * firmware, strings, pictures and fonts) go through the same frames in a session of
+ * their own: cs7000-stock.ts.
  *
- * The frame layout, the command numbers and the table are facts about the radio's
+ * The frame layout, the command numbers and the tables are facts about the radio's
  * bootloader, worked out from the Factory Tool's USB traffic by imostlylurk for
  * cs7000plus_flasher.py, https://github.com/imostlylurk/cs7000plus_flasher (Apache-2.0).
- * The table is copied from it; the code is written here.
+ * The tables are copied from it; the code is written here. Bootloader B7.06 tries four
+ * tables on every frame and keeps the one that gives a sound frame (its frame loop at
+ * 0x0800C45E), so a table only has to be one of those; the Factory Tool uses this one
+ * for the second slot and STOCK_TABLE for the rest.
  */
 import { hexSpaced } from '../bytes.ts';
 import { FlashError, type FlashContext } from './types.ts';
@@ -43,7 +49,18 @@ const CONNECT_PAYLOAD = Uint8Array.of(0x01, 0x02, 0xff);
 /** First byte of a data frame's header. */
 export const DATA_TAG = 0x22;
 /** What the radio puts in its answer to a block it took, and to the commit. */
-const ACCEPTED = 0x21;
+export const ACCEPTED = 0x21;
+/**
+ * The low half of the bootloader's answer to a connect: READY when it was started with
+ * PTT and the orange key, SOFTWARE_ENTRY when software restarted the radio into it (it
+ * found its flag in the RTC's first backup register; bootloader B7.06, 0x0800C38E and
+ * 0x0800BC20). The high half says which of the images in a Connect Systems firmware
+ * file the radio takes; it is 2 on every radio seen so far.
+ */
+export const ConnectState = {
+  READY: 0x4,
+  SOFTWARE_ENTRY: 0x3,
+} as const;
 
 /** The vendor SCSI commands that carry a frame to the radio and fetch its answer. */
 export const CDB_SEND = Uint8Array.of(0xff, 0x2a, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x47, 0x50);
@@ -58,19 +75,21 @@ const ANSWER_TRIES = 5;
 /** Initial stack pointer of every OpenRTX build for this radio. */
 const STACK_POINTER = 0x24000200;
 
+/** Bytes from a hex string. */
+export function fromHex(text: string): Uint8Array {
+  return Uint8Array.from(text.match(/../g)!, (pair) => parseInt(pair, 16));
+}
+
 /** The table frames for the second slot are XORed with. */
-const SCRAMBLE = Uint8Array.from(
-  (
-    '5c6c6b6a68678865646261605e5d5a59746c6d6e6f7071727375757677787879' +
+export const SECOND_SLOT_TABLE = fromHex(
+  '5c6c6b6a68678865646261605e5d5a59746c6d6e6f7071727375757677787879' +
     '37442d33424547484a4b104e513754567c7f7e287e7e1d2b7e7d7d7d7c7b7b7a' +
     '307a3477792b127d7d007e307e557e7e2012132e161718191a1c1d1e21222425' +
     '3127282a2b2d2e3033343637393a3c3d712b99783c7776887530733a703a6e6d' +
     '5756545351504e4d4b4a4847454488411a2767242221201e1d1c191817161413' +
     '440a040506060708090b0c0d0e0f101100000000000000990001010202030304' +
     '073f3d3c3a393736343331302e2d2b2a286157595a5c5d5e606264656688686a' +
-    '6b123c100f0e0d0c0b0a090908063a0504040303330201010100550066000099'
-  ).match(/../g)!,
-  (pair) => parseInt(pair, 16),
+    '6b123c100f0e0d0c0b0a090908063a0504040303330201010100550066000099',
 );
 
 /** A frame's command and payload. */
@@ -100,9 +119,12 @@ export function parseRobotFrame(bytes: Uint8Array): RobotFrame | null {
   return { command: (bytes[1] << 8) | bytes[2], payload };
 }
 
-/** XORs a frame with the table; the same call scrambles and unscrambles. */
-export function scramble(frame: Uint8Array): Uint8Array {
-  return frame.map((byte, i) => byte ^ SCRAMBLE[i % SCRAMBLE.length]);
+/**
+ * XORs `bytes` with `table`, which starts at the first byte and wraps every 256 bytes;
+ * the same call scrambles and unscrambles. Frames for the second slot are the default.
+ */
+export function scramble(bytes: Uint8Array, table: Uint8Array = SECOND_SLOT_TABLE): Uint8Array {
+  return bytes.map((byte, i) => byte ^ table[i % table.length]);
 }
 
 /** The data frame for block `index` of `image`, in the clear. */
@@ -140,11 +162,12 @@ export function checkSecondSlotImage(image: Uint8Array): void {
   }
 }
 
-/** One exchange with the radio: frames out scrambled, answers back in the clear. */
-class RobotLink {
+/** One exchange with the radio: frames out scrambled with `table`, answers back in the clear. */
+export class RobotLink {
   constructor(
     private readonly storage: UsbStorage,
     private readonly ctx: FlashContext,
+    private readonly table: Uint8Array = SECOND_SLOT_TABLE,
   ) {}
 
   /**
@@ -175,7 +198,7 @@ class RobotLink {
   async exchange(frame: Uint8Array, what: string): Promise<Uint8Array> {
     const command = parseRobotFrame(frame)!.command;
     await this.fetch(); // anything left over from before is not the answer to this
-    if (!(await this.storage.write(CDB_SEND, scramble(frame)))) {
+    if (!(await this.storage.write(CDB_SEND, scramble(frame, this.table)))) {
       throw new FlashError(`The radio did not take ${what}.`);
     }
     let seen: Uint8Array = new Uint8Array(0);
@@ -197,6 +220,36 @@ class RobotLink {
 }
 
 /**
+ * Checks the bootloader's answer to a connect and returns it. Throws a FlashError, with
+ * nothing written yet, unless the bootloader says it is ready. The Factory Tool writes
+ * only after that answer too: on SOFTWARE_ENTRY it connects again and waits.
+ *
+ * A bootloader that software restarted into robot mode is refused for a further reason.
+ * OpenRTX puts the radio's memory chip in 4-byte address mode, and a restart from
+ * software does not take the power away, so the chip stays in it. The bootloader only
+ * speaks 3-byte addresses to that chip: its erases are ignored and its writes land
+ * elsewhere, over the start of every 64 KB of the chip. Turning the radio off clears it.
+ */
+export function checkConnected(answer: Uint8Array): number {
+  const state = (answer[0] ?? 0) & 0x0f;
+  if (state === ConnectState.SOFTWARE_ENTRY) {
+    throw new FlashError(
+      `The radio's bootloader answered the connect request with ${hexSpaced(answer)}: software ` +
+        'restarted the radio into robot mode, rather than PTT and the orange button. Writing now can ' +
+        "damage what is stored on the radio's memory chip, so nothing was written. Turn the radio off, " +
+        'hold PTT and the orange button on top while turning it on, and run this again.',
+    );
+  }
+  if (state !== ConnectState.READY) {
+    throw new FlashError(
+      `The radio's bootloader answered the connect request with ${hexSpaced(answer) || 'nothing'}, ` +
+        'which this tool does not know. Nothing was written.',
+    );
+  }
+  return answer[0];
+}
+
+/**
  * Writes `image`, a raw OpenRTX build for the second firmware slot, to a radio in robot
  * mode. Nothing can be read back in this mode, so the radio's word for every block is
  * all the checking there is.
@@ -212,7 +265,8 @@ export async function flashCs7000Robot(dev: USBDevice, image: Uint8Array, ctx: F
       robotFrame(RobotCommand.CONNECT, CONNECT_PAYLOAD),
       'the connect request',
     );
-    ctx.log(`Connected to the radio's bootloader (it answered ${hexSpaced(state) || 'nothing more'}).`);
+    checkConnected(state);
+    ctx.log(`Connected to the radio's bootloader (it answered ${hexSpaced(state)}).`);
 
     const blocks = Math.ceil(total / ROBOT_BLOCK);
     ctx.log(`Writing ${total} bytes to the second firmware slot in ${blocks} blocks.`);

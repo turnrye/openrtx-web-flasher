@@ -9,6 +9,11 @@
  * order or a commit before the last block is listed in `violations`. What a real radio
  * does when asked for an answer it does not have is not known, so `idle` picks among
  * the ways a USB drive can say so and the flasher is tested against each.
+ *
+ * It takes both kinds of session the bootloader knows: the second slot (0x06xx) and the
+ * Connect Systems files (0x05xx), and keeps what each wrote. Like bootloader B7.06 it
+ * unscrambles a frame with whichever table makes it sound, and, to keep the flasher to
+ * what the Factory Tool sends, lists a frame scrambled with the other session's table.
  */
 import {
   DATA_TAG,
@@ -18,7 +23,10 @@ import {
   parseRobotFrame,
   robotFrame,
   scramble,
+  SECOND_SLOT_TABLE,
+  type RobotFrame,
 } from '../flash/cs7000-robot.ts';
+import { MAIN_SLOT, PICTURE_TABLE, STOCK_TABLE, StockCommand } from '../flash/cs7000-stock.ts';
 import {
   BULK_ONLY_RESET,
   CBW_DATA_IN,
@@ -33,6 +41,12 @@ const ENDPOINT = 1;
 /** The radio's answers to a connect, and to a block or a commit. */
 const CONNECTED = 0x24;
 const ACCEPTED = 0x21;
+/** Its answer to a connect after software restarted it into robot mode. */
+const SOFTWARE_ENTRY = 0x23;
+/** Its answer to a block of fonts, strings or pictures. */
+const RESOURCE_ACCEPTED = 0x01;
+/** Where the memory chip's resources go, by command. */
+const RESOURCES: number[] = [StockCommand.FONTS, StockCommand.STRINGS, StockCommand.PICTURES];
 
 /** How the simulated radio answers a fetch when it has nothing to say. */
 export type SimIdle =
@@ -55,6 +69,8 @@ export interface SimCs7000RobotOptions {
   silent?: boolean;
   /** Answer the block with this index with something other than the usual byte. */
   oddAnswerAt?: number;
+  /** When true, the radio was put in robot mode by software and its connect answer says so. */
+  softwareEntry?: boolean;
 }
 
 /** Bytes of a BufferSource. */
@@ -92,6 +108,10 @@ export class SimCs7000Robot {
   readonly frames: number[] = [];
   /** True once a commit followed the last block. */
   committed = false;
+  /** The firmware tags of the DMR firmware's blocks, as sent. */
+  readonly tags = new Set<number>();
+  /** What the memory chip received, by command: the bytes the blocks carried, cut to their announced size. */
+  readonly chip = new Map<number, Uint8Array>();
 
   private configured = false;
   private claimed = false;
@@ -99,19 +119,31 @@ export class SimCs7000Robot {
   private halted = { in: false, out: false };
   private answer: Uint8Array | null = null;
   private connected = false;
+  /** The command family of the connect, 0x0600 or 0x0500. */
+  private family = 0;
   private total: number | null = null;
   private next = 0;
   private received = new Uint8Array(0);
+  private mainTotal: number | null = null;
+  private mainNext = 0;
+  private mainReceived = new Uint8Array(0);
+  /** The next block expected of each resource. */
+  private readonly resourceNext = new Map<number, number>();
   private readonly options: Required<Omit<SimCs7000RobotOptions, 'oddAnswerAt'>> & { oddAnswerAt?: number };
 
   /** Builds a closed, unconfigured radio. */
   constructor(options: SimCs7000RobotOptions = {}) {
-    this.options = { idle: 'zeroes', padAnswers: true, silent: false, ...options };
+    this.options = { idle: 'zeroes', padAnswers: true, silent: false, softwareEntry: false, ...options };
   }
 
-  /** The image the radio holds: what the blocks carried, cut to the size they announced. */
+  /** The image the second slot holds: what the blocks carried, cut to the size they announced. */
   get image(): Uint8Array {
     return this.received.slice(0, this.total ?? 0);
+  }
+
+  /** The image the main slot holds, the same way. */
+  get mainSlot(): Uint8Array {
+    return this.mainReceived.slice(0, this.mainTotal ?? 0);
   }
 
   /** The only configuration: one Bulk-Only SCSI interface with a bulk endpoint each way. */
@@ -297,7 +329,7 @@ export class SimCs7000Robot {
       this.violations.push(`unexpected SCSI command ${cdb[0].toString(16)} with data`);
       return false;
     }
-    const frame = parseRobotFrame(scramble(data));
+    const frame = this.unscramble(data);
     if (!frame) {
       this.violations.push('a frame that does not unscramble to a sound one');
       return true;
@@ -308,25 +340,77 @@ export class SimCs7000Robot {
     return true;
   }
 
+  /**
+   * Unscrambles `data` with the table that makes it a sound frame, as the bootloader
+   * does, and lists a frame the Factory Tool would have scrambled with the other one.
+   */
+  private unscramble(data: Uint8Array): RobotFrame | null {
+    for (const table of [SECOND_SLOT_TABLE, STOCK_TABLE]) {
+      const frame = parseRobotFrame(scramble(data, table));
+      if (!frame) continue;
+      const wanted = frame.command >> 8 === 0x05 ? STOCK_TABLE : SECOND_SLOT_TABLE;
+      if (table !== wanted)
+        this.violations.push(`frame ${frame.command.toString(16)} scrambled with the wrong table`);
+      return frame;
+    }
+    return null;
+  }
+
   /** Acts on a frame; returns the payload of the answer, or null for none. */
   private take(command: number, payload: Uint8Array): Uint8Array | null {
+    if (command !== RobotCommand.CONNECT && command !== StockCommand.CONNECT) {
+      if (!this.connected) {
+        this.violations.push(`frame ${command.toString(16)} before the connect`);
+        return null;
+      }
+      if ((command & 0xff00) !== this.family) {
+        this.violations.push(
+          `frame ${command.toString(16)} in a session that connected with ${(this.family | 0x4c).toString(16)}`,
+        );
+        return null;
+      }
+      if (this.options.softwareEntry)
+        this.violations.push(`frame ${command.toString(16)} after a software-entry connect`);
+    }
     switch (command) {
       case RobotCommand.CONNECT:
-        if (payload.length !== 3 || payload[0] !== 1 || payload[1] !== 2 || payload[2] !== 0xff) {
+      case StockCommand.CONNECT:
+        if (payload.length !== 3 || payload[0] !== 1 || payload[2] !== 0xff) {
+          this.violations.push('a connect frame with the wrong payload');
+          return null;
+        }
+        if (command === RobotCommand.CONNECT && payload[1] !== 2) {
           this.violations.push('a connect frame with the wrong payload');
           return null;
         }
         this.connected = true;
+        this.family = command & 0xff00;
         this.total = null;
         this.next = 0;
+        this.mainTotal = null;
+        this.mainNext = 0;
+        this.chip.clear();
+        this.resourceNext.clear();
+        this.tags.clear();
         this.committed = false;
-        return Uint8Array.of(CONNECTED);
+        return Uint8Array.of(this.options.softwareEntry ? SOFTWARE_ENTRY : CONNECTED);
       case RobotCommand.DATA:
         return this.block(payload);
-      case RobotCommand.COMMIT: {
-        const blocks = this.total === null ? 0 : Math.ceil(this.total / ROBOT_BLOCK);
-        if (!this.connected || this.total === null || this.next !== blocks) {
-          this.violations.push(`a commit after ${this.next} of ${blocks} blocks`);
+      case StockCommand.FIRMWARE:
+        return this.mainBlock(payload);
+      case StockCommand.FONTS:
+      case StockCommand.STRINGS:
+      case StockCommand.PICTURES:
+        return this.resourceBlock(command, payload);
+      case RobotCommand.COMMIT:
+      case StockCommand.COMMIT: {
+        const second = command === RobotCommand.COMMIT;
+        const total = second ? this.total : this.mainTotal;
+        const next = second ? this.next : this.mainNext;
+        const blocks = total === null ? 0 : Math.ceil(total / ROBOT_BLOCK);
+        const nothing = second ? total === null : total === null && this.chip.size === 0;
+        if (nothing || next !== blocks) {
+          this.violations.push(`a commit after ${next} of ${blocks} blocks`);
           return null;
         }
         this.committed = true;
@@ -336,6 +420,58 @@ export class SimCs7000Robot {
         this.violations.push(`unknown frame command ${command.toString(16)}`);
         return null;
     }
+  }
+
+  /** Takes one block of the DMR firmware for the main slot. */
+  private mainBlock(payload: Uint8Array): Uint8Array | null {
+    const fields = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
+    if (
+      payload.length !== 9 + ROBOT_BLOCK ||
+      (payload[0] & 0x0f) !== 2 ||
+      fields.getUint16(7) !== ROBOT_BLOCK
+    ) {
+      this.violations.push('a firmware block with a malformed header');
+      return null;
+    }
+    this.tags.add(payload[0]);
+    const index = fields.getUint16(1);
+    const total = fields.getUint32(3);
+    // The bootloader gives no answer to a block out of turn (B7.06, 0x0800B99A).
+    if (index !== this.mainNext || (this.mainTotal !== null && total !== this.mainTotal)) {
+      this.violations.push(
+        `firmware block ${index} of a ${total}-byte image, expected block ${this.mainNext}`,
+      );
+      return null;
+    }
+    if (this.mainTotal === null) {
+      this.mainTotal = total;
+      this.mainReceived = new Uint8Array(Math.ceil(total / ROBOT_BLOCK) * ROBOT_BLOCK);
+    }
+    this.mainReceived.set(payload.subarray(9), index * ROBOT_BLOCK);
+    this.mainNext = index + 1;
+    return Uint8Array.of(ACCEPTED);
+  }
+
+  /** Takes one block for the memory chip; the bootloader writes it where its number says. */
+  private resourceBlock(command: number, payload: Uint8Array): Uint8Array | null {
+    const fields = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
+    if (payload.length !== 8 + ROBOT_BLOCK || fields.getUint16(6) !== ROBOT_BLOCK) {
+      this.violations.push('a resource block with a malformed header');
+      return null;
+    }
+    const index = fields.getUint16(0);
+    const total = fields.getUint32(2);
+    const held = this.chip.get(command);
+    if ((this.resourceNext.get(command) ?? 0) !== index) {
+      this.violations.push(`resource ${command.toString(16)} block ${index} out of turn`);
+    }
+    this.resourceNext.set(command, index + 1);
+    const store = new Uint8Array(Math.max(total, (index + 1) * ROBOT_BLOCK));
+    if (held) store.set(held);
+    store.set(payload.subarray(8), index * ROBOT_BLOCK);
+    this.chip.set(command, store.slice(0, Math.min(total, store.length)));
+    if (!RESOURCES.includes(command)) this.violations.push(`resource command ${command.toString(16)}`);
+    return Uint8Array.of(RESOURCE_ACCEPTED);
   }
 
   /** Takes one data block. */
@@ -390,4 +526,55 @@ export class SimCs7000Robot {
     this.requireClaimed(INTERFACE);
     if (endpointNumber !== ENDPOINT) throw new Error('NotFoundError: no such endpoint');
   }
+}
+
+/* Synthetic Connect Systems files for tests: their layout, none of their bytes. */
+
+/** `length` bytes that differ from block to block, the same every time. */
+function filler(length: number, seed = 0): Uint8Array {
+  return Uint8Array.from({ length }, (_, i) => (i * 131 + (i >> 11) * 7 + seed) & 0xff);
+}
+
+/** Made-up bytes with the vectors of a firmware for the main slot. */
+export function dmrImage(length: number): Uint8Array {
+  const bytes = filler(length, length);
+  const view = new DataView(bytes.buffer);
+  view.setUint32(0, 0x2403b238, true);
+  view.setUint32(4, MAIN_SLOT + 0xd50c9, true);
+  return bytes;
+}
+
+/** A firmware file the way the Factory Tool reads one, holding `images`. */
+export function stockFirmwareFile(images: Uint8Array[], platform = 0x18, list = 0x0d): Uint8Array {
+  const listed = images.reduce((n, i) => n + 4 + i.length, 0) + 8;
+  const payload = new Uint8Array(listed);
+  const view = new DataView(payload.buffer);
+  let at = 0;
+  for (const image of images) {
+    view.setUint32(at, image.length, true);
+    payload.set(image, at + 4);
+    at += 4 + image.length;
+  }
+  const file = new Uint8Array(0x80 + listed + 2);
+  file[2] = list;
+  file[0x6f] = platform;
+  new DataView(file.buffer).setUint32(0x14, listed, true);
+  file.set(scramble(payload, STOCK_TABLE), 0x80);
+  return file;
+}
+
+/** A file that starts with `magic` and gives its own size at byte 4. */
+export function stockSized(magic: string, length: number): Uint8Array {
+  const file = filler(length, length);
+  file.set(Array.from(magic, (c) => c.charCodeAt(0)));
+  new DataView(file.buffer).setUint32(4, length, true);
+  return file;
+}
+
+/** A picture packet of `count` pictures, scrambled as in the file. */
+export function stockPictures(length: number, count = 0x56): Uint8Array {
+  const plain = filler(length, length);
+  plain[0] = count;
+  plain[1] = 0;
+  return scramble(plain, PICTURE_TABLE);
 }

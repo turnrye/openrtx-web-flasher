@@ -10,6 +10,7 @@ export const USAGE = `openrtx-flasher: back up and flash radios with OpenRTX fro
   openrtx-flasher fetch <radio> <firmware>   save a radio's firmware files
   openrtx-flasher backup <radio>             read the radio into a backup zip
   openrtx-flasher flash <radio> <firmware>   write firmware, or a backup zip, to the radio
+  openrtx-flasher stock <radio> <file>...    write the maker's own firmware files back (cs7000p)
   openrtx-flasher ports                      the serial ports on this computer
   openrtx-flasher setup                      let this computer reach radios without sudo (Linux)
 
@@ -21,6 +22,11 @@ export const USAGE = `openrtx-flasher: back up and flash radios with OpenRTX fro
   588, my-branch, owner:branch, or a github.com pull request or branch address
                      the CI build of a pull request, branch or fork
   a file             firmware, a CI zip, or a backup zip made by "backup" or the web page
+
+"stock" takes the files Connect Systems publishes for its Factory Tool, all in one go:
+the DMR firmware (.bin), strings (.lang), pictures (.pic) and fonts (.mpack). It never
+writes a bootloader (.boot) or reset defaults (.rdbx). OpenRTX on the CS7000-M17 Plus
+needs the DMR firmware in place: it uses that firmware's voice codec.
 
 Options:
   --port <name>      the serial port the radio is on (RT-4D, C62); see "ports"
@@ -45,7 +51,8 @@ export type Command =
   | { name: 'help' | 'version' | 'firmware' | 'ports' | 'setup' }
   | { name: 'radios'; radio?: string }
   | { name: 'backup'; radio: string }
-  | { name: 'fetch' | 'flash'; radio: string; firmware: string };
+  | { name: 'fetch' | 'flash'; radio: string; firmware: string }
+  | { name: 'stock'; radio: string; files: string[] };
 
 /** The options every command shares. */
 export interface Options {
@@ -76,6 +83,7 @@ const WORDS: Record<string, [number, number]> = {
   backup: [1, 1],
   fetch: [2, 2],
   flash: [2, 2],
+  stock: [2, 5],
 };
 
 /** Parses `argv` (without node and the script). Throws UsageError on anything it does not understand. */
@@ -115,7 +123,11 @@ export function parse(argv: string[]): Parsed {
   const takes = WORDS[name];
   if (rest.length < takes[0]) {
     throw new UsageError(
-      name === 'backup' ? '"backup" needs a radio.' : `"${name}" needs a radio and a firmware.`,
+      name === 'backup'
+        ? '"backup" needs a radio.'
+        : name === 'stock'
+          ? '"stock" needs a radio and at least one file.'
+          : `"${name}" needs a radio and a firmware.`,
     );
   }
   if (rest.length > takes[1]) throw new UsageError(`"${name}" does not take "${rest[takes[1]]}".`);
@@ -128,6 +140,8 @@ export function parse(argv: string[]): Parsed {
     case 'fetch':
     case 'flash':
       return { command: { name, radio, firmware }, options };
+    case 'stock':
+      return { command: { name, radio, files: rest.slice(1) }, options };
     default:
       return { command: { name: name as 'firmware' | 'ports' | 'setup' }, options };
   }

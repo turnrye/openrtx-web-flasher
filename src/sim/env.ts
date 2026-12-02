@@ -23,6 +23,7 @@
  */
 import { markSimulated, type DeviceEnv } from '../devices.ts';
 import { driverFor } from '../drivers/index.ts';
+import type { StockFile } from '../flash/cs7000-stock.ts';
 import type { Purpose } from '../flash/run.ts';
 import { FlashError } from '../flash/types.ts';
 import type { Radio } from '../radios.ts';
@@ -48,6 +49,8 @@ export interface SimProbe {
   original?: Uint8Array;
   /** What the radio holds at an address of its flash, where the simulator can say. */
   read?(address: number, size: number): Uint8Array;
+  /** What is wrong with the radio's contents after Connect Systems files were written, where it takes them. */
+  verifyStock?(files: StockFile[]): string[];
 }
 
 /** What a browser test can ask about a simulated radio that was read through its original firmware. */

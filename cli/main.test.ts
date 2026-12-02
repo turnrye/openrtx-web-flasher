@@ -13,6 +13,7 @@ import { makeBundle, openBundle } from '../src/backup/bundle.ts';
 import { parseSgl } from '../src/flash/gd77.ts';
 import { backupDevice } from '../src/flash/run.ts';
 import { RADIOS } from '../src/radios.ts';
+import { dmrImage, stockFirmwareFile, stockPictures, stockSized } from '../src/sim/cs7000-robot.ts';
 import { buildSgl, SimGd77 } from '../src/sim/gd77.ts';
 import { buildDfuFile } from '../src/sim/stm32dfu.ts';
 import { SimRt4d } from '../src/sim/rt4d.ts';
@@ -306,6 +307,43 @@ describe('simulated radios (--sim)', () => {
     expect(text).toContain('without it the radio starts with a black screen');
     expect(text).toContain(WRITTEN);
   }, 30_000);
+
+  it('writes Connect Systems files back to a CS7000-M17 Plus in one session', async () => {
+    const firmware = fileOf('Plus_HOST.bin', stockFirmwareFile([dmrImage(30 * 1024 + 5)]));
+    const lang = fileOf('English.lang', stockSized('FR', 9000));
+    const pic = fileOf('Pictures.pic', stockPictures(5000));
+    const done = await run(['stock', 'cs7000p', lang, firmware, pic, '--sim', '--yes']);
+    expect(done.code).toBe(0);
+    expect(done.text).toContain('Hold PTT and the orange button on top');
+    expect(done.text).toMatch(
+      /Plus_HOST.bin: the DMR firmware[^]*English.lang: the strings[^]*Pictures.pic: the pictures/,
+    );
+    expect(done.text).toContain(
+      'Writing Plus_HOST.bin, the DMR firmware: 30725 bytes to the main firmware slot in 16 blocks.',
+    );
+    expect(done.text).toContain(WRITTEN);
+
+    const boot = new Uint8Array(0x400);
+    boot[3] = 3;
+    const refused = await run([
+      'stock',
+      'cs7000p',
+      firmware,
+      fileOf('Plus_BOOT.boot', boot),
+      '--sim',
+      '--yes',
+    ]);
+    expect(refused.code).toBe(1);
+    expect(refused.text).toContain('This tool never writes one');
+    expect(refused.text).not.toContain('Hold PTT');
+
+    const real = await run(['stock', 'cs7000p', lang]);
+    expect(real.code).toBe(1);
+    expect(real.text).toContain('add --experimental to go on');
+
+    expect((await run(['stock', 'mod17', lang, '--sim', '--yes'])).text).toContain('only, not the');
+    expect((await run(['stock', 'cs7000p'])).code).toBe(2);
+  });
 
   it('flashes a CS7000-M17 Plus in robot mode from the .dfu file of a build', async () => {
     const flash = await run(['flash', 'cs7000p', CS7000P_DFU, '--sim', '--yes']);
