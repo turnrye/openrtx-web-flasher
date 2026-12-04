@@ -6,8 +6,8 @@ unique ID. It closes the three "needs a dumper" rows of these radios in
 [backup-coverage.md](../../docs/backup-coverage.md), as [dumper.md](../../docs/dumper.md) plans it. `dump.py` is
 the bench host.
 
-**Not run on a radio yet.** It builds and the host is tested against a simulator (`test_dump.py`); the firmware
-itself has not been on a GD-77 or a DM-1801.
+Run on one GD-77 (2026-12-04, Linux); not yet on a DM-1801, Windows or macOS. The host is also tested against a
+simulator (`test_dump.py`).
 
 ## How it works
 
@@ -66,8 +66,9 @@ the flasher does not build or ship the dumper yet, so no compiler is pinned for 
 ## Use
 
 1. Back up through the original firmware: `openrtx-flasher backup gd77` (or the page).
-2. Put the radio in flashing mode and load the dumper: `openrtx-flasher flash gd77 build/dumper-gd77.sgl`
-   (`dm1801` and `dumper-dm1801.sgl` for the DM-1801), or OpenRTX's
+2. Put the radio in flashing mode and load the dumper. The command line takes only a file named like OpenRTX's, so
+   copy it first: `cp build/dumper-gd77.sgl openrtx_gd77_dumper.sgl`, then
+   `openrtx-flasher flash gd77 openrtx_gd77_dumper.sgl --experimental` (`dm1801` for the DM-1801), or OpenRTX's
    `scripts/gd-77_firmware_loader.py -f build/dumper-gd77.sgl -m GD-77`.
 3. Switch the radio off, then on without holding any keys. The green LED lights and a serial port appears
    (`/dev/ttyACM0` on Linux).
@@ -76,18 +77,31 @@ the flasher does not build or ship the dumper yet, so no compiler is pinned for 
    `program-memory.bin`, `eeprom.bin`, `memory-chip.bin` and `manifest.json`, and exits 1 if anything differs.
 5. The way back: flash OpenRTX, or the manufacturer's firmware file, through the bootloader as usual.
 
-## What to check on the first radio
+## Measured on a radio (2026-12-04, GD-77, stock V4.03.09, Linux)
 
-- That it enumerates at all, on Linux, Windows and macOS. The device class is 02 with no interface association
-  descriptor, which Windows 10 usually binds to usbser; if it shows an unknown device instead, the descriptor needs
-  the composite form (class EF/02/01 and an IAD).
-- Whether `i` reports any execute-only segment (an XACC other than all F), and so whether the bit order assumed
-  for XACC is right.
-- The bootloader starts it: it has the stack at the top of RAM, as OpenRTX's images do.
-- `j` gives `EF4014` (W25Q80) and `e 0 10` answers: the pins and the EEPROM address (0x50) come from OpenRTX.
-- The first 0x4000 bytes of `program-memory.bin` are the bootloader, and 0x7B001 to 0x7FFFF, outside what the
-  bootloader writes, may still hold something from the original firmware.
-- The calibration at 0x8F000 (GD-77) or 0x6F000 (DM-1801) of `memory-chip.bin` matches what the page's
-  normal-mode backup got at programming address 0x7C00, where the firmware gave it.
-- Timing, not measured yet: the EEPROM runs at about 100 kHz, so roughly 6 s a pass, at a 120 MHz core clock.
-  The delays are counted in loop turns, so a slower clock makes the I2C and SPI slower, not wrong.
+- Loaded with the command line; it enumerated as "OpenRTX Radio dumper" (cdc_acm) on the first start.
+- `i`: SDID 22001E98; XACC all F, so no segment is execute-only and the whole program memory was read.
+- `j`: 684014, a Boya BY25Q80 (1 MiB), not a Winbond part.
+- Full dump, both passes equal, no frame read again: program memory 6.5 s, EEPROM 45 s, memory chip 108 s;
+  160 s in all. The core clock the bootloader leaves is slower than 120 MHz.
+- Checked against the normal-mode backup taken just before:
+  - the calibration the firmware gives at programming address 0x7C00 is the memory chip at 0x8F000, byte for
+    byte (copies also at 0x50100 and 0x6D000);
+  - programming addresses 0x0080 to 0x7BFF and 0x8000 to 0xAFFF are the EEPROM at the same addresses;
+  - programming addresses 0x10000 to 0x1EE9F are the memory chip at 0x80000; 0xC000 to 0xFFFF are the memory
+    chip at 0x1C100 (a second copy at 0x5C500).
+- Program memory: the bootloader is 0x0000 to 0x3FFF; after the dumper and the padding, 0x7B001 to 0x7B003
+  hold three bytes the bootloader writes after an image (`4A 94 20`, not from the stock image), and 0x7F800 to
+  0x7F823 hold 36 bytes that the erase did not touch.
+- The stock V4.3.9 image, decrypted from Radioddity's `.sgl`, runs from 0x4000 to 0x7C800, past the 0x7B001
+  the dumper's image reaches.
+
+## Still to check
+
+- Windows and macOS. The device class is 02 with no interface association descriptor, which Windows 10 usually
+  binds to usbser; if it shows an unknown device instead, the descriptor needs the composite form (class EF/02/01
+  and an IAD).
+- A DM-1801: its swapped pins, and its calibration at 0x6F000 of the memory chip.
+- The bit order assumed for XACC, on a radio that reports an execute-only segment; this GD-77 had none.
+- Faster I2C and SPI: the EEPROM takes 45 s a pass at the clock the bootloader leaves, and the delays could be
+  shortened now that the clock is known to be slow.
