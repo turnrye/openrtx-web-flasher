@@ -19,7 +19,7 @@ loaded for the occasion and replaced afterwards. It never writes to the memories
 | CS7000                                  | Over DFU, in place of the firmware                                             | Nothing: the page saves the program memory first and can put it back | The 16 MiB memory chip                                           | 1 to 2 weeks                         |
 | CS7000 Plus                             | In robot mode, into the second firmware slot; command line only                | Whatever the second slot held                                        | The 32 MiB memory chip; the program memory if it can be read     | 3 to 4 weeks                         |
 | MD-9600, then MD-UV380, MD-380, DM-1701 | Through TYT's bootloader, into the first 16 KB of the firmware area (sector 3) | Sector 3, which the read through the original firmware saves first   | The other 960 KB of program memory; the three security registers | 2 to 3 weeks, then about 1 per model |
-| GD-77, DM-1801                          | Through the bootloader, as firmware                                            | The original firmware                                                | The 64 KiB EEPROM, the 1 MiB memory chip, the program memory     | About 2 weeks                        |
+| GD-77, DM-1801                          | Through the bootloader, as firmware                                            | The original firmware                                                | The 64 KiB EEPROM, the 1 MiB memory chip, the program memory     | Built, not run on a radio            |
 
 Not on the list:
 
@@ -30,8 +30,10 @@ Not on the list:
   add the bootloader only, since it takes the firmware's place.
 
 The TYT dumper starts from one the maintainer already has for sector 3 of the MD-9600,
-made general and sending over USB serial. The GD-77 one would be built from OpenRTX's
-drivers for those radios.
+made general and sending over USB serial. The GD-77 one is in
+[firmware/gd77-dumper](../firmware/gd77-dumper/README.md): bare-metal, with the pins and the
+USB clock set-up taken from OpenRTX for those radios, and a bench host; it has not been
+on a radio yet.
 
 ## Parts
 
