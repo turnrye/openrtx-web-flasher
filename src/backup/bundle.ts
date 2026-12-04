@@ -6,7 +6,7 @@
  */
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
 import { sha256Hex } from '../bytes.ts';
-import type { BackupPart, IdKind, PartKind, RadioBackup } from './types.ts';
+import type { BackupPart, IdKind, PartKind, PartSource, RadioBackup } from './types.ts';
 
 /** Format name and version written into every manifest. */
 export const BUNDLE_FORMAT = 'openrtx-backup/1';
@@ -27,6 +27,8 @@ export interface ManifestPart {
   sha256: string;
   complete: boolean;
   note?: string;
+  /** How this part was read, when not as the manifest's `source` says. */
+  source?: PartSource;
 }
 
 /** backup.json. */
@@ -49,6 +51,8 @@ export interface BundleManifest {
   tool: { name: string; userAgent: string };
   /** Present when the backup was read from a simulated radio: it must never be written to a real one. */
   simulated?: true;
+  /** Present when a dumper read everything after the first read (docs/full-backup.md). */
+  full?: true;
 }
 
 /** An opened bundle. */
@@ -66,10 +70,12 @@ function stamp(when: Date): string {
   );
 }
 
-/** The file name a bundle is saved under: backup_<radio>[_<end of its ID>]_<date>.zip. */
+/** The file name a bundle is saved under: backup_<radio>[_<end of its ID>]_<date>[_full].zip. */
 export function bundleFileName(manifest: BundleManifest): string {
   const id = manifest.radioId ? `_${manifest.radioId.slice(-8).toLowerCase()}` : '';
-  return `backup_${manifest.radio}${id}_${stamp(new Date(manifest.taken))}.zip`;
+  // A dumper's backup is named apart from the first read saved minutes before it.
+  const full = manifest.parts.some((part) => part.source === 'dumper') ? '_full' : '';
+  return `backup_${manifest.radio}${id}_${stamp(new Date(manifest.taken))}${full}.zip`;
 }
 
 /** Packs what was read from a radio into a bundle. */
@@ -92,6 +98,7 @@ export async function makeBundle(
       sha256: await sha256Hex(part.data),
       complete: part.complete,
       ...(part.note ? { note: part.note } : {}),
+      ...(part.source ? { source: part.source } : {}),
     });
   }
   const manifest: BundleManifest = {
@@ -110,6 +117,7 @@ export async function makeBundle(
       userAgent: typeof navigator === 'undefined' ? '' : navigator.userAgent,
     },
     ...(backup.simulated ? { simulated: true as const } : {}),
+    ...(backup.full ? { full: true as const } : {}),
   };
   // Stored, not compressed: firmware and flash dumps barely shrink, and a plain zip
   // can be picked apart with any tool.
@@ -170,6 +178,7 @@ export async function openBundle(zip: Uint8Array): Promise<Bundle> {
       data,
       complete: part.complete,
       note: part.note,
+      source: part.source,
     });
   }
   return { manifest, parts };
@@ -183,7 +192,8 @@ export async function openBundle(zip: Uint8Array): Promise<Bundle> {
  */
 export function restorablePart(bundle: Bundle): BackupPart | null {
   if (bundle.manifest.source !== 'flashing-mode') return null;
-  return bundle.parts.find((part) => part.kind === 'internal-flash' && part.complete) ?? null;
+  // A part with its own source was read some other way, by a dumper: never written back.
+  return bundle.parts.find((part) => part.kind === 'internal-flash' && part.complete && !part.source) ?? null;
 }
 
 /** Bytes in all parts. */

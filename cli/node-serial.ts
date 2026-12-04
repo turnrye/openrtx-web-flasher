@@ -8,6 +8,9 @@
 /** One serial port as `serialport` lists it. */
 export interface PortInfo {
   path: string;
+  /** USB vendor and product IDs in hex, as the serialport package lists them. */
+  vendorId?: string;
+  productId?: string;
   manufacturer?: string;
   serialNumber?: string;
 }
