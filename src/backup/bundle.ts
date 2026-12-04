@@ -16,7 +16,9 @@ export type BundleSource =
   /** In its bootloader or flashing mode; the image can be written back the same way. */
   | 'flashing-mode'
   /** From the original firmware, in normal mode, with its programming-software protocol. */
-  | 'original-firmware';
+  | 'original-firmware'
+  /** Through OpenRTX alone, over rtxlink: the radio already ran it. */
+  | 'openrtx';
 
 /** One part as the manifest describes it. */
 export interface ManifestPart {
@@ -51,7 +53,7 @@ export interface BundleManifest {
   tool: { name: string; userAgent: string };
   /** Present when the backup was read from a simulated radio: it must never be written to a real one. */
   simulated?: true;
-  /** Present when a dumper read everything after the first read (docs/full-backup.md). */
+  /** Present when OpenRTX read what the first read could not, and nothing is missing (docs/full-backup.md). */
   full?: true;
 }
 
@@ -73,8 +75,8 @@ function stamp(when: Date): string {
 /** The file name a bundle is saved under: backup_<radio>[_<end of its ID>]_<date>[_full].zip. */
 export function bundleFileName(manifest: BundleManifest): string {
   const id = manifest.radioId ? `_${manifest.radioId.slice(-8).toLowerCase()}` : '';
-  // A dumper's backup is named apart from the first read saved minutes before it.
-  const full = manifest.parts.some((part) => part.source === 'dumper') ? '_full' : '';
+  // The full backup is named apart from the first read it includes.
+  const full = manifest.parts.some((part) => part.source === 'openrtx') ? '_full' : '';
   return `backup_${manifest.radio}${id}_${stamp(new Date(manifest.taken))}${full}.zip`;
 }
 
@@ -192,7 +194,7 @@ export async function openBundle(zip: Uint8Array): Promise<Bundle> {
  */
 export function restorablePart(bundle: Bundle): BackupPart | null {
   if (bundle.manifest.source !== 'flashing-mode') return null;
-  // A part with its own source was read some other way, by a dumper: never written back.
+  // A part with its own source was read some other way, through OpenRTX: never written back.
   return bundle.parts.find((part) => part.kind === 'internal-flash' && part.complete && !part.source) ?? null;
 }
 
