@@ -59,6 +59,8 @@ describe('radio catalogue', () => {
     expect(radioForFile('build/zephyr/zephyr.bin')?.id).toBe('c62');
     expect(radioForFile('GD-77_V4.3.9.sgl')?.id).toBe('gd77');
     expect(radioForFile('Firmware software V4.3.9/GD-77_V4.2.8.sgl')?.id).toBe('gd77');
+    expect(radioForFile('MD9600_S126.061_stock.bin')?.id).toBe('md9600');
+    expect(radioForFile('MD-9600_V2.bin')?.id).toBe('md9600');
     expect(radioForFile('openrtx_linux_v0.4.5')).toBeUndefined();
     expect(radioForFile('notes.txt')).toBeUndefined();
   });
