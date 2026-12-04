@@ -320,6 +320,8 @@ export const RADIOS: Radio[] = [
     m17: { need: 'none' },
     method: 'gd77-hid',
     ext: 'sgl',
+    // Radioddity's own firmware files, the way back to the original firmware
+    alsoMatches: '(^|/)GD-77_V[0-9.]+\\.sgl$',
     hidModel: 'GD-77',
     enter: [
       'Turn the radio off and connect the programming cable.',
