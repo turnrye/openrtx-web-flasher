@@ -22,7 +22,9 @@ flashed again.
 
 ## The sequence
 
-`src/backup/full.ts`, run by the command line (`backup <radio> --full <firmware>`):
+`src/backup/full.ts`, run by the page ("Back up everything" in the backup step, which
+flashes the build chosen in the firmware step) and by the command line
+(`backup <radio> --full <firmware>`):
 
 1. **Read** through the original firmware, as a backup without `--full` does. It is
    saved at once, as a backup on its own, before anything is flashed.
@@ -65,8 +67,8 @@ every part is complete.
 OpenRTX enumerates as STMicroelectronics' virtual COM port, 0483:5740, on every radio,
 and so does the CS7000. The command line takes the one port with those IDs; where there
 is more than one it asks (interactive) or stops and asks for `--openrtx-port`
-(non-interactive). It never guesses. The page will filter Chrome's chooser to those IDs
-and let the user pick.
+(non-interactive). It never guesses. The page filters Chrome's chooser to those IDs and
+lets the user pick.
 
 ## What it needs from OpenRTX
 
@@ -81,7 +83,6 @@ does.
 
 ## Not done yet
 
-- The page: the backup step still makes today's read only.
 - A run on real radios. On the bench, with the radio's port named by its by-id path:
 
   ```sh

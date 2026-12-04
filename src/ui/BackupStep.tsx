@@ -11,13 +11,15 @@
 import { useEffect, useState } from 'preact/hooks';
 import { makeBundle, type BundleManifest } from '../backup/bundle.ts';
 import type { BackupRecord, BackupStore } from '../backup/store.ts';
-import { isAlready } from '../backup/types.ts';
+import { hasFullBackup, runFull, type FullStep, type OpenRtxImage } from '../backup/full.ts';
+import { openRtxReadFor } from '../backup/openrtx.ts';
+import { isAlready, type RadioBackup } from '../backup/types.ts';
 import { siteUrl } from '../base.ts';
 import { COVERAGE_DOC_URL, gapLine, gapsFor } from '../coverage.ts';
 import { isChooserCancel, type DeviceEnv } from '../devices.ts';
-import { saveFile } from '../firmware/builds.ts';
+import { companionsFor, fileBytes, saveFile, type Build, type BuildFile } from '../firmware/builds.ts';
 import { backupDevice, type PickedDevice, type Purpose } from '../flash/run.ts';
-import type { Progress } from '../flash/types.ts';
+import type { FlashContext, Progress } from '../flash/types.ts';
 import { backupFor, idIsPerUnit, type Radio } from '../radios.ts';
 import { runsNow, type Runs } from '../settings.ts';
 import { Activity, Console, paintGate } from './Activity.tsx';
@@ -90,6 +92,20 @@ interface Props {
   records: BackupRecord[];
   /** Shows the list of stored backups. */
   onShowBackups: () => void;
+  /** Experimental flashing is on: a full backup not yet checked on a radio may be run. */
+  experimental: boolean;
+  /** The build chosen in the firmware step, and its file for this radio: what a full backup flashes. */
+  build: Build | null;
+  file: BuildFile | undefined;
+}
+
+/** A step of a full backup that waits for the user: what to do with the radio, then a click. */
+interface Waiting {
+  step: FullStep;
+  /** Opens the chooser for the step; called from the click. */
+  go: () => void;
+  /** Ends the run here. */
+  stop: () => void;
 }
 
 /** The last characters of a radio ID, enough to tell two radios apart at a glance. */
@@ -112,6 +128,26 @@ export function BackupStep(props: Props) {
   /** What the reader logged during the last attempt: shown in the console, and sent with a report. */
   const [log, setLog] = useState<string[]>([]);
   const [startedAt, setStartedAt] = useState(0);
+  /** The step of a full backup that waits for the user, if one does. */
+  const [waiting, setWaiting] = useState<Waiting | null>(null);
+  /** Where a full backup stands: the step under way, or null when none runs. */
+  const [fullStep, setFullStep] = useState<FullStep | null>(null);
+  /** The first read of a full backup, saved before OpenRTX was flashed. */
+  const [firstSaved, setFirstSaved] = useState<string | null>(null);
+  const { build, file } = props;
+  const plan = openRtxReadFor(radio.id);
+  /**
+   * A full backup can be offered: OpenRTX can read this radio, a build for it is chosen,
+   * it may be run, and this browser reaches serial ports.
+   */
+  const offersFull =
+    hasFullBackup(radio) &&
+    !!plan &&
+    !!build &&
+    !!file &&
+    !build.backup &&
+    (plan.checked || props.experimental || env.simulated) &&
+    env.supports('serial');
 
   useEffect(() => {
     setError('');
@@ -222,6 +258,151 @@ export function BackupStep(props: Props) {
     }
   };
 
+  /** The context a read logs and reports progress through. */
+  const context = (lines: string[]): FlashContext => {
+    const paint = paintGate();
+    return {
+      log: (line) => {
+        lines.push(line);
+        setLog([...lines]);
+      },
+      sleep: (ms) => env.sleep(ms),
+      progress: (p) => {
+        if (paint(p)) setProgress(p);
+      },
+    };
+  };
+
+  /** Saves a read: the download, and a copy in the browser. */
+  const keep = async (read: RadioBackup) => {
+    const source = backup.mode === 'normal' ? 'original-firmware' : 'flashing-mode';
+    const { name, zip, manifest } = await makeBundle(radio, read, source, new Date());
+    // Hand the file to the user before anything else can go wrong.
+    saveFile(name, zip);
+    const kept = await store.save({ name, manifest, restorable: backup.restorable, size: zip.length, zip });
+    if (kept) props.onStored();
+    return { name, zip, manifest, kept };
+  };
+
+  /** The chosen build's bytes, with what is written beside it. */
+  const imageOf = async (): Promise<OpenRtxImage> => {
+    const wanted = companionsFor(radio, build!).filter((c) => c.found);
+    const [data, ...others] = await Promise.all([
+      fileBytes(file!),
+      ...wanted.map((c) => fileBytes(c.found!)),
+    ]);
+    return {
+      label: build!.label,
+      data,
+      also: wanted.map((c, i) => ({ address: c.address, data: others[i] })),
+    };
+  };
+
+  /**
+   * Backs up everything (docs/full-backup.md): the read through the original firmware,
+   * saved at once, then the chosen OpenRTX build flashed and every memory read through it.
+   * Each step that needs the browser's chooser waits for a click.
+   */
+  const runWhole = async () => {
+    setError('');
+    setCancelled(false);
+    let image: OpenRtxImage;
+    try {
+      // Before the radio is touched: a build that cannot be had must not be found halfway.
+      image = await imageOf();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+      return;
+    }
+    let first: PickedDevice;
+    try {
+      first = await getDevice('backup');
+    } catch (e) {
+      if (isChooserCancel(e)) setCancelled(true);
+      else setError(e instanceof Error ? e.message : String(e));
+      return;
+    }
+    setRunning(true);
+    onBusy(true);
+    setStartedAt(Date.now());
+    setProgress({ phase: 'connect', done: 0, total: 1 });
+    setLog([]);
+    setFirstSaved(null);
+    setFullStep('read');
+    let firstName: string | null = null;
+    const lines: string[] = [];
+    try {
+      const read = await runFull(
+        radio,
+        {
+          ctx: context(lines),
+          read: backupDevice,
+          size: env.backupSize?.(radio),
+          saveFirst: async (r) => {
+            firstName = (await keep(r)).name;
+            setFirstSaved(firstName);
+          },
+          connect: (step) => {
+            setFullStep(step);
+            if (step === 'read') return Promise.resolve(first);
+            // The radio becomes another device: its bootloader, then OpenRTX.
+            dropDevice();
+            return new Promise<PickedDevice>((resolve, reject) => {
+              const pick = (): Promise<PickedDevice> =>
+                step === 'flash'
+                  ? getDevice('flash')
+                  : env.openrtx(radio).then((device) => ({ api: 'serial', device }) as const);
+              setWaiting({
+                step,
+                go: () => {
+                  setCancelled(false);
+                  pick().then(
+                    (picked) => {
+                      setWaiting(null);
+                      resolve(picked);
+                    },
+                    (e) => {
+                      // A closed chooser is not an answer: the step waits for another click.
+                      if (isChooserCancel(e)) setCancelled(true);
+                      else {
+                        setWaiting(null);
+                        reject(e instanceof Error ? e : new Error(String(e)));
+                      }
+                    },
+                  );
+                },
+                stop: () => {
+                  setWaiting(null);
+                  reject(
+                    new Error(
+                      step === 'flash'
+                        ? 'Stopped before flashing. The radio still runs its own firmware.'
+                        : 'Stopped.',
+                    ),
+                  );
+                },
+              });
+            });
+          },
+        },
+        image,
+      );
+      if (isAlready(read)) return;
+      const saved = await keep(read);
+      // The full backup holds everything the first read did: it takes its place in the browser.
+      if (saved.kept && firstName) await store.remove(firstName);
+      onState({ ...state, saved, skipped: false, already: null });
+      setFullStep(null);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      dropDevice();
+      setWaiting(null);
+      setRunning(false);
+      onBusy(false);
+    }
+  };
+
   const saved = state.saved;
   const already = state.already;
 
@@ -326,7 +507,26 @@ export function BackupStep(props: Props) {
           .
         </p>
       )}
-      {gaps.length > 0 && (
+      {offersFull && plan && build && (
+        <Notice tone="info" testid="backup-full-about">
+          <p class="font-medium">Back up everything: the usual read, then {build.label} reads the rest.</p>
+          <p class="mt-1 text-sm">
+            After the usual read, which is saved at once, the page flashes {build.label} in place of the
+            radio’s firmware and reads every memory of the radio through it:{' '}
+            {plan.memories.map((m) => m.name).join(', ')}. Each is checked against the first read or read
+            twice. The original firmware is overwritten: the backup names its version, and the way back is the
+            closest original firmware you can find, then the memories from the backup. You get two downloads:
+            the first read, then the full backup.
+          </p>
+          <p class="mt-1 text-sm">The build must have rtxlink memory dumps (FMP Meminfo and Dump).</p>
+          {!plan.checked && (
+            <p class="mt-1 text-sm" data-testid="backup-full-unchecked">
+              This has not been run on a real {radio.name} from this page yet.
+            </p>
+          )}
+        </Notice>
+      )}
+      {gaps.length > 0 && !offersFull && (
         // Said before the read, not after: what this backup will not hold of this radio.
         <Notice tone="warning" testid="backup-gaps">
           <p class="font-medium">
@@ -397,6 +597,69 @@ export function BackupStep(props: Props) {
               </div>
             </Notice>
           )}
+          {fullStep && build && (
+            <ol class="steps steps-vertical text-sm" data-testid="backup-full-steps">
+              {(['read', 'flash', 'dump'] as const).map((step, i) => {
+                const at = ['read', 'flash', 'dump'].indexOf(fullStep);
+                return (
+                  <li
+                    key={step}
+                    class={`step ${i <= at ? 'step-primary' : ''}`}
+                    data-current={i === at || undefined}
+                  >
+                    {step === 'read'
+                      ? `Read through the original firmware${firstSaved ? `: saved ${firstSaved}` : ''}`
+                      : step === 'flash'
+                        ? `Flash ${build.label}`
+                        : 'Read every memory through OpenRTX'}
+                  </li>
+                );
+              })}
+            </ol>
+          )}
+          {waiting && build && (
+            <Notice tone="warning" role="status" testid={`backup-full-${waiting.step}`}>
+              <div class="flex flex-col gap-3">
+                {waiting.step === 'flash' ? (
+                  <>
+                    <p class="font-medium">Put the radio in flashing mode:</p>
+                    <ol class="flex list-decimal flex-col gap-1 ps-5 text-sm">
+                      {radio.enter.map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                    </ol>
+                    <p class="text-sm">
+                      Then flash {build.label}. It takes the place of the radio’s firmware.
+                    </p>
+                  </>
+                ) : (
+                  <p class="font-medium">
+                    Switch the radio off and on again without holding any keys. It starts OpenRTX, which shows
+                    up as a new serial port. Leave it on its main screen and change no setting until the read
+                    is done.
+                  </p>
+                )}
+                <div class={ACTIONS}>
+                  <button
+                    class="btn btn-primary"
+                    type="button"
+                    data-testid="backup-full-go"
+                    onClick={waiting.go}
+                  >
+                    {waiting.step === 'flash' ? `Flash ${build.label}` : 'Connect to OpenRTX'}
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                    data-testid="backup-full-stop"
+                    onClick={waiting.stop}
+                  >
+                    Stop here
+                  </button>
+                </div>
+              </div>
+            </Notice>
+          )}
           {saved && !running && (
             <Notice tone="success" role="status" testid="backup-done">
               <div class="flex flex-col gap-3">
@@ -424,7 +687,13 @@ export function BackupStep(props: Props) {
                     </li>
                   ))}
                 </ul>
-                {backup.after && <p>{backup.after}</p>}
+                {saved.manifest.parts.some((part) => part.source === 'openrtx') ? (
+                  <p data-testid="backup-full-after">
+                    The radio runs {build?.label ?? 'OpenRTX'} now: flashing it again is not needed.
+                  </p>
+                ) : (
+                  backup.after && <p>{backup.after}</p>
+                )}
                 <div>
                   <button
                     class="btn btn-primary"
@@ -442,32 +711,57 @@ export function BackupStep(props: Props) {
             <Notice tone="error" role="alert" testid="backup-error">
               <p>{error}</p>
               {/* Some readers say it themselves, in their own words. */}
-              {!/nothing was sent/i.test(error) && (
-                <p class="mt-1 text-sm" data-testid="backup-untouched">
-                  Reading changes nothing on the radio.
+              {fullStep && fullStep !== 'read' ? (
+                <p class="mt-1 text-sm" data-testid="backup-full-failed">
+                  {fullStep === 'flash'
+                    ? 'The radio may be left in its bootloader: flash it, or back up again.'
+                    : 'The radio runs OpenRTX: switch it off and on and back up everything again, or go on.'}
+                  {firstSaved && ` The first read is saved: ${firstSaved}.`}
                 </p>
+              ) : (
+                !/nothing was sent/i.test(error) && (
+                  <p class="mt-1 text-sm" data-testid="backup-untouched">
+                    Reading changes nothing on the radio.
+                  </p>
+                )
               )}
             </Notice>
           )}
           {!running && <ChooserHint radio={radio} />}
           <div class={ACTIONS}>
+            {offersFull && !saved && (
+              <button
+                class="btn btn-primary"
+                type="button"
+                disabled={running}
+                data-testid="backup-full"
+                onClick={() => void runWhole()}
+              >
+                {running && fullStep && <span class="loading loading-spinner loading-sm" />}
+                {running && fullStep ? 'Backing up everything…' : 'Back up everything'}
+              </button>
+            )}
             <button
-              class={`btn ${saved || already ? '' : 'btn-primary'}`}
+              class={`btn ${saved || already || offersFull ? '' : 'btn-primary'}`}
               type="button"
               disabled={running}
               data-testid="backup"
               onClick={() => void run(!!already || !!saved)}
             >
-              {running && <span class="loading loading-spinner loading-sm" data-testid="spinner" />}
-              {running
+              {running && !fullStep && (
+                <span class="loading loading-spinner loading-sm" data-testid="spinner" />
+              )}
+              {running && !fullStep
                 ? 'Reading the radio…'
-                : saved
-                  ? 'Back up again'
-                  : already
-                    ? 'Back up again anyway'
-                    : error
-                      ? 'Try again'
-                      : 'Back up now'}
+                : offersFull && !saved && !already
+                  ? 'Only the usual read'
+                  : saved
+                    ? 'Back up again'
+                    : already
+                      ? 'Back up again anyway'
+                      : error
+                        ? 'Try again'
+                        : 'Back up now'}
             </button>
             {fresh && <span class="text-sm text-muted">Takes {backup.time}.</span>}
             {!running && already && backup.endsFlashingMode && (
