@@ -52,8 +52,6 @@ const RESPONSE_OK = Uint8Array.of(0x41);
 
 /** Per-model constants from sendInitialCommands() and main() in the script. */
 interface ModelInfo {
-  /** Byte 11 of the .sgl a matching firmware carries (firmwareModelTag). */
-  tag: number;
   /** First half of command2; the radio echoes it back. */
   id: string;
   /** command4, padded with 0xFF to 16 bytes. */
@@ -63,17 +61,35 @@ interface ModelInfo {
 }
 
 const MODELS: Record<Gd77Model, ModelInfo> = {
-  'GD-77': { tag: 0x1b, id: 'DV01', group: 'SG-MD-760', model: 'MD-760' },
-  'DM-1801': { tag: 0x4f, id: 'DV03', group: 'BF-DMR', model: '1801' },
+  'GD-77': { id: 'DV01', group: 'SG-MD-760', model: 'MD-760' },
+  'DM-1801': { id: 'DV03', group: 'BF-DMR', model: '1801' },
 };
 
-/** Every firmwareModelTag in the script, to name a mismatched file. */
-const TAG_NAMES: Record<number, string> = {
-  0x1b: 'GD-77',
-  0x70: 'GD-77S',
-  0x4f: 'DM-1801',
-  0x5c: 'RD-5R',
+/**
+ * The radio each header's group and model strings stand for, as bin2sgl.py's headers carry them,
+ * to name a mismatched file.
+ */
+const HEADER_NAMES: Record<string, string> = {
+  'SG-MD-760/MD-760': 'GD-77',
+  'SG-MD-730/MD-730': 'GD-77S',
+  'BF-DMR/1801': 'DM-1801',
+  'BF-5R/BF-5R': 'RD-5R',
 };
+
+/** Where the decoded header keeps the group (16 bytes) and model (8 bytes), padded with 0xFF. */
+const HEADER_GROUP = 0x2c;
+const HEADER_MODEL = 0x3c;
+const HEADER_MODEL_END = 0x44;
+
+/** The ASCII text of `bytes`, up to the first 0xFF or NUL. */
+function text(bytes: Uint8Array): string {
+  let out = '';
+  for (const b of bytes) {
+    if (b === 0xff || b === 0) break;
+    out += String.fromCharCode(b);
+  }
+  return out;
+}
 
 /** What the script reads out of an .sgl file. */
 export interface ParsedSgl {
@@ -81,9 +97,14 @@ export interface ParsedSgl {
   payload: Uint8Array;
   /** Four key bytes sent after the model ID in the handshake (encodeKey). */
   key: Uint8Array;
-  /** Byte 11 of the file, which the script uses to tell the models apart. */
+  /**
+   * Byte 11 of the file, which the script uses to tell the models apart. Only files made with
+   * bin2sgl.py's headers keep it fixed; the manufacturer's own change it with every release.
+   */
   modelTag: number;
-  /** The model `modelTag` stands for, when this flasher supports it. */
+  /** The group and model the header names, as "SG-MD-760/MD-760". */
+  header: string;
+  /** The radio the header names, when this flasher supports it. */
   model: Gd77Model | undefined;
 }
 
@@ -142,13 +163,13 @@ export function parseSgl(sgl: Uint8Array): ParsedSgl {
   if (length === 0 || length > sgl.length - start - header.length) {
     throw new FlashError('The SGL firmware file is damaged: its length field does not fit the file.');
   }
-  const name = TAG_NAMES[modelTag];
-  return {
-    payload: sgl.subarray(sgl.length - length),
-    key,
-    modelTag,
-    model: name === 'GD-77' || name === 'DM-1801' ? name : undefined,
-  };
+  // The radio comes from the group and model strings, the ones the handshake sends; they are
+  // the same in bin2sgl.py's headers and in every file of the manufacturer's checked here.
+  const named = `${text(header.subarray(HEADER_GROUP, HEADER_MODEL))}/${text(header.subarray(HEADER_MODEL, HEADER_MODEL_END))}`;
+  const model = (Object.keys(MODELS) as Gd77Model[]).find(
+    (m) => `${MODELS[m].group}/${MODELS[m].model}` === named,
+  );
+  return { payload: sgl.subarray(sgl.length - length), key, modelTag, header: named, model };
 }
 
 /** Size in bytes of one report, not counting the report ID. */
@@ -406,9 +427,10 @@ export async function flashGd77(
   const info = MODELS[model];
   if (!info) throw new FlashError(`Unknown radio model "${String(model)}".`);
 
-  const { payload, key, modelTag } = parseSgl(sgl);
-  if (modelTag !== info.tag) {
-    const other = TAG_NAMES[modelTag];
+  const parsed = parseSgl(sgl);
+  const { payload, key } = parsed;
+  if (parsed.model !== model) {
+    const other = HEADER_NAMES[parsed.header];
     throw new FlashError(
       `The firmware doesn't match the transceiver model: this file is for ${other ? `the ${other}` : 'another radio'}, not the ${model}.`,
     );

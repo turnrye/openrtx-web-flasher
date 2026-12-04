@@ -24,6 +24,10 @@ export const USAGE = `openrtx-flasher: back up and flash radios with OpenRTX fro
 
 Options:
   --port <name>      the serial port the radio is on (RT-4D, C62); see "ports"
+  --full <firmware>  "backup": after the read, flash <firmware> and read everything
+                     through it (GD-77, DM-1801, MD-9600; needs rtxlink memory dumps)
+  --from-openrtx     "backup": the radio already runs that OpenRTX; read through it only
+  --openrtx-port <name>  OpenRTX's serial port, if it is not found by its USB ID alone
   --out <folder>     where "backup" and "fetch" save (default: this folder)
   --again            back up a radio that already has a backup in --out
   --yes              do not ask before writing
@@ -52,6 +56,12 @@ export interface Options {
   /** The `?sim=` mode of the page; undefined for real hardware. */
   sim?: string;
   port?: string;
+  /** "backup": the OpenRTX build flashed after the first read, then read through. */
+  full?: string;
+  /** "backup": the radio already runs OpenRTX; read through it only. */
+  'from-openrtx': boolean;
+  /** OpenRTX's serial port, where its USB ID alone does not tell which it is. */
+  'openrtx-port'?: string;
   out: string;
   repo?: string;
   cskburn?: string;
@@ -90,6 +100,9 @@ export function parse(argv: string[]): Parsed {
       options: {
         sim: { type: 'string' },
         port: { type: 'string' },
+        full: { type: 'string' },
+        'from-openrtx': { type: 'boolean', default: false },
+        'openrtx-port': { type: 'string' },
         out: { type: 'string', default: '.' },
         repo: { type: 'string' },
         cskburn: { type: 'string' },

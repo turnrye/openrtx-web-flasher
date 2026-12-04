@@ -382,6 +382,9 @@ export function App() {
           onDone={backupDone}
           records={records}
           onShowBackups={() => document.getElementById('backups')?.scrollIntoView({ block: 'start' })}
+          experimental={exp}
+          build={build}
+          file={file}
         />
       )}
     </Step>

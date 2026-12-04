@@ -340,6 +340,63 @@ describe('simulated radios (--sim)', () => {
     expect((await backupIn(out)).manifest.firmware).toBe('MD-760P V311');
   });
 
+  it('backs up a GD-77 whole: the first read, OpenRTX flashed, everything read through it', async () => {
+    const out = folder();
+    const full = await run(['backup', 'gd77', '--sim', '--out', out, '--full', GD77_SGL, '--yes']);
+    expect(full.text).toContain(READ);
+    expect(full.text).toContain('read before and after OpenRTX was flashed');
+    expect(full.code).toBe(0);
+    expect(full.text).toContain('Step 2 of 3: flash openrtx_gd77_test.sgl');
+    expect(full.text).toContain('Saved the first read: ');
+    expect(full.text).toContain('Every memory was read through OpenRTX and checked, and nothing is missing.');
+    const saved = readdirSync(out).sort();
+    expect(saved).toHaveLength(2);
+    expect(saved[1]).toMatch(/_full\.zip$/);
+    const { manifest } = await openBundle(readFileSync(join(out, saved[1])));
+    expect(manifest.full).toBe(true);
+    expect(manifest.parts.filter((p) => p.source === 'openrtx').map((p) => [p.file, p.size])).toEqual([
+      ['openrtx/spi-flash.bin', 0x100000],
+      ['openrtx/eeprom.bin', 0x10000],
+    ]);
+  }, 60_000);
+
+  it('asks before flashing OpenRTX for a full backup, and keeps the first read when told no', async () => {
+    const out = folder();
+    const no = await run(['backup', 'gd77', '--sim', '--out', out, '--full', GD77_SGL], {}, [false]);
+    expect(no.code).toBe(1);
+    expect(no.io.asked.at(-1)).toBe(
+      "Flash openrtx_gd77_test.sgl now? It takes the place of the radio's firmware.",
+    );
+    expect(no.text).toContain('Stopped before flashing. The radio still runs its own firmware.');
+    expect(no.text).toContain('The first read is saved: ');
+    expect(readdirSync(out)).toHaveLength(1);
+  });
+
+  it('reads an MD-9600 through the OpenRTX it already runs', async () => {
+    const out = folder();
+    const read = await run(['backup', 'md9600', '--sim', '--out', out, '--from-openrtx']);
+    expect(read.text).toContain(READ);
+    expect(read.code).toBe(0);
+    const { manifest } = await backupIn(out);
+    expect(manifest.source).toBe('openrtx');
+    expect(manifest.parts.map((p) => p.file)).toEqual([
+      'openrtx/spi-flash.bin',
+      'openrtx/security-register-1.bin',
+      'openrtx/security-register-2.bin',
+      'openrtx/security-register-3.bin',
+    ]);
+    expect(manifest.full).toBeUndefined();
+  }, 120_000);
+
+  it('says which radios cannot be read through OpenRTX, and which builds cannot', async () => {
+    const c62 = await run(['backup', 'c62', '--sim', '--from-openrtx']);
+    expect(c62.code).toBe(1);
+    expect(c62.text).toContain('cannot be read through OpenRTX yet');
+    const old = await run(['backup', 'gd77', '--sim=wrongmode', '--out', folder(), '--from-openrtx']);
+    expect(old.code).toBe(1);
+    expect(old.text).toContain('This OpenRTX build cannot list its memories');
+  });
+
   it('asks before it writes, and writes nothing without a yes', async () => {
     const silent = await run(['flash', 'mod17', MOD17_BIN, '--sim']);
     expect(silent.code).toBe(1);

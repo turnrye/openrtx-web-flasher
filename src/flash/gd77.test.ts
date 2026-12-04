@@ -66,7 +66,20 @@ describe('parseSgl', () => {
     expect(dm.payload.length).toBe(300);
     expect(String.fromCharCode(...dm.key)).toBe('t!D9');
     expect(dm.modelTag).toBe(0x4f);
+    expect(dm.header).toBe('BF-DMR/1801');
     expect(dm.model).toBe('DM-1801');
+  });
+
+  it('names the radio from the header, not byte 11, which Radioddity changes with every release', () => {
+    // GD-77_V4.3.9.sgl has 0x13 there, V4.3.3 0x18, V4.2.8 0x56: none of them the script's 0x1B.
+    for (const tag of [0x13, 0x18, 0x48, 0x56]) {
+      const sgl = buildSgl(fakeBin(300), 'GD-77');
+      sgl[11] = tag;
+      const parsed = parseSgl(sgl);
+      expect(parsed.modelTag).toBe(tag);
+      expect(parsed.header).toBe('SG-MD-760/MD-760');
+      expect(parsed.model).toBe('GD-77');
+    }
   });
 
   it('rejects files that are not SGL or are damaged', () => {
@@ -194,6 +207,16 @@ describe('flashGd77 against the simulated bootloader', () => {
     await flashGd77(sim, buildSgl(fakeBin(40), 'GD-77'), 'GD-77', quietContext());
     expect(sim.opened).toBe(true);
     expect(sim.complete).toBe(true);
+  });
+
+  it("flashes a GD-77 file whose byte 11 is not the script's tag", async () => {
+    const sgl = buildSgl(fakeBin(3000), 'GD-77');
+    sgl[11] = 0x13;
+    const { sim, done } = run(sgl, 'GD-77');
+    await done;
+    expect(sim.errors).toEqual([]);
+    expect(sim.complete).toBe(true);
+    expect(Buffer.compare(sim.payload, parseSgl(sgl).payload)).toBe(0);
   });
 
   it('refuses firmware for the other model before touching the radio', async () => {

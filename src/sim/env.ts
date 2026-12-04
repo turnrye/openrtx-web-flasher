@@ -26,6 +26,7 @@ import { driverFor } from '../drivers/index.ts';
 import type { Purpose } from '../flash/run.ts';
 import { FlashError } from '../flash/types.ts';
 import type { Radio } from '../radios.ts';
+import { simOpenRtxFor, type SimOpenRtx } from './openrtx.ts';
 
 export { cs7000RobotSim } from '../drivers/cs7000-robot.sim.ts';
 export { cskSerialSim } from '../drivers/csk-serial.sim.ts';
@@ -69,6 +70,8 @@ declare global {
     __ortxSimStock?: SimStockProbe;
     /** How many times a simulated device chooser was opened. */
     __ortxSimPicks?: number;
+    /** The simulated radio running OpenRTX that was read through, for a full backup. */
+    __ortxSimOpenRtx?: SimOpenRtx;
   }
 }
 
@@ -82,6 +85,8 @@ export function simulatedEnv(mode: string): DeviceEnv {
   };
   /** Sleep of the USB simulator in use: it keeps its own clock to check poll timing. */
   let simSleep: ((ms: number) => Promise<void>) | null = null;
+  /** The radio read through its original firmware last: OpenRTX is flashed onto the same one. */
+  let stock: SimStockProbe | null = null;
 
   /**
    * Stands for the device chooser: makes the simulated radio that `radio`'s method has
@@ -95,7 +100,10 @@ export function simulatedEnv(mode: string): DeviceEnv {
     const made = (await driver.simulator()).make({ radio, purpose, ...how });
     simSleep = made.sleep ?? null;
     if (made.probe) window.__ortxSim = { radioId: radio.id, ...made.probe };
-    if (made.stockProbe) window.__ortxSimStock = { radioId: radio.id, ...made.stockProbe };
+    if (made.stockProbe) {
+      window.__ortxSimStock = { radioId: radio.id, ...made.stockProbe };
+      stock = window.__ortxSimStock;
+    }
     // Every device handed out is marked, so that a backup read from one says it came from
     // a simulated radio and is never written to a real one.
     return markSimulated(made.device as object as Device);
@@ -108,6 +116,20 @@ export function simulatedEnv(mode: string): DeviceEnv {
     usb: (_filters, radio, purpose) => pick<USBDevice>(radio, purpose),
     hid: (_filters, radio, purpose) => pick<HIDDevice>(radio, purpose),
     serial: (radio, purpose) => pick<SerialPort>(radio, purpose),
+    openrtx: async (radio) => {
+      const held = stock?.radioId === radio.id ? stock : null;
+      const sim = simOpenRtxFor(
+        radio.id,
+        held ? (kind, address, size) => held.region(kind, address, size) : null,
+        {
+          noMeminfo: how.wrongMode,
+          silent: how.fail,
+        },
+      );
+      if (!sim) throw new FlashError(`No OpenRTX with memory dumps is simulated for the ${radio.name}.`);
+      window.__ortxSimOpenRtx = sim;
+      return markSimulated(sim as object as SerialPort);
+    },
     backupSize: (radio) => {
       const driver = driverFor(radio);
       return driver.api === null ? undefined : driver.simBackupSize;

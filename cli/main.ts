@@ -8,8 +8,15 @@
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { makeBundle } from '../src/backup/bundle.ts';
-import type { RadioBackup } from '../src/backup/types.ts';
+import { makeBundle, type BundleManifest } from '../src/backup/bundle.ts';
+import {
+  hasFullBackup,
+  runFull,
+  type FullHost,
+  type FullStep,
+  type OpenRtxImage,
+} from '../src/backup/full.ts';
+import { isAlready, type RadioBackup } from '../src/backup/types.ts';
 import { COVERAGE_DOC_URL, gapLine, gapsFor, openRtxLimit } from '../src/coverage.ts';
 import type { DeviceEnv } from '../src/devices.ts';
 import { driverFor } from '../src/drivers/index.ts';
@@ -26,7 +33,13 @@ import {
   type PickedDevice,
   type Purpose,
 } from '../src/flash/run.ts';
-import { messageOf, WrongRadioError, type FlashContext, type Segment } from '../src/flash/types.ts';
+import {
+  FlashError,
+  messageOf,
+  WrongRadioError,
+  type FlashContext,
+  type Segment,
+} from '../src/flash/types.ts';
 import {
   apiFor,
   backupFor,
@@ -46,7 +59,7 @@ import { DEFAULT_REPO, developmentRun, fileData, releases, resolveBuild, type So
 import { formatSize, type Io } from './io.ts';
 import { NoAccessError, nodeEnv, portLabel, type NodeModules } from './node-env.ts';
 import type { NodeSerialPort } from './node-serial.ts';
-import { backupProblems, flashProblems, simDevices, type SimProbes } from './sim.ts';
+import { flashProblems, fullBackupProblems, simDevices, type SimProbes } from './sim.ts';
 import { installSteps, rulesState, shown, udevRules } from './udev.ts';
 
 /**
@@ -118,7 +131,7 @@ function devicesFor(options: Options, host: Host): Devices {
     return { ...simDevices(options.sim), cskburn: () => Promise.resolve(wasmCskburn()) };
   }
   return {
-    env: nodeEnv(host.modules, host.io, options.port, host.platform),
+    env: nodeEnv(host.modules, host.io, options.port, host.platform, options['openrtx-port']),
     cskburn: async (port) => {
       const binary = options.cskburn ?? (await host.cskburn());
       if (!binary) {
@@ -639,100 +652,265 @@ async function backup(radio: Radio, options: Options, host: Host): Promise<numbe
     sayGaps(radio, io, '', false);
     return info.how === 'copy' ? 0 : 1;
   }
+  const fromOpenRtx = options['from-openrtx'];
+  if ((options.full !== undefined || fromOpenRtx) && !hasFullBackup(radio)) {
+    io.say(`The ${radio.name} cannot be read through OpenRTX yet: only the GD-77, DM-1801 and MD-9600 can.`);
+    return 1;
+  }
   // Before anything else: a read is long, and its result must have somewhere to go.
   checkWritable(options.out);
-  io.say(`Backing up the ${radio.name}: ${info.holds}. It takes ${info.time}.`);
-  io.say(
-    info.restorable
-      ? 'The backup is the way back to what the radio runs now: "flash" can write it back.'
-      : 'The backup cannot be written back. It is a record of what could be read from the radio, not of everything in it.',
-  );
-  if (info.caveat) io.say(info.caveat);
-  if (info.notIncluded) io.say(`${info.notIncluded.text} ${info.notIncluded.url}`);
-  sayGaps(radio, io, '', info.notIncluded?.url === COVERAGE_DOC_URL);
-  io.say();
-  if (!(await allowed(radio, 'backup', options, host))) return 1;
-  if (info.mode === 'normal') {
+  // And the build to flash is found before the radio is touched.
+  const image =
+    options.full !== undefined && !fromOpenRtx
+      ? await openRtxImage(radio, options.full, options, host)
+      : null;
+  const full = image !== null || fromOpenRtx;
+
+  if (!fromOpenRtx) {
+    io.say(`Backing up the ${radio.name}: ${info.holds}. It takes ${info.time}.`);
     io.say(
-      'The radio must be in normal mode: switched on without holding any keys, with the programming cable connected.',
+      info.restorable
+        ? 'The backup is the way back to what the radio runs now: "flash" can write it back.'
+        : 'The backup cannot be written back. It is a record of what could be read from the radio, not of everything in it.',
     );
-  } else {
-    io.say('The radio must be in flashing mode:');
-    radio.enter.forEach((step, i) => io.say(`  ${i + 1}. ${step}`));
+    if (info.caveat) io.say(info.caveat);
+    if (!full && info.notIncluded) io.say(`${info.notIncluded.text} ${info.notIncluded.url}`);
+    if (!full) sayGaps(radio, io, '', info.notIncluded?.url === COVERAGE_DOC_URL);
   }
+  if (image) {
+    io.say(
+      `Then ${image.label} is flashed in place of the radio's firmware, and every memory of the radio is read ` +
+        'through it over rtxlink. The first read is saved before anything is flashed.',
+    );
+    io.say(
+      'To go back afterwards: flash the original firmware closest to the one the first read names, then restore ' +
+        'the memories from this backup.',
+    );
+  }
+  if (fromOpenRtx)
+    io.say(`Reading every memory of the ${radio.name} through the OpenRTX it runs, over rtxlink.`);
+  io.say();
+  if (!fromOpenRtx && !(await allowed(radio, 'backup', options, host))) return 1;
+  if (image && !(await allowed(radio, 'flash', options, host))) return 1;
 
   const devices = devicesFor(options, host);
-  const known = options.again ? new Map<string, string>() : knownBackups(options.out, radio.id);
+  const known =
+    options.again || fromOpenRtx ? new Map<string, string>() : knownBackups(options.out, radio.id, full);
   const log: string[] = [];
-  const picked = await pick(radio, devices, 'backup', host, options);
-  if (!picked) return 1;
-  try {
-    io.say('Do not unplug or switch off the radio.');
-    const read = await host.readBackup(
-      radio,
-      picked,
-      contextFor(devices, io, log),
-      devices.env.backupSize?.(radio),
-      (id) => known.has(id),
-    );
-    if ('known' in read) {
-      io.say(
-        `This radio (ID ending ${read.known.slice(-8)}) already has a backup in ${options.out}: ` +
-          `${known.get(read.known) ?? 'see there'}. Nothing more was read. Add --again to read it anyway.`,
-      );
-      return 0;
-    }
-    const source = info.mode === 'normal' ? 'original-firmware' : 'flashing-mode';
+  const ctx = contextFor(devices, io, log);
+  const source = fromOpenRtx ? 'openrtx' : info.mode === 'normal' ? 'original-firmware' : 'flashing-mode';
+  const steps = image ? 3 : 1;
+  // Written by the runner's callbacks: an object, so the catch below sees what they set.
+  const at: { step: FullStep; firstSaved: string | null } = {
+    step: fromOpenRtx ? 'dump' : 'read',
+    firstSaved: null,
+  };
+
+  /** Saves `read` in --out; null, having said why, when it cannot be. */
+  const save = async (
+    read: RadioBackup,
+  ): Promise<{ path: string; manifest: BundleManifest; size: number } | null> => {
     const { name, zip, manifest } = await makeBundle(radio, read, source, host.now());
-    let path;
     try {
-      path = saveBackup(options.out, name, zip);
+      return { path: saveBackup(options.out, name, zip), manifest, size: zip.length };
     } catch (e) {
       // The radio was read; it is the saving that failed, so the advice is about the folder.
       io.say(`The radio was read, but the backup could not be saved in ${options.out}: ${messageOf(e)}`);
       io.say('Name a folder you can write to with --out and read the radio again.');
-      return 1;
+      return null;
     }
-    io.say(`Saved ${path} (${formatSize(zip.length)}).`);
-    io.say(`  Radio ID: ${manifest.radioId ?? 'this radio does not report one'}`);
-    const earlier = manifest.radioId && !idIsPerUnit(radio) ? known.get(manifest.radioId) : undefined;
-    if (earlier) {
-      io.say(
-        `  That is the ID of ${earlier} as well. It is not yet known whether two of these radios can ` +
-          'have the same ID, so the radio was read again.',
-      );
-    }
-    if (manifest.firmware) io.say(`  Firmware on the radio: ${manifest.firmware}`);
-    for (const part of manifest.parts.filter((p) => !p.complete)) {
-      io.say(`  ${part.file} is incomplete${part.note ? `: ${part.note}` : '.'}`);
-    }
-    for (const note of manifest.notes) io.say(`  ${note}`);
-    io.say('Keep it, and keep it private: it is specific to your radio.');
-    if (info.after) io.say(info.after);
-    if (info.endsFlashingMode) {
-      io.say('Reading ended flashing mode. Put the radio in flashing mode again before you flash it.');
-    }
-    if (devices.probes) {
-      return simVerdict(
-        io,
-        backupProblems(devices.probes, source, read),
-        'the backup holds exactly what the simulated radio held, and nothing was written to it.',
-      );
-    }
+  };
+
+  const fullHost: FullHost = {
+    ctx,
+    read: host.readBackup,
+    size: devices.env.backupSize?.(radio),
+    known: (id) => known.has(id),
+    saveFirst: async (read) => {
+      const saved = await save(read);
+      if (!saved) throw new FlashError('The first read could not be saved, so OpenRTX was not flashed.');
+      at.firstSaved = saved.path;
+      io.say(`Saved the first read: ${saved.path} (${formatSize(saved.size)}).`);
+      if (read.firmware) io.say(`  Firmware on the radio: ${read.firmware}`);
+    },
+    connect: async (next) => {
+      at.step = next;
+      if (next === 'read') {
+        if (steps > 1) io.say(`Step 1 of ${steps}: the read through the original firmware.`);
+        if (info.mode === 'normal') {
+          io.say(
+            'The radio must be in normal mode: switched on without holding any keys, with the programming cable connected.',
+          );
+        } else {
+          io.say('The radio must be in flashing mode:');
+          radio.enter.forEach((s, i) => io.say(`  ${i + 1}. ${s}`));
+        }
+        io.say('Do not unplug or switch off the radio.');
+        return pickOrStop(radio, devices, 'backup', host, options);
+      }
+      if (next === 'flash') {
+        io.say();
+        io.say(`Step 2 of ${steps}: flash ${image!.label}. Put the radio in flashing mode:`);
+        radio.enter.forEach((s, i) => io.say(`  ${i + 1}. ${s}`));
+        const question = `Flash ${image!.label} now? It takes the place of the radio's firmware.`;
+        if (!options.yes && !(await io.confirm(question))) {
+          throw new FlashError('Stopped before flashing. The radio still runs its own firmware.');
+        }
+        return waitForBootloader(radio, devices, host, options);
+      }
+      io.say();
+      if (steps > 1) {
+        io.say(
+          `Step 3 of ${steps}: start OpenRTX. Switch the radio off and on again without holding any keys.`,
+        );
+        io.say('Leave it on its main screen, and do not change any setting until the read is done.');
+      } else {
+        io.say('The radio must run OpenRTX, on its main screen.');
+      }
+      return { api: 'serial', device: await waitForOpenRtx(radio, devices, host) };
+    },
+  };
+
+  let read;
+  try {
+    read = await runFull(radio, fullHost, image, at.step);
   } catch (e) {
     const message = messageOf(e);
     const again =
-      info.mode === 'normal'
-        ? 'Check that the radio is in normal mode and try again.'
-        : 'Put the radio back in flashing mode and try again.';
+      at.step === 'read'
+        ? info.mode === 'normal'
+          ? 'Check that the radio is in normal mode and try again.'
+          : 'Put the radio back in flashing mode and try again.'
+        : at.step === 'flash'
+          ? 'The radio may be left in its bootloader: put it in flashing mode and flash it, or run this again.'
+          : `Restart the radio into OpenRTX and run "backup ${radio.id} --from-openrtx" to read it again.`;
     io.say(`Failed: ${message} ${again}`);
+    if (at.firstSaved) io.say(`The first read is saved: ${at.firstSaved}.`);
     if (!devices.probes) {
       const report = { outcome: 'failed' as const, step: 'backup' as const, error: message, log };
       io.say(`To report this: ${reportLink(host, { ...report, radio: { id: radio.id, name: radio.name } })}`);
     }
     return 1;
   }
+  if (isAlready(read)) {
+    io.say(
+      `This radio (ID ending ${read.known.slice(-8)}) already has a ${full ? 'full ' : ''}backup in ${options.out}: ` +
+        `${known.get(read.known) ?? 'see there'}. Nothing more was read. Add --again to read it anyway.`,
+    );
+    return 0;
+  }
+  const saved = await save(read);
+  if (!saved) return 1;
+  const { manifest } = saved;
+  io.say(`Saved ${saved.path} (${formatSize(saved.size)}).`);
+  io.say(`  Radio ID: ${manifest.radioId ?? 'this radio does not report one'}`);
+  const earlier = manifest.radioId && !idIsPerUnit(radio) ? known.get(manifest.radioId) : undefined;
+  if (earlier) {
+    io.say(
+      `  That is the ID of ${earlier} as well. It is not yet known whether two of these radios can ` +
+        'have the same ID, so the radio was read again.',
+    );
+  }
+  if (manifest.firmware) io.say(`  Firmware on the radio: ${manifest.firmware}`);
+  for (const part of manifest.parts.filter((p) => !p.complete)) {
+    io.say(`  ${part.file} is incomplete${part.note ? `: ${part.note}` : '.'}`);
+  }
+  for (const note of manifest.notes) io.say(`  ${note}`);
+  if (image) {
+    io.say(
+      manifest.full
+        ? '  Every memory was read through OpenRTX and checked, and nothing is missing.'
+        : '  This is not a full backup: see above.',
+    );
+  }
+  io.say('Keep it, and keep it private: it is specific to your radio.');
+  if (!full && info.after) io.say(info.after);
+  if (!full && info.endsFlashingMode) {
+    io.say('Reading ended flashing mode. Put the radio in flashing mode again before you flash it.');
+  }
+  if (devices.probes) {
+    return simVerdict(
+      io,
+      fullBackupProblems(devices.probes, source, read),
+      image
+        ? 'the backup holds exactly what the simulated radio held, read before and after OpenRTX was flashed.'
+        : 'the backup holds exactly what the simulated radio held, and nothing was written to it.',
+    );
+  }
   return 0;
+}
+
+/** The OpenRTX build `what` names, for flashing between the two reads of a full backup. */
+async function openRtxImage(radio: Radio, what: string, options: Options, host: Host): Promise<OpenRtxImage> {
+  const source = sourceOf(host);
+  const build = await resolveBuild(what, radio, options.repo, source);
+  if (build.backup) throw new Error('--full flashes an OpenRTX build, not a backup.');
+  const file = fileForRadio(radio, build);
+  if (!file) throw new Error(nothingFor(radio, build));
+  const data = await fileData(build, file, source);
+  const also: Segment[] = [];
+  for (const c of companionsFor(radio, build)) {
+    if (c.found) also.push({ address: c.address, data: await fileData(build, c.found, source) });
+  }
+  host.io.say(`${build.label} for the ${radio.name}`);
+  host.io.say(
+    `  ${file.name}, ${formatSize(data.length)}, SHA-256 ${file.sha256 ?? (await sha256Hex(data))}`,
+  );
+  return { label: build.label, data, also };
+}
+
+/** `pick`, as the runner wants it: a device, or an error that ends the run. */
+async function pickOrStop(
+  radio: Radio,
+  devices: Devices,
+  purpose: Purpose,
+  host: Host,
+  options: Options,
+): Promise<PickedDevice> {
+  const picked = await pick(radio, devices, purpose, host, options);
+  if (!picked) throw new FlashError('No device was picked.');
+  return picked;
+}
+
+/** How long the user has to put the radio in its next state between two steps, in milliseconds. */
+const STEP_WAIT_MS = 180_000;
+
+/**
+ * The radio in flashing mode for OpenRTX, waited for: the user may still be holding its
+ * keys. A device that is there but refused is said at once, by `pick`.
+ */
+async function waitForBootloader(
+  radio: Radio,
+  devices: Devices,
+  host: Host,
+  options: Options,
+): Promise<PickedDevice> {
+  const until = Date.now() + STEP_WAIT_MS;
+  for (let said = false; Date.now() < until; said = true) {
+    try {
+      return await pickDevice(radio, devices.env, 'flash');
+    } catch (e) {
+      if (e instanceof NoAccessError) break;
+      if (!said) host.io.say(`Waiting for the ${radio.name} in flashing mode…`);
+      await devices.env.sleep(1000);
+    }
+  }
+  return pickOrStop(radio, devices, 'flash', host, options);
+}
+
+/** OpenRTX's serial port, once the radio has started it. */
+async function waitForOpenRtx(radio: Radio, devices: Devices, { io }: Host): Promise<SerialPort> {
+  const until = Date.now() + STEP_WAIT_MS;
+  for (let said = false; ; said = true) {
+    try {
+      return await devices.env.openrtx(radio);
+    } catch (e) {
+      // More than one port that could be it is for the user to settle, not to wait out.
+      if (Date.now() > until || messageOf(e).includes('More than one')) throw e;
+      if (!said) io.say('Waiting for OpenRTX to show up on USB…');
+      await devices.env.sleep(1000);
+    }
+  }
 }
 
 /** `setup`: what this computer needs before the tool can reach radios, and on Linux, doing it. */

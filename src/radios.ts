@@ -273,6 +273,8 @@ export const RADIOS: Radio[] = [
     alsoSoldBy: ['Retevis'],
     method: 'tyt-dfu',
     ext: 'bin',
+    // TYT's own files and the published stock dumps, the way back to the original firmware.
+    alsoMatches: '(^|/)MD-?9600[^/]*\\.bin$',
     enter: [
       'Remove power and connect the programming cable.',
       'Hold the orange button and P1 (the two keys at the lower left of the front panel), then apply power.',
@@ -320,6 +322,8 @@ export const RADIOS: Radio[] = [
     m17: { need: 'none' },
     method: 'gd77-hid',
     ext: 'sgl',
+    // Radioddity's own firmware files, the way back to the original firmware
+    alsoMatches: '(^|/)GD-77_V[0-9.]+\\.sgl$',
     hidModel: 'GD-77',
     enter: [
       'Turn the radio off and connect the programming cable.',

@@ -27,7 +27,18 @@ export interface BackupPart {
   complete: boolean;
   /** Anything a person reading the bundle later should know about this part. */
   note?: string;
+  /** How the part was read, when not as the backup as a whole was: through OpenRTX (docs/full-backup.md). */
+  source?: PartSource;
 }
+
+/** How a part was read. */
+export type PartSource =
+  /** In the radio's bootloader or flashing mode. */
+  | 'flashing-mode'
+  /** From the original firmware, in normal mode. */
+  | 'original-firmware'
+  /** Through OpenRTX once flashed, over rtxlink. */
+  | 'openrtx';
 
 /** How a radio was told apart from others of its model. */
 export type IdKind =
@@ -52,6 +63,8 @@ export interface RadioBackup {
   notes: string[];
   /** True when what was read is a simulated radio, not a real one. */
   simulated?: boolean;
+  /** True when OpenRTX read what the first read could not, and nothing is missing (docs/full-backup.md). */
+  full?: boolean;
 }
 
 /** Total bytes in a backup's parts. */

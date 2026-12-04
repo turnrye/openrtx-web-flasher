@@ -6,6 +6,7 @@ import type { RadioBackup } from '../src/backup/types.ts';
 import type { DeviceEnv } from '../src/devices.ts';
 import type { Segment } from '../src/flash/types.ts';
 import { simulatedEnv, type SimProbe, type SimStockProbe } from '../src/sim/env.ts';
+import type { SimOpenRtx } from '../src/sim/openrtx.ts';
 
 /** What the simulated radios leave behind so that their contents can be checked afterwards. */
 export interface SimProbes {
@@ -13,6 +14,8 @@ export interface SimProbes {
   __ortxSim?: SimProbe;
   /** The last radio handed out to be read through its original firmware. */
   __ortxSimStock?: SimStockProbe;
+  /** The last radio running OpenRTX handed out, for the read through it. */
+  __ortxSimOpenRtx?: SimOpenRtx;
 }
 
 /**
@@ -61,6 +64,26 @@ export function backupProblems(probes: SimProbes, source: BundleSource, backup: 
 }
 
 /**
+ * `backupProblems` for a backup that may hold a read through OpenRTX as well: each of its
+ * parts must be what the simulated OpenRTX holds, and OpenRTX must have been restarted
+ * out of file transfer mode.
+ */
+export function fullBackupProblems(probes: SimProbes, source: BundleSource, backup: RadioBackup): string[] {
+  const own = backup.parts.filter((part) => part.source === 'openrtx');
+  const first = { ...backup, parts: backup.parts.filter((part) => part.source !== 'openrtx') };
+  const problems = source === 'openrtx' ? [] : backupProblems(probes, source, first);
+  if (own.length === 0) return problems;
+  const sim = probes.__ortxSimOpenRtx;
+  if (!sim) return [...problems, 'the simulated OpenRTX cannot be asked what it holds'];
+  own.forEach((part, i) => {
+    if (!same(part.data, sim.areas[i]?.data))
+      problems.push(`${part.file} differs from what the simulated OpenRTX holds`);
+  });
+  if (!sim.rebooted) problems.push('OpenRTX was left in file transfer mode');
+  return problems;
+}
+
+/**
  * The simulated environment of the page in mode `mode`, and the probes of the radios it
  * hands out. The simulators leave their probes on `window`, which Node does not have, so
  * each request gets one for as long as it lasts. It must not stay: the cskburn module
@@ -86,6 +109,7 @@ export function simDevices(mode: string): { env: DeviceEnv; probes: SimProbes } 
       usb: (...args) => lend(() => env.usb(...args)),
       serial: (...args) => lend(() => env.serial(...args)),
       hid: (...args) => lend(() => env.hid(...args)),
+      openrtx: (...args) => lend(() => env.openrtx(...args)),
     },
   };
 }
