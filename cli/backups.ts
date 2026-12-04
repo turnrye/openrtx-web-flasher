@@ -35,7 +35,7 @@ export function knownBackups(dir: string, model: string, full = false): Map<stri
         filter: (file) => file.name.endsWith('backup.json'),
       });
       const manifest = JSON.parse(strFromU8(Object.values(files)[0])) as BundleManifest;
-      // A full backup counts only a full one: a dumper's program memory is never complete.
+      // A full backup counts only a full one: one with a part only OpenRTX could read is not complete.
       const complete = full ? manifest.full === true : manifest.parts.every((part) => part.complete);
       if (manifest.radio === model && manifest.radioId && complete) known.set(manifest.radioId, name);
     } catch {

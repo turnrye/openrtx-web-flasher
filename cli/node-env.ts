@@ -7,7 +7,7 @@
  * picked from a list.
  */
 import { accessSync, constants } from 'node:fs';
-import type { DeviceEnv } from '../src/devices.ts';
+import { OPENRTX_USB, type DeviceEnv } from '../src/devices.ts';
 import { driverFor } from '../src/drivers/index.ts';
 import { FlashError, messageOf } from '../src/flash/types.ts';
 import { backupFor, type Radio } from '../src/radios.ts';
@@ -260,7 +260,13 @@ function fits(device: HidInfo, filters: HIDDeviceFilter[]): boolean {
  * 'linux' a radio this user may not open is a NoAccessError, not "not found". Left out,
  * no system's checks are made, so a test behaves the same on every computer.
  */
-export function nodeEnv(modules: NodeModules, io: Io, port?: string, platform = ''): DeviceEnv {
+export function nodeEnv(
+  modules: NodeModules,
+  io: Io,
+  port?: string,
+  platform = '',
+  openrtxPort?: string,
+): DeviceEnv {
   return {
     simulated: false,
     // Whether a package is there is only known once it is loaded; a missing one says so then.
@@ -337,6 +343,35 @@ export function nodeEnv(modules: NodeModules, io: Io, port?: string, platform = 
         );
       }
       return new NodeSerialPort(serial, ports[picked].path) as unknown as SerialPort;
+    },
+
+    // Found by OpenRTX's USB IDs. Other devices have them too (the CS7000), so where more
+    // than one port has them, the user says which: never a guess.
+    openrtx: async (radio) => {
+      const serial = await modules.serial();
+      if (openrtxPort) return new NodeSerialPort(serial, openrtxPort) as unknown as SerialPort;
+      const hex = (n: number) => n.toString(16).padStart(4, '0');
+      const found = (await serial.SerialPort.list()).filter(
+        (p) =>
+          p.vendorId?.toLowerCase() === hex(OPENRTX_USB.usbVendorId) &&
+          p.productId?.toLowerCase() === hex(OPENRTX_USB.usbProductId),
+      );
+      if (found.length === 0) {
+        throw new FlashError(
+          `OpenRTX's serial port is not there. Check the ${radio.name} started OpenRTX, or name the port with --openrtx-port.`,
+        );
+      }
+      if (found.length === 1) return new NodeSerialPort(serial, found[0].path) as unknown as SerialPort;
+      const picked = io.interactive
+        ? await io.choose(`Which serial port is the ${radio.name}'s OpenRTX on?`, found.map(portLabel))
+        : null;
+      if (picked === null) {
+        throw new FlashError(
+          `More than one serial port could be OpenRTX's: ${found.map((p) => p.path).join(', ')}. ` +
+            "Name the radio's with --openrtx-port.",
+        );
+      }
+      return new NodeSerialPort(serial, found[picked].path) as unknown as SerialPort;
     },
   };
 }

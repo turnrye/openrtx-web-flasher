@@ -35,9 +35,24 @@ describe('command line arguments', () => {
       experimental: false,
       again: false,
       print: false,
+      'from-openrtx': false,
     });
     const { options } = parse(['flash', 'c62', 'master', '-y', '--experimental', '--again']);
     expect(options).toMatchObject({ yes: true, experimental: true, again: true });
+  });
+
+  it("takes the full backup's build and OpenRTX's port", () => {
+    const { command, options } = parse([
+      'backup',
+      'md9600',
+      '--full',
+      'my-branch',
+      '--openrtx-port',
+      '/dev/serial/by-id/usb-OpenRTX',
+    ]);
+    expect(command).toEqual({ name: 'backup', radio: 'md9600' });
+    expect(options).toMatchObject({ full: 'my-branch', 'openrtx-port': '/dev/serial/by-id/usb-OpenRTX' });
+    expect(parse(['backup', 'gd77', '--from-openrtx']).options['from-openrtx']).toBe(true);
   });
 
   it('takes options before, between and after the words', () => {

@@ -7,6 +7,12 @@
 
 import type { Radio } from './radios.ts';
 
+/**
+ * OpenRTX's USB IDs on every radio it runs on: STMicroelectronics' virtual COM port. The
+ * CS7000 uses them too, so they narrow the choice but do not settle it.
+ */
+export const OPENRTX_USB = { usbVendorId: 0x0483, usbProductId: 0x5740 } as const;
+
 /** The three browser APIs the flashers use. */
 export type WebApi = 'usb' | 'serial' | 'hid';
 
@@ -24,6 +30,11 @@ export interface DeviceEnv {
   usb(filters: USBDeviceFilter[], radio: Radio, purpose: 'flash' | 'backup'): Promise<USBDevice>;
   /** Asks for a serial port for `radio`. Must be called from a click. */
   serial(radio: Radio, purpose: 'flash' | 'backup'): Promise<SerialPort>;
+  /**
+   * Asks for the serial port of OpenRTX running on `radio`, for the read through it
+   * (docs/full-backup.md). Must be called from a click.
+   */
+  openrtx(radio: Radio): Promise<SerialPort>;
   /** Asks for a HID device for `radio`. Must be called from a click. */
   hid(filters: HIDDeviceFilter[], radio: Radio, purpose: 'flash' | 'backup'): Promise<HIDDevice>;
   /** How much of `radio` to read for a backup, when it is not the radio's real size (simulated radios are small). */
@@ -53,6 +64,7 @@ export function browserEnv(): DeviceEnv {
     supports: (api) => api in navigator,
     usb: (filters) => navigator.usb.requestDevice({ filters }),
     serial: () => navigator.serial.requestPort(),
+    openrtx: () => navigator.serial.requestPort({ filters: [OPENRTX_USB] }),
     hid: async (filters) => {
       const [device] = await navigator.hid.requestDevice({ filters });
       if (!device) throw new DOMException('No device selected.', 'NotFoundError');
