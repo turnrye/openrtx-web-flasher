@@ -1,0 +1,478 @@
+{
+  "generated": "2026-12-05T21:22:27.904Z",
+  "source": "OpenRTX/OpenRTX",
+  "builds": [
+    {
+      "id": "v0.4.5",
+      "kind": "release",
+      "label": "v0.4.5",
+      "date": "2026-10-04T08:23:00Z",
+      "url": "https://github.com/OpenRTX/OpenRTX/releases/tag/v0.4.5",
+      "files": [
+        {
+          "name": "openrtx_cs7000p_v0.4.5.bin",
+          "size": 435026,
+          "path": "firmware/v0.4.5/openrtx_cs7000p_v0.4.5.bin",
+          "sha256": "e615fdfc83c37fa8a8f49653174fc23092cfc00fc92cb9b88ae5d0d25d21108e"
+        },
+        {
+          "name": "openrtx_cs7000p_v0.4.5.dfu",
+          "size": 217749,
+          "path": "firmware/v0.4.5/openrtx_cs7000p_v0.4.5.dfu",
+          "sha256": "e9744fc505fc94397bd9c9fd43c6d7e43dee519cde4fcc8a26edb251175a32cd"
+        },
+        {
+          "name": "openrtx_cs7000_v0.4.5.bin",
+          "size": 232024,
+          "path": "firmware/v0.4.5/openrtx_cs7000_v0.4.5.bin",
+          "sha256": "c39f4b86749f3a0047066c728e89072066727e1a679ab27e82ed950aa7cc9aad"
+        },
+        {
+          "name": "openrtx_cs7000_v0.4.5.dfu",
+          "size": 232333,
+          "path": "firmware/v0.4.5/openrtx_cs7000_v0.4.5.dfu",
+          "sha256": "845eb73a1010904e423d2d6aa0aea25ffb9ce9890a4fe76b322adc624d30436a"
+        },
+        {
+          "name": "openrtx_dm1701_v0.4.5.bin",
+          "size": 229432,
+          "path": "firmware/v0.4.5/openrtx_dm1701_v0.4.5.bin",
+          "sha256": "74c7084a6998de036ed6181866f30e60557ebf0ad811f55e6e78fe8b5ea50586"
+        },
+        {
+          "name": "openrtx_dm1801_v0.4.5.sgl",
+          "size": 492655,
+          "path": "firmware/v0.4.5/openrtx_dm1801_v0.4.5.sgl",
+          "sha256": "4415befef6eb049e31d055697179e98122861f5828715519d04a6d5b99a74260"
+        },
+        {
+          "name": "openrtx_gd77_v0.4.5.sgl",
+          "size": 488507,
+          "path": "firmware/v0.4.5/openrtx_gd77_v0.4.5.sgl",
+          "sha256": "88c32b7647b7b3312adbdbb1b405b3962e6b6ae3bf03b5d3472ef286e2455904"
+        },
+        {
+          "name": "openrtx_md3x0_v0.4.5.bin",
+          "size": 233328,
+          "path": "firmware/v0.4.5/openrtx_md3x0_v0.4.5.bin",
+          "sha256": "306ba5958361d05a93f5abbefa483e12f64042f77152b7f69e28da8fc9b66aa1"
+        },
+        {
+          "name": "openrtx_mduv3x0_v0.4.5.bin",
+          "size": 237112,
+          "path": "firmware/v0.4.5/openrtx_mduv3x0_v0.4.5.bin",
+          "sha256": "ee6f089519bcddd7bf78c41a974f703ddf026f4d93c7883646fbc4d0a70a9c01"
+        },
+        {
+          "name": "openrtx_mod17_v0.4.5.bin",
+          "size": 204456,
+          "path": "firmware/v0.4.5/openrtx_mod17_v0.4.5.bin",
+          "sha256": "7d51048ae3b9277d46fc03b253fb4a8715cfbf0b553018861109eb65538ce371"
+        }
+      ]
+    },
+    {
+      "id": "v0.4.4",
+      "kind": "release",
+      "label": "v0.4.4",
+      "date": "2026-05-01T09:32:28Z",
+      "url": "https://github.com/OpenRTX/OpenRTX/releases/tag/v0.4.4",
+      "files": [
+        {
+          "name": "openrtx_cs7000p_v0.4.4.bin",
+          "size": 433682,
+          "path": "firmware/v0.4.4/openrtx_cs7000p_v0.4.4.bin",
+          "sha256": "f29c779c8e32f7c9c13275aa1cbd8d2d9059e3b1f15d6e77c7d44c78329d0b0b"
+        },
+        {
+          "name": "openrtx_cs7000p_v0.4.4.dfu",
+          "size": 217077,
+          "path": "firmware/v0.4.4/openrtx_cs7000p_v0.4.4.dfu",
+          "sha256": "a3f4a5144f16a286d15bc0f63424f519b72e60c820cdac3f6374223a9e0b01ac"
+        },
+        {
+          "name": "openrtx_cs7000_v0.4.4.dfu",
+          "size": 231653,
+          "path": "firmware/v0.4.4/openrtx_cs7000_v0.4.4.dfu",
+          "sha256": "c5718ec2707c08963a91f7bdeb8777914a3a0ccbcfab057bc46cb011135a93e1"
+        },
+        {
+          "name": "openrtx_dm1701_v0.4.4.bin",
+          "size": 228768,
+          "path": "firmware/v0.4.4/openrtx_dm1701_v0.4.4.bin",
+          "sha256": "b15aaf94eb838c4f67d4f8458dade422d22fdb1c82f1cc49eec1a19000bd7096"
+        },
+        {
+          "name": "openrtx_dm1801_v0.4.4.sgl",
+          "size": 492655,
+          "path": "firmware/v0.4.4/openrtx_dm1801_v0.4.4.sgl",
+          "sha256": "7d5ca775a3e61ac43042ed5b6eec913ece50117525710b8c7ded9c8fea3d6881"
+        },
+        {
+          "name": "openrtx_gd77_v0.4.4.sgl",
+          "size": 488507,
+          "path": "firmware/v0.4.4/openrtx_gd77_v0.4.4.sgl",
+          "sha256": "a7bfe4479dbdaec71a5934e8815d04b2b445dcb8183efeec69c49cf8d26d8d81"
+        },
+        {
+          "name": "openrtx_md3x0_v0.4.4.bin",
+          "size": 232680,
+          "path": "firmware/v0.4.4/openrtx_md3x0_v0.4.4.bin",
+          "sha256": "d7ed7642ca375a8993dff434f9cc06c412c9f0677571ba07206095b8be2598d6"
+        },
+        {
+          "name": "openrtx_mduv3x0_v0.4.4.bin",
+          "size": 236464,
+          "path": "firmware/v0.4.4/openrtx_mduv3x0_v0.4.4.bin",
+          "sha256": "b2ae8a760c3b8550311488408a989c094a0f89f8ee37027451124b5adba48e91"
+        },
+        {
+          "name": "openrtx_mod17_v0.4.4.bin",
+          "size": 204032,
+          "path": "firmware/v0.4.4/openrtx_mod17_v0.4.4.bin",
+          "sha256": "ad90527913f09b8e5fc1a693deab03fbc844dfb59ebdeabe59ae54ba2f428ed8"
+        }
+      ]
+    },
+    {
+      "id": "v0.4.3",
+      "kind": "release",
+      "label": "v0.4.3",
+      "date": "2025-12-15T21:19:50Z",
+      "url": "https://github.com/OpenRTX/OpenRTX/releases/tag/v0.4.3",
+      "files": [
+        {
+          "name": "openrtx_cs7000p_v0.4.3.bin",
+          "size": 427794,
+          "path": "firmware/v0.4.3/openrtx_cs7000p_v0.4.3.bin",
+          "sha256": "fb597836d8c00f5ecfcf8aac723a3d1ad46fdc69a2cfa3fd75efdb783ced9b6b"
+        },
+        {
+          "name": "openrtx_cs7000p_v0.4.3.dfu",
+          "size": 214133,
+          "path": "firmware/v0.4.3/openrtx_cs7000p_v0.4.3.dfu",
+          "sha256": "1813f845c3256b5b00e5865d8afef0ccc2e1303fe194a9fef78a975949c5f0c1"
+        },
+        {
+          "name": "openrtx_cs7000_v0.4.3.dfu",
+          "size": 228765,
+          "path": "firmware/v0.4.3/openrtx_cs7000_v0.4.3.dfu",
+          "sha256": "ad1aaee67b61f9a1295ccd8cd4e1435014f59fcb676fc0b89f855a6c95072b0c"
+        },
+        {
+          "name": "openrtx_dm1701_v0.4.3.bin",
+          "size": 226048,
+          "path": "firmware/v0.4.3/openrtx_dm1701_v0.4.3.bin",
+          "sha256": "757a5a351b7eda131c8dd77d2c246c6004de9a2e0aa194ac5a7bb57176e26e79"
+        },
+        {
+          "name": "openrtx_dm1801_v0.4.3.sgl",
+          "size": 492655,
+          "path": "firmware/v0.4.3/openrtx_dm1801_v0.4.3.sgl",
+          "sha256": "aa049235a020ec9f83ef45c1a83a65a314ac8c3d9a7f8ffe8d2020cb1d3b7c04"
+        },
+        {
+          "name": "openrtx_gd77_v0.4.3.sgl",
+          "size": 488507,
+          "path": "firmware/v0.4.3/openrtx_gd77_v0.4.3.sgl",
+          "sha256": "99caf514c817cd55680d2392b0994d5d2c556b9505fcc42fff8158ce55ce7bad"
+        },
+        {
+          "name": "openrtx_md3x0_v0.4.3.bin",
+          "size": 229960,
+          "path": "firmware/v0.4.3/openrtx_md3x0_v0.4.3.bin",
+          "sha256": "82dc013869459f7b543165dfc6414273474a1296a9c2480369c44728d099f700"
+        },
+        {
+          "name": "openrtx_mduv3x0_v0.4.3.bin",
+          "size": 233768,
+          "path": "firmware/v0.4.3/openrtx_mduv3x0_v0.4.3.bin",
+          "sha256": "3c8596bdeba59f297936ac5d47464a86c46f58308feea8911f6b6341680e1188"
+        },
+        {
+          "name": "openrtx_mod17_v0.4.3.bin",
+          "size": 201584,
+          "path": "firmware/v0.4.3/openrtx_mod17_v0.4.3.bin",
+          "sha256": "73381bafb911379954f6efa1486ede404832807296a5b2bbc8c5559d4f3b7d58"
+        }
+      ]
+    },
+    {
+      "id": "v0.4.2",
+      "kind": "release",
+      "label": "v0.4.2",
+      "date": "2025-10-05T12:26:12Z",
+      "url": "https://github.com/OpenRTX/OpenRTX/releases/tag/v0.4.2",
+      "files": [
+        {
+          "name": "openrtx_cs7000p_v0.4.2.bin",
+          "size": 427138,
+          "path": "firmware/v0.4.2/openrtx_cs7000p_v0.4.2.bin",
+          "sha256": "4bd326d44d68b822d38f11b5a8554fe10cf09fd37dd580693b98553bc9d51617"
+        },
+        {
+          "name": "openrtx_cs7000p_v0.4.2.dfu",
+          "size": 213805,
+          "path": "firmware/v0.4.2/openrtx_cs7000p_v0.4.2.dfu",
+          "sha256": "7ea46623205faa0590551b2071b904eb16b9c53fbdbdf7e19203a75f81062fa3"
+        },
+        {
+          "name": "openrtx_cs7000_v0.4.2.dfu",
+          "size": 228413,
+          "path": "firmware/v0.4.2/openrtx_cs7000_v0.4.2.dfu",
+          "sha256": "bc79d996777fb1d1707d3f6385cdc5ee43ea72077ed66844dea8179a00b5f0e7"
+        },
+        {
+          "name": "openrtx_dm1701_v0.4.2.bin",
+          "size": 225704,
+          "path": "firmware/v0.4.2/openrtx_dm1701_v0.4.2.bin",
+          "sha256": "56184d3e935a77f9227e090631e0a1bd65ae0a556b5a46e0abf42375dbc32cfd"
+        },
+        {
+          "name": "openrtx_dm1801_v0.4.2.sgl",
+          "size": 492655,
+          "path": "firmware/v0.4.2/openrtx_dm1801_v0.4.2.sgl",
+          "sha256": "7908a8425defeeefc5e5b3282f04dfe9f3bfb2ab5d7ff9b9fd717ae11231c10d"
+        },
+        {
+          "name": "openrtx_gd77_v0.4.2.sgl",
+          "size": 488507,
+          "path": "firmware/v0.4.2/openrtx_gd77_v0.4.2.sgl",
+          "sha256": "7637dd18380835a37caf99129fb33009ea9a3afdaa48a3409edefe1aa9a78deb"
+        },
+        {
+          "name": "openrtx_md3x0_v0.4.2.bin",
+          "size": 229616,
+          "path": "firmware/v0.4.2/openrtx_md3x0_v0.4.2.bin",
+          "sha256": "5f3d99c87807eff16d7b31adf2bb5b04b143490007fcd7f73115d0705d9aa57d"
+        },
+        {
+          "name": "openrtx_mduv3x0_v0.4.2.bin",
+          "size": 233424,
+          "path": "firmware/v0.4.2/openrtx_mduv3x0_v0.4.2.bin",
+          "sha256": "f0f78e1c1c845d0430e9c409df64d6400a992d3e19500acc9acdb8ba71054de2"
+        },
+        {
+          "name": "openrtx_mod17_v0.4.2.bin",
+          "size": 201064,
+          "path": "firmware/v0.4.2/openrtx_mod17_v0.4.2.bin",
+          "sha256": "d44c63ce38f11555b1a4d5a634145d2912135e3296acc84249000e0ae9ad7a1d"
+        }
+      ]
+    },
+    {
+      "id": "v0.4.1",
+      "kind": "release",
+      "label": "v0.4.1",
+      "date": "2025-07-12T06:55:21Z",
+      "url": "https://github.com/OpenRTX/OpenRTX/releases/tag/v0.4.1",
+      "files": [
+        {
+          "name": "openrtx_cs7000p_v0.4.1.bin",
+          "size": 401602,
+          "path": "firmware/v0.4.1/openrtx_cs7000p_v0.4.1.bin",
+          "sha256": "03d128d6f45e68622c40d64d185a73dc2fe4970e58fa05864324ffdc2fe46e0c"
+        },
+        {
+          "name": "openrtx_cs7000p_v0.4.1.dfu",
+          "size": 201037,
+          "path": "firmware/v0.4.1/openrtx_cs7000p_v0.4.1.dfu",
+          "sha256": "4dcf9503cfbc71318d3e6ba7b3ff61739e7f2b029dbf0d455d46f6123236538f"
+        },
+        {
+          "name": "openrtx_cs7000_v0.4.1.dfu",
+          "size": 222845,
+          "path": "firmware/v0.4.1/openrtx_cs7000_v0.4.1.dfu",
+          "sha256": "e2b971dccf6055e076483c5e5d35f5e221a5edc5b710d9f12d30102ad5755489"
+        },
+        {
+          "name": "openrtx_dm1701_v0.4.1.wrap",
+          "size": 219648,
+          "path": "firmware/v0.4.1/openrtx_dm1701_v0.4.1.wrap",
+          "sha256": "3dd9b4ce754048c9ddab555db3680fa11ada3df0b08279c0d6118f08d6f62a09"
+        },
+        {
+          "name": "openrtx_dm1801_v0.4.1.sgl",
+          "size": 492655,
+          "path": "firmware/v0.4.1/openrtx_dm1801_v0.4.1.sgl",
+          "sha256": "f4354497556e1ef68968c4ab470831ee2039741c3f6ae57b4fdd19d94b450730"
+        },
+        {
+          "name": "openrtx_gd77_v0.4.1.sgl",
+          "size": 488507,
+          "path": "firmware/v0.4.1/openrtx_gd77_v0.4.1.sgl",
+          "sha256": "4f032a17c29c16aa4e8c282b642b04f0c34c872f1a8238ff4cc521e580b949ca"
+        },
+        {
+          "name": "openrtx_md3x0_v0.4.1.bin",
+          "size": 223840,
+          "path": "firmware/v0.4.1/openrtx_md3x0_v0.4.1.bin",
+          "sha256": "a3c5e1396b427183fef37b26941dba4b297d0b4d0d3a953b5ac3fb5cce6bc625"
+        },
+        {
+          "name": "openrtx_mduv3x0_v0.4.1.bin",
+          "size": 227624,
+          "path": "firmware/v0.4.1/openrtx_mduv3x0_v0.4.1.bin",
+          "sha256": "bfc29386b185228538487242de65b902e1489d6bcc8dc2eea52b792e5b5c4012"
+        },
+        {
+          "name": "openrtx_mod17_v0.4.1.bin",
+          "size": 195960,
+          "path": "firmware/v0.4.1/openrtx_mod17_v0.4.1.bin",
+          "sha256": "a55b7c76e6fd6d1b448a0642b1e883e8865146aeae90491e59239c39614458e2"
+        }
+      ]
+    },
+    {
+      "id": "v0.4.0",
+      "kind": "release",
+      "label": "v0.4.0",
+      "date": "2025-04-05T10:30:10Z",
+      "url": "https://github.com/OpenRTX/OpenRTX/releases/tag/v0.4.0",
+      "files": [
+        {
+          "name": "openrtx_cs7000p_v0.4.0.bin",
+          "size": 401058,
+          "path": "firmware/v0.4.0/openrtx_cs7000p_v0.4.0.bin",
+          "sha256": "2c861c0612a228fc042a0c3ab106bdf11a284396454afd9727a909f88a0dec77"
+        },
+        {
+          "name": "openrtx_cs7000p_v0.4.0.dfu",
+          "size": 200765,
+          "path": "firmware/v0.4.0/openrtx_cs7000p_v0.4.0.dfu",
+          "sha256": "4204937100e2128f990a39072119f4c7fcb19217f629cf2a5ce3b9064b87ff76"
+        },
+        {
+          "name": "openrtx_cs7000_v0.4.0.dfu",
+          "size": 222573,
+          "path": "firmware/v0.4.0/openrtx_cs7000_v0.4.0.dfu",
+          "sha256": "8084eef2412f0111f488641d5e859ec33ea5e106af2b71223c08b66b4d5e83fa"
+        },
+        {
+          "name": "openrtx_dm1701_v0.4.0.bin",
+          "size": 219656,
+          "path": "firmware/v0.4.0/openrtx_dm1701_v0.4.0.bin",
+          "sha256": "bcf1e5e001a9102a45f18d4bae8735cd477ecd25d00b6d1bb28705e78f1d71ce"
+        },
+        {
+          "name": "openrtx_dm1801_v0.4.0.bin",
+          "size": 492655,
+          "path": "firmware/v0.4.0/openrtx_dm1801_v0.4.0.bin",
+          "sha256": "797c27f22fe12b826879ed6cb997553a575ca4ffe930a92f26c867d3f7af3a84"
+        },
+        {
+          "name": "openrtx_gd77_v0.4.0.bin",
+          "size": 488507,
+          "path": "firmware/v0.4.0/openrtx_gd77_v0.4.0.bin",
+          "sha256": "3a5aa3ef7e549b66feb2ae47c73587c2beca8dd6467184855fe5075ea44d12f7"
+        },
+        {
+          "name": "openrtx_md3x0_v0.4.0.bin",
+          "size": 223840,
+          "path": "firmware/v0.4.0/openrtx_md3x0_v0.4.0.bin",
+          "sha256": "25d8bbfebd6fccc4b8ef170a9fc606c041cff950b4440036563be446d1cb1abd"
+        },
+        {
+          "name": "openrtx_mduv3x0_v0.4.0.bin",
+          "size": 227632,
+          "path": "firmware/v0.4.0/openrtx_mduv3x0_v0.4.0.bin",
+          "sha256": "d4e11648ef32195a6154318af0b4c1b76ae0e3bc5ed064741dad1699c9a1096c"
+        },
+        {
+          "name": "openrtx_mod17_v0.4.0.bin",
+          "size": 195960,
+          "path": "firmware/v0.4.0/openrtx_mod17_v0.4.0.bin",
+          "sha256": "8e36cceafa49c2091bd17c03236959d2c2730701b195bf04775f857438971037"
+        }
+      ]
+    },
+    {
+      "id": "master",
+      "kind": "master",
+      "label": "master",
+      "date": "2026-12-02T17:42:01Z",
+      "sha": "95f7c420e4ee274872951dbd51c275cd1917762c",
+      "url": "https://github.com/OpenRTX/OpenRTX/actions/runs/46934248649",
+      "files": [
+        {
+          "name": "openrtx_mod17_master.bin",
+          "size": 205256,
+          "path": "firmware/master/openrtx_mod17_master.bin",
+          "sha256": "b1c7365381e6afe3862eff7a70d6f81046d75b95c7f269d8c572e17975aeab9e"
+        },
+        {
+          "name": "openrtx_dm1701_master.bin",
+          "size": 236232,
+          "path": "firmware/master/openrtx_dm1701_master.bin",
+          "sha256": "eff4d5e8986ddba004dde245347d23fb6e8c756c3cd1e393f80fd5318224d7f2"
+        },
+        {
+          "name": "openrtx_ttwrplus.uf2",
+          "size": 734208,
+          "path": "firmware/master/openrtx_ttwrplus.uf2",
+          "sha256": "0aa48d3706811188eef867a1f0a48af111f687a36a29b77f2e087bf26ac15c13"
+        },
+        {
+          "name": "openrtx_gd77_master.sgl",
+          "size": 488507,
+          "path": "firmware/master/openrtx_gd77_master.sgl",
+          "sha256": "2722c4be6366a53f604c70de5296b5542ba1f690b27ae78c77025bb9658923a6"
+        },
+        {
+          "name": "openrtx_md3x0_master.bin",
+          "size": 240232,
+          "path": "firmware/master/openrtx_md3x0_master.bin",
+          "sha256": "32ed117968e04a9b8ae460dfecbe167b3c5127f4231dbac54d7fb4d5be2a2069"
+        },
+        {
+          "name": "openrtx_dm1801_master.sgl",
+          "size": 492655,
+          "path": "firmware/master/openrtx_dm1801_master.sgl",
+          "sha256": "3d810b77734c5b4f8d7d968b2fd655825c3a5f8d6d13f62bd16204ae10c8e42e"
+        },
+        {
+          "name": "openrtx_cs7000_master.bin",
+          "size": 238872,
+          "path": "firmware/master/openrtx_cs7000_master.bin",
+          "sha256": "5879ac0ff4ee2fdfae67094481b6ca73eeaf26194431591daca198cf95151ffd"
+        },
+        {
+          "name": "openrtx_cs7000_master.dfu",
+          "size": 239181,
+          "path": "firmware/master/openrtx_cs7000_master.dfu",
+          "sha256": "7ab22aeece86026b7b78e7c16327f5e5926a4c8f3fae0429acc8cb6560921623"
+        },
+        {
+          "name": "openrtx_mduv3x0_master.bin",
+          "size": 243936,
+          "path": "firmware/master/openrtx_mduv3x0_master.bin",
+          "sha256": "2d08b465ac2c703f4f737d00c152d5a515438914b1efeb6bcc325b224f29e385"
+        },
+        {
+          "name": "openrtx_md9600_master.bin",
+          "size": 198192,
+          "path": "firmware/master/openrtx_md9600_master.bin",
+          "sha256": "f71e3e2882ea68bb1e1f7b1b07ae1116afa2beaed1e89df424a5c415bdb4fd0d"
+        },
+        {
+          "name": "openrtx_rt4d_master.bin",
+          "size": 188544,
+          "path": "firmware/master/openrtx_rt4d_master.bin",
+          "sha256": "6c2a59afb7b2f46878fe750585ef77d35334996da842c0208370c3549f2257e8"
+        },
+        {
+          "name": "openrtx_cs7000p_master.bin",
+          "size": 451122,
+          "path": "firmware/master/openrtx_cs7000p_master.bin",
+          "sha256": "fc0735b88025751c0f10e6e46f91a32b32addc71d330e31a04dd5a5e4c49dc8a"
+        },
+        {
+          "name": "openrtx_cs7000p_master.dfu",
+          "size": 225797,
+          "path": "firmware/master/openrtx_cs7000p_master.dfu",
+          "sha256": "107d1696ca9166cd4c08571be9ef7565dcb9aed6f193b45c7c4504234415840c"
+        }
+      ]
+    }
+  ]
+}
