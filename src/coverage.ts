@@ -11,6 +11,7 @@
  * The hardware facts are from a backup-coverage audit of 2026-11-26 and from the sources
  * each reader names. Where nobody has confirmed one on a radio, `unverified` says so.
  */
+import { msg, t } from './i18n/index.ts';
 import type { Radio } from './radios.ts';
 
 /** Which memory of a radio. */
@@ -36,7 +37,7 @@ export type ReadCheck =
   /** Run against the simulator only. */
   | 'unchecked';
 
-/** How a gap can be closed. */
+/** How a gap can be closed. `text`, `does` and `cannot` are English; shown through `t()`. */
 export type Closing =
   /** Nothing is missing. */
   | { how: 'none-needed' }
@@ -56,7 +57,11 @@ export type Closing =
       cannot?: string;
     };
 
-/** One memory of one radio. */
+/**
+ * One memory of one radio. Its texts (`name`, `holds`, `savedText`, `lost`, `unverified`
+ * and those of `close`) are English, marked with `msg()`: what shows one to a person
+ * passes it through `t()`, and docs/backup-coverage.md is written from them as they are.
+ */
 export interface MemoryCoverage {
   kind: MemoryKind;
   /** What to call it, with the part where that is known. */
@@ -89,11 +94,13 @@ export interface RadioCoverage {
 
 /**
  * The limit of every backup that is read in normal mode, for the page to say: there is
- * nothing to ask once OpenRTX has replaced the firmware that answered.
+ * nothing to ask once OpenRTX has replaced the firmware that answered. English; shown
+ * through `t()`, and as it is in docs/backup-coverage.md.
  */
-export const OPENRTX_LIMIT =
+export const OPENRTX_LIMIT = msg(
   'A radio that already runs OpenRTX cannot be backed up this way: the read is answered by the ' +
-  "manufacturer's firmware, and OpenRTX has replaced it. OpenRTX has no backup command of its own yet.";
+    "manufacturer's firmware, and OpenRTX has replaced it. OpenRTX has no backup command of its own yet.",
+);
 
 /** Where docs/backup-coverage.md, written from this record, can be read. */
 export const COVERAGE_DOC_URL =
@@ -106,14 +113,18 @@ const WHOLE: Closing = { how: 'none-needed' };
 
 const TYT_DUMPER: Closing = {
   how: 'dumper',
-  does: 'Run from the first 16 KB of the firmware area (flash sector 3), which the read through the original firmware saves first, and send the rest of the program memory and the three security registers over USB.',
-  cannot:
+  does: msg(
+    'Run from the first 16 KB of the firmware area (flash sector 3), which the read through the original firmware saves first, and send the rest of the program memory and the three security registers over USB.',
+  ),
+  cannot: msg(
     'On Linux the first read saves 4,096 bytes, not the 65,535 that cover sector 3, so the dumper must not be loaded from Linux. The snapshot also ends one byte before the end of sector 3.',
+  ),
 };
 
 /**
  * MD-380, MD-UV380, MD-9600 and DM-1701: one board family, one reader. `unverified` is
- * about the whole read and is kept with the memory chip, the bulk of it.
+ * about the whole read and is kept with the memory chip, the bulk of it: a text marked
+ * with `msg()` where `tyt` is called.
  */
 function tyt(check: ReadCheck, unverified: string): RadioCoverage {
   return {
@@ -121,37 +132,46 @@ function tyt(check: ReadCheck, unverified: string): RadioCoverage {
     memories: [
       {
         kind: 'internal-flash',
-        name: 'program memory (STM32F405)',
+        name: msg('program memory (STM32F405)'),
         bytes: MIB,
-        holds: "TYT's bootloader (the first 48 KB) and the original firmware",
+        holds: msg("TYT's bootloader (the first 48 KB) and the original firmware"),
         saved: 'part',
-        savedText:
+        savedText: msg(
           'the first 65,535 bytes: the bootloader and the first 16 KB of the firmware. On Linux 4,096 bytes, because the system caps the request',
+        ),
         check,
-        lost: "The original firmware as this radio had it (the other 960 KB). Flashing replaces it, and the only way back is the manufacturer's firmware file for this model and board.",
+        lost: msg(
+          "The original firmware as this radio had it (the other 960 KB). Flashing replaces it, and the only way back is the manufacturer's firmware file for this model and board.",
+        ),
         close: TYT_DUMPER,
       },
       {
         kind: 'spi-flash',
-        name: 'memory chip (W25Q128)',
+        name: msg('memory chip (W25Q128)'),
         bytes: 16 * MIB,
-        holds: 'channels, contacts and settings, and the fonts and other resources of the original firmware',
+        holds: msg(
+          'channels, contacts and settings, and the fonts and other resources of the original firmware',
+        ),
         saved: 'all',
-        savedText: 'all 16 MiB',
+        savedText: msg('all 16 MiB'),
         check,
         close: WHOLE,
         unverified,
       },
       {
         kind: 'other',
-        name: "the memory chip's security registers",
+        name: msg("the memory chip's security registers"),
         bytes: 3 * 256,
-        holds:
+        holds: msg(
           'the factory calibration as stored (512 bytes in registers 1 and 2) and the hardware option block (64 bytes in register 3)',
+        ),
         saved: 'none',
-        savedText:
+        savedText: msg(
           'nothing of the registers themselves. The backup has what the firmware reports in their place: the calibration as loaded in RAM (info block 05) and the option block (info blocks 01 and 03)',
-        lost: 'The factory calibration in the form it is stored, which is not published. OpenRTX reads its calibration from these registers and does not write them.',
+        ),
+        lost: msg(
+          'The factory calibration in the form it is stored, which is not published. OpenRTX reads its calibration from these registers and does not write them.',
+        ),
         close: TYT_DUMPER,
       },
     ],
@@ -160,9 +180,12 @@ function tyt(check: ReadCheck, unverified: string): RadioCoverage {
 
 const GDX_DUMPER: Closing = {
   how: 'dumper',
-  does: "A reader built from OpenRTX's drivers for these radios, loaded like firmware through the bootloader, that sends the whole EEPROM, the whole memory chip and the program memory over USB.",
-  cannot:
+  does: msg(
+    "A reader built from OpenRTX's drivers for these radios, loaded like firmware through the bootloader, that sends the whole EEPROM, the whole memory chip and the program memory over USB.",
+  ),
+  cannot: msg(
     'The original firmware: the bootloader puts the dumper in its place. That comes back with the manufacturer’s firmware file.',
+  ),
 };
 
 /**
@@ -176,36 +199,50 @@ function gdx(flashEnd: number, calibration: number): RadioCoverage {
     memories: [
       {
         kind: 'internal-flash',
-        name: 'program memory (MK22FN512)',
+        name: msg('program memory (MK22FN512)'),
         bytes: 512 * KIB,
-        holds: 'the bootloader and the original firmware',
+        holds: msg('the bootloader and the original firmware'),
         saved: 'none',
-        savedText: 'nothing: neither the bootloader nor the programming protocol reads it',
-        lost: "The original firmware as this radio had it. Flashing replaces it, and the only way back is the manufacturer's firmware file.",
+        savedText: msg('nothing: neither the bootloader nor the programming protocol reads it'),
+        lost: msg(
+          "The original firmware as this radio had it. Flashing replaces it, and the only way back is the manufacturer's firmware file.",
+        ),
         close: GDX_DUMPER,
       },
       {
         kind: 'eeprom',
-        name: 'EEPROM',
+        name: msg('EEPROM'),
         bytes: 64 * KIB,
-        holds: 'channels, zones and settings',
+        holds: msg('channels, zones and settings'),
         saved: 'part',
-        savedText: '64,384 of 65,536 bytes: programming addresses 0x0080 to 0x7BFF and 0x8000 to 0xFFFF',
+        savedText: msg('64,384 of 65,536 bytes: programming addresses 0x0080 to 0x7BFF and 0x8000 to 0xFFFF'),
         check: 'unchecked',
-        lost: 'The first 128 bytes and 0x7C00 to 0x7FFF. What they hold is not known here.',
+        lost: msg('The first 128 bytes and 0x7C00 to 0x7FFF. What they hold is not known here.'),
         close: GDX_DUMPER,
       },
       {
         kind: 'spi-flash',
-        name: 'memory chip',
+        name: msg('memory chip'),
         bytes: MIB,
-        holds: `the upper part of the codeplug, and the factory calibration (OpenRTX reads it at 0x${calibration.toString(16).toUpperCase()})`,
+        // i18n: {addr} is an address in the memory chip, in hexadecimal: "8F000".
+        holds: msg(
+          'the upper part of the codeplug, and the factory calibration (OpenRTX reads it at 0x{addr})',
+          {
+            addr: calibration.toString(16).toUpperCase(),
+          },
+        ),
         saved: 'part',
-        savedText: `${flashBytes.toLocaleString('en-US')} bytes: programming addresses 0x10000 to 0x${(flashEnd - 1).toString(16).toUpperCase()}. Also the 4 KB the firmware returns at 0x7C00, which holds the calibration on the firmware versions that answer there`,
+        // i18n: {bytes} is a number of bytes, written "61,088"; {end} is an address in hexadecimal: "1EE9F".
+        savedText: msg(
+          '{bytes} bytes: programming addresses 0x10000 to 0x{end}. Also the 4 KB the firmware returns at 0x7C00, which holds the calibration on the firmware versions that answer there',
+          { bytes: flashBytes.toLocaleString('en-US'), end: (flashEnd - 1).toString(16).toUpperCase() },
+        ),
         check: 'unchecked',
-        lost: 'The rest of the chip, and with it the factory calibration, which is not published, on a radio whose firmware does not give it at 0x7C00. The backup says when it did not.',
+        lost: msg(
+          'The rest of the chip, and with it the factory calibration, which is not published, on a radio whose firmware does not give it at 0x7C00. The backup says when it did not.',
+        ),
         close: GDX_DUMPER,
-        unverified: 'Where the programming addresses land on the chip.',
+        unverified: msg('Where the programming addresses land on the chip.'),
       },
     ],
   };
@@ -215,19 +252,27 @@ function gdx(flashEnd: number, calibration: number): RadioCoverage {
 export const COVERAGE: Readonly<Record<string, RadioCoverage>> = {
   md3x0: tyt(
     'unchecked',
-    'What the original firmware answers was measured on an MD-9600 only; this model is assumed to answer the same. Some early VHF MD-380s have a 1 MB memory chip, and what the read does past its end is not known.',
+    msg(
+      'What the original firmware answers was measured on an MD-9600 only; this model is assumed to answer the same. Some early VHF MD-380s have a 1 MB memory chip, and what the read does past its end is not known.',
+    ),
   ),
   mduv3x0: tyt(
     'unchecked',
-    'What the original firmware answers was measured on an MD-9600 only; this model is assumed to answer the same.',
+    msg(
+      'What the original firmware answers was measured on an MD-9600 only; this model is assumed to answer the same.',
+    ),
   ),
   md9600: tyt(
     'other-tool',
-    'What the original firmware answers was measured on MD-9600s with other tools (RadioFoundry, and the maintainer’s own). This tool’s read has not been run on a radio.',
+    msg(
+      'What the original firmware answers was measured on MD-9600s with other tools (RadioFoundry, and the maintainer’s own). This tool’s read has not been run on a radio.',
+    ),
   ),
   dm1701: tyt(
     'unchecked',
-    'What the original firmware answers was measured on an MD-9600 only; this model is assumed to answer the same.',
+    msg(
+      'What the original firmware answers was measured on an MD-9600 only; this model is assumed to answer the same.',
+    ),
   ),
   gd77: gdx(0x1eea0, 0x8f000),
   dm1801: gdx(0x1ee80, 0x6f000),
@@ -236,27 +281,32 @@ export const COVERAGE: Readonly<Record<string, RadioCoverage>> = {
     memories: [
       {
         kind: 'internal-flash',
-        name: 'program memory (STM32F405)',
+        name: msg('program memory (STM32F405)'),
         bytes: MIB,
-        holds: 'the bootloader and the original firmware',
+        holds: msg('the bootloader and the original firmware'),
         saved: 'all',
-        savedText: 'all 1 MiB, in flashing mode; the page can write it back',
+        savedText: msg('all 1 MiB, in flashing mode; the page can write it back'),
         check: 'unchecked',
         close: WHOLE,
       },
       {
         kind: 'spi-flash',
-        name: 'memory chip (W25Q128)',
+        name: msg('memory chip (W25Q128)'),
         bytes: 16 * MIB,
-        holds:
+        holds: msg(
           "the factory calibration (OpenRTX reads it at 0x1000 to 0x10DC), other data from the maker, and the original firmware's channels and settings",
+        ),
         saved: 'none',
-        savedText: 'nothing: flashing mode reaches the program memory only',
-        lost: 'The factory calibration, which is not published. OpenRTX erases 0x8000 to 0xBFFF of this chip for its own settings the first time it starts.',
+        savedText: msg('nothing: flashing mode reaches the program memory only'),
+        lost: msg(
+          'The factory calibration, which is not published. OpenRTX erases 0x8000 to 0xBFFF of this chip for its own settings the first time it starts.',
+        ),
         close: {
           how: 'dumper',
-          does: 'A reader loaded over DFU in place of the firmware, once the program memory is saved, that sends the 16 MiB chip over USB. It must run before OpenRTX first starts.',
-          cannot: 'What OpenRTX erased (0x8000 to 0xBFFF) on a radio that has already run it.',
+          does: msg(
+            'A reader loaded over DFU in place of the firmware, once the program memory is saved, that sends the 16 MiB chip over USB. It must run before OpenRTX first starts.',
+          ),
+          cannot: msg('What OpenRTX erased (0x8000 to 0xBFFF) on a radio that has already run it.'),
         },
       },
     ],
@@ -266,34 +316,44 @@ export const COVERAGE: Readonly<Record<string, RadioCoverage>> = {
     memories: [
       {
         kind: 'internal-flash',
-        name: 'program memory (STM32H743)',
+        name: msg('program memory (STM32H743)'),
         bytes: 2 * MIB,
-        holds: 'the Connect Systems bootloader and both firmware slots',
+        holds: msg('the Connect Systems bootloader and both firmware slots'),
         saved: 'part',
-        savedText:
+        savedText: msg(
           'all 2 MiB in DFU mode, but only from a radio that lets itself be read. A radio with its Connect Systems firmware read-protects the chip and gives nothing, and robot mode (the command line) cannot read at all',
+        ),
         check: 'unchecked',
-        lost: 'The bootloader and DMR firmware as this radio had them. Flashing OpenRTX leaves both in place, and Connect Systems publishes both.',
+        lost: msg(
+          'The bootloader and DMR firmware as this radio had them. Flashing OpenRTX leaves both in place, and Connect Systems publishes both.',
+        ),
         close: {
           how: 'dumper',
-          does: 'A reader written to the second firmware slot in robot mode, from the command line only, that sends the memory chip and the program memory over USB.',
-          cannot: 'Whatever the second slot held before.',
+          does: msg(
+            'A reader written to the second firmware slot in robot mode, from the command line only, that sends the memory chip and the program memory over USB.',
+          ),
+          cannot: msg('Whatever the second slot held before.'),
         },
-        unverified: 'Whether code in the second slot can read the protected program memory.',
+        unverified: msg('Whether code in the second slot can read the protected program memory.'),
       },
       {
         kind: 'spi-flash',
-        name: 'memory chip',
+        name: msg('memory chip'),
         bytes: 32 * MIB,
-        holds:
+        holds: msg(
           "the factory calibration (OpenRTX reads it at 0x1000 to 0x10DC), other data from the maker, and the original firmware's channels and settings",
+        ),
         saved: 'none',
-        savedText: 'nothing: neither flashing mode reaches it',
-        lost: 'The factory calibration, which is not published. OpenRTX erases 0x1000000 to 0x1003FFF of this chip for its own settings the first time it starts.',
+        savedText: msg('nothing: neither flashing mode reaches it'),
+        lost: msg(
+          'The factory calibration, which is not published. OpenRTX erases 0x1000000 to 0x1003FFF of this chip for its own settings the first time it starts.',
+        ),
         close: {
           how: 'dumper',
-          does: 'The same reader in the second firmware slot: it sends all 32 MiB over USB. It must run before OpenRTX first starts.',
-          cannot: 'What OpenRTX erased (0x1000000 to 0x1003FFF) on a radio that has already run it.',
+          does: msg(
+            'The same reader in the second firmware slot: it sends all 32 MiB over USB. It must run before OpenRTX first starts.',
+          ),
+          cannot: msg('What OpenRTX erased (0x1000000 to 0x1003FFF) on a radio that has already run it.'),
         },
       },
     ],
@@ -303,31 +363,38 @@ export const COVERAGE: Readonly<Record<string, RadioCoverage>> = {
     memories: [
       {
         kind: 'internal-flash',
-        name: 'program memory (AT32F423)',
+        name: msg('program memory (AT32F423)'),
         bytes: 256 * KIB,
-        holds: 'the bootloader and the original firmware',
+        holds: msg('the bootloader and the original firmware'),
         saved: 'none',
-        savedText: 'nothing: neither the bootloader nor the programming protocol reads it',
-        lost: "The original firmware as this radio had it. Flashing replaces it, and the only way back is the manufacturer's firmware file.",
+        savedText: msg('nothing: neither the bootloader nor the programming protocol reads it'),
+        lost: msg(
+          "The original firmware as this radio had it. Flashing replaces it, and the only way back is the manufacturer's firmware file.",
+        ),
         close: {
           how: 'dumper',
-          does: 'A reader loaded like firmware through the bootloader that sends the program memory over the programming cable.',
-          cannot:
+          does: msg(
+            'A reader loaded like firmware through the bootloader that sends the program memory over the programming cable.',
+          ),
+          cannot: msg(
             'The original firmware: the bootloader puts the dumper in its place. Only the bootloader would be gained.',
+          ),
         },
       },
       {
         kind: 'spi-flash',
-        name: 'memory chip',
+        name: msg('memory chip'),
         bytes: 16 * MIB,
-        holds:
+        holds: msg(
           'calibration, settings, channels, zones, contacts, the boot logo, fonts and voices in the first 4 MiB; the address book above it',
+        ),
         saved: 'all',
-        savedText: 'all 16 MiB, one 1,024-byte block at a time',
+        savedText: msg('all 16 MiB, one 1,024-byte block at a time'),
         check: 'unchecked',
         close: WHOLE,
-        unverified:
+        unverified: msg(
           'The tool this read follows stops at 4 MiB. That the original firmware also answers for the blocks above is taken from the block numbering and from open firmware for a sibling radio, not from an RT-4D. A read that stops there keeps the first 4 MiB and is marked incomplete.',
+        ),
       },
     ],
   },
@@ -336,33 +403,44 @@ export const COVERAGE: Readonly<Record<string, RadioCoverage>> = {
     memories: [
       {
         kind: 'internal-flash',
-        name: 'program memory',
+        name: msg('program memory'),
         bytes: MIB,
-        holds:
+        holds: msg(
           "Radtel's bootloader (the first 12 KiB, which flashing never writes) and the original firmware",
+        ),
         saved: 'none',
-        savedText: 'nothing: the bootloader cannot be read',
-        lost: 'The original firmware as this radio had it. Flashing replaces it; Radtel publishes firmware files.',
+        savedText: msg('nothing: the bootloader cannot be read'),
+        lost: msg(
+          'The original firmware as this radio had it. Flashing replaces it; Radtel publishes firmware files.',
+        ),
         close: {
           how: 'dumper',
-          does: 'A reader firmware for this radio. In progress on a branch (rt950pro-full-backup).',
-          cannot:
+          does: msg('A reader firmware for this radio. In progress on a branch (rt950pro-full-backup).'),
+          cannot: msg(
             'The original firmware, where the reader takes its place. That comes back with Radtel’s file.',
+          ),
         },
       },
       {
         kind: 'spi-flash',
-        name: 'memory chip',
+        name: msg('memory chip'),
         bytes: 4 * MIB,
-        holds:
+        holds: msg(
           'channels, settings and the calibration areas in the first 64 KiB; fonts, the start-up picture and the rest above',
+        ),
         saved: 'part',
-        savedText: 'the first 64 KiB, which is as far as the programming protocol’s 16-bit address reaches',
+        savedText: msg(
+          'the first 64 KiB, which is as far as the programming protocol’s 16-bit address reaches',
+        ),
         check: 'unchecked',
-        lost: 'Everything above 64 KiB, which is 63/64 of the chip: fonts, the start-up picture and whatever else Radtel keeps there.',
+        lost: msg(
+          'Everything above 64 KiB, which is 63/64 of the chip: fonts, the start-up picture and whatever else Radtel keeps there.',
+        ),
         close: {
           how: 'dumper',
-          does: 'The same reader firmware sends the whole 4 MiB. In progress on a branch (rt950pro-full-backup).',
+          does: msg(
+            'The same reader firmware sends the whole 4 MiB. In progress on a branch (rt950pro-full-backup).',
+          ),
         },
       },
     ],
@@ -372,11 +450,11 @@ export const COVERAGE: Readonly<Record<string, RadioCoverage>> = {
     memories: [
       {
         kind: 'internal-flash',
-        name: 'program memory (STM32F405)',
+        name: msg('program memory (STM32F405)'),
         bytes: MIB,
-        holds: 'the firmware, and settings and calibration in the last sector',
+        holds: msg('the firmware, and settings and calibration in the last sector'),
         saved: 'all',
-        savedText: 'all 1 MiB, in flashing mode; the page can write it back',
+        savedText: msg('all 1 MiB, in flashing mode; the page can write it back'),
         check: 'unchecked',
         close: WHOLE,
       },
@@ -387,34 +465,39 @@ export const COVERAGE: Readonly<Record<string, RadioCoverage>> = {
     memories: [
       {
         kind: 'internal-flash',
-        name: 'flash of the ESP32-S3',
+        name: msg('flash of the ESP32-S3'),
         bytes: 16 * MIB,
-        holds: 'the bootloader, the settings area (NVS), the firmware and an 11.7 MB storage area',
+        holds: msg('the bootloader, the settings area (NVS), the firmware and an 11.7 MB storage area'),
         saved: 'part',
-        savedText:
+        savedText: msg(
           'the firmware only, and only if you copy CURRENT.UF2 off the drive yourself: the tool reads nothing',
+        ),
         check: 'unchecked',
-        lost: 'The bootloader, the settings area and the storage area as the radio came.',
+        lost: msg('The bootloader, the settings area and the storage area as the radio came.'),
         close: {
           how: 'other-tool',
           tool: 'esptool',
           url: 'https://github.com/espressif/esptool',
-          text: 'In the ESP32-S3’s ROM download mode, esptool reads all 16 MB: `esptool.py read_flash 0 0x1000000 backup.bin`. The page could do the same with esptool-js; that is not built.',
+          text: msg(
+            'In the ESP32-S3’s ROM download mode, esptool reads all 16 MB: `esptool.py read_flash 0 0x1000000 backup.bin`. The page could do the same with esptool-js; that is not built.',
+          ),
         },
       },
       {
         kind: 'other',
-        name: 'the radio module (SA868S)',
+        name: msg('the radio module (SA868S)'),
         bytes: null,
-        holds: "the module's own firmware, which the open sa8x8 firmware replaces before OpenRTX can be used",
+        holds: msg(
+          "the module's own firmware, which the open sa8x8 firmware replaces before OpenRTX can be used",
+        ),
         saved: 'none',
-        savedText: 'nothing',
-        lost: "The module's original firmware.",
+        savedText: msg('nothing'),
+        lost: msg("The module's original firmware."),
         close: {
           how: 'dumper',
-          does: 'Not worked out: no way to read the module is known here.',
+          does: msg('Not worked out: no way to read the module is known here.'),
         },
-        unverified: 'How much memory the module has, and whether it can be read at all.',
+        unverified: msg('How much memory the module has, and whether it can be read at all.'),
       },
     ],
   },
@@ -423,14 +506,14 @@ export const COVERAGE: Readonly<Record<string, RadioCoverage>> = {
     memories: [
       {
         kind: 'internal-flash',
-        name: 'flash of the CSK6 module',
+        name: msg('flash of the CSK6 module'),
         bytes: 4 * MIB,
-        holds: 'firmware, DSP image, calibration, channels and settings',
+        holds: msg('firmware, DSP image, calibration, channels and settings'),
         saved: 'all',
-        savedText: 'all 4 MiB, checked against an MD5 the chip computes; the page can write it back',
+        savedText: msg('all 4 MiB, checked against an MD5 the chip computes; the page can write it back'),
         check: 'checked',
         close: WHOLE,
-        unverified: 'Writing a backup back from the page has not been tried on a radio.',
+        unverified: msg('Writing a backup back from the page has not been tried on a radio.'),
       },
     ],
   },
@@ -458,7 +541,8 @@ export const WORST_FIRST: readonly string[] = [
 /** The coverage record of `radio`. Every radio in the catalogue has one. */
 export function coverageFor(radio: Pick<Radio, 'id'>): RadioCoverage {
   const coverage = COVERAGE[radio.id];
-  if (!coverage) throw new Error(`No backup coverage is recorded for "${radio.id}".`);
+  // i18n: {radio} is a radio's short id, such as "md9600".
+  if (!coverage) throw new Error(t('No backup coverage is recorded for "{radio}".', { radio: radio.id }));
   return coverage;
 }
 
@@ -472,35 +556,50 @@ export function isComplete(radio: Pick<Radio, 'id'>): boolean {
   return gapsFor(radio).length === 0;
 }
 
-/** A size for people: "64 KiB", "16 MiB", "768 bytes". */
+/** A size for people, in the language in use: "64 KiB", "16 MiB", "768 bytes". */
 export function sizeText(bytes: number | null): string {
-  if (bytes === null) return 'size not known';
-  if (bytes % MIB === 0) return `${bytes / MIB} MiB`;
-  if (bytes % KIB === 0) return `${bytes / KIB} KiB`;
-  return `${bytes} bytes`;
+  if (bytes === null) return t('size not known');
+  if (bytes % MIB === 0) return t('{n} MiB', { n: bytes / MIB });
+  if (bytes % KIB === 0) return t('{n} KiB', { n: bytes / KIB });
+  return t('{n} bytes', { n: bytes });
 }
 
-/** The short word for how a gap can be closed. */
+/** The short word for how a gap can be closed, in the language in use. */
 export function closingText(close: Closing): string {
   switch (close.how) {
     case 'none-needed':
-      return 'nothing to close';
+      // i18n: how a gap in a backup can be closed; follows "saved in part;" or stands in a table cell.
+      return t('nothing to close');
     case 'read-more':
-      return 'the same read can be made to reach it';
+      // i18n: how a gap in a backup can be closed; "it" is the memory that is not saved.
+      return t('the same read can be made to reach it');
     case 'other-tool':
-      return `${close.tool} reads it`;
+      // i18n: {tool} is the name of a program, such as "esptool"; "it" is the memory that is not saved.
+      return t('{tool} reads it', { tool: close.tool });
     case 'dumper':
-      return 'needs a dumper';
+      // i18n: how a gap in a backup can be closed; a dumper is a small reader firmware.
+      return t('needs a dumper');
   }
 }
 
-/** One gap in a line, for the command line: which memory, how much is saved, how it closes. */
+/**
+ * One gap in a line, in the language in use: which memory, how much is saved, how it
+ * closes. For the command line and the page.
+ */
 export function gapLine(gap: MemoryCoverage): string {
-  const saved = gap.saved === 'none' ? 'not saved' : 'saved in part';
-  return `${gap.name}, ${sizeText(gap.bytes)}: ${saved}; ${closingText(gap.close)}`;
+  const params = { memory: t(gap.name), size: sizeText(gap.bytes), closing: closingText(gap.close) };
+  if (gap.saved === 'none') {
+    // i18n: {memory} names a memory ("memory chip"), {size} is its size ("16 MiB"), {closing} says how the gap closes ("needs a dumper").
+    return t('{memory}, {size}: not saved; {closing}', params);
+  }
+  // i18n: {memory} names a memory ("memory chip"), {size} is its size ("16 MiB"), {closing} says how the gap closes ("needs a dumper").
+  return t('{memory}, {size}: saved in part; {closing}', params);
 }
 
-/** What `radio`'s backup cannot do once the radio runs OpenRTX; null when it still works. */
+/**
+ * What `radio`'s backup cannot do once the radio runs OpenRTX, in the language in use;
+ * null when it still works.
+ */
 export function openRtxLimit(radio: Pick<Radio, 'id'>): string | null {
-  return coverageFor(radio).needsOriginalFirmware ? OPENRTX_LIMIT : null;
+  return coverageFor(radio).needsOriginalFirmware ? t(OPENRTX_LIMIT) : null;
 }

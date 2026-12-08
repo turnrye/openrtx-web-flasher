@@ -17,6 +17,7 @@ import { join } from 'node:path';
 import { strFromU8, unzipSync } from 'fflate';
 import type { BundleManifest } from '../src/backup/bundle.ts';
 import { messageOf } from '../src/flash/types.ts';
+import { t } from '../src/i18n/index.ts';
 
 /**
  * The backups of radio model `model` in `dir`: the ID of each radio that has one, and
@@ -54,7 +55,11 @@ export function checkWritable(dir: string): void {
     accessSync(dir, constants.W_OK);
   } catch (e) {
     throw new Error(
-      `Backups cannot be saved in ${dir}: ${messageOf(e)}. Nothing was read. Name another folder with --out.`,
+      // i18n: {folder} is a folder's path and {why} is the operating system's reason, in its own words
+      t('Backups cannot be saved in {folder}: {why}. Nothing was read. Name another folder with --out.', {
+        folder: dir,
+        why: messageOf(e),
+      }),
       { cause: e },
     );
   }

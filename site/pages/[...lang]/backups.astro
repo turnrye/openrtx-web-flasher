@@ -1,0 +1,35 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+// What a backup keeps, radio by radio, from the record the flasher's backup step reads.
+import { html, t } from '../../../src/i18n/index.ts';
+import BackupGaps from '../../components/BackupGaps.astro';
+import { localePaths, startPage } from '../../i18n.ts';
+import Page from '../../layouts/Page.astro';
+
+export const getStaticPaths = localePaths;
+const locale = startPage(Astro.params.lang);
+---
+
+<Page
+  locale={locale}
+  title={t('What a backup keeps')}
+  description={t("For each radio, whether the flasher's backup holds everything, and what it cannot save yet.")}
+  current="backups"
+>
+  <article class="prose prose-invert max-w-3xl prose-a:text-primary">
+    <p>
+      {
+        t(
+          "Before it flashes, the flasher offers to back the radio up: a copy of what is on it, to go back to if you need to. For most radios that copy is not whole yet. This page says, radio by radio, what it leaves out and what that would cost you, so you can decide before you flash. It is written from the same record the flasher's backup step reads.",
+        )
+      }
+    </p>
+    <BackupGaps locale={locale} />
+    <p
+      set:html={html(
+        "The memory map behind this page, with sizes, the ranges read and how each read was checked, is in the flasher's <a>backup coverage notes</a>.",
+        { a: '<a href="https://github.com/turnrye/openrtx-web-flasher/blob/main/docs/backup-coverage.md">' },
+      )}
+    />
+  </article>
+</Page>

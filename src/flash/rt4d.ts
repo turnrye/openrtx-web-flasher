@@ -14,8 +14,9 @@
  * allows. The whole region is always written, zero-padded after the image.
  */
 import { hexByte } from '../bytes.ts';
+import { msg } from '../i18n/index.ts';
 import { withSerial } from './serial.ts';
-import { FlashError, type FlashContext } from './types.ts';
+import { flashError, type FlashContext } from './types.ts';
 
 /** Serial speed; 8 data bits, no parity, 1 stop bit. */
 export const RT4D_BAUD_RATE = 115200;
@@ -82,10 +83,13 @@ export async function flashRt4d(
   const quietMs = options.quietMs ?? 100;
   const total = RT4D_MEMORY_SIZE;
 
-  if (bin.length === 0) throw new FlashError('The firmware file is empty.');
+  if (bin.length === 0) throw flashError(msg('The firmware file is empty.'));
   if (bin.length > RT4D_MEMORY_SIZE) {
-    throw new FlashError(
-      `The firmware is too large for the RT-4D: ${bin.length} bytes, and the bootloader has room for ${RT4D_MEMORY_SIZE}.`,
+    throw flashError(
+      msg('The firmware is too large for the RT-4D: {size} bytes, and the bootloader has room for {room}.', {
+        size: bin.length,
+        room: RT4D_MEMORY_SIZE,
+      }),
     );
   }
   ctx.log(`Firmware size ${bin.length} (0x${bin.length.toString(16)}) bytes`);
@@ -104,23 +108,32 @@ export async function flashRt4d(
 
   ctx.progress({ phase: 'connect', done: 0, total });
   await withSerial(port, { baudRate: RT4D_BAUD_RATE }, async (input, output) => {
-    /** Sends one packet and requires a single ACK byte back. */
-    const command = async (bytes: Uint8Array, failure: string): Promise<void> => {
+    /**
+     * Sends one packet and requires a single ACK byte back. `failure` gives the English
+     * error for anything else: for no answer (null), or for the byte that came, as hex.
+     */
+    const command = async (bytes: Uint8Array, failure: (answer: string | null) => string): Promise<void> => {
       await output.write(bytes);
       const answer = await input.readByte(responseTimeoutMs);
-      if (answer === null) throw new FlashError(`${failure}: the radio did not answer.`);
-      if (answer !== ACK_RESPONSE) throw new FlashError(`${failure}: the radio answered ${hexByte(answer)}.`);
+      if (answer === null) throw flashError(failure(null));
+      if (answer !== ACK_RESPONSE) throw flashError(failure(hexByte(answer)));
     };
+    const eraseFailed = (answer: string | null): string =>
+      answer === null
+        ? msg('Could not erase the radio memory: the radio did not answer.')
+        : // i18n: {answer} is a byte in hex, such as 0x15.
+          msg('Could not erase the radio memory: the radio answered {answer}.', { answer });
 
     // check_bootloader_mode(): throw away stale input, then probe with a read command.
     await input.drain(quietMs, 4096);
     await output.write(packet(CMD_READ_FLASH, 0, 0));
     const first = await input.readByte(responseTimeoutMs);
     if (first !== FLASH_MODE_RESPONSE) {
-      throw new FlashError(
+      throw flashError(
         first === null
-          ? 'The radio did not answer. Is it connected and in flashing mode?'
-          : `The radio is not in flashing mode (it answered ${hexByte(first)}).`,
+          ? msg('The radio did not answer. Is it connected and in flashing mode?')
+          : // i18n: {answer} is a byte in hex, such as 0x15.
+            msg('The radio is not in flashing mode (it answered {answer}).', { answer: hexByte(first) }),
       );
     }
     // The reference reads up to 4 bytes here and looks only at the first.
@@ -130,9 +143,9 @@ export async function flashRt4d(
     // cmd_erase_flash(): two commands, each acknowledged.
     ctx.log('Erasing');
     ctx.progress({ phase: 'erase', done: 0, total });
-    await command(packet(CMD_ERASE_FLASH, 0x33, 0x05, 0x10), 'Could not erase the radio memory');
+    await command(packet(CMD_ERASE_FLASH, 0x33, 0x05, 0x10), eraseFailed);
     ctx.progress({ phase: 'erase', done: total / 2, total });
-    await command(packet(CMD_ERASE_FLASH, 0x33, 0x05, 0x55), 'Could not erase the radio memory');
+    await command(packet(CMD_ERASE_FLASH, 0x33, 0x05, 0x55), eraseFailed);
     ctx.progress({ phase: 'erase', done: total, total });
 
     // flash_firmware(): every 1 KiB block of the region, in order.
@@ -142,9 +155,13 @@ export async function flashRt4d(
       // The offset field is the low 16 bits of the byte offset, as in the reference:
       // it wraps every 64 KiB and the bootloader evidently keeps count by itself.
       const block = image.subarray(offset, offset + RT4D_BLOCK_SIZE);
-      await command(
-        packet(CMD_WRITE_FLASH, (offset >> 8) & 0xff, offset & 0xff, block),
-        `Writing failed at 0x${offset.toString(16)}`,
+      const at = offset.toString(16);
+      await command(packet(CMD_WRITE_FLASH, (offset >> 8) & 0xff, offset & 0xff, block), (answer) =>
+        answer === null
+          ? // i18n: {address} is a place in the radio's memory, in hex.
+            msg('Writing failed at 0x{address}: the radio did not answer.', { address: at })
+          : // i18n: {address} is a place in the radio's memory and {answer} a byte, both in hex.
+            msg('Writing failed at 0x{address}: the radio answered {answer}.', { address: at, answer }),
       );
       ctx.progress({ phase: 'write', done: offset + RT4D_BLOCK_SIZE, total });
     }

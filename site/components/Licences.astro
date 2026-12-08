@@ -12,6 +12,7 @@ import fflate from '../../node_modules/fflate/LICENSE?raw';
 import preact from '../../node_modules/preact/LICENSE?raw';
 import vt323 from '../../node_modules/@fontsource/vt323/LICENSE?raw';
 import { PORTED, SHIPPED, type Credit } from '../../src/credits.ts';
+import { t } from '../../src/i18n/index.ts';
 
 interface Props {
   /** Which part to show. */
@@ -40,9 +41,9 @@ const credits: Credit[] = show === 'ported' ? PORTED : show === 'shipped' ? SHIP
     <table>
       <thead>
         <tr>
-          <th>Work</th>
-          <th>By, and licence</th>
-          <th>Used for</th>
+          <th>{t('Work')}</th>
+          <th>{t('By, and licence')}</th>
+          <th>{t('Used for')}</th>
         </tr>
       </thead>
       <tbody>
@@ -52,9 +53,9 @@ const credits: Credit[] = show === 'ported' ? PORTED : show === 'shipped' ? SHIP
               <a href={credit.url}>{credit.name}</a>
             </td>
             <td>
-              {credit.by}. {credit.licence}.
+              {t(credit.by)}. {t(credit.licence)}.
             </td>
-            <td>{credit.use}</td>
+            <td>{t(credit.use)}</td>
           </tr>
         ))}
       </tbody>

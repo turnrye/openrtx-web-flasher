@@ -6,6 +6,7 @@
  */
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
+import { rich, t } from '../i18n/index.ts';
 import { introFolded } from '../settings.ts';
 import { Out } from './common.tsx';
 
@@ -33,32 +34,42 @@ export function BeforeYouStart() {
         introFolded.set(!now);
       }}
     >
-      <summary class="collapse-title min-h-0 py-3 text-lg font-medium">Before you start</summary>
+      <summary class="collapse-title min-h-0 py-3 text-lg font-medium">{t('Before you start')}</summary>
       <div class="collapse-content grid gap-x-8 gap-y-4 sm:grid-cols-2">
-        <Point title="What you need">
-          Chrome or Edge on a computer, not a phone or a tablet. The radio’s programming cable. About ten
-          minutes.
+        <Point title={t('What you need')}>
+          {t(
+            'Chrome or Edge on a computer, not a phone or a tablet. The radio’s programming cable. About ten minutes.',
+          )}
         </Point>
-        <Point title="What flashing changes">
-          The firmware. The OpenRTX{' '}
-          <Out href={'https://openrtx.org/#/user_guide'} testid="intro-guide">
-            users’ guide
-          </Out>{' '}
-          says it “will just replace your firmware without erasing your codeplug or other settings”. The
-          backup step saves what the page can read first.
+        <Point title={t('What flashing changes')}>
+          {/* i18n: the words in “…” quote OpenRTX's English users' guide, which <a> links to */}
+          {rich(
+            'The firmware. The OpenRTX <a>users’ guide</a> says it “will just replace your firmware without erasing your codeplug or other settings”. The backup step saves what the page can read first.',
+            {
+              a: (c) => (
+                <Out href={'https://openrtx.org/#/user_guide'} testid="intro-guide">
+                  {c}
+                </Out>
+              ),
+            },
+          )}
         </Point>
-        <Point title="What does not work yet">
-          OpenRTX does not do everything the original firmware does, and it differs per radio. Look your radio
-          up on the{' '}
-          <Out href={'https://openrtx.org/#/dev_status'} testid="intro-status">
-            development status
-          </Out>{' '}
-          page before you flash.
+        <Point title={t('What does not work yet')}>
+          {rich(
+            'OpenRTX does not do everything the original firmware does, and it differs per radio. Look your radio up on the <a>development status</a> page before you flash.',
+            {
+              a: (c) => (
+                <Out href={'https://openrtx.org/#/dev_status'} testid="intro-status">
+                  {c}
+                </Out>
+              ),
+            },
+          )}
         </Point>
-        <Point title="How to go back">
-          For most radios: flash the manufacturer’s firmware with the manufacturer’s tool, as for one of its
-          own updates. The flash step says where a radio differs. Where the page can read a radio’s whole
-          memory, the backup step keeps a copy it can flash back.
+        <Point title={t('How to go back')}>
+          {t(
+            'For most radios: flash the manufacturer’s firmware with the manufacturer’s tool, as for one of its own updates. The flash step says where a radio differs. Where the page can read a radio’s whole memory, the backup step keeps a copy it can flash back.',
+          )}
         </Point>
       </div>
     </details>

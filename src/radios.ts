@@ -7,6 +7,7 @@
  */
 import { DRIVERS, driverFor } from './drivers/index.ts';
 import type { Purpose } from './flash/run.ts';
+import { msg, t } from './i18n/index.ts';
 
 /** How the bytes get into the radio: the name of a driver (src/drivers/index.ts). */
 export type Method = keyof typeof DRIVERS;
@@ -23,11 +24,11 @@ export interface Verification {
 
 /** The fallback: a tool the user runs themselves. */
 export interface ManualTool {
-  /** Tool name shown to the user. */
+  /** Tool name shown to the user. A name, except where it is words ("your file manager"): shown through `t()`. */
   tool: string;
   /** Command line with `{file}` for the firmware file, when there is one. */
   command?: string;
-  /** Extra line for people on Windows. */
+  /** Extra line for people on Windows. English; shown through `t()`. */
   windows?: string;
   /** Where to get the tool. */
   url: string;
@@ -37,7 +38,7 @@ export interface ManualTool {
 export interface OtherTool {
   tool: string;
   url: string;
-  /** What it runs on and what to give it, for the user. */
+  /** What it runs on and what to give it, for the user. English; shown through `t()`. */
   text: string;
 }
 
@@ -47,7 +48,7 @@ export interface Companion {
   file: string;
   /** Where it goes in the radio's flash. */
   address: number;
-  /** What it is, for people. */
+  /** What it is, for people. English; shown through `t()`. */
   what: string;
 }
 
@@ -64,7 +65,7 @@ export type M17Need = 'built-in' | 'mod' | 'none' | 'not-yet' | 'unknown';
 /** M17 on one radio. */
 export interface M17Support {
   need: M17Need;
-  /** A qualification, such as which band works. */
+  /** A qualification, such as which band works. English; `m17Label` translates it. */
   note?: string;
   /** The guide to the modification, for `mod`. */
   guide?: string;
@@ -95,18 +96,37 @@ export function makersOf(radio: Pick<Radio, 'maker' | 'alsoSoldBy'>): Maker[] {
   return [radio.maker, ...(radio.alsoSoldBy ?? [])];
 }
 
-/** What a radio needs for M17, in a few words, and whether that is good news for someone choosing. */
+/**
+ * What a radio needs for M17, in a few words of the language in use, and whether that is
+ * good news for someone choosing.
+ */
 export function m17Label(radio: Pick<Radio, 'm17'>): { text: string; tone: 'good' | 'mod' | 'none' } {
   const { need, note } = radio.m17;
-  const text = {
-    'built-in': 'M17 built in',
-    mod: 'M17 after a hardware mod',
-    none: 'No M17: the hardware cannot',
-    'not-yet': 'M17 not working yet',
-    unknown: 'M17 not known yet',
-  }[need];
   const tone = need === 'built-in' ? 'good' : need === 'mod' ? 'mod' : 'none';
-  return { text: note ? `${text} (${note})` : text, tone };
+  if (!note) {
+    const text = {
+      'built-in': t('M17 built in'),
+      mod: t('M17 after a hardware mod'),
+      none: t('No M17: the hardware cannot'),
+      'not-yet': t('M17 not working yet'),
+      unknown: t('M17 not known yet'),
+    }[need];
+    return { text, tone };
+  }
+  const params = { note: t(note) };
+  const text = {
+    // i18n: {note} is a qualification, such as "UHF; VHF models receive only".
+    'built-in': t('M17 built in ({note})', params),
+    // i18n: {note} is a qualification, such as "UHF; VHF models receive only".
+    mod: t('M17 after a hardware mod ({note})', params),
+    // i18n: {note} is a qualification, such as "UHF; VHF models receive only".
+    none: t('No M17: the hardware cannot ({note})', params),
+    // i18n: {note} is a qualification, such as "UHF; VHF models receive only".
+    'not-yet': t('M17 not working yet ({note})', params),
+    // i18n: {note} is a qualification, such as "UHF; VHF models receive only".
+    unknown: t('M17 not known yet ({note})', params),
+  }[need];
+  return { text, tone };
 }
 
 /** One supported radio. */
@@ -151,18 +171,19 @@ export interface Radio {
   hidModel?: 'GD-77' | 'DM-1801';
   /** True when the radio's "enter" drawing (public/art/<id>-enter.svg) shows the keys to hold in gold. */
   heldKeysDrawn?: boolean;
-  /** Steps that put the radio into flashing mode. */
+  /** Steps that put the radio into flashing mode. English; shown through `t()`. */
   enter: string[];
   /** True when OpenRTX's docs do not give the key combination and `enter` is a best guess. */
   enterUnconfirmed?: boolean;
-  /** What to do once flashing finished. */
+  /** What to do once flashing finished. English; shown through `t()`. */
   after: string;
-  /** Things to know at the moment of flashing, shown next to the Flash button. */
+  /** Things to know at the moment of flashing, shown next to the Flash button. English; shown through `t()`. */
   flashNotes?: string[];
   manual: ManualTool;
   /**
    * For a radio the page cannot flash in the state it usually comes in: why, and the
-   * tools to use instead. The page says so before it asks for the radio.
+   * tools to use instead. The page says so before it asks for the radio. `why` is English;
+   * shown through `t()`.
    */
   useInstead?: { why: string; tools: OtherTool[] };
   /**
@@ -204,7 +225,7 @@ export function forCommandLine(radio: Radio): Radio {
 const RADIO_TOOL: ManualTool = {
   tool: 'radio_tool',
   command: 'radio_tool -d 0 -f -i {file}',
-  windows: 'On Windows you can also use the manufacturer’s firmware upgrade tool with this file.',
+  windows: msg('On Windows you can also use the manufacturer’s firmware upgrade tool with this file.'),
   url: 'https://github.com/v0l/radio_tool',
 };
 
@@ -221,17 +242,23 @@ export const RADIOS: Radio[] = [
     heldKeysDrawn: true,
     name: 'Tytera MD-380 / MD-390',
     maker: 'Tytera',
-    m17: { need: 'mod', note: 'UHF; VHF models receive only', guide: 'https://openrtx.org/#/M17/md380_mods' },
+    m17: {
+      need: 'mod',
+      note: msg('UHF; VHF models receive only'),
+      guide: 'https://openrtx.org/#/M17/md380_mods',
+    },
     aka: 'Retevis RT3 / RT8',
     alsoSoldBy: ['Retevis'],
     method: 'tyt-dfu',
     ext: 'bin',
     enter: [
-      'Turn the radio off and connect the programming cable.',
-      'Hold PTT and the side button above it, then turn the radio on.',
-      'The screen stays dark and the LED blinks: the radio is in flashing mode (TYT calls it firmware upgrade mode).',
+      msg('Turn the radio off and connect the programming cable.'),
+      msg('Hold PTT and the side button above it, then turn the radio on.'),
+      msg(
+        'The screen stays dark and the LED blinks: the radio is in flashing mode (TYT calls it firmware upgrade mode).',
+      ),
     ],
-    after: 'Turn the radio off and on again.',
+    after: msg('Turn the radio off and on again.'),
     manual: RADIO_TOOL,
     verified: null,
   },
@@ -246,11 +273,13 @@ export const RADIOS: Radio[] = [
     method: 'tyt-dfu',
     ext: 'bin',
     enter: [
-      'Turn the radio off and connect the programming cable.',
-      'Hold PTT and the side button above it, then turn the radio on.',
-      'The screen stays dark and the LED blinks: the radio is in flashing mode (TYT calls it firmware upgrade mode).',
+      msg('Turn the radio off and connect the programming cable.'),
+      msg('Hold PTT and the side button above it, then turn the radio on.'),
+      msg(
+        'The screen stays dark and the LED blinks: the radio is in flashing mode (TYT calls it firmware upgrade mode).',
+      ),
     ],
-    after: 'Turn the radio off and on again.',
+    after: msg('Turn the radio off and on again.'),
     manual: RADIO_TOOL,
     // docs/verification.md, 2026-11-27: reported working; firmware, browser and system not recorded.
     verified: { date: '2026-11-27' },
@@ -274,11 +303,15 @@ export const RADIOS: Radio[] = [
     method: 'tyt-dfu',
     ext: 'bin',
     enter: [
-      'Remove power and connect the programming cable.',
-      'Hold the orange button and P1 (the two keys at the lower left of the front panel), then apply power.',
-      'The screen blinks on and off with nothing on it: the radio is in flashing mode (TYT calls it firmware upgrade mode).',
+      msg('Remove power and connect the programming cable.'),
+      msg(
+        'Hold the orange button and P1 (the two keys at the lower left of the front panel), then apply power.',
+      ),
+      msg(
+        'The screen blinks on and off with nothing on it: the radio is in flashing mode (TYT calls it firmware upgrade mode).',
+      ),
     ],
-    after: 'Remove power and apply it again.',
+    after: msg('Remove power and apply it again.'),
     manual: RADIO_TOOL,
     verified: null,
     // docs/verification.md, 2026-11-25.
@@ -302,12 +335,12 @@ export const RADIOS: Radio[] = [
     ext: 'bin',
     otherExts: ['wrap'],
     enter: [
-      'Turn the radio off and connect the programming cable.',
-      'Hold PTT and the side button above it (SK1), then turn the radio on.',
-      'The screen stays dark: the radio is in flashing mode.',
+      msg('Turn the radio off and connect the programming cable.'),
+      msg('Hold PTT and the side button above it (SK1), then turn the radio on.'),
+      msg('The screen stays dark: the radio is in flashing mode.'),
     ],
     enterUnconfirmed: true,
-    after: 'Turn the radio off and on again.',
+    after: msg('Turn the radio off and on again.'),
     manual: RADIO_TOOL,
     // docs/verification.md, 2026-11-27: reported working; firmware, browser and system not recorded.
     verified: { date: '2026-11-27' },
@@ -322,11 +355,11 @@ export const RADIOS: Radio[] = [
     ext: 'sgl',
     hidModel: 'GD-77',
     enter: [
-      'Turn the radio off and connect the programming cable.',
-      'Hold the two side buttons below PTT, then turn the radio on.',
-      'The screen stays dark and the LED lights: the radio is in flashing mode.',
+      msg('Turn the radio off and connect the programming cable.'),
+      msg('Hold the two side buttons below PTT, then turn the radio on.'),
+      msg('The screen stays dark and the LED lights: the radio is in flashing mode.'),
     ],
-    after: 'Turn the radio off and on again.',
+    after: msg('Turn the radio off and on again.'),
     manual: GD77_LOADER,
     verified: null,
   },
@@ -340,11 +373,11 @@ export const RADIOS: Radio[] = [
     ext: 'sgl',
     hidModel: 'DM-1801',
     enter: [
-      'Turn the radio off and connect the programming cable.',
-      'Hold the two side buttons below PTT, then turn the radio on.',
-      'The screen stays dark and the LED lights: the radio is in flashing mode.',
+      msg('Turn the radio off and connect the programming cable.'),
+      msg('Hold the two side buttons below PTT, then turn the radio on.'),
+      msg('The screen stays dark and the LED lights: the radio is in flashing mode.'),
     ],
-    after: 'Turn the radio off and on again.',
+    after: msg('Turn the radio off and on again.'),
     manual: GD77_LOADER,
     verified: null,
   },
@@ -359,16 +392,16 @@ export const RADIOS: Radio[] = [
     ext: 'dfu',
     otherExts: ['bin'],
     enter: [
-      'Turn the radio off and connect the USB cable.',
-      'Hold the top side key (SK1), then turn the radio on.',
-      'The computer sees an “STM32 BOOTLOADER” device.',
+      msg('Turn the radio off and connect the USB cable.'),
+      msg('Hold the top side key (SK1), then turn the radio on.'),
+      msg('The computer sees an “STM32 BOOTLOADER” device.'),
     ],
     enterUnconfirmed: true,
-    after: 'Turn the radio off and on again.',
+    after: msg('Turn the radio off and on again.'),
     manual: {
       tool: 'dfu-util',
       command: 'dfu-util -d 0483:df11 -a 0 -D {file}',
-      windows: 'On Windows, STM32CubeProgrammer or DfuSe Demo can write the same .dfu file.',
+      windows: msg('On Windows, STM32CubeProgrammer or DfuSe Demo can write the same .dfu file.'),
       url: 'https://dfu-util.sourceforge.net/',
     },
     // docs/verification.md, 2026-11-21: reported working; browser and system not recorded.
@@ -386,63 +419,75 @@ export const RADIOS: Radio[] = [
     ext: 'dfu',
     otherExts: ['bin'],
     enter: [
-      'Turn the radio off and connect the USB cable.',
-      'Hold the top side key (SK1), then turn the radio on. The screen turns grey.',
-      'The computer sees an “STM32 BOOTLOADER” device.',
+      msg('Turn the radio off and connect the USB cable.'),
+      msg('Hold the top side key (SK1), then turn the radio on. The screen turns grey.'),
+      msg('The computer sees an “STM32 BOOTLOADER” device.'),
     ],
-    after:
+    after: msg(
       'Wait ten seconds, then turn the radio off. Hold SK3 while turning it on to start OpenRTX; ' +
-      'without a key it starts the DMR firmware.',
+        'without a key it starts the DMR firmware.',
+    ),
     flashNotes: [
-      'OpenRTX goes in the second firmware slot; the Connect Systems bootloader and DMR firmware stay.',
-      'Writing takes a while and the radio shows nothing while it happens.',
-      'A radio that still has its Connect Systems firmware refuses this flashing mode. Use one of the other tools below.',
+      msg('OpenRTX goes in the second firmware slot; the Connect Systems bootloader and DMR firmware stay.'),
+      msg('Writing takes a while and the radio shows nothing while it happens.'),
+      msg(
+        'A radio that still has its Connect Systems firmware refuses this flashing mode. Use one of the other tools below.',
+      ),
     ],
     manual: {
       tool: 'Connect Systems Factory Tool',
-      windows:
+      windows: msg(
         'Use the .bin file with the Factory Tool (hold PTT and the orange button while turning on). ' +
-        'The .dfu file works with dfu-util or DfuSe Demo in DFU mode.',
+          'The .dfu file works with dfu-util or DfuSe Demo in DFU mode.',
+      ),
       command: 'dfu-util -d 0483:df11 -a 0 -D {file}',
       url: 'https://www.connectsystems.com/amateur-software/CS7000_m17_plus_software.html',
     },
     useInstead: {
-      why:
+      why: msg(
         'A radio with its Connect Systems firmware on it, as it comes from the factory, cannot be flashed from ' +
-        'a browser: that firmware locks the flashing mode a browser can use. Flash it with one of these tools ' +
-        'and the .bin file of the build instead. They write OpenRTX into the second firmware slot and leave ' +
-        'the Connect Systems bootloader and DMR firmware in place. The steps on this page are for a radio ' +
-        'without that firmware.',
+          'a browser: that firmware locks the flashing mode a browser can use. Flash it with one of these tools ' +
+          'and the .bin file of the build instead. They write OpenRTX into the second firmware slot and leave ' +
+          'the Connect Systems bootloader and DMR firmware in place. The steps on this page are for a radio ' +
+          'without that firmware.',
+      ),
       tools: [
         {
           tool: 'Connect Systems Factory Tool',
           url: 'https://www.connectsystems.com/amateur-software/CS7000_m17_plus_software.html',
-          text: 'Windows. Hold PTT and the orange button on top while turning the radio on, then load the .bin file.',
+          text: msg(
+            'Windows. Hold PTT and the orange button on top while turning the radio on, then load the .bin file.',
+          ),
         },
         {
           tool: 'cs7000plus_flasher by imostlylurk',
           url: 'https://github.com/imostlylurk/cs7000plus_flasher',
-          text: 'Linux. The same flashing mode; give it the .bin file.',
+          text: msg('Linux. The same flashing mode; give it the .bin file.'),
         },
       ],
     },
     commandLine: {
       method: 'cs7000-robot',
       enter: [
-        'Turn the radio off and connect the USB cable.',
-        'Hold PTT and the orange button on top, then turn the radio on.',
-        'The LED changes colour in a loop: the radio is in flashing mode (Connect Systems calls it robot mode).',
+        msg('Turn the radio off and connect the USB cable.'),
+        msg('Hold PTT and the orange button on top, then turn the radio on.'),
+        msg(
+          'The LED changes colour in a loop: the radio is in flashing mode (Connect Systems calls it robot mode).',
+        ),
       ],
-      after:
+      after: msg(
         'Leave the radio on. Its screen stays grey for about a minute while the bootloader loads the new ' +
-        'firmware, then the radio starts it by itself. Do not turn it off while it does.',
+          'firmware, then the radio starts it by itself. Do not turn it off while it does.',
+      ),
       flashNotes: [
-        'OpenRTX goes in the second firmware slot; the Connect Systems bootloader and DMR firmware stay.',
-        'The radio cannot be read in this mode, so what was written is not compared afterwards.',
+        msg(
+          'OpenRTX goes in the second firmware slot; the Connect Systems bootloader and DMR firmware stay.',
+        ),
+        msg('The radio cannot be read in this mode, so what was written is not compared afterwards.'),
       ],
       manual: {
         tool: 'Connect Systems Factory Tool',
-        windows: 'Use the .bin file with the Factory Tool, with the radio in the same flashing mode.',
+        windows: msg('Use the .bin file with the Factory Tool, with the radio in the same flashing mode.'),
         url: 'https://www.connectsystems.com/amateur-software/CS7000_m17_plus_software.html',
       },
     },
@@ -465,12 +510,12 @@ export const RADIOS: Radio[] = [
     method: 'rt4d-serial',
     ext: 'bin',
     enter: [
-      'Turn the radio off and plug the two-pin programming cable into the side of the radio.',
-      'Hold PTT, then turn the radio on.',
-      'The screen stays dark: the radio is in flashing mode.',
+      msg('Turn the radio off and plug the two-pin programming cable into the side of the radio.'),
+      msg('Hold PTT, then turn the radio on.'),
+      msg('The screen stays dark: the radio is in flashing mode.'),
     ],
     enterUnconfirmed: true,
-    after: 'Turn the radio off and on again.',
+    after: msg('Turn the radio off and on again.'),
     manual: {
       tool: 'RT-4D-python-flasher',
       command: 'python3 flash.py <serial port> {file}',
@@ -490,13 +535,13 @@ export const RADIOS: Radio[] = [
     // checks the model name inside before it sends anything.
     alsoMatches: '\\.btf$',
     enter: [
-      'Turn the radio off and plug the programming cable into the side of the radio.',
-      'Hold both side keys below the PTT, then turn the radio on.',
-      'It does not start as usual: the radio is in flashing mode (Radtel calls it update mode).',
+      msg('Turn the radio off and plug the programming cable into the side of the radio.'),
+      msg('Hold both side keys below the PTT, then turn the radio on.'),
+      msg('It does not start as usual: the radio is in flashing mode (Radtel calls it update mode).'),
     ],
-    after: 'The radio restarts by itself with the new firmware.',
+    after: msg('The radio restarts by itself with the new firmware.'),
     flashNotes: [
-      "The radio's own bootloader is kept, so Radtel's update tool can put the original firmware back.",
+      msg("The radio's own bootloader is kept, so Radtel's update tool can put the original firmware back."),
     ],
     manual: {
       tool: 'rt950_flash.py',
@@ -514,11 +559,13 @@ export const RADIOS: Radio[] = [
     ext: 'bin',
     address: 0x08000000,
     enter: [
-      'Connect the USB cable.',
-      'Hold Esc (upper left) and press the reset switch. With the rev 1.0 enclosure, set the rear switch to “FW Update” and press reset.',
-      'The computer sees an “STM32 BOOTLOADER” device.',
+      msg('Connect the USB cable.'),
+      msg(
+        'Hold Esc (upper left) and press the reset switch. With the rev 1.0 enclosure, set the rear switch to “FW Update” and press reset.',
+      ),
+      msg('The computer sees an “STM32 BOOTLOADER” device.'),
     ],
-    after: 'Press reset (and set the rear switch back, if you used it).',
+    after: msg('Press reset (and set the rear switch back, if you used it).'),
     manual: {
       tool: 'dfu-util',
       command: 'dfu-util -d 0483:df11 -a 0 -s 0x08000000 -D {file}',
@@ -535,18 +582,19 @@ export const RADIOS: Radio[] = [
     ext: 'uf2',
     ciArtifact: 'zephyr-release-bins',
     enter: [
-      'Connect the USB-C cable.',
-      'Turn the radio on and press BOOT (Volume −) right after.',
-      'A USB drive appears on the computer.',
+      msg('Connect the USB-C cable.'),
+      msg('Turn the radio on and press BOOT (Volume −) right after.'),
+      msg('A USB drive appears on the computer.'),
     ],
-    after:
+    after: msg(
       'The radio restarts by itself. If it does not, hold the power button for ten seconds and press it again.',
+    ),
     flashNotes: [
-      'The radio module (SA868S) needs the open sa8x8 firmware first; see the OpenRTX T-TWR Plus page.',
-      'The original firmware cannot be flashed back.',
+      msg('The radio module (SA868S) needs the open sa8x8 firmware first; see the OpenRTX T-TWR Plus page.'),
+      msg('The original firmware cannot be flashed back.'),
     ],
     manual: {
-      tool: 'your file manager',
+      tool: msg('your file manager'),
       url: 'https://openrtx.org/#/hardware/ttwrplus',
     },
     verified: null,
@@ -562,13 +610,15 @@ export const RADIOS: Radio[] = [
     alsoMatches: '(^|/)zephyr\\.bin$',
     // OpenRTX loads its DSP firmware from here at every start; with the original
     // firmware's image there instead, the radio stops at a black screen.
-    alsoWrites: [{ file: 'dsp_firmware.bin', address: 0x100000, what: 'DSP image' }],
+    alsoWrites: [{ file: 'dsp_firmware.bin', address: 0x100000, what: msg('DSP image') }],
     enter: [
-      'Turn the radio off and plug a K-plug serial programming cable into the side of the radio.',
-      'Hold the secondary PTT (the lower side button), turn the radio on, then release.',
-      'The screen stays dark: the radio is in flashing mode (LISTENAI calls it burn mode). Do not press the main PTT while flashing.',
+      msg('Turn the radio off and plug a K-plug serial programming cable into the side of the radio.'),
+      msg('Hold the secondary PTT (the lower side button), turn the radio on, then release.'),
+      msg(
+        'The screen stays dark: the radio is in flashing mode (LISTENAI calls it burn mode). Do not press the main PTT while flashing.',
+      ),
     ],
-    after: 'Turn the radio off and on again.',
+    after: msg('Turn the radio off and on again.'),
     manual: {
       tool: 'cskburn',
       command: 'cskburn -C 6 -b 115200 -s <serial port> --verify-all 0x100000 dsp_firmware.bin 0x0 {file}',
@@ -619,7 +669,10 @@ export function apiFor(method: Method): 'usb' | 'serial' | 'hid' | null {
   return DRIVERS[method].api;
 }
 
-/** How what a radio holds now can be saved before it is replaced. */
+/**
+ * How what a radio holds now can be saved before it is replaced. Its texts are in the
+ * language in use: the drivers translate them when `backupFor` is called.
+ */
 export type Backup =
   | {
       how: 'read';

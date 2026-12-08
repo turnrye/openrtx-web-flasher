@@ -1,0 +1,43 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+// What the flasher is built on, and the licence texts that have to travel with it.
+import { html, t } from '../../../src/i18n/index.ts';
+import Licences from '../../components/Licences.astro';
+import { localePaths, startPage } from '../../i18n.ts';
+import Page from '../../layouts/Page.astro';
+
+export const getStaticPaths = localePaths;
+const locale = startPage(Astro.params.lang);
+---
+
+<Page
+  locale={locale}
+  title={t('Flasher licences and credits')}
+  description={t('What the flasher is built on, and under which licences.')}
+  current="credits"
+>
+  <article class="prose prose-invert max-w-3xl prose-a:text-primary">
+    <h2>{t('The flasher')}</h2>
+    <p
+      set:html={html(
+        'The flasher is free software under the GNU General Public License, version 3 or (at your option) any later version. It comes with no warranty. The source, with the revision of everything it builds on, is at <a>github.com/turnrye/openrtx-web-flasher</a>.',
+        { a: '<a href="https://github.com/turnrye/openrtx-web-flasher">' },
+      )}
+    />
+    <h2>{t('Ported from')}</h2>
+    <p>{t('The flashers and backup readers are ports of, or follow, these projects.')}</p>
+    <Licences show="ported" />
+    <h2>{t('Shipped with the site')}</h2>
+    <Licences show="shipped" />
+    <h2>{t('The firmware')}</h2>
+    <p
+      set:html={html(
+        "The firmware the flasher offers is OpenRTX, copied unchanged from the project's releases and builds. OpenRTX is free software under the GNU General Public License, version 3 or later; its source is at <a>github.com/OpenRTX/OpenRTX</a>.",
+        { a: '<a href="https://github.com/OpenRTX/OpenRTX">' },
+      )}
+    />
+    <h2>{t('Licence texts')}</h2>
+    {locale.id !== 'en' && <p>{t('The licence texts below are in English.')}</p>}
+    <Licences show="texts" />
+  </article>
+</Page>

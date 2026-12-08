@@ -1,0 +1,22 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+// The flasher. It talks to radios through browser APIs, so it only ever runs in the
+// browser: nothing of it is rendered at build time.
+import { Flasher } from '../../../src/flasher.tsx';
+import { t } from '../../../src/i18n/index.ts';
+import { localePaths, startPage } from '../../i18n.ts';
+import Page from '../../layouts/Page.astro';
+
+export const getStaticPaths = localePaths;
+const locale = startPage(Astro.params.lang);
+---
+
+<Page
+  locale={locale}
+  title={t('Flash your radio')}
+  description={t('Put OpenRTX on your radio from the browser, with a backup first.')}
+  current="flash"
+>
+  <Flasher client:only="preact" />
+  <noscript>{t('This page needs JavaScript to list firmware and talk to the radio.')}</noscript>
+</Page>

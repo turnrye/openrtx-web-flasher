@@ -4,6 +4,7 @@
  * stays in view (daisyUI `steps`); on a narrow one, a single line above them. Steps that
  * are done can be opened again from here, as from their own bars.
  */
+import { t } from '../i18n/index.ts';
 
 /** How far a step has got. */
 export type RailStatus = 'done' | 'current' | 'upcoming';
@@ -12,6 +13,7 @@ export type RailStatus = 'done' | 'current' | 'upcoming';
 export interface RailStep {
   /** The step's name in the page, e.g. "backup"; used in test ids. */
   id: string;
+  /** The step's name, in the page's language. */
   title: string;
   status: RailStatus;
   /** Opens the step again; left out while the radio is being read or written. */
@@ -29,11 +31,13 @@ export function ProgressRail({ steps }: { steps: RailStep[] }) {
           class="sticky top-[var(--sl-nav-height,4rem)] z-10 border-b border-separator bg-base-100/95 py-2 text-sm font-medium lg:hidden"
           data-testid="rail-compact"
         >
-          Step {at + 1} of {steps.length} · {current.title}
+          {/* i18n: where the reader is, on a narrow screen: "Step 2 of 5 · Firmware"; {title} is the step's name */}
+          {t('Step {n} of {total} · {title}', { n: at + 1, total: steps.length, title: current.title })}
         </p>
       )}
       <nav
-        aria-label="Progress"
+        // i18n: what a screen reader calls the list of the page's steps
+        aria-label={t('Progress')}
         class="flex-none self-start max-lg:hidden lg:sticky lg:top-[calc(var(--sl-nav-height,4rem)+1rem)] lg:w-48"
         data-testid="rail"
       >

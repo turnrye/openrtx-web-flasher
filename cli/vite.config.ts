@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { defineConfig } from 'vite';
+import { po } from '../scripts/vite-po.mjs';
 import site from '../vite.config.ts';
 
 // Bundles the command line into one file for Node, cli/dist/openrtx-flasher.mjs. npm runs
@@ -10,6 +11,8 @@ export default defineConfig({
   root: import.meta.dirname,
   // The same build ID and report address as the page.
   define: site.define,
+  // The command line carries every language's catalogue (locales/*.po) inside its one file.
+  plugins: [po()],
   logLevel: 'warn',
   ssr: { noExternal: true },
   build: {

@@ -5,6 +5,7 @@
  * release, a CI build of any branch, pull request or fork, or a file from this
  * computer.
  */
+import { BundleError } from '../backup/bundle.ts';
 import type { ComponentChildren } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { buildFromLocalFile, fileForRadio, isZip, type Build, type Manifest } from '../firmware/builds.ts';
@@ -17,6 +18,7 @@ import {
   type CiRun,
   type ZipCheck,
 } from '../firmware/github.ts';
+import { rich, t, tc } from '../i18n/index.ts';
 import type { Radio } from '../radios.ts';
 import { lastFlashed, lastRepo } from '../settings.ts';
 import { BuildFacts, shortCommit } from './BuildFacts.tsx';
@@ -39,15 +41,25 @@ interface Props {
 function problemWith(radio: Radio, build: Build): string {
   if (fileForRadio(radio, build)) return '';
   if (!build.backup) {
-    const names = build.files.map((f) => f.name).join(', ') || 'nothing';
-    return `${build.label} has no file for the ${radio.name}. It contains: ${names}.`;
+    const names = build.files.map((f) => f.name).join(', ');
+    const about = { build: build.label, radio: radio.name, names };
+    return names
+      ? // i18n: {build} is a build's name ("v0.4.2", a file name), {names} a list of file names.
+        t('{build} has no file for the {radio}. It contains: {names}.', about)
+      : t('{build} has no file for the {radio}. It contains: nothing.', about);
   }
   if (build.backup.radio !== radio.id) {
-    return `This is a backup of a ${build.backup.model}, not of the ${radio.name}.`;
+    // i18n: {model} and {radio} are radio models.
+    return t('This is a backup of a {model}, not of the {radio}.', {
+      model: build.backup.model,
+      radio: radio.name,
+    });
   }
   return build.backup.source === 'original-firmware'
-    ? 'This backup was read through the radio’s original firmware. It is a record of what the page could read from the radio; this page cannot write it back.'
-    : 'This backup is incomplete, so the page will not write it back.';
+    ? t(
+        'This backup was read through the radio’s original firmware. It is a record of what the page could read from the radio; this page cannot write it back.',
+      )
+    : t('This backup is incomplete, so the page will not write it back.');
 }
 
 /** What was loaded from a file or a CI build, with a way to choose again. */
@@ -64,7 +76,9 @@ function Loaded(props: { radio: Radio; build: Build; onAgain: () => void; childr
         data-testid="loaded"
       >
         <span class={`badge badge-sm ${problem ? 'badge-warning' : 'badge-success'}`}>
-          {problem ? 'Not usable' : 'Loaded'}
+          {problem
+            ? tc('badge on a file that was loaded', 'Not usable')
+            : tc('badge on a file that was loaded', 'Loaded')}
         </span>
         <code class="break-all">{build.label}</code>
         {file && (
@@ -79,7 +93,7 @@ function Loaded(props: { radio: Radio; build: Build; onAgain: () => void; childr
           data-testid="choose-another"
           onClick={props.onAgain}
         >
-          Choose another
+          {t('Choose another')}
         </button>
         {props.children}
       </div>
@@ -114,7 +128,7 @@ function CiPane({ radio, build, onBuild }: Props) {
     setRun(null);
     setCheck(null);
     onBuild(null);
-    if (!query) return setError('Write the repository as owner/name, for example OpenRTX/OpenRTX.');
+    if (!query) return setError(t('Write the repository as owner/name, for example OpenRTX/OpenRTX.'));
     setBusy(true);
     try {
       lastRepo.set(repo);
@@ -133,12 +147,18 @@ function CiPane({ radio, build, onBuild }: Props) {
   const takeZip = async (file: File) => {
     const bytes = new Uint8Array(await file.arrayBuffer());
     if (!run || !artifact || !isZip(bytes)) {
-      return setError(`${file.name} is not the build zip. Download it with the link above first.`);
+      return setError(
+        t('{file} is not the build zip. Download it with the link above first.', { file: file.name }),
+      );
     }
     const verdict = await checkZip(artifact, bytes);
     if (verdict === 'mismatch') {
       return setError(
-        `${file.name} is not the zip of ${run.label}: its SHA-256 is not the one GitHub lists for ${artifact.name}.zip of that build. It was not loaded. Download the zip again with the link above, and drop that one.`,
+        // i18n: {file} is the file that was dropped, {build} the build's name ("PR #588"), {artifact}.zip the file GitHub offers.
+        t(
+          '{file} is not the zip of {build}: its SHA-256 is not the one GitHub lists for {artifact}.zip of that build. It was not loaded. Download the zip again with the link above, and drop that one.',
+          { file: file.name, build: run.label, artifact: artifact.name },
+        ),
       );
     }
     setError('');
@@ -156,7 +176,7 @@ function CiPane({ radio, build, onBuild }: Props) {
         }}
       >
         <label class="flex min-w-0 flex-1 basis-56 flex-col gap-1 text-sm">
-          Repository
+          {t('Repository')}
           <input
             class="input w-full"
             value={repo}
@@ -168,11 +188,11 @@ function CiPane({ radio, build, onBuild }: Props) {
           />
         </label>
         <label class="flex min-w-0 flex-1 basis-56 flex-col gap-1 text-sm">
-          Branch or pull request
+          {t('Branch or pull request')}
           <input
             class="input w-full"
             value={ref}
-            placeholder="my-branch, #588 or a GitHub link"
+            placeholder={t('my-branch, #588 or a GitHub link')}
             spellcheck={false}
             autocapitalize="off"
             data-testid="ci-ref"
@@ -181,48 +201,65 @@ function CiPane({ radio, build, onBuild }: Props) {
         </label>
         <button class="btn btn-primary" type="submit" disabled={busy} data-testid="ci-find">
           {busy && <span class="loading loading-spinner loading-sm" />}
-          {busy ? 'Looking…' : 'Find build'}
+          {busy ? t('Looking…') : t('Find build')}
         </button>
       </form>
       <p class="text-sm text-muted">
-        Leave the repository empty for OpenRTX itself, or name a fork that builds with the project’s GitHub
-        workflow.
+        {t(
+          'Leave the repository empty for OpenRTX itself, or name a fork that builds with the project’s GitHub workflow.',
+        )}
       </p>
       {run && (
         <div class="flex flex-col gap-3" data-testid="ci-result">
           <p>
-            Found <Out href={run.url}>{run.label}</Out>{' '}
-            <span class="text-base-content/80">
-              · commit <code>{shortCommit(run.sha)}</code> · built {formatDateTime(run.date)}
-            </span>
+            {/* i18n: {build} is the build's name ("PR #588"), {commit} a short commit hash, {date} a date and time. */}
+            {rich(
+              'Found <a>{build}</a> <s>· commit <code>{commit}</code> · built {date}</s>',
+              {
+                a: (c) => <Out href={run.url}>{c}</Out>,
+                s: (c) => <span class="text-base-content/80">{c}</span>,
+                code: (c) => <code>{c}</code>,
+              },
+              { build: run.label, commit: shortCommit(run.sha), date: formatDateTime(run.date) },
+            )}
           </p>
           {!artifact && (
             <Notice tone="warning" role="alert">
-              This build has no file for the {radio.name}.
+              {t('This build has no file for the {radio}.', { radio: radio.name })}
             </Notice>
           )}
           {artifact?.expired && (
             <Notice tone="warning" role="alert" testid="ci-expired">
-              GitHub keeps a build’s files for a limited time and has deleted these. Push to the branch again
-              or re-run the workflow to get new ones.
+              {t(
+                'GitHub keeps a build’s files for a limited time and has deleted these. Push to the branch again or re-run the workflow to get new ones.',
+              )}
             </Notice>
           )}
           {artifact && !artifact.expired && !loaded && (
             <>
               <p class="text-sm">
-                Browsers cannot fetch GitHub build files for a page, so there are two steps:
+                {t('Browsers cannot fetch GitHub build files for a page, so there are two steps:')}
               </p>
               <ol class="flex list-decimal flex-col gap-1 ps-5 text-sm">
                 <li>
-                  <Out href={artifact.downloadUrl} testid="ci-download">
-                    Download {artifact.name}.zip
-                  </Out>{' '}
-                  <span class="text-muted">({formatSize(artifact.size)}, opens in a new tab)</span>
+                  {/* i18n: {name}.zip is a file name, {size} its size ("1.2 MB"). */}
+                  {rich(
+                    '<a>Download {name}.zip</a> <s>({size}, opens in a new tab)</s>',
+                    {
+                      a: (c) => (
+                        <Out href={artifact.downloadUrl} testid="ci-download">
+                          {c}
+                        </Out>
+                      ),
+                      s: (c) => <span class="text-muted">{c}</span>,
+                    },
+                    { name: artifact.name, size: formatSize(artifact.size) },
+                  )}
                 </li>
-                <li>Drop it here. The page checks that it is the zip of this build.</li>
+                <li>{t('Drop it here. The page checks that it is the zip of this build.')}</li>
               </ol>
               <DropZone onFile={(f) => void takeZip(f)} accept=".zip">
-                Drop {artifact.name}.zip here
+                {t('Drop {name}.zip here', { name: artifact.name })}
               </DropZone>
             </>
           )}
@@ -232,13 +269,14 @@ function CiPane({ radio, build, onBuild }: Props) {
         <Loaded radio={radio} build={loaded} onAgain={() => onBuild(null)}>
           {check === 'match' && (
             <span class="basis-full text-sm text-success" data-testid="ci-checked">
-              Checked: this is the zip GitHub lists for the build (SHA-256).
+              {t('Checked: this is the zip GitHub lists for the build (SHA-256).')}
             </span>
           )}
           {check === 'unknown' && (
             <span class="basis-full text-sm text-warning" data-testid="ci-unchecked">
-              Could not be checked: GitHub lists no SHA-256 for this build’s zip, so the page cannot tell
-              whether this is it.
+              {t(
+                'Could not be checked: GitHub lists no SHA-256 for this build’s zip, so the page cannot tell whether this is it.',
+              )}
             </span>
           )}
         </Loaded>
@@ -264,7 +302,7 @@ function FilePane({ radio, build, onBuild }: Props) {
       onBuild(await buildFromLocalFile(file));
     } catch (e) {
       // A damaged backup says what is wrong with it; anything else could not be read.
-      setError(e instanceof Error && /backup/i.test(e.message) ? e.message : `Could not read ${file.name}.`);
+      setError(e instanceof BundleError ? e.message : t('Could not read {file}.', { file: file.name }));
     }
   };
 
@@ -273,7 +311,9 @@ function FilePane({ radio, build, onBuild }: Props) {
       {loaded ? (
         <Loaded radio={radio} build={loaded} onAgain={() => onBuild(null)} />
       ) : (
-        <DropZone onFile={(f) => void take(f)}>Drop a firmware file, a build zip or a backup here</DropZone>
+        <DropZone onFile={(f) => void take(f)}>
+          {t('Drop a firmware file, a build zip or a backup here')}
+        </DropZone>
       )}
       {error && (
         <Notice tone="warning" role="alert" testid="file-error">
@@ -376,7 +416,7 @@ export function FirmwareStep({ radio, manifest, build, onBuild }: Props) {
   };
 
   const chosen = build && fileForRadio(radio, build);
-  const waiting = manifest === null ? 'Loading…' : 'Not bundled with this copy of the site';
+  const waiting = manifest === null ? t('Loading…') : t('Not bundled with this copy of the site');
   const pastChosen = build?.kind === 'release' && !onTile(build) ? build : null;
   const flashed = lastFlashed.get(radio.id);
   /** One of the three ways under "Other", as a button of the group. */
@@ -396,20 +436,32 @@ export function FirmwareStep({ radio, manifest, build, onBuild }: Props) {
     <>
       {flashed && (
         <p class="text-sm text-base-content/80" data-testid="last-flashed">
-          Last flashed here onto a {radio.name}: {flashed.label}
-          {flashed.sha ? ` (${shortCommit(flashed.sha)})` : ''}, {formatDate(flashed.at)}.
+          {flashed.sha
+            ? // i18n: {radio} is a radio model, {build} a build's name ("v0.4.2"), {commit} a short commit hash.
+              t('Last flashed here onto a {radio}: {build} ({commit}), {date}.', {
+                radio: radio.name,
+                build: flashed.label,
+                commit: shortCommit(flashed.sha),
+                date: formatDate(flashed.at),
+              })
+            : // i18n: {radio} is a radio model, {build} a build's name ("v0.4.2").
+              t('Last flashed here onto a {radio}: {build}, {date}.', {
+                radio: radio.name,
+                build: flashed.label,
+                date: formatDate(flashed.at),
+              })}
         </p>
       )}
       <div class="grid gap-3 sm:grid-cols-3" data-testid="builds">
         <Tile
-          name="Current release"
-          badge={currentFile ? 'Recommended' : undefined}
-          what={currentFile ? current!.label : current ? 'None for this radio yet' : waiting}
+          name={t('Current release')}
+          badge={currentFile ? tc('badge on the current release', 'Recommended') : undefined}
+          what={currentFile ? current!.label : current ? t('None for this radio yet') : waiting}
           more={
             currentFile
               ? `${formatDate(current!.date)} · ${formatSize(currentFile.size)}`
               : current && devFile
-                ? 'Use the development build'
+                ? t('Use the development build')
                 : ''
           }
           disabled={!currentFile}
@@ -422,20 +474,25 @@ export function FirmwareStep({ radio, manifest, build, onBuild }: Props) {
         >
           {currentFile && current?.url && (
             <Out href={current.url} testid="release-notes">
-              Release notes
+              {t('Release notes')}
             </Out>
           )}
         </Tile>
         <Tile
-          name="Development build"
+          name={t('Development build')}
           what={
             devFile
               ? `${dev!.label}${dev!.sha ? ` · ${shortCommit(dev!.sha)}` : ''}`
               : dev
-                ? 'Not built for this radio'
+                ? t('Not built for this radio')
                 : waiting
           }
-          more={devFile ? `${formatDateTime(dev!.date)} · newest changes, less tested` : ''}
+          more={
+            devFile
+              ? // i18n: {date} is when the development build was made.
+                t('{date} · newest changes, less tested', { date: formatDateTime(dev!.date) })
+              : ''
+          }
           disabled={!devFile}
           pressed={!otherOpen && !!dev && build?.id === dev.id}
           testid={dev ? `build-${dev.id}` : 'build-nodev'}
@@ -444,12 +501,12 @@ export function FirmwareStep({ radio, manifest, build, onBuild }: Props) {
             onBuild(dev!);
           }}
         >
-          {devFile && dev?.url && <Out href={dev.url}>CI run</Out>}
+          {devFile && dev?.url && <Out href={dev.url}>{t('CI run')}</Out>}
         </Tile>
         <Tile
-          name="Other"
-          what={otherOpen && chosen ? build.label : 'Choose…'}
-          more="A past release, a branch, a pull request, a fork, or a file"
+          name={tc('firmware from somewhere else', 'Other')}
+          what={otherOpen && chosen ? build.label : t('Choose…')}
+          more={t('A past release, a branch, a pull request, a fork, or a file')}
           pressed={otherOpen}
           controls="firmware-other"
           testid="open-other"
@@ -463,28 +520,33 @@ export function FirmwareStep({ radio, manifest, build, onBuild }: Props) {
           id="firmware-other"
           data-testid="other-panel"
         >
-          <div class="join max-sm:join-vertical" role="group" aria-label="Where the firmware comes from">
-            {paneButton('past', 'open-past', 'Past release')}
-            {paneButton('ci', 'open-ci', 'Branch or pull request')}
-            {paneButton('file', 'open-local', 'File')}
+          <div class="join max-sm:join-vertical" role="group" aria-label={t('Where the firmware comes from')}>
+            {paneButton('past', 'open-past', t('Past release'))}
+            {paneButton('ci', 'open-ci', t('Branch or pull request'))}
+            {paneButton('file', 'open-local', tc('where the firmware comes from', 'File'))}
           </div>
 
           {pane === 'past' &&
             (pastWithFile.length > 0 ? (
               <div class="flex flex-col gap-2">
                 <label class="flex max-w-md flex-col gap-1 text-sm">
-                  Release
+                  {tc('label of the list of past releases', 'Release')}
                   <select
                     class="select w-full"
                     data-testid="past-release"
                     value={pastChosen?.id ?? ''}
                     onChange={(e) => onBuild(past.find((b) => b.id === e.currentTarget.value) ?? null)}
                   >
-                    <option value="">Choose a release…</option>
+                    <option value="">{t('Choose a release…')}</option>
                     {past.map((b) => (
                       <option key={b.id} value={b.id} disabled={!fileForRadio(radio, b)}>
-                        {b.label} · {formatDate(b.date)}
-                        {fileForRadio(radio, b) ? '' : ' · not built for this radio'}
+                        {fileForRadio(radio, b)
+                          ? `${b.label} · ${formatDate(b.date)}`
+                          : // i18n: {release} is a release's name ("v0.4.1"), {date} its date.
+                            t('{release} · {date} · not built for this radio', {
+                              release: b.label,
+                              date: formatDate(b.date),
+                            })}
                       </option>
                     ))}
                   </select>
@@ -497,7 +559,7 @@ export function FirmwareStep({ radio, manifest, build, onBuild }: Props) {
               </div>
             ) : (
               <p class="text-muted" data-testid="no-past">
-                No earlier release has a build for the {radio.name}.
+                {t('No earlier release has a build for the {radio}.', { radio: radio.name })}
               </p>
             ))}
           {pane === 'ci' && <CiPane radio={radio} manifest={manifest} build={build} onBuild={onBuild} />}

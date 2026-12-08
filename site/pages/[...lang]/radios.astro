@@ -1,0 +1,67 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Every radio the flasher knows, written from its catalogue.
+import { html, t } from '../../../src/i18n/index.ts';
+import RadioTable from '../../components/RadioTable.astro';
+import { localePaths, pageHref, startPage } from '../../i18n.ts';
+import Page from '../../layouts/Page.astro';
+
+export const getStaticPaths = localePaths;
+const locale = startPage(Astro.params.lang);
+---
+
+<Page
+  locale={locale}
+  title={t('Radios the flasher supports')}
+  description={t(
+    'Every radio the flasher can put OpenRTX on, how it reaches it, whether that was checked on a real radio, and what it can back up first.',
+  )}
+  current="radios"
+>
+  <article class="prose prose-invert max-w-none prose-a:text-primary">
+    <p
+      class="max-w-3xl"
+      set:html={html(
+        "This table is written from the flasher's own list of radios, so it is always what the tool does today. For what OpenRTX itself can do on each radio once it is flashed, see the <a>development status</a>.",
+        { a: '<a href="https://openrtx.org/#/dev_status">' },
+      )}
+    />
+    <div class="overflow-x-auto">
+      <RadioTable locale={locale} />
+    </div>
+    <h2>{t('Reading the table')}</h2>
+    <ul class="max-w-3xl">
+      <li
+        set:html={html(
+          '<b>Flashing checked on a real radio</b> means somebody flashed that model from the web page and the radio started OpenRTX. The <a>bench record</a> has each entry. Until a model is checked, the flasher asks before it writes to it.',
+          {
+            b: '<strong>',
+            a: '<a href="https://github.com/turnrye/openrtx-web-flasher/blob/main/docs/verification.md">',
+          },
+        )}
+      />
+      <li
+        set:html={html(
+          '<b>Backup before flashing</b> says whether the flasher can save everything the radio holds. Most radios have gaps: a part of their memory that cannot be read yet. Each gap is listed on <a>what a backup keeps</a>, with what would be lost and whether it can be saved another way.',
+          { b: '<strong>', a: `<a href="${pageHref(locale, 'backups/')}">` },
+        )}
+      />
+      <li
+        set:html={html(
+          '<b>Otherwise</b> is the usual tool for that radio, for browsers that cannot talk to it and for getting a radio back when a flash went wrong.',
+          { b: '<strong>' },
+        )}
+      />
+    </ul>
+    <p
+      class="max-w-3xl"
+      set:html={html(
+        "A radio that is not here may still run OpenRTX: the <a>hardware pages</a> cover every port, and the <a2>users' guide</a2> has the manual way to flash.",
+        {
+          a: '<a href="https://openrtx.org/#/hardware/hardware">',
+          a2: '<a href="https://openrtx.org/#/user_guide">',
+        },
+      )}
+    />
+  </article>
+</Page>

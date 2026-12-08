@@ -27,6 +27,8 @@ import {
   type Purpose,
 } from '../src/flash/run.ts';
 import { messageOf, WrongRadioError, type FlashContext, type Segment } from '../src/flash/types.ts';
+import { useLocale } from '../src/i18n/catalogs.ts';
+import { t, tc } from '../src/i18n/index.ts';
 import {
   apiFor,
   backupFor,
@@ -37,13 +39,13 @@ import {
   radioById,
   RADIOS,
   type Radio,
-  type Verification,
 } from '../src/radios.ts';
-import { parse, USAGE, UsageError, type Options } from './args.ts';
+import { parse, usage, UsageError, type Options } from './args.ts';
 import { checkWritable, knownBackups, saveBackup } from './backups.ts';
 import { nativeCskburn, platformName, wasmCskburn } from './cskburn.ts';
 import { DEFAULT_REPO, developmentRun, fileData, releases, resolveBuild, type Source } from './firmware.ts';
 import { formatSize, type Io } from './io.ts';
+import { cliLocale } from './locale.ts';
 import { NoAccessError, nodeEnv, portLabel, type NodeModules } from './node-env.ts';
 import type { NodeSerialPort } from './node-serial.ts';
 import { backupProblems, flashProblems, simDevices, type SimProbes } from './sim.ts';
@@ -65,8 +67,13 @@ export type ReadBackup = (
 export interface Host {
   io: Io;
   fetch: Fetcher;
-  /** The environment: GITHUB_TOKEN and FEEDBACK_URL are looked at. */
+  /** The environment: GITHUB_TOKEN, FEEDBACK_URL and the variables that name a language are looked at. */
   env: Record<string, string | undefined>;
+  /**
+   * The computer's own language, as Intl reports it. The language spoken is --lang, else
+   * what LANGUAGE, LC_ALL, LC_MESSAGES and LANG ask for, else this, else English.
+   */
+  locale?: string;
   /** The per-user cache folder; null keeps nothing. */
   cache: string | null;
   /** The packages that reach real devices. */
@@ -86,12 +93,6 @@ export interface Host {
   /** This same command line under sudo, with the paths of this Node and this program, ready to print. */
   asRoot: string;
 }
-
-/** What a purpose is called, at the start of a sentence and inside one. */
-const DOING: Record<Purpose, [string, string]> = {
-  flash: ['Flashing', 'flashing'],
-  backup: ['Backing up', 'backing up'],
-};
 
 /** The devices of one run: real ones, or the simulators. */
 interface Devices {
@@ -123,8 +124,12 @@ function devicesFor(options: Options, host: Host): Devices {
       const binary = options.cskburn ?? (await host.cskburn());
       if (!binary) {
         throw new Error(
-          `There is no ready-made cskburn for this computer (${platformName()}). ` +
-            'Build it from https://github.com/LISTENAI/cskburn and name it with --cskburn.',
+          // i18n: {platform} is the computer's kind as Node names it: linux-arm64
+          t(
+            'There is no ready-made cskburn for this computer ({platform}). ' +
+              'Build it from https://github.com/LISTENAI/cskburn and name it with --cskburn.',
+            { platform: platformName() },
+          ),
         );
       }
       return nativeCskburn(binary, (port as unknown as NodeSerialPort).path);
@@ -140,11 +145,16 @@ function devicesFor(options: Options, host: Host): Devices {
 async function offerSetup(host: Host): Promise<boolean> {
   const { io } = host;
   if (rulesState(host.rulesPath) === 'outdated') {
-    io.say(`${host.rulesPath} is from another version of this tool; this one replaces it.`);
+    // i18n: {file} is the path of the udev rule file
+    io.say(t('{file} is from another version of this tool; this one replaces it.', { file: host.rulesPath }));
   }
   io.say(
-    'Linux gives a new USB device to root. A udev rule hands radios in flashing mode to whoever is ' +
-      `logged in at this computer, so this tool can reach them as you. It is one file, ${host.rulesPath}:`,
+    // i18n: {file} is the path of the udev rule file, which is printed below this
+    t(
+      'Linux gives a new USB device to root. A udev rule hands radios in flashing mode to whoever is ' +
+        'logged in at this computer, so this tool can reach them as you. It is one file, {file}:',
+      { file: host.rulesPath },
+    ),
   );
   io.say();
   udevRules()
@@ -155,31 +165,43 @@ async function offerSetup(host: Host): Promise<boolean> {
   const source = join(mkdtempSync(join(tmpdir(), 'openrtx-flasher-')), '70-openrtx-flasher.rules');
   writeFileSync(source, udevRules());
   const steps = installSteps(source, host.rulesPath);
-  io.say('Installing it takes three commands: copy the file into place, reload the rules, apply them to');
-  io.say('devices already connected.');
+  // i18n: two lines of at most 100 characters; break the translation where it fits
+  t(
+    'Installing it takes three commands: copy the file into place, reload the rules, apply them to\n' +
+      'devices already connected.',
+  )
+    .split('\n')
+    .forEach((line) => io.say(line));
   steps.forEach((step) => io.say(`  ${shown(step)}`));
-  if (!io.interactive || !(await io.confirm('Run them now? sudo asks for your password.'))) {
-    io.say(`Nothing was changed. Run the commands above yourself, then try again. ${source} holds the file.`);
+  if (!io.interactive || !(await io.confirm(t('Run them now? sudo asks for your password.')))) {
+    io.say(
+      // i18n: {file} is the path of a copy of the udev rule file
+      t('Nothing was changed. Run the commands above yourself, then try again. {file} holds the file.', {
+        file: source,
+      }),
+    );
     return false;
   }
   for (const step of steps) {
     io.say(`$ ${shown(step)}`);
     const code = await host.run(step.command, step.args);
     if (code !== 0) {
-      io.say(`That failed (exit code ${code}), and the rest was not run.`);
+      io.say(t('That failed (exit code {code}), and the rest was not run.', { code }));
       return false;
     }
   }
-  io.say(`Installed ${host.rulesPath}. Delete it to undo this.`);
+  io.say(t('Installed {file}. Delete it to undo this.', { file: host.rulesPath }));
   return true;
 }
 
 /** What to say when the rule file is there and the radio is still refused. */
 function stillRefused(host: Host): string {
-  return (
-    `${host.rulesPath} is installed, and the radio is still refused. The rule gives devices to someone ` +
-    'logged in at this computer: not over SSH, and not where systemd-logind does not run. Unplug the ' +
-    `radio, put it in flashing mode again and try once more. If it is still refused, run this once as root:\n  ${host.asRoot}`
+  // i18n: {file} is the path of the udev rule file; {command} is a command to type, on a line of its own
+  return t(
+    '{file} is installed, and the radio is still refused. The rule gives devices to someone ' +
+      'logged in at this computer: not over SSH, and not where systemd-logind does not run. Unplug the ' +
+      'radio, put it in flashing mode again and try once more. If it is still refused, run this once as root:\n  {command}',
+    { file: host.rulesPath, command: host.asRoot },
   );
 }
 
@@ -213,7 +235,7 @@ async function pick(
         return null;
       }
       if (!(await offerSetup(host))) return null;
-      io.say(`Looking for the ${radio.name} again.`);
+      io.say(t('Looking for the {radio} again.', { radio: radio.name }));
     }
   }
 }
@@ -221,7 +243,7 @@ async function pick(
 /** The radio called `id`, whatever its case. */
 function radioNamed(id: string): Radio {
   const radio = radioById(id.toLowerCase());
-  if (!radio) throw new Error(`There is no radio "${id}". "openrtx-flasher radios" lists them.`);
+  if (!radio) throw new Error(t('There is no radio "{id}". "openrtx-flasher radios" lists them.', { id }));
   return forCommandLine(radio);
 }
 
@@ -230,15 +252,21 @@ function platformNote(radio: Radio): string | null {
   const driver = driverFor(radio);
   if (driver.api === 'usb' && driver.massStorage) {
     if (process.platform === 'win32') {
-      return 'Windows keeps this kind of USB device to itself. Use the Connect Systems Factory Tool with the .bin file instead.';
+      return t(
+        'Windows keeps this kind of USB device to itself. Use the Connect Systems Factory Tool with the .bin file instead.',
+      );
     }
     if (process.platform === 'darwin' && process.getuid?.() !== 0) {
-      return 'macOS keeps USB drives to itself, and only an administrator can take one over. Run this command with "sudo" in front.';
+      return t(
+        'macOS keeps USB drives to itself, and only an administrator can take one over. Run this command with "sudo" in front.',
+      );
     }
     return null;
   }
   return process.platform === 'win32' && driver.api === 'usb'
-    ? 'On Windows the radio needs the WinUSB driver. Install it once with Zadig while the radio is in flashing mode.'
+    ? t(
+        'On Windows the radio needs the WinUSB driver. Install it once with Zadig while the radio is in flashing mode.',
+      )
     : null;
 }
 
@@ -250,15 +278,34 @@ function manualCommand(radio: Radio, file: string): string | undefined {
 /** How a radio is connected, in a word or two. */
 function connection(radio: Radio): string {
   const api = apiFor(radio.method);
-  return api === 'serial' ? 'serial programming cable' : api === null ? 'USB drive' : 'USB';
+  return api === 'serial'
+    ? tc('how a radio is connected', 'serial programming cable')
+    : api === null
+      ? tc('how a radio is connected', 'USB drive')
+      : tc('how a radio is connected', 'USB');
+}
+
+/** The radio's name, with what else it is known as. */
+function fullName(radio: Radio): string {
+  return `${radio.name}${radio.aka ? ` (${radio.aka})` : ''}`;
+}
+
+/** The steps into flashing mode, numbered. */
+function sayEnter(radio: Radio, io: Io): void {
+  radio.enter.forEach((step, i) => io.say(`  ${i + 1}. ${t(step)}`));
 }
 
 /** What a backup of `radio` is, in a few words. */
 function backupSummary(radio: Radio): string {
   const backup = backupFor(radio);
-  if (backup.how === 'none') return 'not possible';
-  if (backup.how !== 'read') return 'copy a file off its drive';
-  return `read in ${backup.mode} mode, ${backup.time}; ${backup.restorable ? 'can be flashed back' : 'a record, cannot be written back'}`;
+  if (backup.how === 'none') return tc('what a backup of a radio is', 'not possible');
+  if (backup.how !== 'read') return tc('what a backup of a radio is', 'copy a file off its drive');
+  // i18n: what a backup of a radio is, after "backup:"; {time} is how long it takes, such as "about 2 minutes"
+  return t(
+    'read in {mode, select, normal {normal} other {flashing}} mode, {time}; ' +
+      '{restorable, select, yes {can be flashed back} other {a record, cannot be written back}}',
+    { mode: backup.mode, time: backup.time, restorable: backup.restorable ? 'yes' : 'no' },
+  );
 }
 
 /**
@@ -268,81 +315,126 @@ function backupSummary(radio: Radio): string {
 function sayGaps(radio: Radio, io: Io, indent: string, linked: boolean): void {
   const gaps = gapsFor(radio);
   if (gaps.length === 0) {
-    io.say(`${indent}That is every memory the radio has.`);
+    io.say(`${indent}${t('That is every memory the radio has.')}`);
   } else {
-    io.say(`${indent}Not saved whole, each a critical gap:`);
+    // i18n: heads a list of the memories of the radio that a backup does not hold completely
+    io.say(`${indent}${t('Not saved whole, each a critical gap:')}`);
     for (const gap of gaps) io.say(`${indent}  - ${gapLine(gap)}`);
-    if (!linked) io.say(`${indent}What is lost, and how each gap can be closed: ${COVERAGE_DOC_URL}`);
+    if (!linked) {
+      const lost = t('What is lost, and how each gap can be closed: {url}', { url: COVERAGE_DOC_URL });
+      io.say(`${indent}${lost}`);
+    }
   }
   const limit = openRtxLimit(radio);
   if (limit) io.say(`${indent}${limit}`);
 }
 
-/** What is known about `radio` on real hardware: this tool, and the page. */
+/** The line that says what is known about `radio` on real hardware: this tool, and the page. */
 function checkedSummary(radio: Radio): string {
   const { page, commandLine } = checksFor(radio);
-  const here = Object.entries(commandLine) as [Purpose, Verification][];
-  return [
-    here.length > 0
-      ? `this tool was checked on a real one for ${here.map(([purpose, { date }]) => `${DOING[purpose][1]} (${date})`).join(' and ')}`
-      : 'this tool has not been checked on a real one',
-    page ? `the web page was (${page.date})` : 'nor has the web page',
-  ].join('; ');
+  const { flash: flashed, backup: backedUp } = commandLine;
+  // i18n: {flashed}, {backedUp} and {pageDate} are dates: 2026-11-26; "one" is the radio
+  return t(
+    'On real hardware: {tool, select, ' +
+      'both {this tool was checked on a real one for flashing ({flashed}) and backing up ({backedUp})} ' +
+      'flash {this tool was checked on a real one for flashing ({flashed})} ' +
+      'backup {this tool was checked on a real one for backing up ({backedUp})} ' +
+      'other {this tool has not been checked on a real one}}; ' +
+      '{page, select, yes {the web page was ({pageDate})} other {nor has the web page}}',
+    {
+      tool: flashed && backedUp ? 'both' : flashed ? 'flash' : backedUp ? 'backup' : 'none',
+      flashed: flashed?.date ?? '',
+      backedUp: backedUp?.date ?? '',
+      page: page ? 'yes' : 'no',
+      pageDate: page?.date ?? '',
+    },
+  );
 }
 
 /** `radios`: every radio in two lines, or one radio in full. */
 function showRadios(id: string | undefined, { io }: Host): number {
   if (id === undefined) {
-    io.say('Radios, by the name to use for <radio>:');
+    // i18n: <radio> is a word of the command line and stays as it is
+    io.say(t('Radios, by the name to use for <radio>:'));
     io.say();
+    const wide = Math.max(...RADIOS.map((radio) => radio.id.length)) + 1;
     for (const radio of RADIOS.map(forCommandLine)) {
-      io.say(`  ${radio.id.padEnd(9)} ${radio.name}${radio.aka ? ` (${radio.aka})` : ''}`);
-      io.say(`  ${''.padEnd(9)} ${connection(radio)}; backup: ${backupSummary(radio)}`);
+      io.say(`  ${radio.id.padEnd(wide)} ${fullName(radio)}`);
+      // i18n: one line about a radio: {connection} is how it is connected ("USB"), {backup} what a backup of it is ("not possible")
+      const about = t('{connection}; backup: {backup}', {
+        connection: connection(radio),
+        backup: backupSummary(radio),
+      });
+      io.say(`  ${''.padEnd(wide)} ${about}`);
     }
     io.say();
     for (const purpose of ['flash', 'backup'] as const) {
-      const checked = RADIOS.filter((radio) => checksFor(radio).commandLine[purpose]).map(
-        (radio) => radio.id,
-      );
-      io.say(
-        `${DOING[purpose][0]} was checked with this tool on real hardware for: ${checked.join(', ') || 'none of them yet'}.`,
-      );
+      const radios = RADIOS.filter((radio) => checksFor(radio).commandLine[purpose])
+        .map((radio) => radio.id)
+        .join(', ');
+      if (purpose === 'flash' && radios) {
+        // i18n: {radios} is a list of radios' names for the command line: c62, mduv3x0
+        io.say(t('Flashing was checked with this tool on real hardware for: {radios}.', { radios }));
+      } else if (purpose === 'flash') {
+        io.say(t('Flashing was checked with this tool on real hardware for: none of them yet.'));
+      } else if (radios) {
+        // i18n: {radios} is a list of radios' names for the command line: c62, mduv3x0
+        io.say(t('Backing up was checked with this tool on real hardware for: {radios}.', { radios }));
+      } else {
+        io.say(t('Backing up was checked with this tool on real hardware for: none of them yet.'));
+      }
     }
-    io.say('"openrtx-flasher radios <radio>" says what one of them needs.');
+    // i18n: the part in quotes is a command to type and stays as it is
+    io.say(t('"openrtx-flasher radios <radio>" says what one of them needs.'));
     return 0;
   }
   const radio = radioNamed(id);
   const backup = backupFor(radio);
-  io.say(`${radio.name}${radio.aka ? ` (${radio.aka})` : ''}`);
-  io.say(`  Connection: ${connection(radio)}`);
-  io.say(`  Firmware: a .${radio.ext} file`);
+  io.say(fullName(radio));
+  // i18n: {connection} is how the radio is connected: "USB", "USB drive", "serial programming cable"
+  io.say(`  ${t('Connection: {connection}', { connection: connection(radio) })}`);
+  // i18n: {ext} is the ending of a file's name: bin
+  io.say(`  ${t('Firmware: a .{ext} file', { ext: radio.ext })}`);
   for (const c of radio.alsoWrites ?? []) {
-    io.say(
-      `  Also needs ${c.file} from the same build: the ${c.what}, written at 0x${c.address.toString(16)}`,
-    );
+    // i18n: {file} is a file's name, {what} says what the file is ("DSP image") and {address} is a hex number
+    const also = t('Also needs {file} from the same build: the {what}, written at 0x{address}', {
+      file: c.file,
+      what: t(c.what),
+      address: c.address.toString(16),
+    });
+    io.say(`  ${also}`);
   }
-  io.say(`  On real hardware: ${checkedSummary(radio)}`);
+  io.say(`  ${checkedSummary(radio)}`);
   io.say();
+  // i18n: heads the steps that put the radio in flashing mode
+  const heading = t('Flashing mode:');
   io.say(
-    `Flashing mode${radio.enterUnconfirmed ? ' (a best guess: the OpenRTX documentation does not say)' : ''}:`,
+    radio.enterUnconfirmed
+      ? t('Flashing mode (a best guess: the OpenRTX documentation does not say):')
+      : heading,
   );
-  radio.enter.forEach((step, i) => io.say(`  ${i + 1}. ${step}`));
-  io.say(`After flashing: ${radio.after}`);
-  for (const note of radio.flashNotes ?? []) io.say(`  - ${note}`);
+  sayEnter(radio, io);
+  // i18n: {after} is a sentence or more about what the radio does once it is flashed
+  io.say(t('After flashing: {after}', { after: t(radio.after) }));
+  for (const note of radio.flashNotes ?? []) io.say(`  - ${t(note)}`);
   io.say();
   if (backup.how === 'read') {
-    io.say(`Backup: ${backupSummary(radio)}.`);
-    io.say(`  It holds ${backup.holds}.`);
+    // i18n: {summary} is what a backup of the radio is: "read in flashing mode, about 2 minutes; can be flashed back"
+    io.say(t('Backup: {summary}.', { summary: backupSummary(radio) }));
+    // i18n: {holds} is what the backup holds, as the page words it: "the whole internal flash (1 MB)"
+    io.say(`  ${t('It holds {holds}.', { holds: backup.holds })}`);
     if (backup.caveat) io.say(`  ${backup.caveat}`);
     if (backup.notIncluded) io.say(`  ${backup.notIncluded.text} ${backup.notIncluded.url}`);
     if (backup.after) io.say(`  ${backup.after}`);
     sayGaps(radio, io, '  ', backup.notIncluded?.url === COVERAGE_DOC_URL);
   } else {
-    io.say(`Backup: ${backup.text}`);
+    // i18n: {text} is a sentence or more about how this radio is backed up, or why it cannot be
+    io.say(t('Backup: {text}', { text: backup.text }));
     sayGaps(radio, io, '  ', false);
   }
   io.say();
-  io.say(`The usual tool: ${radio.manual.tool}, ${radio.manual.url}`);
+  // i18n: {tool} is the name of the program people usually flash this radio with, {url} its address
+  io.say(t('The usual tool: {tool}, {url}', { tool: radio.manual.tool, url: radio.manual.url }));
   if (radio.manual.command) io.say(`  ${manualCommand(radio, '<file>')}`);
   return 0;
 }
@@ -361,7 +453,9 @@ function sourceOf(host: Host): Source {
 async function showFirmware(options: Options, host: Host): Promise<number> {
   const { io } = host;
   const source = sourceOf(host);
-  io.say(`Firmware from ${options.repo ?? DEFAULT_REPO}, by the word to use for <firmware>:`);
+  const repo = options.repo ?? DEFAULT_REPO;
+  // i18n: {repo} is a GitHub repository: OpenRTX/OpenRTX; <firmware> is a word of the command line and stays as it is
+  io.say(t('Firmware from {repo}, by the word to use for <firmware>:', { repo }));
   io.say();
   const found = await releases(options.repo, source);
   found.forEach((build, i) => {
@@ -369,28 +463,35 @@ async function showFirmware(options: Options, host: Host): Promise<number> {
       `  ${(i === 0 ? 'release' : build.label).padEnd(9)} ${i === 0 ? `${build.label}, ` : ''}${day(build.date)}`,
     );
   });
-  if (found.length === 0) io.say('  No release has firmware attached.');
+  if (found.length === 0) io.say(`  ${t('No release has firmware attached.')}`);
   try {
     const run = await developmentRun(options.repo, source);
     // The label of a fork's build starts with its owner; the branch is the word to use.
     const branch = run.label.split(': ').pop()!;
-    io.say(`  ${branch.padEnd(9)} the development build of ${day(run.date)}, commit ${run.sha.slice(0, 7)}`);
+    // i18n: follows the name of a branch; {date} is a date (2026-10-04) and {commit} seven hex digits
+    const built = t('the development build of {date}, commit {commit}', {
+      date: day(run.date),
+      commit: run.sha.slice(0, 7),
+    });
+    io.say(`  ${branch.padEnd(9)} ${built}`);
   } catch (e) {
-    io.say(`  The development build: ${messageOf(e)}`);
+    // i18n: {problem} is a sentence saying why the development build could not be looked up
+    io.say(`  ${t('The development build: {problem}', { problem: messageOf(e) })}`);
   }
   io.say();
-  io.say('Also: a pull request number, a branch, owner:branch for a fork, or a file.');
+  // i18n: ends the list of what can be typed for <firmware>
+  io.say(t('Also: a pull request number, a branch, owner:branch for a fork, or a file.'));
   return 0;
 }
 
 /** `ports`: the serial ports of this computer. */
 async function showPorts(options: Options, { io, modules }: Host): Promise<number> {
   if (options.sim !== undefined) {
-    io.say('A simulated radio needs no port.');
+    io.say(t('A simulated radio needs no port.'));
     return 0;
   }
   const ports = await (await modules.serial()).SerialPort.list();
-  if (ports.length === 0) io.say('This computer has no serial port. Plug in the programming cable.');
+  if (ports.length === 0) io.say(t('This computer has no serial port. Plug in the programming cable.'));
   for (const port of ports) io.say(portLabel(port));
   return 0;
 }
@@ -398,18 +499,27 @@ async function showPorts(options: Options, { io, modules }: Host): Promise<numbe
 /** Why `build` has nothing to write to `radio`. */
 function nothingFor(radio: Radio, build: Build): string {
   if (build.backup && build.backup.radio !== radio.id) {
-    return `This backup is of a ${build.backup.model}, not a ${radio.name}.`;
+    // i18n: {model} and {radio} are radios' names
+    return t('This backup is of a {model}, not a {radio}.', { model: build.backup.model, radio: radio.name });
   }
   if (build.backup) {
-    return (
+    return t(
       'This backup was read through the radio’s original firmware. It is a record of what could be read from ' +
-      'the radio and cannot be written back.'
+        'the radio and cannot be written back.',
     );
   }
-  return (
-    `${build.label} has no firmware for the ${radio.name}. ` +
-    `Its file is called openrtx_${radio.id}_<version>.${radio.ext}` +
-    (radio.alsoMatches && new RegExp(radio.alsoMatches, 'i').test('zephyr.bin') ? ' (or zephyr.bin).' : '.')
+  const names = { build: build.label, radio: radio.name, id: radio.id, ext: radio.ext };
+  if (radio.alsoMatches && new RegExp(radio.alsoMatches, 'i').test('zephyr.bin')) {
+    // i18n: {build} names a release or a build ("v0.4.5"); the file's name stays as it is
+    return t(
+      '{build} has no firmware for the {radio}. Its file is called openrtx_{id}_<version>.{ext} (or zephyr.bin).',
+      names,
+    );
+  }
+  // i18n: {build} names a release or a build ("v0.4.5"); the file's name stays as it is
+  return t(
+    '{build} has no firmware for the {radio}. Its file is called openrtx_{id}_<version>.{ext}.',
+    names,
   );
 }
 
@@ -418,7 +528,7 @@ async function fetchFiles(radio: Radio, what: string, options: Options, host: Ho
   const { io } = host;
   const source = sourceOf(host);
   const build = await resolveBuild(what, radio, options.repo, source);
-  if (build.backup) throw new Error('That is a backup, not firmware.');
+  if (build.backup) throw new Error(t('That is a backup, not firmware.'));
   const names = build.files.map((f) => f.name);
   const wanted = [
     ...filesFor(radio, names),
@@ -434,10 +544,18 @@ async function fetchFiles(radio: Radio, what: string, options: Options, host: Ho
     );
     const path = join(options.out, name.split(/[\\/]/).pop()!);
     writeFileSync(path, data);
-    io.say(`Saved ${path} (${formatSize(data.length)}, SHA-256 ${await sha256Hex(data)})`);
+    io.say(
+      // i18n: {path} is a file's path, {size} is such as "237 KB" and {hash} is 64 hex digits
+      t('Saved {path} ({size}, SHA-256 {hash})', {
+        path,
+        size: formatSize(data.length),
+        hash: await sha256Hex(data),
+      }),
+    );
   }
   const command = manualCommand(radio, wanted[0]);
-  io.say(`To write it yourself: ${radio.manual.tool}, ${radio.manual.url}`);
+  // i18n: {tool} is the name of the program people usually flash this radio with, {url} its address
+  io.say(t('To write it yourself: {tool}, {url}', { tool: radio.manual.tool, url: radio.manual.url }));
   if (command) io.say(`  ${command}`);
   return 0;
 }
@@ -449,34 +567,55 @@ async function fetchFiles(radio: Radio, what: string, options: Options, host: Ho
  */
 async function allowed(radio: Radio, purpose: Purpose, options: Options, { io }: Host): Promise<boolean> {
   if (options.sim !== undefined) {
-    io.say('Simulator: this goes to a simulated radio. Nothing is sent to real hardware.');
+    io.say(t('Simulator: this goes to a simulated radio. Nothing is sent to real hardware.'));
     return true;
   }
   const { commandLine, page } = checksFor(radio);
   const here = commandLine[purpose];
   if (here) {
-    io.say(
-      `${DOING[purpose][0]} was checked on a real radio: ${[here.version, here.platform, here.date].filter(Boolean).join(', ')}.`,
-    );
+    const details = [here.version, here.platform, here.date].filter(Boolean).join(', ');
+    if (purpose === 'flash') {
+      // i18n: {details} is the version, the computer and the date of the check, as they were noted
+      io.say(t('Flashing was checked on a real radio: {details}.', { details }));
+    } else {
+      // i18n: {details} is the version, the computer and the date of the check, as they were noted
+      io.say(t('Backing up was checked on a real radio: {details}.', { details }));
+    }
     return true;
   }
-  const other: Purpose = purpose === 'flash' ? 'backup' : 'flash';
   io.say(
-    `Nobody has checked ${DOING[purpose][1]} a real ${radio.name} with this command-line tool yet. ` +
-      (purpose === 'flash'
-        ? 'A failed flash can leave the radio without working firmware until you flash it again with the usual tool.'
-        : 'Reading does not change the radio, but what an unchecked reader saves may be wrong or incomplete.'),
+    purpose === 'flash'
+      ? t(
+          'Nobody has checked flashing a real {radio} with this command-line tool yet. ' +
+            'A failed flash can leave the radio without working firmware until you flash it again with the usual tool.',
+          { radio: radio.name },
+        )
+      : t(
+          'Nobody has checked backing up a real {radio} with this command-line tool yet. ' +
+            'Reading does not change the radio, but what an unchecked reader saves may be wrong or incomplete.',
+          { radio: radio.name },
+        ),
   );
-  const otherCheck = commandLine[other];
+  const otherCheck = commandLine[purpose === 'flash' ? 'backup' : 'flash'];
   if (otherCheck) {
-    io.say(
-      `${DOING[other][0]} one was checked (${otherCheck.date}); ${DOING[purpose][1]} is another path through this tool.`,
-    );
+    const { date } = otherCheck;
+    if (purpose === 'flash') {
+      // i18n: "one" is a radio of this kind; {date} is a date: 2026-11-26
+      io.say(t('Backing up one was checked ({date}); flashing is another path through this tool.', { date }));
+    } else {
+      // i18n: "one" is a radio of this kind; {date} is a date: 2026-11-26
+      io.say(t('Flashing one was checked ({date}); backing up is another path through this tool.', { date }));
+    }
   }
-  if (page) io.say('The web page was checked on one; this tool reaches the radio another way.');
-  const question = purpose === 'flash' ? 'I can recover my radio: go on?' : 'Read the radio all the same?';
+  if (page) io.say(t('The web page was checked on one; this tool reaches the radio another way.'));
+  const question =
+    purpose === 'flash' ? t('I can recover my radio: go on?') : t('Read the radio all the same?');
   if (options.experimental || (await io.confirm(question))) return true;
-  io.say(`Stopped${io.interactive ? '' : ': add --experimental to go on'}. Nothing was sent to the radio.`);
+  io.say(
+    io.interactive
+      ? t('Stopped. Nothing was sent to the radio.')
+      : t('Stopped: add --experimental to go on. Nothing was sent to the radio.'),
+  );
   return false;
 }
 
@@ -501,10 +640,14 @@ function contextFor(devices: Devices, io: Io, log: string[]): FlashContext {
   };
 }
 
-/** Says how a simulated radio compares with what was done to it; the exit code is 1 when it differs. */
+/**
+ * Says how a simulated radio compares with what was done to it; the exit code is 1 when
+ * it differs. `good` is the whole line for when it does not. What differs is said in
+ * English, like the simulators' own words: it is for whoever works on this tool.
+ */
 function simVerdict(io: Io, problems: string[], good: string): number {
   problems.forEach((problem) => io.say(`Simulator: ${problem}.`));
-  if (problems.length === 0) io.say(`Simulator: ${good}`);
+  if (problems.length === 0) io.say(good);
   return problems.length === 0 ? 0 : 1;
 }
 
@@ -512,9 +655,15 @@ function simVerdict(io: Io, problems: string[], good: string): number {
 async function flash(radio: Radio, what: string, options: Options, host: Host): Promise<number> {
   const { io } = host;
   if (apiFor(radio.method) === null) {
-    io.say(`The ${radio.name} is flashed by copying a file onto its USB drive:`);
-    radio.enter.forEach((step, i) => io.say(`  ${i + 1}. ${step}`));
-    io.say(`Get the file with "openrtx-flasher fetch ${radio.id} ${what}" and copy it onto the drive.`);
+    io.say(t('The {radio} is flashed by copying a file onto its USB drive:', { radio: radio.name }));
+    sayEnter(radio, io);
+    io.say(
+      // i18n: the part in quotes is a command to type; {id} and {firmware} are the words that were typed
+      t('Get the file with "openrtx-flasher fetch {id} {firmware}" and copy it onto the drive.', {
+        id: radio.id,
+        firmware: what,
+      }),
+    );
     return 1;
   }
   const source = sourceOf(host);
@@ -525,11 +674,14 @@ async function flash(radio: Radio, what: string, options: Options, host: Host): 
   const way = backupFor(radio);
   if (build.backup && !(way.how === 'read' && way.restorable)) {
     throw new Error(
-      `This is a backup of the whole flash. The flashing mode this tool uses for the ${radio.name} ` +
-        'cannot write one. Nothing was sent to the radio.',
+      t(
+        'This is a backup of the whole flash. The flashing mode this tool uses for the {radio} ' +
+          'cannot write one. Nothing was sent to the radio.',
+        { radio: radio.name },
+      ),
     );
   }
-  if (build.backup?.simulated && options.sim === undefined) throw new Error(SIMULATED_BACKUP);
+  if (build.backup?.simulated && options.sim === undefined) throw new Error(t(SIMULATED_BACKUP));
   const data = await fileData(build, file, source);
   const hash = file.sha256 ?? (await sha256Hex(data));
   const companions = companionsFor(radio, build);
@@ -538,35 +690,51 @@ async function flash(radio: Radio, what: string, options: Options, host: Host): 
     if (c.found) also.push({ address: c.address, data: await fileData(build, c.found, source) });
   }
 
-  io.say(`${build.label} for the ${radio.name}`);
+  // i18n: heads what is about to be written: {build} names a release or a build ("v0.4.5"), {radio} is the radio's name
+  io.say(t('{build} for the {radio}', { build: build.label, radio: radio.name }));
   io.say(`  ${file.name}, ${formatSize(data.length)}, SHA-256 ${hash}`);
   companions.forEach((c) => {
     if (c.found) {
-      io.say(
-        `  ${c.file}, ${formatSize(c.found.size)}: the ${c.what}, written at 0x${c.address.toString(16)} in the same run`,
-      );
+      // i18n: {file} is a file's name, {size} is such as "237 KB", {what} says what the file is ("DSP image"), {address} is a hex number
+      const written = t('{file}, {size}: the {what}, written at 0x{address} in the same run', {
+        file: c.file,
+        size: formatSize(c.found.size),
+        what: t(c.what),
+        address: c.address.toString(16),
+      });
+      io.say(`  ${written}`);
     } else {
       io.say(
-        `This build has no ${c.file}. OpenRTX on the ${radio.name} needs its ${c.what} as well as ${file.name}: ` +
-          'without it the radio starts with a black screen. Use the build zip, which has both, unless this ' +
-          'radio already runs OpenRTX.',
+        // i18n: {missing} and {file} are files' names; {what} says what the missing file is ("DSP image")
+        t(
+          'This build has no {missing}. OpenRTX on the {radio} needs its {what} as well as {file}: ' +
+            'without it the radio starts with a black screen. Use the build zip, which has both, unless this ' +
+            'radio already runs OpenRTX.',
+          { missing: c.file, radio: radio.name, what: t(c.what), file: file.name },
+        ),
       );
     }
   });
-  if (build.backup) io.say('This is a backup. Only restore it onto the radio it came from.');
-  for (const note of radio.flashNotes ?? []) io.say(`  - ${note}`);
+  if (build.backup) io.say(t('This is a backup. Only restore it onto the radio it came from.'));
+  for (const note of radio.flashNotes ?? []) io.say(`  - ${t(note)}`);
   const needs = options.sim === undefined ? platformNote(radio) : null;
   if (needs) io.say(needs);
   io.say();
   if (!(await allowed(radio, 'flash', options, host))) return 1;
 
   io.say(
-    `Put the radio in flashing mode${radio.enterUnconfirmed ? ' (a best guess: the OpenRTX documentation does not say)' : ''}:`,
+    radio.enterUnconfirmed
+      ? t('Put the radio in flashing mode (a best guess: the OpenRTX documentation does not say):')
+      : t('Put the radio in flashing mode:'),
   );
-  radio.enter.forEach((step, i) => io.say(`  ${i + 1}. ${step}`));
-  if (!options.yes && !(await io.confirm(`Write ${file.name} to the ${radio.name} now?`))) {
+  sayEnter(radio, io);
+  // i18n: {file} is the firmware file's name and {radio} is the radio's name
+  const write = t('Write {file} to the {radio} now?', { file: file.name, radio: radio.name });
+  if (!options.yes && !(await io.confirm(write))) {
     io.say(
-      `Stopped${io.interactive ? '' : ': add --yes to write without being asked'}. Nothing was sent to the radio.`,
+      io.interactive
+        ? t('Stopped. Nothing was sent to the radio.')
+        : t('Stopped: add --yes to write without being asked. Nothing was sent to the radio.'),
     );
     return 1;
   }
@@ -593,7 +761,7 @@ async function flash(radio: Radio, what: string, options: Options, host: Host): 
   }
   try {
     ctx.log(`Flashing ${file.name} (${data.length} bytes) to ${radio.name}`);
-    io.say('Do not unplug or switch off the radio.');
+    io.say(t('Do not unplug or switch off the radio.'));
     await flashDevice(radio, picked, data, ctx, build.backup ?? null, also);
   } catch (e) {
     const message = messageOf(e);
@@ -602,29 +770,45 @@ async function flash(radio: Radio, what: string, options: Options, host: Host): 
       io.say(message);
       return 1;
     }
-    io.say(`Failed: ${message} Put the radio back in flashing mode and try again.`);
+    // i18n: {message} is a sentence or more saying what went wrong
+    io.say(t('Failed: {message} Put the radio back in flashing mode and try again.', { message }));
     if (!devices.probes) {
-      io.say(`To report this: ${reportLink(host, { ...about, outcome: 'failed', error: message, log })}`);
+      // The report is in English whatever the language: the words of the failure are what was said above.
+      const url = reportLink(host, { ...about, outcome: 'failed', error: message, log });
+      // i18n: {url} is the address of the issue tracker, with the report filled in
+      io.say(t('To report this: {url}', { url }));
     }
     return 1;
   }
-  io.say(`Done. ${radio.after}`);
+  // i18n: {after} is a sentence or more about what the radio does once it is flashed
+  io.say(t('Done. {after}', { after: t(radio.after) }));
   if (devices.probes) {
     return simVerdict(
       io,
       flashProblems(devices.probes, data, !!build.backup, also),
-      'the simulated radio holds exactly what was written.',
+      t('Simulator: the simulated radio holds exactly what was written.'),
     );
   }
   const failed = { ...about, outcome: 'failed' as const, log };
   if (asksForSuccess(checksFor(radio).commandLine.flash !== undefined)) {
-    io.say(`Did the radio start OpenRTX? Your answer helps get the ${radio.name} checked with this tool.`);
-    io.say(`  Yes: ${reportLink(host, { ...about, outcome: 'worked' })}`);
     io.say(
-      `  No:  ${reportLink(host, { ...failed, error: 'The tool said done, but the radio did not start OpenRTX.' })}`,
+      t('Did the radio start OpenRTX? Your answer helps get the {radio} checked with this tool.', {
+        radio: radio.name,
+      }),
+    );
+    // i18n: an answer to "Did the radio start OpenRTX?", before a link
+    const yes = tc('answer to a question', 'Yes:');
+    // i18n: an answer to "Did the radio start OpenRTX?", before a link
+    const no = tc('answer to a question', 'No:');
+    const wide = Math.max(yes.length, no.length);
+    io.say(`  ${yes.padEnd(wide)} ${reportLink(host, { ...about, outcome: 'worked' })}`);
+    io.say(
+      `  ${no.padEnd(wide)} ${reportLink(host, { ...failed, error: 'The tool said done, but the radio did not start OpenRTX.' })}`,
     );
     io.say(
-      'A link opens the issue tracker with the report filled in, for you to read and send. Nothing is sent by itself.',
+      t(
+        'A link opens the issue tracker with the report filled in, for you to read and send. Nothing is sent by itself.',
+      ),
     );
   }
   return 0;
@@ -641,11 +825,20 @@ async function backup(radio: Radio, options: Options, host: Host): Promise<numbe
   }
   // Before anything else: a read is long, and its result must have somewhere to go.
   checkWritable(options.out);
-  io.say(`Backing up the ${radio.name}: ${info.holds}. It takes ${info.time}.`);
+  io.say(
+    // i18n: {holds} is what the backup holds ("the whole internal flash (1 MB)"), {time} how long it takes ("about 2 minutes")
+    t('Backing up the {radio}: {holds}. It takes {time}.', {
+      radio: radio.name,
+      holds: info.holds,
+      time: info.time,
+    }),
+  );
   io.say(
     info.restorable
-      ? 'The backup is the way back to what the radio runs now: "flash" can write it back.'
-      : 'The backup cannot be written back. It is a record of what could be read from the radio, not of everything in it.',
+      ? t('The backup is the way back to what the radio runs now: "flash" can write it back.')
+      : t(
+          'The backup cannot be written back. It is a record of what could be read from the radio, not of everything in it.',
+        ),
   );
   if (info.caveat) io.say(info.caveat);
   if (info.notIncluded) io.say(`${info.notIncluded.text} ${info.notIncluded.url}`);
@@ -654,11 +847,13 @@ async function backup(radio: Radio, options: Options, host: Host): Promise<numbe
   if (!(await allowed(radio, 'backup', options, host))) return 1;
   if (info.mode === 'normal') {
     io.say(
-      'The radio must be in normal mode: switched on without holding any keys, with the programming cable connected.',
+      t(
+        'The radio must be in normal mode: switched on without holding any keys, with the programming cable connected.',
+      ),
     );
   } else {
-    io.say('The radio must be in flashing mode:');
-    radio.enter.forEach((step, i) => io.say(`  ${i + 1}. ${step}`));
+    io.say(t('The radio must be in flashing mode:'));
+    sayEnter(radio, io);
   }
 
   const devices = devicesFor(options, host);
@@ -667,7 +862,7 @@ async function backup(radio: Radio, options: Options, host: Host): Promise<numbe
   const picked = await pick(radio, devices, 'backup', host, options);
   if (!picked) return 1;
   try {
-    io.say('Do not unplug or switch off the radio.');
+    io.say(t('Do not unplug or switch off the radio.'));
     const read = await host.readBackup(
       radio,
       picked,
@@ -676,10 +871,27 @@ async function backup(radio: Radio, options: Options, host: Host): Promise<numbe
       (id) => known.has(id),
     );
     if ('known' in read) {
-      io.say(
-        `This radio (ID ending ${read.known.slice(-8)}) already has a backup in ${options.out}: ` +
-          `${known.get(read.known) ?? 'see there'}. Nothing more was read. Add --again to read it anyway.`,
-      );
+      const earlier = known.get(read.known);
+      const where = { id: read.known.slice(-8), folder: options.out };
+      if (earlier) {
+        io.say(
+          // i18n: {id} is the end of the radio's ID, {folder} a folder's path and {file} the backup's file name
+          t(
+            'This radio (ID ending {id}) already has a backup in {folder}: ' +
+              '{file}. Nothing more was read. Add --again to read it anyway.',
+            { ...where, file: earlier },
+          ),
+        );
+      } else {
+        io.say(
+          // i18n: {id} is the end of the radio's ID and {folder} a folder's path
+          t(
+            'This radio (ID ending {id}) already has a backup in {folder}: ' +
+              'see there. Nothing more was read. Add --again to read it anyway.',
+            where,
+          ),
+        );
+      }
       return 0;
     }
     const source = info.mode === 'normal' ? 'original-firmware' : 'flashing-mode';
@@ -689,46 +901,74 @@ async function backup(radio: Radio, options: Options, host: Host): Promise<numbe
       path = saveBackup(options.out, name, zip);
     } catch (e) {
       // The radio was read; it is the saving that failed, so the advice is about the folder.
-      io.say(`The radio was read, but the backup could not be saved in ${options.out}: ${messageOf(e)}`);
-      io.say('Name a folder you can write to with --out and read the radio again.');
+      io.say(
+        // i18n: {folder} is a folder's path and {why} is the operating system's reason, in its own words
+        t('The radio was read, but the backup could not be saved in {folder}: {why}', {
+          folder: options.out,
+          why: messageOf(e),
+        }),
+      );
+      io.say(t('Name a folder you can write to with --out and read the radio again.'));
       return 1;
     }
-    io.say(`Saved ${path} (${formatSize(zip.length)}).`);
-    io.say(`  Radio ID: ${manifest.radioId ?? 'this radio does not report one'}`);
+    // i18n: {path} is the backup file's path and {size} is such as "1.2 MB"
+    io.say(t('Saved {path} ({size}).', { path, size: formatSize(zip.length) }));
+    const radioId = manifest.radioId
+      ? t('Radio ID: {id}', { id: manifest.radioId })
+      : t('Radio ID: this radio does not report one');
+    io.say(`  ${radioId}`);
     const earlier = manifest.radioId && !idIsPerUnit(radio) ? known.get(manifest.radioId) : undefined;
     if (earlier) {
-      io.say(
-        `  That is the ID of ${earlier} as well. It is not yet known whether two of these radios can ` +
+      // i18n: {file} is the name of an earlier backup's file
+      const same = t(
+        'That is the ID of {file} as well. It is not yet known whether two of these radios can ' +
           'have the same ID, so the radio was read again.',
+        { file: earlier },
       );
+      io.say(`  ${same}`);
     }
-    if (manifest.firmware) io.say(`  Firmware on the radio: ${manifest.firmware}`);
+    if (manifest.firmware) {
+      // i18n: {firmware} is the firmware's name and version, as the radio reports it
+      io.say(`  ${t('Firmware on the radio: {firmware}', { firmware: manifest.firmware })}`);
+    }
     for (const part of manifest.parts.filter((p) => !p.complete)) {
-      io.say(`  ${part.file} is incomplete${part.note ? `: ${part.note}` : '.'}`);
+      let incomplete = t('{file} is incomplete.', { file: part.file });
+      if (part.note) {
+        // i18n: {file} is the name of a file in the backup; {note} is the reader's own note on what is missing
+        incomplete = t('{file} is incomplete: {note}', { file: part.file, note: part.note });
+      }
+      io.say(`  ${incomplete}`);
     }
+    // The notes are part of the backup, as its backup.json keeps them: they are not put into another language here.
     for (const note of manifest.notes) io.say(`  ${note}`);
-    io.say('Keep it, and keep it private: it is specific to your radio.');
+    io.say(t('Keep it, and keep it private: it is specific to your radio.'));
     if (info.after) io.say(info.after);
     if (info.endsFlashingMode) {
-      io.say('Reading ended flashing mode. Put the radio in flashing mode again before you flash it.');
+      io.say(t('Reading ended flashing mode. Put the radio in flashing mode again before you flash it.'));
     }
     if (devices.probes) {
       return simVerdict(
         io,
         backupProblems(devices.probes, source, read),
-        'the backup holds exactly what the simulated radio held, and nothing was written to it.',
+        t(
+          'Simulator: the backup holds exactly what the simulated radio held, and nothing was written to it.',
+        ),
       );
     }
   } catch (e) {
     const message = messageOf(e);
-    const again =
-      info.mode === 'normal'
-        ? 'Check that the radio is in normal mode and try again.'
-        : 'Put the radio back in flashing mode and try again.';
-    io.say(`Failed: ${message} ${again}`);
+    if (info.mode === 'normal') {
+      // i18n: {message} is a sentence or more saying what went wrong
+      io.say(t('Failed: {message} Check that the radio is in normal mode and try again.', { message }));
+    } else {
+      // i18n: {message} is a sentence or more saying what went wrong
+      io.say(t('Failed: {message} Put the radio back in flashing mode and try again.', { message }));
+    }
     if (!devices.probes) {
       const report = { outcome: 'failed' as const, step: 'backup' as const, error: message, log };
-      io.say(`To report this: ${reportLink(host, { ...report, radio: { id: radio.id, name: radio.name } })}`);
+      const url = reportLink(host, { ...report, radio: { id: radio.id, name: radio.name } });
+      // i18n: {url} is the address of the issue tracker, with the report filled in
+      io.say(t('To report this: {url}', { url }));
     }
     return 1;
   }
@@ -747,32 +987,41 @@ async function setup(options: Options, host: Host): Promise<number> {
       break;
     case 'darwin':
       io.say(
-        'macOS needs no setup. The one exception is the CS7000-M17 Plus in robot mode: it is a USB drive, ' +
-          'which macOS keeps to itself, so flash it with "sudo" in front of the command.',
+        t(
+          'macOS needs no setup. The one exception is the CS7000-M17 Plus in robot mode: it is a USB drive, ' +
+            'which macOS keeps to itself, so flash it with "sudo" in front of the command.',
+        ),
       );
       return 0;
     case 'win32':
       io.say(
-        'On Windows a USB radio needs the WinUSB driver: install it once with Zadig (https://zadig.akeo.ie) ' +
-          'while the radio is in flashing mode. The CS7000-M17 Plus in robot mode cannot be reached from ' +
-          'Windows; use the Connect Systems Factory Tool.',
+        t(
+          'On Windows a USB radio needs the WinUSB driver: install it once with Zadig (https://zadig.akeo.ie) ' +
+            'while the radio is in flashing mode. The CS7000-M17 Plus in robot mode cannot be reached from ' +
+            'Windows; use the Connect Systems Factory Tool.',
+        ),
       );
       return 0;
     default:
-      io.say('There is nothing to set up here: "setup" is for Linux.');
+      io.say(t('There is nothing to set up here: "setup" is for Linux.'));
       return 0;
   }
   if (rulesState(host.rulesPath) === 'current') {
-    io.say(`Already set up: ${host.rulesPath} is current. Delete it to undo this.`);
+    // i18n: {file} is the path of the udev rule file
+    io.say(t('Already set up: {file} is current. Delete it to undo this.', { file: host.rulesPath }));
   } else if (!(await offerSetup(host))) {
     return 1;
   }
   const serial = RADIOS.filter((r) => apiFor(forCommandLine(r).method) === 'serial').map((r) => r.name);
   io.say();
   io.say(
-    `Radios on a serial cable (${serial.join(', ')}) need none of this: they use a serial port, which ` +
-      'Linux gives to the dialout group. If "ports" lists the port but opening it is refused, add yourself ' +
-      'to that group with "sudo usermod -aG dialout $USER", then log out and back in.',
+    // i18n: {radios} is a list of radios' names; the parts in quotes are commands and stay as they are
+    t(
+      'Radios on a serial cable ({radios}) need none of this: they use a serial port, which ' +
+        'Linux gives to the dialout group. If "ports" lists the port but opening it is refused, add yourself ' +
+        'to that group with "sudo usermod -aG dialout $USER", then log out and back in.',
+      { radios: serial.join(', ') },
+    ),
   );
   return 0;
 }
@@ -783,23 +1032,28 @@ async function setup(options: Options, host: Host): Promise<number> {
  */
 export async function main(argv: string[], host: Host): Promise<number> {
   const { io } = host;
+  // Before a word is said: the language the computer is set to. A mistake in the command
+  // line is answered in it, since the command line could not be read for another.
+  useLocale(cliLocale(undefined, host.env, host.locale));
   let parsed;
   try {
     parsed = parse(argv);
+    useLocale(cliLocale(parsed.options.lang, host.env, host.locale));
   } catch (e) {
     if (!(e instanceof UsageError)) throw e;
     io.say(e.message);
-    io.say('"openrtx-flasher --help" shows what there is.');
+    // i18n: the part in quotes is a command to type and stays as it is
+    io.say(t('"openrtx-flasher --help" shows what there is.'));
     return 2;
   }
   const { command, options } = parsed;
   try {
     switch (command.name) {
       case 'help':
-        io.say(USAGE);
+        io.say(usage());
         return 0;
       case 'version':
-        io.say(`openrtx-flasher, build ${__BUILD_ID__}`);
+        io.say(t('openrtx-flasher, build {build}', { build: __BUILD_ID__ }));
         return 0;
       case 'radios':
         return showRadios(command.radio, host);

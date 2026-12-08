@@ -5,7 +5,8 @@
  */
 import { readTytStock, TYT_STOCK_PLANS, type TytStockModel, type TytStockPlan } from '../backup/tyt-stock.ts';
 import { flashTyt } from '../flash/tyt.ts';
-import { COVERAGE_DOC, DFU_FILTERS } from './shared.ts';
+import { t } from '../i18n/index.ts';
+import { coverageDoc, DFU_FILTERS } from './shared.ts';
 import type { UsbDriver } from './types.ts';
 
 /** The reader's plan for a radio, by its id; undefined for a radio the reader has none for. */
@@ -23,19 +24,27 @@ export const tytDfu: UsbDriver = {
   backup: (radio) => ({
     how: 'read',
     mode: 'normal',
-    time: 'up to six minutes',
-    holds:
+    time: t('up to six minutes'),
+    holds: t(
       'the factory info blocks, the first 64 KB of the program memory (the bootloader; 4 KB on Linux) and the whole 16 MB memory chip with your channels and settings',
-    after: 'The radio restarts by itself when the read is done.',
+    ),
+    after: t('The radio restarts by itself when the read is done.'),
     unchecked: true,
     // The reader's plan says whether its requests were measured on this model. Only the
     // MD-9600's were, which is why the first text names it.
     caveat: planFor(radio.id)?.checked
-      ? 'What an MD-9600 answers to this read was measured with other tools. The read from this page has not been run on a real radio yet. Keep a codeplug read with the programming software as well.'
-      : 'This read has been measured on the MD-9600 only, and with other tools. This model may give less; whatever it gives is kept, and the backup says what is missing. Keep a codeplug read with the programming software as well.',
+      ? t(
+          'What an MD-9600 answers to this read was measured with other tools. The read from this page has not been run on a real radio yet. Keep a codeplug read with the programming software as well.',
+        )
+      : t(
+          'This read has been measured on the MD-9600 only, and with other tools. This model may give less; whatever it gives is kept, and the backup says what is missing. Keep a codeplug read with the programming software as well.',
+        ),
     notIncluded: {
-      text: "Not in the backup: the radio's firmware (the other 960 KB of the program memory) and the factory calibration as it is stored, in the memory chip's security registers. The backup has the firmware's own copy of the calibration. See",
-      ...COVERAGE_DOC,
+      // i18n: ends with "See" because a link follows it, with the text "what each backup holds".
+      text: t(
+        "Not in the backup: the radio's firmware (the other 960 KB of the program memory) and the factory calibration as it is stored, in the memory chip's security registers. The backup has the firmware's own copy of the calibration. See",
+      ),
+      ...coverageDoc(),
     },
     restorable: false,
   }),

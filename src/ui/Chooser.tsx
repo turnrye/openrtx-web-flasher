@@ -5,6 +5,7 @@
  * to pick, and a checklist appears when the list was closed without a pick.
  */
 import type { Purpose } from '../flash/run.ts';
+import { rich, t } from '../i18n/index.ts';
 import { apiFor, backupFor, type Radio } from '../radios.ts';
 import { Out } from './common.tsx';
 
@@ -18,13 +19,17 @@ function inNormalMode(radio: Radio, purpose: Purpose): boolean {
 function entry(radio: Radio): string {
   switch (apiFor(radio.method)) {
     case 'serial':
-      return 'Pick the serial port of the programming cable: the entry that goes away when you unplug the cable.';
+      return t(
+        'Pick the serial port of the programming cable: the entry that goes away when you unplug the cable.',
+      );
     case 'hid':
-      return 'Pick the radio: it is usually the only entry, and may be listed without a name.';
+      return t('Pick the radio: it is usually the only entry, and may be listed without a name.');
     default:
       return radio.method === 'tyt-dfu'
-        ? 'Pick the radio: it is usually the only entry, listed as “Digital Radio in USB mode”.'
-        : 'Pick the radio: it is usually the only entry, listed as “STM32 BOOTLOADER”.';
+        ? // i18n: “Digital Radio in USB mode” is the name the radio gives itself; do not translate it
+          t('Pick the radio: it is usually the only entry, listed as “Digital Radio in USB mode”.')
+        : // i18n: “STM32 BOOTLOADER” is the name the radio gives itself; do not translate it
+          t('Pick the radio: it is usually the only entry, listed as “STM32 BOOTLOADER”.');
   }
 }
 
@@ -32,7 +37,7 @@ function entry(radio: Radio): string {
 export function ChooserHint({ radio }: { radio: Radio }) {
   return (
     <p class="text-sm text-base-content/80" data-testid="chooser-hint">
-      Your browser will show a list of devices. {entry(radio)}
+      {t('Your browser will show a list of devices.')} {entry(radio)}
     </p>
   );
 }
@@ -43,33 +48,46 @@ export function Checks({ radio, purpose }: { radio: Radio; purpose: Purpose }) {
   const normal = inNormalMode(radio, purpose);
   return (
     <ul class="flex list-disc flex-col gap-1 ps-5 text-sm" data-testid="checks">
-      <li>The cable carries data and is pushed in all the way. Some USB cables only charge.</li>
+      <li>{t('The cable carries data and is pushed in all the way. Some USB cables only charge.')}</li>
       <li>
         {normal
-          ? 'The radio is switched on in normal mode, without any key held.'
-          : 'The radio is in flashing mode. If you are not sure, switch it off and do the flashing mode step again.'}
+          ? t('The radio is switched on in normal mode, without any key held.')
+          : t(
+              'The radio is in flashing mode. If you are not sure, switch it off and do the flashing mode step again.',
+            )}
       </li>
       {normal && (
         <li>
-          The radio still runs its original firmware. One that already runs OpenRTX cannot be read: answer
-          “OpenRTX already” above.
+          {/* i18n: “OpenRTX already” is the label of a choice in the backup step; translate it the same way there */}
+          {t(
+            'The radio still runs its original firmware. One that already runs OpenRTX cannot be read: answer “OpenRTX already” above.',
+          )}
         </li>
       )}
       {api === 'usb' && (
         <li>
-          On Windows, the radio needs the WinUSB driver before the browser can see it. Install it once with{' '}
-          <Out href="https://zadig.akeo.ie" testid="zadig">
-            Zadig
-          </Out>{' '}
-          while the radio is connected in this mode.
+          {/* i18n: Zadig is a program's name */}
+          {rich(
+            'On Windows, the radio needs the WinUSB driver before the browser can see it. Install it once with <a>Zadig</a> while the radio is connected in this mode.',
+            {
+              a: (c) => (
+                <Out href="https://zadig.akeo.ie" testid="zadig">
+                  {c}
+                </Out>
+              ),
+            },
+          )}
         </li>
       )}
       <li>
         {api === 'serial'
-          ? 'On Linux, your user needs permission for serial ports: usually membership of the dialout group.'
-          : 'On Linux, your user needs permission for the device: a udev rule that lets you open it.'}
+          ? // i18n: "dialout" is the name of a group on Linux; do not translate it
+            t(
+              'On Linux, your user needs permission for serial ports: usually membership of the dialout group.',
+            )
+          : t('On Linux, your user needs permission for the device: a udev rule that lets you open it.')}
       </li>
-      <li>No other program has the radio open: programming software, or another tab of this page.</li>
+      <li>{t('No other program has the radio open: programming software, or another tab of this page.')}</li>
     </ul>
   );
 }
@@ -82,9 +100,9 @@ export function ChooserHelp({ radio, purpose }: { radio: Radio; purpose: Purpose
       role="status"
       data-testid="chooser-help"
     >
-      <h3 class="font-medium">Radio not in the list?</h3>
+      <h3 class="font-medium">{t('Radio not in the list?')}</h3>
       <Checks radio={radio} purpose={purpose} />
-      <p class="text-sm text-base-content/80">Then press the button again.</p>
+      <p class="text-sm text-base-content/80">{t('Then press the button again.')}</p>
     </div>
   );
 }

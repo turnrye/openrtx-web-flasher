@@ -5,7 +5,8 @@
  */
 import { readGd77Stock } from '../backup/gd77-stock.ts';
 import { flashGd77, GD77_HID_FILTER } from '../flash/gd77.ts';
-import { COVERAGE_DOC } from './shared.ts';
+import { t } from '../i18n/index.ts';
+import { coverageDoc } from './shared.ts';
 import type { HidDriver } from './types.ts';
 
 /** The GD-77 family's driver. `Radio.hidModel` says which of the two models it is. */
@@ -15,15 +16,20 @@ export const gd77Hid: HidDriver = {
   backup: () => ({
     how: 'read',
     mode: 'normal',
-    time: 'about a minute',
-    holds:
+    time: t('about a minute'),
+    holds: t(
       'your channels and settings (most of the 64 KB EEPROM and about 60 KB of the memory chip) and, where the firmware allows it, the factory calibration',
+    ),
     unchecked: true,
-    caveat:
+    caveat: t(
       'Not every firmware version lets the calibration be read this way. The backup says if it could not. This read has not been run on a real radio from this page yet.',
+    ),
     notIncluded: {
-      text: "Not in the backup: the radio's firmware (the program memory is not read at all) and the rest of the 1 MB memory chip. See",
-      ...COVERAGE_DOC,
+      // i18n: ends with "See" because a link follows it, with the text "what each backup holds".
+      text: t(
+        "Not in the backup: the radio's firmware (the program memory is not read at all) and the rest of the 1 MB memory chip. See",
+      ),
+      ...coverageDoc(),
     },
     restorable: false,
   }),

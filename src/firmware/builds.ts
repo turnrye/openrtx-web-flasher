@@ -11,6 +11,7 @@ import { unzipSync } from 'fflate';
 import { isBundle, openBundle, restorablePart, type BundleManifest } from '../backup/bundle.ts';
 import { siteUrl } from '../base.ts';
 import { sha256Hex } from '../bytes.ts';
+import { formatLocale, t } from '../i18n/index.ts';
 import { pickFile, type Companion, type Radio } from '../radios.ts';
 
 // The page and the command line take the hash from here, as they did when it was made here.
@@ -70,12 +71,21 @@ export async function loadManifest(base: string = siteUrl()): Promise<Manifest |
 /** Returns the bytes of `file`, downloading and checking a mirrored file when needed. */
 export async function fileBytes(file: BuildFile, base: string = siteUrl()): Promise<Uint8Array> {
   if (file.data) return file.data;
-  if (!file.path) throw new Error(`${file.name} has no data`);
+  // i18n: {file} is the name of a firmware file.
+  if (!file.path) throw new Error(t('{file} has no data', { file: file.name }));
   const response = await fetch(new URL(file.path, base));
-  if (!response.ok) throw new Error(`Could not download ${file.name} (HTTP ${response.status})`);
+  if (!response.ok) {
+    throw new Error(
+      // i18n: {file} is the name of a firmware file; {status} is a number, such as 404.
+      t('Could not download {file} (HTTP {status})', { file: file.name, status: response.status }),
+    );
+  }
   const data = new Uint8Array(await response.arrayBuffer());
   if (file.sha256 && (await sha256Hex(data)) !== file.sha256) {
-    throw new Error(`${file.name} does not match its checksum; reload the page and try again`);
+    throw new Error(
+      // i18n: {file} is the name of a firmware file.
+      t('{file} does not match its checksum; reload the page and try again', { file: file.name }),
+    );
   }
   return data;
 }
@@ -117,7 +127,10 @@ export async function buildFromBundle(name: string, zip: Uint8Array): Promise<Bu
   return {
     id: `backup:${name}`,
     kind: 'local',
-    label: `Backup of ${new Date(bundle.manifest.taken).toLocaleDateString()}`,
+    // i18n: the name of a backup in the list of firmware to choose from; {date} is the day it was made.
+    label: t('Backup of {date}', {
+      date: new Date(bundle.manifest.taken).toLocaleDateString(formatLocale()),
+    }),
     date: bundle.manifest.taken,
     backup: bundle.manifest,
     files: part ? [{ name: part.file, size: part.data.length, data: part.data }] : [],

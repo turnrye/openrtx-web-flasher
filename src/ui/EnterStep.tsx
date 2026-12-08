@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 /** The step that puts the radio in flashing mode: a drawing with the keys to hold, and what to do. */
+import { t } from '../i18n/index.ts';
 import type { Radio } from '../radios.ts';
 import { Notice } from './common.tsx';
 import { RadioArt } from './RadioArt.tsx';
@@ -20,7 +21,7 @@ export function EnterStep({ radio, again, onDone }: Props) {
       <UseInstead radio={radio} />
       {again && (
         <Notice tone="info" testid="enter-again">
-          Reading the radio ended flashing mode. Put the radio in it again.
+          {t('Reading the radio ended flashing mode. Put the radio in it again.')}
         </Notice>
       )}
       <div class="flex flex-col items-center gap-5 sm:flex-row sm:items-start sm:gap-8">
@@ -31,19 +32,22 @@ export function EnterStep({ radio, again, onDone }: Props) {
             data-testid="enter-steps"
           >
             {radio.enter.map((s) => (
-              <li key={s}>{s}</li>
+              <li key={s}>{t(s)}</li>
             ))}
           </ol>
-          {radio.heldKeysDrawn && <p class="text-sm text-primary">The keys to hold are shown in gold.</p>}
+          {radio.heldKeysDrawn && (
+            <p class="text-sm text-primary">{t('The keys to hold are shown in gold.')}</p>
+          )}
           {radio.enterUnconfirmed && (
             <p class="text-sm text-muted">
-              OpenRTX’s documentation does not give the key combination for this radio yet; this is the usual
-              one. If the radio starts in normal mode, check its manual.
+              {t(
+                'OpenRTX’s documentation does not give the key combination for this radio yet; this is the usual one. If the radio starts in normal mode, check its manual.',
+              )}
             </p>
           )}
           <div class="mt-1">
             <button class="btn btn-primary" type="button" data-testid="entered" onClick={onDone}>
-              It is in flashing mode
+              {t('It is in flashing mode')}
             </button>
           </div>
         </div>

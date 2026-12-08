@@ -1,41 +1,75 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 /** Turns the words after `openrtx-flasher` into a command and its options. */
 import { parseArgs } from 'node:util';
+import { t } from '../src/i18n/index.ts';
+import { LOCALES } from '../src/i18n/locales.ts';
 
-/** What the help shows. */
-export const USAGE = `openrtx-flasher: back up and flash radios with OpenRTX from a terminal.
+/** The column the explanations start in, after two spaces of indent, in the help's tables. */
+const COLUMN = 19;
 
-  openrtx-flasher radios [radio]             the radios, or what one of them needs
-  openrtx-flasher firmware                   the releases and the development build
-  openrtx-flasher fetch <radio> <firmware>   save a radio's firmware files
-  openrtx-flasher backup <radio>             read the radio into a backup zip
-  openrtx-flasher flash <radio> <firmware>   write firmware, or a backup zip, to the radio
-  openrtx-flasher ports                      the serial ports on this computer
-  openrtx-flasher setup                      let this computer reach radios without sudo (Linux)
+/** One line of a table in the help. A name too long for its column pushes the explanation along. */
+function row(name: string, text: string, column = COLUMN): string {
+  return `  ${name.length < column ? name.padEnd(column) : `${name}  `}${text}`;
+}
 
-<radio> is a name from "radios", such as c62 or mduv3x0.
-<firmware> is one of:
-  release            the current release
-  v0.4.5             a past release
-  master             the development build (the latest CI build of master)
-  588, my-branch, owner:branch, or a github.com pull request or branch address
-                     the CI build of a pull request, branch or fork
-  a file             firmware, a CI zip, or a backup zip made by "backup" or the web page
-
-Options:
-  --port <name>      the serial port the radio is on (RT-4D, C62); see "ports"
-  --out <folder>     where "backup" and "fetch" save (default: this folder)
-  --again            back up a radio that already has a backup in --out
-  --yes              do not ask before writing
-  --experimental     go on with a radio nobody has checked this tool on
-  --repo <owner/repo>  where firmware comes from (default OpenRTX/OpenRTX)
-  --cskburn <file>   use this cskburn for the C62 instead of the pinned download
-  --sim[=<how>]      simulated radio, no hardware: fail, protected, wrongmode or slow
-  --print            "setup": print the udev rule file and change nothing
-  --help, --version
-
-Listing and release files need no login. GitHub only gives CI builds to logged-in
-users: without GITHUB_TOKEN they are downloaded through nightly.link instead.`;
+/** What the help shows, in the language in use. */
+export function usage(): string {
+  // The commands are not translated, so their column is as wide as the longest of them.
+  const commands: [string, string][] = [
+    ['openrtx-flasher radios [radio]', t('the radios, or what one of them needs')],
+    ['openrtx-flasher firmware', t('the releases and the development build')],
+    ['openrtx-flasher fetch <radio> <firmware>', t("save a radio's firmware files")],
+    ['openrtx-flasher backup <radio>', t('read the radio into a backup zip')],
+    ['openrtx-flasher flash <radio> <firmware>', t('write firmware, or a backup zip, to the radio')],
+    ['openrtx-flasher ports', t('the serial ports on this computer')],
+    ['openrtx-flasher setup', t('let this computer reach radios without sudo (Linux)')],
+  ];
+  const wide = Math.max(...commands.map(([command]) => command.length)) + 3;
+  return [
+    t('openrtx-flasher: back up and flash radios with OpenRTX from a terminal.'),
+    '',
+    ...commands.map(([command, does]) => row(command, does, wide)),
+    '',
+    // i18n: <radio> and "radios" are words of the command line and stay as they are
+    t('<radio> is a name from "radios", such as c62 or mduv3x0.'),
+    // i18n: <firmware> is a word of the command line and stays as it is
+    t('<firmware> is one of:'),
+    row('release', t('the current release')),
+    row('v0.4.5', t('a past release')),
+    row('master', t('the development build (the latest CI build of master)')),
+    // i18n: a list of examples of what can be typed; 588 is a pull request's number
+    `  ${t('588, my-branch, owner:branch, or a github.com pull request or branch address')}`,
+    row('', t('the CI build of a pull request, branch or fork')),
+    // i18n: one of the things <firmware> can be, in a list: "a file" on this computer
+    row(t('a file'), t('firmware, a CI zip, or a backup zip made by "backup" or the web page')),
+    '',
+    t('Options:'),
+    row('--port <name>', t('the serial port the radio is on (RT-4D, C62); see "ports"')),
+    row('--out <folder>', t('where "backup" and "fetch" save (default: this folder)')),
+    row('--again', t('back up a radio that already has a backup in --out')),
+    row('--yes', t('do not ask before writing')),
+    row('--experimental', t('go on with a radio nobody has checked this tool on')),
+    row('--repo <owner/repo>', t('where firmware comes from (default OpenRTX/OpenRTX)')),
+    row('--cskburn <file>', t('use this cskburn for the C62 instead of the pinned download')),
+    // i18n: fail, protected, wrongmode and slow are values to type and stay as they are
+    row('--sim[=<how>]', t('simulated radio, no hardware: fail, protected, wrongmode or slow')),
+    row('--print', t('"setup": print the udev rule file and change nothing')),
+    row(
+      '--lang <code>',
+      // i18n: {languages} is a list of language codes: en, es, fr
+      t("the language to speak ({languages}); default: this computer's", {
+        languages: LOCALES.map((l) => l.id).join(', '),
+      }),
+    ),
+    '  --help, --version',
+    '',
+    // i18n: two lines of at most 80 characters; break the translation where it fits
+    t(
+      'Listing and release files need no login. GitHub only gives CI builds to logged-in\n' +
+        'users: without GITHUB_TOKEN they are downloaded through nightly.link instead.',
+    ),
+  ].join('\n');
+}
 
 /** A mistake in the command line; the message is for the person who typed it. */
 export class UsageError extends Error {}
@@ -52,6 +86,8 @@ export interface Options {
   /** The `?sim=` mode of the page; undefined for real hardware. */
   sim?: string;
   port?: string;
+  /** The language asked for with --lang, as it was typed. */
+  lang?: string;
   out: string;
   repo?: string;
   cskburn?: string;
@@ -90,6 +126,7 @@ export function parse(argv: string[]): Parsed {
       options: {
         sim: { type: 'string' },
         port: { type: 'string' },
+        lang: { type: 'string' },
         out: { type: 'string', default: '.' },
         repo: { type: 'string' },
         cskburn: { type: 'string' },
@@ -111,14 +148,17 @@ export function parse(argv: string[]): Parsed {
   if (version) return { command: { name: 'version' }, options };
 
   // Its own entries only: "toString" and "constructor" are in every object, and are no commands.
-  if (!Object.hasOwn(WORDS, name)) throw new UsageError(`There is no "${name}" command.`);
+  if (!Object.hasOwn(WORDS, name)) throw new UsageError(t('There is no "{name}" command.', { name }));
   const takes = WORDS[name];
   if (rest.length < takes[0]) {
-    throw new UsageError(
-      name === 'backup' ? '"backup" needs a radio.' : `"${name}" needs a radio and a firmware.`,
-    );
+    if (name === 'backup') throw new UsageError(t('"backup" needs a radio.'));
+    // i18n: {name} is the command that was typed: fetch or flash
+    throw new UsageError(t('"{name}" needs a radio and a firmware.', { name }));
   }
-  if (rest.length > takes[1]) throw new UsageError(`"${name}" does not take "${rest[takes[1]]}".`);
+  if (rest.length > takes[1]) {
+    // i18n: {name} is a command and {word} is the first word typed after everything the command takes
+    throw new UsageError(t('"{name}" does not take "{word}".', { name, word: rest[takes[1]] }));
+  }
   const [radio, firmware] = rest;
   switch (name) {
     case 'radios':

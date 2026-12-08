@@ -20,7 +20,11 @@ const bundle = join(dir, 'openrtx-flasher.mjs');
 /** Runs the bundle with `args` in an empty folder; resolves with its exit code and output. */
 async function run(...args: string[]): Promise<{ code: number; out: string }> {
   try {
-    const { stdout } = await promisify(execFile)(process.execPath, [bundle, ...args], { cwd: dir });
+    const { stdout } = await promisify(execFile)(process.execPath, [bundle, ...args], {
+      cwd: dir,
+      // English, whatever language the machine running the tests speaks.
+      env: { ...process.env, LC_ALL: 'C' },
+    });
     return { code: 0, out: stdout };
   } catch (e) {
     const failed = e as { code?: number; stdout?: string };

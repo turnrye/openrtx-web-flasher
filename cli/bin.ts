@@ -7,6 +7,7 @@
 import { spawn } from 'node:child_process';
 import { cacheDir, download } from '../scripts/cache.mjs';
 import { backupDevice } from '../src/flash/run.ts';
+import { t } from '../src/i18n/index.ts';
 import { CSKBURN_PIN, pinnedCskburn, platformName } from './cskburn.ts';
 import { terminalIo } from './io.ts';
 import { main } from './main.ts';
@@ -23,11 +24,12 @@ const code = await main(process.argv.slice(2), {
   io,
   fetch: (url, init) => fetch(url, init),
   env: process.env,
+  locale: Intl.DateTimeFormat().resolvedOptions().locale,
   cache: cacheDir(),
   modules: installedModules,
   cskburn: () =>
     pinnedCskburn(CSKBURN_PIN, platformName(), cacheDir(), (url) => {
-      io.say(`Downloading cskburn ${CSKBURN_PIN.version} from LISTENAI (once)`);
+      io.say(t('Downloading cskburn {version} from LISTENAI (once)', { version: CSKBURN_PIN.version }));
       return download(url);
     }),
   readBackup: backupDevice,

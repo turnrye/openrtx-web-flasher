@@ -169,6 +169,9 @@ nightly.link.
 - `backup` stops early when `--out` already holds a backup of the radio that is
   connected, as the page does and for the same radios; `--again` reads it anyway.
 - `--sim` runs any command against the simulated radios, as `?sim=1` does on the page.
+- It speaks the language of the terminal (`LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, `LANG`;
+  where none is set, as on Windows, the system's language). `--lang fr` chooses one;
+  see [Languages](#languages).
 - The C62 runs LISTENAI's own release of cskburn, the same commit the page compiles to
   WebAssembly. It is downloaded once and checked against `vendor.json`; `--cskburn`
   names another one. There are builds for Linux and macOS (x64, arm64) and Windows x64.
@@ -282,6 +285,7 @@ serial port such as `/dev/ttyUSB0`, which Linux gives to the `dialout` group: if
     npm run mirror      # copy firmware from GitHub into public/firmware (optional)
     npm run dev         # http://localhost:4321; add ?sim=1 for simulated radios
     npm run check       # format, lint, types and unit tests: what CI enforces
+    npm run i18n        # after changing any text: update locales/ (see Languages)
     SITE_BASE=/sub/path/ npm run build && npm run e2e    # browser tests against the built site
     npm run cli -- radios           # the command line, as `npm ci` last built it
 
@@ -300,6 +304,73 @@ that refuse to be read, `?sim=wrongmode` radios in the wrong state for what is a
 `ci/build.sh` is the whole pipeline and what both CI workflows run. A change is refused
 when Prettier, ESLint (type-aware), stylelint, shellcheck, the TypeScript compiler, a
 unit test or a browser test objects. `npm run format` fixes formatting.
+
+## Languages
+
+The page and the command line are in English, Spanish, French, Japanese and Simplified
+Chinese. The translations other than English were written by a machine and have not been
+checked by people who speak the language and know radios: corrections are welcome.
+
+**On the site** every page exists once per language: English at the top, the others each
+in a folder (`/fr/`, `/es/`, `/ja/`, `/zh-hans/`).
+
+- The plain address goes by the browser's languages (`navigator.languages`, in their
+  order): a French browser that opens the flasher lands on `/fr/`.
+- The language menu in the header, or `?lang=fr` at the end of any address of the site,
+  chooses a language. The choice is remembered in that browser and wins over the
+  browser's own languages from then on. `?lang=en` goes back to English.
+- An address that names a language (`…/ja/radios/`) is shown in that language whatever
+  the browser speaks, so a link can be given to someone in theirs.
+
+**On the command line** the language is, in this order: `--lang <code>`, then the
+terminal's (`LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, `LANG`), then the system's, then English:
+
+    npx github:turnrye/openrtx-web-flasher --lang ja radios
+    LANG=es_ES.UTF-8 npx github:turnrye/openrtx-web-flasher radios
+
+Left in English everywhere: the console's lines while a radio is read or written and the
+report a person can send, because both are read by the people who maintain the flasher;
+the licence texts; `radios.json`; and the documents in `docs/`.
+
+### How a text gets translated
+
+The English in the source is the text itself, as in gettext: `t('Choose a file')`
+(`src/i18n/index.ts` has the functions and the rules). `npm run i18n` collects every such
+text into `locales/messages.pot` and brings each language's `locales/<code>.po` in line
+with it: new texts are added without a translation, and show in English until they have
+one. CI refuses a change that leaves those files out of date (`npm run i18n:check`), a
+translation that lost a placeholder or a tag (`scripts/po.test.mjs`), and nothing else:
+an untranslated text is not an error.
+
+The PO files are the only copy of a translation. The builds read them directly
+(`scripts/vite-po.mjs`); the page downloads the catalogue of its own language only, and
+the command line carries all of them.
+
+- A text with values: `t('Reading {radio}', { radio })`. Plurals and choices are written
+  inside the text, in ICU MessageFormat:
+  `{n, plural, one {# line} other {# lines}}`. A language uses the plural cases it has
+  (`other` alone in Japanese and Chinese).
+- A text with links or emphasis keeps its tags, `See <a>the notes</a>.`, and a
+  translation moves them with the words.
+- `tc('button', 'Flash')` tells the same English apart where it needs two translations.
+- `// i18n: …` on the line above a call is a note for the translators.
+- Tables built before the language is known mark their texts with `msg()`, and whoever
+  shows one passes it to `t()`.
+
+### A new language, and Weblate
+
+1. Copy `locales/messages.pot` to `locales/<code>.po` (gettext's spelling: `pt_BR`,
+   `de`) and give its header a `Language:` line.
+2. Add the language to `LOCALES` in `src/i18n/locales.ts`, and its file to
+   `src/i18n/catalogs.ts` and `src/i18n/browser.ts`.
+3. Translate. `npm run check` says what is wrong with the file, if anything.
+
+The files are plain gettext PO, so [Weblate](https://weblate.org) can host the
+translation as they are: one component, file format "gettext PO file", file mask
+`locales/*.po`, template for new translations `locales/messages.pot`, and the
+translation flag `icu-message-format` so that it checks placeholders and plurals the way
+the flasher reads them. Weblate's own "update PO files to match POT (msgmerge)" add-on
+should stay off: `npm run i18n` does that, and writes the files the way CI expects.
 
 ## Third-party parts
 
@@ -342,17 +413,20 @@ change it and run `npm run vendor -- --update`.
     src/flash/           one flasher per bootloader protocol
     src/backup/          readers through the original firmware, the backup zip, the browser store
     src/feedback.ts      the report a user can send
+    src/i18n/            languages: the translate functions, the language list, catalogue loading
+    locales/             the translations: messages.pot and one .po file per language
     src/sim/             simulated radios, used by tests and ?sim=1
     src/ui/              the flasher's page
     src/radios-json.ts   radios.json, the radios for other sites
     astro.config.ts      the site: its base path
-    site/pages/          the flasher, the radios, what a backup keeps, credits, radios.json
+    site/pages/          the flasher, the radios, what a backup keeps, credits (each once per language), radios.json
+    site/i18n.ts         the site's pages in every language
     site/layouts/        the header and footer every page has
     site/components/     the radios table, the backup gaps, the licences tables
     site/styles/         the one stylesheet: Tailwind, daisyUI and the OpenRTX palette
     cli/                 the command line: devices, firmware and cskburn for Node
     tests/e2e/           browser tests against the simulated radios
-    scripts/             vendor step, drawings, firmware mirror, screenshots
+    scripts/             vendor step, drawings, firmware mirror, screenshots, text extraction and PO files
     ci/                  build, test and publish scripts shared by both forges
     tools/cskburn-wasm/  the serial layer cskburn is compiled with
     docs/                hosting, QA, bench notes, the bench record, backup coverage, photo plans

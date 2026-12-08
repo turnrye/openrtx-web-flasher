@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import preact from '@astrojs/preact';
 import tailwindcss from '@tailwindcss/vite';
+import { po } from './scripts/vite-po.mjs';
 import { buildDefines } from './vite.config.ts';
 
 /**
@@ -22,6 +23,9 @@ export default defineConfig({
   srcDir: './site',
   publicDir: './public',
   outDir: './dist',
+  // One page at a time: each page of each language sets the language the build speaks
+  // while it is written (site/i18n.ts).
+  build: { concurrency: 1 },
   integrations: [preact()],
-  vite: { define: buildDefines(), plugins: [tailwindcss()] },
+  vite: { define: buildDefines(), plugins: [tailwindcss(), po()] },
 });

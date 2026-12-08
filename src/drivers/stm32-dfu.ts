@@ -5,8 +5,9 @@
  */
 import { flashDfuSe, parseDfuFile, rawSegment, readDfuSe } from '../flash/stm32dfu.ts';
 import type { Segment } from '../flash/types.ts';
+import { t } from '../i18n/index.ts';
 import type { Radio } from '../radios.ts';
-import { COVERAGE_DOC, DFU_FILTERS, usbSerial } from './shared.ts';
+import { coverageDoc, DFU_FILTERS, usbSerial } from './shared.ts';
 import type { UsbDriver } from './types.ts';
 
 const MIB = 1024 * 1024;
@@ -41,19 +42,27 @@ export const stm32Dfu: UsbDriver = {
     return {
       how: 'read',
       mode: 'flashing',
-      time: 'under a minute',
+      time: t('under a minute'),
       holds:
         chip === undefined
-          ? 'the whole program memory: firmware, settings and calibration'
-          : 'the whole program memory, bootloader included',
+          ? t('the whole program memory: firmware, settings and calibration')
+          : t('the whole program memory, bootloader included'),
       unchecked: true,
-      caveat: `This read has not been run on a real ${radio.name} from this page yet. A chip that is read-protected refuses it, and the page says so; nothing is changed by trying.`,
+      // i18n: {radio} is the radio's name, such as "Module 17".
+      caveat: t(
+        'This read has not been run on a real {radio} from this page yet. A chip that is read-protected refuses it, and the page says so; nothing is changed by trying.',
+        { radio: radio.name },
+      ),
       notIncluded:
         chip === undefined
           ? undefined
           : {
-              text: `Not in the backup: the ${chip} MB memory chip beside the processor, which holds the factory calibration. This page cannot read it, and OpenRTX erases a part of that chip for its own settings the first time it starts. See`,
-              ...COVERAGE_DOC,
+              // i18n: {size} is a number of megabytes. Ends with "See" because a link follows it, with the text "what each backup holds".
+              text: t(
+                'Not in the backup: the {size} MB memory chip beside the processor, which holds the factory calibration. This page cannot read it, and OpenRTX erases a part of that chip for its own settings the first time it starts. See',
+                { size: chip },
+              ),
+              ...coverageDoc(),
             },
       restorable: true,
       command: `dfu-util -d 0483:df11 -a 0 -s 0x08000000:${size} -U backup.bin`,

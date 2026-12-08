@@ -17,6 +17,7 @@ import {
   type Manifest,
 } from './firmware/builds.ts';
 import { pickDevice, type PickedDevice, type Purpose } from './flash/run.ts';
+import { msgc, t, tc } from './i18n/index.ts';
 import { apiFor, backupFor, radioById, radioForFile, RADIOS, type Radio } from './radios.ts';
 import { experimental } from './settings.ts';
 import { BackupsSection } from './ui/BackupsSection.tsx';
@@ -69,14 +70,19 @@ function stepsFor(radio: Radio | null): StepId[] {
   ];
 }
 
-/** Each step's name as the page shows it. */
+/** Each step's name in English; {@link titleOf} gives it as the page shows it. */
 const TITLES: Record<StepId, string> = {
-  radio: 'Radio',
-  firmware: 'Firmware',
-  backup: 'Back up',
-  enter: 'Flashing mode',
-  flash: 'Flash',
+  radio: msgc('step of the page', 'Radio'),
+  firmware: msgc('step of the page', 'Firmware'),
+  backup: msgc('step of the page', 'Back up'),
+  enter: msgc('step of the page', 'Flashing mode'),
+  flash: msgc('step of the page', 'Flash'),
 };
+
+/** A step's name in the language in use. */
+function titleOf(step: StepId): string {
+  return tc('step of the page', TITLES[step]);
+}
 
 /** The first step of `order` that is not done. */
 function firstUndone(order: StepId[], done: Done): StepId {
@@ -226,7 +232,7 @@ export function App() {
       // Not while the radio is being read or written: the file in hand stays the file.
       if (latest.current.busy) return;
       buildFromLocalFile(dropped).then(takeLocal, (err: unknown) =>
-        setDropError(err instanceof Error ? err.message : 'Could not read that file.'),
+        setDropError(err instanceof Error ? err.message : t('Could not read that file.')),
       );
     };
     window.addEventListener('dragover', over);
@@ -246,7 +252,7 @@ export function App() {
       takeLocal(await buildFromBundle(stored.name, stored.zip));
       document.getElementById('step-radio')?.scrollIntoView({ block: 'start' });
     } catch (e) {
-      setDropError(e instanceof Error ? e.message : 'Could not read that backup.');
+      setDropError(e instanceof Error ? e.message : t('Could not read that backup.'));
     }
   }
 
@@ -284,7 +290,7 @@ export function App() {
   // in flashing mode, so that one is asked for each time and not kept.
   const getDevice = useCallback(
     async (purpose: Purpose) => {
-      if (!radio || !env) throw new Error('No radio chosen.');
+      if (!radio || !env) throw new Error(t('No radio chosen.'));
       return purpose === 'backup' && backupFirst(radio)
         ? pickDevice(radio, env, 'backup')
         : (device.current ??= await pickDevice(radio, env, 'flash'));
@@ -317,7 +323,7 @@ export function App() {
   /** The steps as the progress rail shows them: the open one, those done, those to come. */
   const rail: RailStep[] = order.map((step) => ({
     id: step,
-    title: TITLES[step],
+    title: titleOf(step),
     status:
       step === open
         ? 'current'
@@ -328,7 +334,10 @@ export function App() {
   }));
   /** True when there is nothing to back up because the radio already runs OpenRTX. */
   const runsOpenrtx = backup.skipped && backup.runs === 'openrtx';
-  /** How the backup step ended, for a report. Says nothing about what the backup holds. */
+  /**
+   * How the backup step ended, for a report. Says nothing about what the backup holds.
+   * English whatever the page's language: reports are read by the project.
+   */
   const backupSummary = backup.saved
     ? backup.saved.manifest.parts.every((part) => part.complete)
       ? 'saved, complete'
@@ -347,22 +356,25 @@ export function App() {
     <Step
       key="backup"
       num={number('backup')}
-      title="Back up"
+      title={titleOf('backup')}
       id="step-backup"
       mode={mode('backup')}
       onOpen={opener('backup')}
-      hint={runsOpenrtx ? 'change' : undefined}
+      hint={runsOpenrtx ? tc('what pressing a folded step does', 'change') : undefined}
       state={
         backup.saved
-          ? `saved · radio ${shortId(backup.saved.manifest.radioId)}`
+          ? // i18n: state of the backup step on its bar; {id} is the end of the radio's serial number, or "no ID"
+            t('saved · radio {id}', { id: shortId(backup.saved.manifest.radioId) })
           : backup.already
-            ? `already backed up · radio ${shortId(backup.already.manifest.radioId)}`
+            ? // i18n: state of the backup step on its bar; {id} is the end of the radio's serial number, or "no ID"
+              t('already backed up · radio {id}', { id: shortId(backup.already.manifest.radioId) })
             : runsOpenrtx
-              ? 'not needed: runs OpenRTX'
+              ? // i18n: state of the backup step on its bar
+                t('not needed: runs OpenRTX')
               : backup.skipped
                 ? how?.how === 'copy'
-                  ? 'done'
-                  : 'skipped'
+                  ? tc('state of a step', 'done')
+                  : tc('state of a step', 'skipped')
                 : undefined
       }
     >
@@ -390,11 +402,11 @@ export function App() {
     <Step
       key="enter"
       num={number('enter')}
-      title="Flashing mode"
+      title={titleOf('enter')}
       id="step-enter"
       mode={mode('enter')}
       onOpen={opener('enter')}
-      state={entered ? 'done' : undefined}
+      state={entered ? tc('state of a step', 'done') : undefined}
     >
       {radio && (
         <EnterStep
@@ -412,20 +424,26 @@ export function App() {
   return (
     <div class="flex flex-col gap-4 text-base leading-normal" data-testid="flasher">
       <p class="max-w-[70ch] text-lg text-base-content/80">
-        Pick the radio, pick a version, and follow the steps: a backup first, then flashing mode, then the
-        flash. <span class="badge badge-outline badge-primary badge-sm align-middle">Prototype</span>{' '}
-        <span class="text-sm">A community project, not an official OpenRTX release.</span>
+        {t(
+          'Pick the radio, pick a version, and follow the steps: a backup first, then flashing mode, then the flash.',
+        )}{' '}
+        <span class="badge badge-outline badge-primary badge-sm align-middle">
+          {/* i18n: a badge beside the introduction: the flasher itself is a prototype */}
+          {t('Prototype')}
+        </span>{' '}
+        <span class="text-sm">{t('A community project, not an official OpenRTX release.')}</span>
       </p>
 
       {env?.simulated && (
         <Notice tone="info" testid="sim-banner">
-          Simulator: flashing goes to a simulated radio. Nothing is sent to real hardware.
+          {t('Simulator: flashing goes to a simulated radio. Nothing is sent to real hardware.')}
         </Notice>
       )}
       {!anyApi && (
         <Notice tone="warning" testid="no-apis">
-          This browser cannot talk to radios. Downloads and instructions work everywhere; to flash from the
-          page, use Chrome or Edge on a computer.
+          {t(
+            'This browser cannot talk to radios. Downloads and instructions work everywhere; to flash from the page, use Chrome or Edge on a computer.',
+          )}
         </Notice>
       )}
 
@@ -436,12 +454,12 @@ export function App() {
         <div class="flex min-w-0 flex-1 flex-col gap-3">
           <Step
             num={1}
-            title="Radio"
+            title={titleOf('radio')}
             id="step-radio"
             mode={mode('radio')}
             onOpen={opener('radio')}
             state={radio?.name}
-            hint="change"
+            hint={tc('what pressing a folded step does', 'change')}
           >
             {/* Drawn once the builds are known, so no radio moves between the lists. */}
             {manifest && (
@@ -456,13 +474,13 @@ export function App() {
 
           <Step
             num={2}
-            title="Firmware"
+            title={titleOf('firmware')}
             id="step-firmware"
             mode={mode('firmware')}
             onOpen={opener('firmware')}
             state={file ? build?.label : undefined}
             detail={file && build ? <BuildFacts build={build} testid="chosen-build" /> : undefined}
-            hint="change"
+            hint={tc('what pressing a folded step does', 'change')}
           >
             {radio && <FirmwareStep radio={radio} manifest={manifest} build={build} onBuild={chooseBuild} />}
             {dropError && (
@@ -474,7 +492,13 @@ export function App() {
 
           {backupFirst(radio) ? [backupStep, enterStep] : [enterStep, backupStep]}
 
-          <Step num={5} title="Flash" id="step-flash" mode={mode('flash')} onOpen={opener('flash')}>
+          <Step
+            num={5}
+            title={titleOf('flash')}
+            id="step-flash"
+            mode={mode('flash')}
+            onOpen={opener('flash')}
+          >
             {radio && build && file && env && (
               <FlashStep
                 key={round}
@@ -512,12 +536,16 @@ export function App() {
         <p>
           {manifest?.generated && (
             <>
-              Firmware copied from {manifest.source} on {formatDateTime(manifest.generated)}.{' '}
+              {/* i18n: {source} is the address the firmware files were copied from; {date} is a date and time */}
+              {t('Firmware copied from {source} on {date}.', {
+                source: manifest.source,
+                date: formatDateTime(manifest.generated),
+              })}{' '}
             </>
           )}
           <ReportLink
             report={{ outcome: 'suggestion' }}
-            label="Feedback on the flasher"
+            label={t('Feedback on the flasher')}
             testid="feedback"
             plain
           />

@@ -9,7 +9,8 @@
  * Galea); no code is taken from it.
  */
 import { DfuDevice, fallbackLayout, hex32, sectorsTouched, type FlashSector, type Stm32Chip } from './dfu.ts';
-import { FlashError, messageOf, type FlashContext, type Segment } from './types.ts';
+import { format, msg, t } from '../i18n/index.ts';
+import { englishOf, FlashError, flashError, messageOf, type FlashContext, type Segment } from './types.ts';
 
 /** wTransferSize to use when the functional descriptor cannot be read. */
 const DEFAULT_TRANSFER_SIZE = 2048;
@@ -58,48 +59,93 @@ function ascii(bytes: Uint8Array, start: number, length: number): string {
  * setting than 0 (internal flash).
  */
 export function parseDfuFile(bytes: Uint8Array): Segment[] {
-  const bad = (why: string) => new FlashError(`Not a valid DfuSe .dfu file: ${why}.`);
-  if (bytes.length < DFU_PREFIX_SIZE + DFU_SUFFIX_SIZE) throw bad('it is too short');
+  if (bytes.length < DFU_PREFIX_SIZE + DFU_SUFFIX_SIZE) {
+    throw flashError(msg('Not a valid DfuSe .dfu file: it is too short.'));
+  }
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  if (ascii(bytes, 0, 5) !== 'DfuSe') throw bad('the "DfuSe" signature is missing');
-  if (bytes[5] !== 1) throw bad(`unsupported format version ${bytes[5]}`);
+  if (ascii(bytes, 0, 5) !== 'DfuSe') {
+    throw flashError(msg('Not a valid DfuSe .dfu file: the "DfuSe" signature is missing.'));
+  }
+  if (bytes[5] !== 1) {
+    throw flashError(
+      msg('Not a valid DfuSe .dfu file: unsupported format version {version}.', { version: bytes[5] }),
+    );
+  }
 
   const suffix = bytes.length - DFU_SUFFIX_SIZE;
   if (ascii(bytes, suffix + 8, 3) !== 'UFD' || bytes[suffix + 11] !== DFU_SUFFIX_SIZE) {
-    throw bad('the DFU suffix is missing');
+    throw flashError(msg('Not a valid DfuSe .dfu file: the DFU suffix is missing.'));
   }
-  if (view.getUint32(6, true) !== suffix) throw bad('the image size does not match the file');
+  if (view.getUint32(6, true) !== suffix) {
+    throw flashError(msg('Not a valid DfuSe .dfu file: the image size does not match the file.'));
+  }
   // dwCRC is the CRC-32 register without the usual final inversion.
   if (view.getUint32(suffix + 12, true) !== crc32(bytes.subarray(0, bytes.length - 4))) {
-    throw bad('the checksum does not match (corrupt download?)');
+    throw flashError(msg('Not a valid DfuSe .dfu file: the checksum does not match (corrupt download?).'));
   }
 
   const segments: Segment[] = [];
   let p = DFU_PREFIX_SIZE;
-  for (let t = 0; t < bytes[10]; t++) {
-    if (p + DFU_TARGET_PREFIX_SIZE > suffix) throw bad(`target ${t} is truncated`);
-    if (ascii(bytes, p, 6) !== 'Target') throw bad(`target ${t} has a bad signature`);
+  for (let target = 0; target < bytes[10]; target++) {
+    if (p + DFU_TARGET_PREFIX_SIZE > suffix) {
+      // i18n: a .dfu file holds numbered "targets", each with numbered "elements"; {target} is a number.
+      throw flashError(msg('Not a valid DfuSe .dfu file: target {target} is truncated.', { target }));
+    }
+    if (ascii(bytes, p, 6) !== 'Target') {
+      throw flashError(msg('Not a valid DfuSe .dfu file: target {target} has a bad signature.', { target }));
+    }
     if (bytes[p + 6] !== 0) {
-      throw bad(`target ${t} is for alternate setting ${bytes[p + 6]}, only internal flash is supported`);
+      throw flashError(
+        msg(
+          'Not a valid DfuSe .dfu file: target {target} is for alternate setting {setting}, only internal flash is supported.',
+          { target, setting: bytes[p + 6] },
+        ),
+      );
     }
     const targetSize = view.getUint32(p + 266, true);
     const elements = view.getUint32(p + 270, true);
     p += DFU_TARGET_PREFIX_SIZE;
     const targetEnd = p + targetSize;
-    if (targetEnd > suffix) throw bad(`target ${t} is larger than the file`);
+    if (targetEnd > suffix) {
+      throw flashError(
+        msg('Not a valid DfuSe .dfu file: target {target} is larger than the file.', { target }),
+      );
+    }
     for (let e = 0; e < elements; e++) {
-      if (p + 8 > targetEnd) throw bad(`element ${e} of target ${t} is truncated`);
+      if (p + 8 > targetEnd) {
+        throw flashError(
+          msg('Not a valid DfuSe .dfu file: element {element} of target {target} is truncated.', {
+            element: e,
+            target,
+          }),
+        );
+      }
       const address = view.getUint32(p, true);
       const size = view.getUint32(p + 4, true);
       p += 8;
-      if (p + size > targetEnd) throw bad(`element ${e} of target ${t} is larger than its target`);
+      if (p + size > targetEnd) {
+        throw flashError(
+          msg(
+            'Not a valid DfuSe .dfu file: element {element} of target {target} is larger than its target.',
+            {
+              element: e,
+              target,
+            },
+          ),
+        );
+      }
       segments.push({ address, data: bytes.slice(p, p + size) });
       p += size;
     }
-    if (p !== targetEnd) throw bad(`target ${t} has data after its last element`);
+    if (p !== targetEnd) {
+      throw flashError(
+        msg('Not a valid DfuSe .dfu file: target {target} has data after its last element.', { target }),
+      );
+    }
   }
-  if (p !== suffix) throw bad('there is data after the last target');
-  if (segments.length === 0) throw bad('it holds no firmware');
+  if (p !== suffix)
+    throw flashError(msg('Not a valid DfuSe .dfu file: there is data after the last target.'));
+  if (segments.length === 0) throw flashError(msg('Not a valid DfuSe .dfu file: it holds no firmware.'));
   return segments;
 }
 
@@ -127,7 +173,10 @@ async function eraseSectors(dfu: DfuDevice, sectors: FlashSector[], ctx: FlashCo
   ctx.progress({ phase: 'erase', done, total });
   for (const sector of sectors) {
     if (!sector.erasable || !sector.writable) {
-      throw new FlashError(`Flash sector ${hex32(sector.start)} is not writable on this device.`);
+      throw flashError(
+        // i18n: {address} is where the sector starts in the device's memory, such as 0x08000000.
+        msg('Flash sector {address} is not writable on this device.', { address: hex32(sector.start) }),
+      );
     }
     await dfu.eraseSector(sector.start);
     done += sector.size;
@@ -139,7 +188,10 @@ async function eraseSectors(dfu: DfuDevice, sectors: FlashSector[], ctx: FlashCo
 function blockCount(segment: Segment, transferSize: number): number {
   const blocks = Math.ceil(segment.data.length / transferSize);
   if (FIRST_DATA_BLOCK + blocks > 0x10000) {
-    throw new FlashError(`The segment at ${hex32(segment.address)} is too large for one DFU transfer.`);
+    throw flashError(
+      // i18n: {address} is a place in the device's memory, such as 0x08000000.
+      msg('The segment at {address} is too large for one DFU transfer.', { address: hex32(segment.address) }),
+    );
   }
   return blocks;
 }
@@ -161,7 +213,8 @@ async function writeSegments(
     for (let i = 0; i < blocks; i++) {
       const chunk = segment.data.subarray(i * transferSize, (i + 1) * transferSize);
       const at = segment.address + i * transferSize;
-      await dfu.writeBlock(FIRST_DATA_BLOCK + i, chunk, `write at ${hex32(at)}`);
+      // i18n: goes into a sentence: "The device reported an error during write at 0x08000000: …"
+      await dfu.writeBlock(FIRST_DATA_BLOCK + i, chunk, msg('write at {address}', { address: hex32(at) }));
       done += chunk.length;
       ctx.progress({ phase: 'write', done, total });
     }
@@ -190,20 +243,34 @@ async function verifySegments(
       try {
         got = await dfu.upload(FIRST_DATA_BLOCK + i, want.length);
       } catch (e) {
-        const why = messageOf(e);
+        // i18n: {address} is a place in the device's memory; {why} is the error that stopped the read, a sentence of its own.
+        const unread = msg(
+          'Could not read the flash back at {address} to verify it (is the chip read-protected?): {why}',
+        );
         throw new FlashError(
-          `Could not read the flash back at ${hex32(at)} to verify it (is the chip read-protected?): ${why}`,
+          t(unread, { address: hex32(at), why: messageOf(e) }),
+          format(unread, { address: hex32(at), why: englishOf(e) }),
         );
       }
       if (got.length !== want.length) {
-        throw new FlashError(
-          `Verify failed at ${hex32(at)}: the device returned ${got.length} of ${want.length} bytes.`,
+        throw flashError(
+          // i18n: {address} is a place in the device's memory, such as 0x08000000.
+          msg('Verify failed at {address}: the device returned {got} of {wanted} bytes.', {
+            address: hex32(at),
+            got: got.length,
+            wanted: want.length,
+          }),
         );
       }
       const diff = want.findIndex((b, n) => b !== got[n]);
       if (diff >= 0) {
-        throw new FlashError(
-          `Verify failed at ${hex32(at + diff)}: wrote 0x${hex8(want[diff])}, read back 0x${hex8(got[diff])}.`,
+        throw flashError(
+          // i18n: {address} is a place in the device's memory; {wrote} and {read} are a byte each, in hex.
+          msg('Verify failed at {address}: wrote 0x{wrote}, read back 0x{read}.', {
+            address: hex32(at + diff),
+            wrote: hex8(want[diff]),
+            read: hex8(got[diff]),
+          }),
         );
       }
       done += want.length;
@@ -272,15 +339,25 @@ export async function readDfuSe(
         try {
           got = await dfu.upload(FIRST_DATA_BLOCK + offset / transferSize, length);
         } catch (e) {
-          const why = messageOf(e);
+          // i18n: {address} is a place in the radio's memory; {why} is the error that stopped the read, a sentence of its own.
+          const refused = msg(
+            'The radio would not let its flash be read at {address}. ' +
+              'Its chip is probably read-protected, so it cannot be backed up this way. ({why})',
+          );
+          const address = hex32(sector.start + offset);
           throw new FlashError(
-            `The radio would not let its flash be read at ${hex32(sector.start + offset)}. ` +
-              `Its chip is probably read-protected, so it cannot be backed up this way. (${why})`,
+            t(refused, { address, why: messageOf(e) }),
+            format(refused, { address, why: englishOf(e) }),
           );
         }
         if (got.length !== length) {
-          throw new FlashError(
-            `Reading stopped at ${hex32(sector.start + offset)}: the device returned ${got.length} of ${length} bytes.`,
+          throw flashError(
+            // i18n: {address} is a place in the radio's memory, such as 0x08000000.
+            msg('Reading stopped at {address}: the device returned {got} of {wanted} bytes.', {
+              address: hex32(sector.start + offset),
+              got: got.length,
+              wanted: length,
+            }),
           );
         }
         image.set(got, sector.start - start + offset);
@@ -307,7 +384,7 @@ export async function flashDfuSe(
   opts: DfuSeOptions = {},
 ): Promise<void> {
   const total = segments.reduce((sum, s) => sum + s.data.length, 0);
-  if (total === 0) throw new FlashError('There is no firmware to write.');
+  if (total === 0) throw flashError(msg('There is no firmware to write.'));
   ctx.progress({ phase: 'connect', done: 0, total });
   const dfu = await DfuDevice.open(dev, ctx);
   try {

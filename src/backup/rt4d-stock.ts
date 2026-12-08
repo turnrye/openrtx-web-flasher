@@ -39,7 +39,8 @@
 import { fingerprintUnlessBlank, hexSpaced } from '../bytes.ts';
 import { RT4D_BAUD_RATE } from '../flash/rt4d.ts';
 import { withSerial, type SerialReader } from '../flash/serial.ts';
-import { FlashError, messageOf, type FlashContext } from '../flash/types.ts';
+import { englishOf, FlashError, flashError, messageOf, type FlashContext } from '../flash/types.ts';
+import { format, msg, t } from '../i18n/index.ts';
 import type { AlreadyBackedUp, BackupPart, Known, RadioBackup } from './types.ts';
 
 /** Bytes per block of the read command. */
@@ -85,7 +86,10 @@ function address(value: number): string {
 interface BlockFailure {
   /** 'silent': no answer; 'refused': the bootloader's FF; 'garbled': anything else. */
   kind: 'silent' | 'refused' | 'garbled';
-  /** For the log and the part's note. */
+  /**
+   * For the log and the part's note, in English. The error for a radio that never gave
+   * its first block shows it through `t()`, so the words are marked with `msg()`.
+   */
   detail: string;
 }
 
@@ -105,19 +109,30 @@ async function readBlock(
 
   const reply = new Uint8Array(REPLY_BYTES);
   let got = await input.read(reply.subarray(0, 1), 0, timeoutMs);
-  if (got === 0) return { kind: 'silent', detail: 'no answer' };
-  if (reply[0] === BOOTLOADER_RESPONSE) return { kind: 'refused', detail: 'the radio answered FF' };
+  // i18n: goes into a sentence, in brackets: "The radio answered, but not the way the original RT-4D firmware does (no answer)."
+  if (got === 0) return { kind: 'silent', detail: msg('no answer') };
+  // i18n: goes into a sentence, in brackets; FF is a byte in hex.
+  if (reply[0] === BOOTLOADER_RESPONSE) return { kind: 'refused', detail: msg('the radio answered FF') };
   got = await input.read(reply, 1, timeoutMs);
   if (got < REPLY_BYTES) {
-    return { kind: 'garbled', detail: `the answer stopped after ${got} of ${REPLY_BYTES} bytes` };
+    return {
+      kind: 'garbled',
+      // i18n: goes into a sentence, in brackets: "The radio answered, but not the way the original RT-4D firmware does (the answer stopped after 12 of 1028 bytes)."
+      detail: msg('the answer stopped after {got} of {wanted} bytes', { got, wanted: REPLY_BYTES }),
+    };
   }
   if (rt4dStockChecksum(reply.subarray(0, REPLY_BYTES - 1)) !== reply[REPLY_BYTES - 1]) {
-    return { kind: 'garbled', detail: 'the checksum of the answer is wrong' };
+    // i18n: goes into a sentence, in brackets.
+    return { kind: 'garbled', detail: msg('the checksum of the answer is wrong') };
   }
   if (reply[0] !== request[0] || reply[1] !== request[1] || reply[2] !== request[2]) {
     return {
       kind: 'garbled',
-      detail: `the answer starts with ${hexSpaced(reply.subarray(0, 3))}, not ${hexSpaced(request.subarray(0, 3))}`,
+      // i18n: goes into a sentence, in brackets; {got} and {wanted} are bytes in hex.
+      detail: msg('the answer starts with {got}, not {wanted}', {
+        got: hexSpaced(reply.subarray(0, 3)),
+        wanted: hexSpaced(request.subarray(0, 3)),
+      }),
     };
   }
   return reply.slice(3, 3 + RT4D_SPI_BLOCK_SIZE);
@@ -126,19 +141,25 @@ async function readBlock(
 /** The error for a radio that never gave block 0, from what its answers looked like. */
 function noFirstBlock(failures: BlockFailure[]): FlashError {
   if (failures.every((f) => f.kind === 'silent')) {
-    return new FlashError(
-      'The radio did not answer. Check that the programming cable is pushed in all the way and that the radio is switched on.',
+    return flashError(
+      msg(
+        'The radio did not answer. Check that the programming cable is pushed in all the way and that the radio is switched on.',
+      ),
     );
   }
   if (failures.some((f) => f.kind === 'refused')) {
-    return new FlashError(
-      'The radio is in flashing mode, where its memory cannot be read. Switch it off, then switch it on normally, without holding any key, and try again.',
+    return flashError(
+      msg(
+        'The radio is in flashing mode, where its memory cannot be read. Switch it off, then switch it on normally, without holding any key, and try again.',
+      ),
     );
   }
   const last = failures[failures.length - 1];
-  return new FlashError(
-    `The radio answered, but not the way the original RT-4D firmware does (${last.detail}). Check the cable, and that the radio still has its original firmware.`,
+  // i18n: {detail} is what was wrong with the answer, such as "the checksum of the answer is wrong".
+  const odd = msg(
+    'The radio answered, but not the way the original RT-4D firmware does ({detail}). Check the cable, and that the radio still has its original firmware.',
   );
+  return new FlashError(t(odd, { detail: t(last.detail) }), format(odd, { detail: last.detail }));
 }
 
 /**
@@ -192,7 +213,10 @@ export async function readRt4dStock(
   let recognised = null as string | null;
 
   ctx.progress({ phase: 'connect', done: 0, total });
-  const session = { baudRate: RT4D_BAUD_RATE, closed: 'The serial port closed while reading the radio.' };
+  const session = {
+    baudRate: RT4D_BAUD_RATE,
+    closed: msg('The serial port closed while reading the radio.'),
+  };
   await withSerial(port, session, async (input, writer) => {
     await input.drainChunks(quietMs, 4096);
     for (let block = 0; done < total; block++) {
@@ -212,10 +236,13 @@ export async function readRt4dStock(
         }
       } catch (e) {
         // The port went away; what was read before stays, and with nothing read it is an error.
-        const message = messageOf(e);
-        if (block === 0)
-          throw e instanceof FlashError ? e : new FlashError(`Lost the serial port: ${message}`);
-        failures.push({ kind: 'garbled', detail: message });
+        if (block === 0) {
+          if (e instanceof FlashError) throw e;
+          // i18n: {cause} is the browser's own error message.
+          throw flashError(msg('Lost the serial port: {cause}', { cause: messageOf(e) }));
+        }
+        // In English: this goes into the log and into the part's note.
+        failures.push({ kind: 'garbled', detail: englishOf(e) });
       }
       if (found === null) {
         if (block === 0) throw noFirstBlock(failures);

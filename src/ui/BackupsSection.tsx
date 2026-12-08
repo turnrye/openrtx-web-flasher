@@ -6,6 +6,7 @@
 import { useState } from 'preact/hooks';
 import type { BackupRecord, BackupStore } from '../backup/store.ts';
 import { saveFile } from '../firmware/builds.ts';
+import { t, tc } from '../i18n/index.ts';
 import { lastFlashed } from '../settings.ts';
 import { shortId } from './BackupStep.tsx';
 import { shortCommit } from './BuildFacts.tsx';
@@ -49,7 +50,7 @@ export function BackupsSection({ store, records, onChanged, onRestore, busy }: P
       data-testid="stored-backups"
     >
       <h2 class="text-lg font-medium" id="backups-title">
-        Backups in this browser
+        {t('Backups in this browser')}
       </h2>
       <ul class="list rounded-box bg-base-200 p-0">
         {records.map((record) => {
@@ -65,13 +66,27 @@ export function BackupsSection({ store, records, onChanged, onRestore, busy }: P
               <div class="min-w-0 flex-1 basis-64">
                 <div class="font-medium">{record.manifest.model}</div>
                 <div class="text-sm text-base-content/80">
-                  {formatDate(record.manifest.taken)} · radio {shortId(record.manifest.radioId)} ·{' '}
-                  {formatSize(record.size)}
+                  {/* i18n: one stored backup: {date} it was taken, {id} the end of the radio's serial number or "no ID", {size} of the file */}
+                  {t('{date} · radio {id} · {size}', {
+                    date: formatDate(record.manifest.taken),
+                    id: shortId(record.manifest.radioId),
+                    size: formatSize(record.size),
+                  })}
                 </div>
                 {flashed && (
                   <div class="text-sm text-base-content/80" data-testid="stored-flashed">
-                    Last flashed here: {flashed.label}
-                    {flashed.sha ? ` (${shortCommit(flashed.sha)})` : ''}, {formatDate(flashed.at)}
+                    {flashed.sha
+                      ? // i18n: {build} is a firmware version's label, {commit} its commit, {date} when it was flashed
+                        t('Last flashed here: {build} ({commit}), {date}', {
+                          build: flashed.label,
+                          commit: shortCommit(flashed.sha),
+                          date: formatDate(flashed.at),
+                        })
+                      : // i18n: {build} is a firmware version's label, {date} when it was flashed
+                        t('Last flashed here: {build}, {date}', {
+                          build: flashed.label,
+                          date: formatDate(flashed.at),
+                        })}
                   </div>
                 )}
               </div>
@@ -82,7 +97,7 @@ export function BackupsSection({ store, records, onChanged, onRestore, busy }: P
                   data-testid="stored-save"
                   onClick={() => void download(record.name)}
                 >
-                  Save a copy
+                  {t('Save a copy')}
                 </button>
                 {record.restorable && (
                   <button
@@ -92,7 +107,7 @@ export function BackupsSection({ store, records, onChanged, onRestore, busy }: P
                     disabled={busy}
                     onClick={() => onRestore(record.name)}
                   >
-                    Restore
+                    {tc('button: flash this backup onto its radio', 'Restore')}
                   </button>
                 )}
                 <button
@@ -102,7 +117,9 @@ export function BackupsSection({ store, records, onChanged, onRestore, busy }: P
                   disabled={busy}
                   onClick={() => void forget(record.name)}
                 >
-                  {forgetting === record.name ? 'Really forget it?' : 'Forget'}
+                  {forgetting === record.name
+                    ? t('Really forget it?')
+                    : tc('button: delete this stored backup', 'Forget')}
                 </button>
               </div>
             </li>
@@ -110,8 +127,9 @@ export function BackupsSection({ store, records, onChanged, onRestore, busy }: P
         })}
       </ul>
       <p class="text-sm text-muted">
-        Copies kept by this browser. They go when its site data is cleared and do not follow you to another
-        computer: the downloaded file is the backup. Only restore a backup onto the radio it came from.
+        {t(
+          'Copies kept by this browser. They go when its site data is cleared and do not follow you to another computer: the downloaded file is the backup. Only restore a backup onto the radio it came from.',
+        )}
       </p>
     </section>
   );

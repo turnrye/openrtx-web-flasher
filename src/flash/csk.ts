@@ -7,7 +7,15 @@
  * uploads its RAM burner, writes each partition and checks it with an MD5 the chip
  * computes over its own flash.
  */
-import { FlashError, messageOf, WrongRadioError, type FlashContext, type Segment } from './types.ts';
+import { msg, t } from '../i18n/index.ts';
+import {
+  FlashError,
+  flashError,
+  messageOf,
+  WrongRadioError,
+  type FlashContext,
+  type Segment,
+} from './types.ts';
 
 /** The serial calls tools/cskburn-wasm/serial_web.c makes on `Module.cskSerial`. */
 interface CskSerial {
@@ -87,12 +95,21 @@ class WebSerialAdapter implements CskSerial {
     await this.close();
   }
 
-  /** The port failed: cuts cskburn off and reports why, in words for the person. */
-  private fail(what: string, e: unknown): void {
+  /**
+   * The port failed, when it was opened or later: cuts cskburn off and reports why, in
+   * words for the person.
+   */
+  private fail(when: 'open' | 'lost', e: unknown): void {
     if (this.dead) return;
     this.dead = true;
     this.wake?.();
-    this.failure = new FlashError(`${what}: ${messageOf(e)}`);
+    this.failure = flashError(
+      when === 'open'
+        ? // i18n: {cause} is the browser's own error message.
+          msg('The serial port could not be opened: {cause}', { cause: messageOf(e) })
+        : // i18n: {cause} is the browser's own error message.
+          msg('The connection to the radio was lost: {cause}', { cause: messageOf(e) }),
+    );
     this.onFailure?.();
   }
 
@@ -103,7 +120,7 @@ class WebSerialAdapter implements CskSerial {
     try {
       await this.port.open({ baudRate: baud, bufferSize: 64 * 1024 });
     } catch (e) {
-      this.fail('The serial port could not be opened', e);
+      this.fail('open', e);
       return -1;
     }
     this.baud = baud;
@@ -125,7 +142,7 @@ class WebSerialAdapter implements CskSerial {
           const recovers = e instanceof Error && NON_FATAL_READ_ERRORS.has(e.name);
           const next = recovers ? this.port.readable : null;
           if (!next) {
-            this.fail('The connection to the radio was lost', e);
+            this.fail('lost', e);
             break;
           }
           this.reader!.releaseLock();
@@ -185,7 +202,7 @@ class WebSerialAdapter implements CskSerial {
     try {
       await this.writer!.write(bytes);
     } catch (e) {
-      this.fail('The connection to the radio was lost', e);
+      this.fail('lost', e);
     }
   }
 }
@@ -292,18 +309,25 @@ function succeeded(run: CskRun): boolean {
 /** Turns a failed run into an error a person can act on. */
 function failure(run: CskRun): FlashError {
   if (run.lines.some((l) => /E8003|MD5 does not match/i.test(l))) {
-    return new FlashError(
-      'What was read does not match the checksum the radio computed itself, so the data cannot be trusted. ' +
-        'Check the cable and try again.',
+    return flashError(
+      msg(
+        'What was read does not match the checksum the radio computed itself, so the data cannot be trusted. ' +
+          'Check the cable and try again.',
+      ),
     );
   }
   if (run.lines.some((l) => /E4001|did not respond|probe|no sync/i.test(l))) {
-    return new FlashError(
-      'The radio did not answer. Put it in flashing mode (off, hold the secondary PTT, power on, release) and try again.',
+    return flashError(
+      msg(
+        'The radio did not answer. Put it in flashing mode (off, hold the secondary PTT, power on, release) and try again.',
+      ),
     );
   }
   const tail = run.lines.filter((l) => /error|fail|timeout|not /i.test(l)).slice(-2);
-  return new FlashError(tail.join(' ') || `cskburn exited with code ${run.code}`);
+  // What cskburn said itself is in English, like the rest of its output in the log.
+  if (tail.length > 0) return new FlashError(tail.join(' '));
+  // i18n: cskburn is the name of the program that talks to the radio; {code} is a number.
+  return flashError(msg('cskburn exited with code {code}', { code: run.code }));
 }
 
 /** Reads the chip's 8-byte eFuse ID as a hex string. Radio must be in flashing mode. */
@@ -328,9 +352,17 @@ function refuseOverlap(segments: Segment[]): void {
   for (let i = 1; i < sorted.length; i++) {
     const before = sorted[i - 1];
     if (before.address + before.data.length > sorted[i].address) {
-      throw new FlashError(
-        `The image written at 0x${before.address.toString(16)} (${before.data.length} bytes) runs into ` +
-          `the one written at 0x${sorted[i].address.toString(16)}. Nothing was sent to the radio.`,
+      throw flashError(
+        // i18n: {first} and {second} are places in the radio's memory, in hex.
+        msg(
+          'The image written at 0x{first} ({size} bytes) runs into ' +
+            'the one written at 0x{second}. Nothing was sent to the radio.',
+          {
+            first: before.address.toString(16),
+            size: before.data.length,
+            second: sorted[i].address.toString(16),
+          },
+        ),
       );
     }
   }
@@ -380,18 +412,22 @@ export async function flashCsk(
     if (onlyChip !== undefined) {
       chipId ??= /chip-id:\s*([0-9A-Fa-f]+)/.exec(line)?.[1] ?? null;
       if (chipId !== null && chipId.toUpperCase() !== onlyChip.toUpperCase()) {
-        wrong = new WrongRadioError(
-          `This backup is of another radio (ID ending ${onlyChip.slice(-8)}); the one connected ends ` +
-            `${chipId.slice(-8)}. Nothing was written to it.`,
+        // i18n: {theirs} and {ours} are the last eight characters of two radios' chip IDs.
+        const other = msg(
+          'This backup is of another radio (ID ending {theirs}); the one connected ends {ours}. ' +
+            'Nothing was written to it.',
+          { theirs: onlyChip.slice(-8), ours: chipId.slice(-8) },
         );
+        wrong = new WrongRadioError(t(other), other);
         return true;
       }
       // cskburn gives the ID before it erases or writes. Should it ever not, stop here.
       if (chipId === null && /^(Burning|Erasing)\b/.test(line)) {
-        wrong = new WrongRadioError(
+        const unnamed = msg(
           'The radio did not give its chip ID, so it cannot be told whether this backup is its own. ' +
             'Nothing was written to it.',
         );
+        wrong = new WrongRadioError(t(unnamed), unnamed);
         return true;
       }
     }
@@ -438,7 +474,9 @@ export async function readCsk(
   const run = await runCskburn(port, ['--verify-all', '--read', spec], {}, onLine, options);
   if (!succeeded(run)) throw failure(run);
   const data = run.fs.readFile('/read.bin');
-  if (data.length !== size) throw new FlashError(`Read ${data.length} of ${size} bytes from the radio.`);
+  if (data.length !== size) {
+    throw flashError(msg('Read {got} of {size} bytes from the radio.', { got: data.length, size }));
+  }
   ctx.progress({ phase: 'read', done: size, total: size });
   return data;
 }
@@ -500,7 +538,9 @@ export async function backupCsk(
   if (recognised && chipId !== null) return { known: chipId };
   if (!succeeded(run)) throw failure(run);
   const data = run.fs.readFile('/read.bin');
-  if (data.length !== size) throw new FlashError(`Read ${data.length} of ${size} bytes from the radio.`);
+  if (data.length !== size) {
+    throw flashError(msg('Read {got} of {size} bytes from the radio.', { got: data.length, size }));
+  }
   ctx.progress({ phase: 'read', done: size, total: size });
   return { data, chipId };
 }

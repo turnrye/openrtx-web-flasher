@@ -23,7 +23,8 @@
  */
 import { fingerprintUnlessBlank, hex } from '../bytes.ts';
 import { withSerial } from '../flash/serial.ts';
-import { FlashError, type FlashContext } from '../flash/types.ts';
+import { flashError, type FlashContext } from '../flash/types.ts';
+import { msg } from '../i18n/index.ts';
 import type { AlreadyBackedUp, BackupPart, Known, RadioBackup } from './types.ts';
 
 /** Serial speed; 8 data bits, no parity, 1 stop bit. */
@@ -170,13 +171,17 @@ export async function readRt950Stock(
         return out;
       };
 
-      /** Reads the single ACK that ends a handshake step; `what` names the step. */
-      const ack = async (what: string): Promise<void> => {
+      /** Reads the single ACK that ends the key exchange. */
+      const keyAck = async (): Promise<void> => {
         const answer = await take(1);
-        if (answer === null) throw new FlashError(`The radio stopped answering at the ${what}.`);
+        if (answer === null) throw flashError(msg('The radio stopped answering at the key exchange.'));
         if (answer[0] !== ACK) {
-          throw new FlashError(
-            `The radio answered the ${what} with 0x${hex(answer)}, which is not what Radtel's firmware sends.`,
+          throw flashError(
+            // i18n: {answer} is a byte in hex.
+            msg(
+              "The radio answered the key exchange with 0x{answer}, which is not what Radtel's firmware sends.",
+              { answer: hex(answer) },
+            ),
           );
         }
       };
@@ -186,53 +191,82 @@ export async function readRt950Stock(
       await output.write(new TextEncoder().encode(HANDSHAKE));
       const first = await take(1);
       if (first === null) {
-        throw new FlashError(
-          "The radio did not answer. Check that the programming cable is pushed in all the way, that the radio is switched on in normal mode, not flashing mode, and that it still runs Radtel's firmware.",
+        throw flashError(
+          msg(
+            "The radio did not answer. Check that the programming cable is pushed in all the way, that the radio is switched on in normal mode, not flashing mode, and that it still runs Radtel's firmware.",
+          ),
         );
       }
       if (first[0] !== ACK) {
-        throw new FlashError(
-          `The radio answered, but not the way Radtel's firmware does (0x${hex(first)}). Check the cable, and that the radio still runs Radtel's firmware.`,
+        throw flashError(
+          // i18n: {answer} is a byte in hex.
+          msg(
+            "The radio answered, but not the way Radtel's firmware does (0x{answer}). Check the cable, and that the radio still runs Radtel's firmware.",
+            { answer: hex(first) },
+          ),
         );
       }
       session = true;
 
       await output.write(new TextEncoder().encode('F'));
       const who = await take(16);
-      if (who === null) throw new FlashError('The radio stopped answering when asked to identify itself.');
+      if (who === null) throw flashError(msg('The radio stopped answering when asked to identify itself.'));
       identity = who;
 
       await output.write(new TextEncoder().encode('M'));
       const named = await take(12);
-      if (named === null) throw new FlashError('The radio stopped answering when asked for its model.');
+      if (named === null) throw flashError(msg('The radio stopped answering when asked for its model.'));
       const model = String.fromCharCode(...named)
         .replace(/[\0 ]+$/, '')
         .replace(/[^\x20-\x7e]/g, '?');
       if (!model.startsWith(RT950_STOCK_MODEL)) {
-        throw new FlashError(`This radio says it is "${model}", not an RT-950 Pro. Nothing was read.`);
+        throw flashError(
+          // i18n: {model} is the model name the radio gave.
+          msg('This radio says it is "{model}", not an RT-950 Pro. Nothing was read.', { model }),
+        );
       }
 
       const { packet, key } = rt950StockKeyPacket(options.random ?? Math.random);
       await output.write(packet);
-      await ack('key exchange');
+      await keyAck();
       ctx.log(`The radio is running Radtel's firmware (model ${model}); reading its memory`);
 
       /** Reads `length` bytes at `at`, asking again when an answer is short or is for another address. */
       const readBlock = async (at: number, length: number): Promise<Uint8Array> => {
         const request = Uint8Array.of(CMD_READ, (at >> 8) & 0xff, at & 0xff, length);
-        let why = '';
+        /** The start of the last answer that was not the one asked for; null when none came. */
+        let wrong: string | null = null;
+        const wanted = hex(request.subarray(0, 3));
         for (let attempt = 1; attempt <= attempts; attempt++) {
           await output.write(request);
           const reply = await take(4 + length);
-          if (reply === null) why = 'the radio stopped answering';
-          else if (reply[0] !== request[0] || reply[1] !== request[1] || reply[2] !== request[2]) {
-            why = `the answer starts with ${hex(reply.subarray(0, 3))}, not ${hex(request.subarray(0, 3))}`;
+          let why: string;
+          if (reply === null) {
+            wrong = null;
+            why = 'the radio stopped answering';
+          } else if (reply[0] !== request[0] || reply[1] !== request[1] || reply[2] !== request[2]) {
+            wrong = hex(reply.subarray(0, 3));
+            why = `the answer starts with ${wrong}, not ${wanted}`;
           } else return rt950StockXor(reply.subarray(4), key);
           ctx.log(`Block at ${address(at)}: ${why} (try ${attempt})`);
           // Whatever is left of a broken answer must not be taken for the next one.
           await input.drain(quietMs, 2 * (4 + length));
         }
-        throw new FlashError(`The read stopped at ${address(at)}: ${why}. Nothing was saved; try again.`);
+        throw flashError(
+          wrong === null
+            ? // i18n: {address} is a place in the radio's memory, such as 0xF000.
+              msg(
+                'The read stopped at {address}: the radio stopped answering. Nothing was saved; try again.',
+                {
+                  address: address(at),
+                },
+              )
+            : // i18n: {address} is a place in the radio's memory; {got} and {wanted} are bytes in hex.
+              msg(
+                'The read stopped at {address}: the answer starts with {got}, not {wanted}. Nothing was saved; try again.',
+                { address: address(at), got: wrong, wanted },
+              ),
+        );
       };
 
       /** Reads from `from` up to `to` into `data`, block by block. */

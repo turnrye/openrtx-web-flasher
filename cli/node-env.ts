@@ -10,6 +10,7 @@ import { accessSync, constants } from 'node:fs';
 import type { DeviceEnv } from '../src/devices.ts';
 import { driverFor } from '../src/drivers/index.ts';
 import { FlashError, messageOf } from '../src/flash/types.ts';
+import { t } from '../src/i18n/index.ts';
 import { backupFor, type Radio } from '../src/radios.ts';
 import type { Io } from './io.ts';
 import { NodeHidDevice, type HidInfo, type HidModule } from './node-hid.ts';
@@ -56,7 +57,8 @@ function textOf(e: unknown): string {
 
 /** What to say when the radio is there but this user may not open it. */
 export function noAccess(radio: Radio, why: string): string {
-  return `The ${radio.name} is connected, but this user may not open it (${why}).`;
+  // i18n: {why} is the reason as the USB library gives it
+  return t('The {radio} is connected, but this user may not open it ({why}).', { radio: radio.name, why });
 }
 
 /**
@@ -109,14 +111,18 @@ export interface NodeModules {
  * neither the type checker nor the bundler needs the package to be there: npm leaves an
  * optional package out on a computer it cannot be installed on.
  */
-export async function load<T>(name: string, what: string): Promise<T> {
+export async function load<T>(name: string, what: 'USB' | 'serial' | 'USB HID'): Promise<T> {
   let found: { default?: T };
   try {
     found = (await import(/* @vite-ignore */ name)) as { default?: T };
   } catch {
     throw new FlashError(
-      `This computer cannot reach ${what} radios from the command line: the "${name}" package is not installed here. ` +
-        'Use the web page, or the usual tool for this radio.',
+      // i18n: {package} is the name of an npm package
+      t(
+        'This computer cannot reach {kind, select, serial {serial} hid {USB HID} other {USB}} radios from the command line: ' +
+          'the "{package}" package is not installed here. Use the web page, or the usual tool for this radio.',
+        { kind: what === 'USB HID' ? 'hid' : what === 'serial' ? 'serial' : 'usb', package: name },
+      ),
     );
   }
   return found.default ?? (found as T);
@@ -176,14 +182,23 @@ const BULK_TIMEOUT_MS = 2_000;
 
 /** What to do when this computer will not hand a radio's USB drive over; `why` is the library's word for it. */
 export function driveRefusal(why: string, platform: string = process.platform): string {
-  if (!/ACCESS|NOT_SUPPORTED|BUSY/.test(why)) return `Could not take over the radio's USB drive: ${why}`;
+  if (!/ACCESS|NOT_SUPPORTED|BUSY/.test(why)) {
+    // i18n: {why} is the reason as the USB library gives it
+    return t("Could not take over the radio's USB drive: {why}", { why });
+  }
   switch (platform) {
     case 'darwin':
-      return 'macOS keeps USB drives to itself. Run the command again with "sudo" in front: that lets it take the radio over for as long as the flash lasts.';
+      return t(
+        'macOS keeps USB drives to itself. Run the command again with "sudo" in front: that lets it take the radio over for as long as the flash lasts.',
+      );
     case 'win32':
-      return 'Windows keeps this kind of USB device to itself. Use the Connect Systems Factory Tool with the .bin file instead.';
+      return t(
+        'Windows keeps this kind of USB device to itself. Use the Connect Systems Factory Tool with the .bin file instead.',
+      );
     default:
-      return 'This user may not use the radio\'s USB device. "openrtx-flasher setup" lets the person logged in at this computer use it.';
+      return t(
+        'This user may not use the radio\'s USB device. "openrtx-flasher setup" lets the person logged in at this computer use it.',
+      );
   }
 }
 
@@ -214,23 +229,24 @@ function takingOver(device: USBDevice): USBDevice {
   });
 }
 
-/** The state `radio` must be in for `purpose`, in the page's words. */
-function modeFor(radio: Radio, purpose: 'flash' | 'backup'): string {
+/** What to say when no `radio` is connected in the state `purpose` needs, in the page's words. */
+function notFound(radio: Radio, purpose: 'flash' | 'backup'): string {
   const backup = backupFor(radio);
   return purpose === 'backup' && backup.how === 'read' && backup.mode === 'normal'
-    ? 'normal mode'
-    : 'flashing mode';
+    ? t('No {radio} was found on USB. Connect it and put it in normal mode.', { radio: radio.name })
+    : t('No {radio} was found on USB. Connect it and put it in flashing mode.', { radio: radio.name });
 }
 
 /** The one device to use out of `found`: the only one, or the one the person picks. */
-async function pickOne<T>(found: T[], label: (item: T) => string, what: string, io: Io): Promise<T> {
+async function pickOne<T>(found: T[], label: (item: T) => string, io: Io): Promise<T> {
   if (found.length === 1) return found[0];
-  const picked = await io.choose(`Which ${what} is the radio?`, found.map(label));
+  const picked = await io.choose(t('Which USB device is the radio?'), found.map(label));
   if (picked !== null) return found[picked];
+  if (io.interactive) throw new FlashError(t('No device was chosen.'));
+  const devices = found.map(label).join('; ');
   throw new FlashError(
-    io.interactive
-      ? 'No device was chosen.'
-      : `More than one ${what} fits (${found.map(label).join('; ')}). Unplug the others and try again.`,
+    // i18n: {devices} is a list of the devices' names, as they give them
+    t('More than one USB device fits ({devices}). Unplug the others and try again.', { devices }),
   );
 }
 
@@ -276,7 +292,7 @@ export function nodeEnv(modules: NodeModules, io: Io, port?: string, platform = 
       let unpicked: Error | undefined;
       const usb = new usbModule.WebUSB({
         devicesFound: (devices) =>
-          pickOne(devices, usbLabel, 'USB device', io).catch((e: unknown) => {
+          pickOne(devices, usbLabel, io).catch((e: unknown) => {
             unpicked = e instanceof Error ? e : new Error(String(e));
             throw unpicked;
           }),
@@ -291,10 +307,13 @@ export function nodeEnv(modules: NodeModules, io: Io, port?: string, platform = 
         if (e instanceof Error && e.name === 'NotFoundError') {
           const why = platform === 'linux' ? whyLeftOut(usbModule, filters) : null;
           if (why && isRefusal(why)) throw new NoAccessError(noAccess(radio, why));
-          if (why) throw new FlashError(`The ${radio.name} is connected, but could not be opened: ${why}`);
-          throw new FlashError(
-            `No ${radio.name} was found on USB. Connect it and put it in ${modeFor(radio, purpose)}.`,
-          );
+          if (why) {
+            throw new FlashError(
+              // i18n: {why} is the reason as the USB library gives it
+              t('The {radio} is connected, but could not be opened: {why}', { radio: radio.name, why }),
+            );
+          }
+          throw new FlashError(notFound(radio, purpose));
         }
         throw e;
       }
@@ -306,11 +325,9 @@ export function nodeEnv(modules: NodeModules, io: Io, port?: string, platform = 
         (device): device is HidInfo & { path: string } => !!device.path && fits(device, filters),
       );
       if (found.length === 0) {
-        throw new FlashError(
-          `No ${radio.name} was found on USB. Connect it and put it in ${modeFor(radio, purpose)}.`,
-        );
+        throw new FlashError(notFound(radio, purpose));
       }
-      const picked = await pickOne(found, (d) => d.product ?? d.path, 'USB device', io);
+      const picked = await pickOne(found, (d) => d.product ?? d.path, io);
       if (platform === 'linux' && picked.path.startsWith('/')) {
         try {
           accessSync(picked.path, constants.R_OK | constants.W_OK);
@@ -326,14 +343,17 @@ export function nodeEnv(modules: NodeModules, io: Io, port?: string, platform = 
       if (port) return new NodeSerialPort(serial, port) as unknown as SerialPort;
       const ports = await serial.SerialPort.list();
       if (ports.length === 0) {
-        throw new FlashError('This computer has no serial port. Plug in the programming cable.');
+        throw new FlashError(t('This computer has no serial port. Plug in the programming cable.'));
       }
-      const picked = await io.choose('Which serial port is the radio on?', ports.map(portLabel));
+      const picked = await io.choose(t('Which serial port is the radio on?'), ports.map(portLabel));
       if (picked === null) {
+        if (io.interactive) throw new FlashError(t('No serial port was chosen.'));
+        const names = ports.map((p) => p.path).join(', ');
         throw new FlashError(
-          io.interactive
-            ? 'No serial port was chosen.'
-            : `Say which serial port the radio is on with --port. This computer has: ${ports.map((p) => p.path).join(', ')}.`,
+          // i18n: {ports} is a list of port names: /dev/ttyUSB0, /dev/ttyUSB1
+          t('Say which serial port the radio is on with --port. This computer has: {ports}.', {
+            ports: names,
+          }),
         );
       }
       return new NodeSerialPort(serial, ports[picked].path) as unknown as SerialPort;
