@@ -47,6 +47,24 @@ The page is five steps, one open at a time; a finished step folds to its bar and
 again from there. Radio and Firmware come first, then Back up, Flashing mode and Flash
 in the order they happen for the chosen radio.
 
+A link can lead straight to a radio and a firmware choice. The radio is the address's
+`#…`, the firmware its `?…`, and the address follows what is chosen on the page, so it
+can be copied at any point:
+
+| Address ends in                             | What opens                                      |
+| ------------------------------------------- | ----------------------------------------------- |
+| `#c62`                                      | the C62 chosen                                  |
+| `?firmware=release#md3x0`                   | the current release chosen                      |
+| `?firmware=dev#md3x0`                       | the development build chosen                    |
+| `?firmware=v0.4.1#md3x0`                    | that release chosen                             |
+| `?repo=sp5wwp/OpenRTX&branch=c62/tetra#c62` | Other, Branch or pull request: filled in, found |
+| `?pr=588#mod17`                             | the same for a pull request of OpenRTX itself   |
+| `?firmware=ci#c62`, `?firmware=file#c62`    | Other, on that way, with nothing filled in      |
+
+A link to a branch or a pull request looks the build up as if "Find build" was pressed;
+the zip is still downloaded and dropped by hand. `?lang=` and `?sim=` go with any of
+them.
+
 Firmware is one of three choices:
 
 - **Current release** and **Development build** (the latest master build). Both are
@@ -409,7 +427,7 @@ change it and run `npm run vendor -- --update`.
     src/radios.ts        the radios: files, flashing mode, fallback tool, and which flashing method
     src/drivers/         one driver per flashing method: device, backup, flasher, reader, simulated radio
     src/coverage.ts      what a backup holds of each radio, memory by memory, and the gaps
-    src/firmware/        builds: bundled manifest, GitHub lookup, zips
+    src/firmware/        builds: bundled manifest, GitHub lookup, zips, the firmware choice in the address
     src/flash/           one flasher per bootloader protocol
     src/backup/          readers through the original firmware, the backup zip, the browser store
     src/feedback.ts      the report a user can send

@@ -40,11 +40,18 @@ export async function choose(page: Page, radio: string, sim = '1'): Promise<void
   await pickBuild(page);
 }
 
-/** Picks the first build that has a file for the chosen radio. */
+/**
+ * Picks the first build that has a file for the chosen radio. After a reload the address
+ * may have chosen it already (src/firmware/link.ts): then the step is folded and stays so.
+ */
 export async function pickBuild(page: Page): Promise<void> {
+  const firmware = step(page, 'step-firmware');
   // Only the tiles of the firmware step: other parts of the page have ids that start the same way.
-  await step(page, 'step-firmware').locator('[data-testid^="build-"]:not([disabled])').first().click();
-  await expect(step(page, 'step-firmware')).toHaveAttribute('data-mode', 'folded');
+  const tile = firmware.locator('[data-testid^="build-"]:not([disabled])').first();
+  // The builds are listed, and a build the address names is chosen, in the same moment.
+  await tile.waitFor({ state: 'attached' });
+  if ((await firmware.getAttribute('data-mode')) === 'open') await tile.click();
+  await expect(firmware).toHaveAttribute('data-mode', 'folded');
 }
 
 /**
