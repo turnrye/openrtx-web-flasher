@@ -11,2917 +11,2917 @@ msgstr ""
 #: src/app.tsx
 msgctxt "step of the page"
 msgid "Radio"
-msgstr ""
+msgstr "無線機"
 
 #: src/app.tsx
 msgctxt "step of the page"
 msgid "Firmware"
-msgstr ""
+msgstr "ファームウェア"
 
 #: src/app.tsx
 msgctxt "step of the page"
 msgid "Back up"
-msgstr ""
+msgstr "バックアップ"
 
 #: src/app.tsx
 msgctxt "step of the page"
 msgid "Flashing mode"
-msgstr ""
+msgstr "書き込みモード"
 
 #: src/app.tsx
 msgctxt "step of the page"
 msgid "Flash"
-msgstr ""
+msgstr "書き込み"
 
 #: src/app.tsx
 msgid "Could not read that file."
-msgstr ""
+msgstr "このファイルを読み込めませんでした。"
 
 #: src/app.tsx
 msgid "Could not read that backup."
-msgstr ""
+msgstr "このバックアップを読み込めませんでした。"
 
 #: src/app.tsx
 msgid "No radio chosen."
-msgstr ""
+msgstr "無線機が選択されていません。"
 
 #: src/app.tsx
 msgctxt "what pressing a folded step does"
 msgid "change"
-msgstr ""
+msgstr "変更"
 
 #. state of the backup step on its bar; {id} is the end of the radio's serial number, or "no ID"
 #: src/app.tsx
 msgid "saved · radio {id}"
-msgstr ""
+msgstr "保存済み · 無線機 {id}"
 
 #. state of the backup step on its bar; {id} is the end of the radio's serial number, or "no ID"
 #: src/app.tsx
 msgid "already backed up · radio {id}"
-msgstr ""
+msgstr "バックアップ済み · 無線機 {id}"
 
 #. state of the backup step on its bar
 #: src/app.tsx
 msgid "not needed: runs OpenRTX"
-msgstr ""
+msgstr "不要：OpenRTX を実行中"
 
 #: src/app.tsx
 msgctxt "state of a step"
 msgid "done"
-msgstr ""
+msgstr "完了"
 
 #: src/app.tsx
 msgctxt "state of a step"
 msgid "skipped"
-msgstr ""
+msgstr "スキップ"
 
 #: src/app.tsx
 msgid "Pick the radio, pick a version, and follow the steps: a backup first, then flashing mode, then the flash."
-msgstr ""
+msgstr "無線機とバージョンを選び、手順に沿って進めてください。まずバックアップ、次に書き込みモード、最後に書き込みです。"
 
 #. a badge beside the introduction: the flasher itself is a prototype
 #: src/app.tsx
 msgid "Prototype"
-msgstr ""
+msgstr "プロトタイプ"
 
 #: src/app.tsx
 msgid "A community project, not an official OpenRTX release."
-msgstr ""
+msgstr "コミュニティによるプロジェクトであり、OpenRTX の公式リリースではありません。"
 
 #: src/app.tsx
 msgid "Simulator: flashing goes to a simulated radio. Nothing is sent to real hardware."
-msgstr ""
+msgstr "シミュレーター：書き込み先はシミュレートされた無線機です。実機には何も送信されません。"
 
 #: src/app.tsx
 msgid "This browser cannot talk to radios. Downloads and instructions work everywhere; to flash from the page, use Chrome or Edge on a computer."
-msgstr ""
+msgstr "このブラウザーは無線機と通信できません。ダウンロードと手順の表示はどのブラウザーでも使えます。このページから書き込むには、パソコンの Chrome または Edge を使ってください。"
 
 #. {source} is the address the firmware files were copied from; {date} is a date and time
 #: src/app.tsx
 msgid "Firmware copied from {source} on {date}."
-msgstr ""
+msgstr "ファームウェアは {date} に {source} からコピーしたものです。"
 
 #: src/app.tsx
 msgid "Feedback on the flasher"
-msgstr ""
+msgstr "この書き込みツールへのフィードバック"
 
 #: src/backup/bundle.ts
 msgid "This file is not a backup: it could not be opened as a zip."
-msgstr ""
+msgstr "このファイルはバックアップではありません。zip として開けませんでした。"
 
 #: src/backup/bundle.ts
 msgid "This zip is not a backup: it has no backup.json."
-msgstr ""
+msgstr "この zip はバックアップではありません。backup.json が入っていません。"
 
 #: src/backup/bundle.ts
 msgid "This backup is damaged: its backup.json cannot be read."
-msgstr ""
+msgstr "このバックアップは壊れています。backup.json を読み取れません。"
 
 #. {format} is the name of the format as the file gives it, such as openrtx-backup/2.
 #: src/backup/bundle.ts
 msgid "This backup is in a format this page does not know ({format})."
-msgstr ""
+msgstr "このバックアップは、このページが対応していない形式（{format}）です。"
 
 #. {file} is the name of a file inside the backup.
 #: src/backup/bundle.ts
 msgid "This backup is damaged: {file} is missing."
-msgstr ""
+msgstr "このバックアップは壊れています。{file} がありません。"
 
 #. {file} is the name of a file inside the backup.
 #: src/backup/bundle.ts
 msgid "This backup is damaged: {file} does not match its checksum."
-msgstr ""
+msgstr "このバックアップは壊れています。{file} がチェックサムと一致しません。"
 
 #. {cause} is the browser's own error message.
 #: src/backup/gd77-stock.ts
 msgid "USB write failed: {cause}"
-msgstr ""
+msgstr "USB への書き込みに失敗しました：{cause}"
 
 #. {bytes} is what the radio sent, in hex.
 #: src/backup/gd77-stock.ts
 msgid "{how, select, silent {The radio did not answer like one in normal mode (no reply). Switch it off, then switch it on without holding the side keys, and try again.} said {The radio did not answer like one in normal mode (it said [{bytes}]). Switch it off, then switch it on without holding the side keys, and try again.} identification {The radio did not answer like one in normal mode (its identification is [{bytes}]). Switch it off, then switch it on without holding the side keys, and try again.} unidentified {The radio did not answer like one in normal mode (no identification). Switch it off, then switch it on without holding the side keys, and try again.} other {The radio did not answer like one in normal mode (the identification was not confirmed). Switch it off, then switch it on without holding the side keys, and try again.}}"
-msgstr ""
+msgstr "{how, select, silent {無線機が通常モードのときの応答を返しませんでした（応答なし）。電源を切り、サイドキーを押さずに電源を入れ直してから、もう一度試してください。} said {無線機が通常モードのときの応答を返しませんでした（応答は [{bytes}]）。電源を切り、サイドキーを押さずに電源を入れ直してから、もう一度試してください。} identification {無線機が通常モードのときの応答を返しませんでした（識別情報は [{bytes}]）。電源を切り、サイドキーを押さずに電源を入れ直してから、もう一度試してください。} unidentified {無線機が通常モードのときの応答を返しませんでした（識別情報なし）。電源を切り、サイドキーを押さずに電源を入れ直してから、もう一度試してください。} other {無線機が通常モードのときの応答を返しませんでした（識別情報を確認できませんでした）。電源を切り、サイドキーを押さずに電源を入れ直してから、もう一度試してください。}}"
 
 #: src/backup/gd77-stock.ts
 msgid "The radio did not switch to memory bank {bank}."
-msgstr ""
+msgstr "無線機がメモリーバンク {bank} に切り替わりませんでした。"
 
 #. {address} is a place in the radio's memory and {bytes} what the radio sent, both in hex.
 #: src/backup/gd77-stock.ts
 msgid "Reading the radio failed at 0x{address}: it answered [{bytes}]."
-msgstr ""
+msgstr "0x{address} で無線機の読み出しに失敗しました。応答は [{bytes}] でした。"
 
 #. {address} is a place in the radio's memory, in hex.
 #: src/backup/gd77-stock.ts
 msgid "Reading the radio failed at 0x{address}: no reply."
-msgstr ""
+msgstr "0x{address} で無線機の読み出しに失敗しました。応答がありません。"
 
 #: src/backup/gd77-stock.ts
 #: src/flash/gd77.ts
 msgid "Unknown radio model \"{model}\"."
-msgstr ""
+msgstr "不明な無線機モデル「{model}」です。"
 
 #. goes into a sentence, in brackets: "The radio answered, but not the way the original RT-4D firmware does (no answer)."
 #: src/backup/rt4d-stock.ts
 msgid "no answer"
-msgstr ""
+msgstr "応答なし"
 
 #. goes into a sentence, in brackets; FF is a byte in hex.
 #: src/backup/rt4d-stock.ts
 msgid "the radio answered FF"
-msgstr ""
+msgstr "無線機の応答は FF"
 
 #. goes into a sentence, in brackets: "The radio answered, but not the way the original RT-4D firmware does (the answer stopped after 12 of 1028 bytes)."
 #: src/backup/rt4d-stock.ts
 msgid "the answer stopped after {got} of {wanted} bytes"
-msgstr ""
+msgstr "応答が {wanted} バイト中 {got} バイトで途切れた"
 
 #. goes into a sentence, in brackets.
 #: src/backup/rt4d-stock.ts
 msgid "the checksum of the answer is wrong"
-msgstr ""
+msgstr "応答のチェックサムが正しくない"
 
 #. goes into a sentence, in brackets; {got} and {wanted} are bytes in hex.
 #: src/backup/rt4d-stock.ts
 msgid "the answer starts with {got}, not {wanted}"
-msgstr ""
+msgstr "応答の先頭が {wanted} ではなく {got}"
 
 #: src/backup/rt4d-stock.ts
 msgid "The radio did not answer. Check that the programming cable is pushed in all the way and that the radio is switched on."
-msgstr ""
+msgstr "無線機が応答しませんでした。プログラミングケーブルが奥まで差し込まれていること、無線機の電源が入っていることを確認してください。"
 
 #: src/backup/rt4d-stock.ts
 msgid "The radio is in flashing mode, where its memory cannot be read. Switch it off, then switch it on normally, without holding any key, and try again."
-msgstr ""
+msgstr "無線機が書き込みモードになっています。このモードではメモリーを読み出せません。電源を切り、どのキーも押さずに通常どおり電源を入れてから、もう一度試してください。"
 
 #. {detail} is what was wrong with the answer, such as "the checksum of the answer is wrong".
 #: src/backup/rt4d-stock.ts
 msgid "The radio answered, but not the way the original RT-4D firmware does ({detail}). Check the cable, and that the radio still has its original firmware."
-msgstr ""
+msgstr "無線機は応答しましたが、RT-4D の純正ファームウェアの応答とは異なります（{detail}）。ケーブルと、無線機が純正ファームウェアのままであることを確認してください。"
 
 #: src/backup/rt4d-stock.ts
 msgid "The serial port closed while reading the radio."
-msgstr ""
+msgstr "無線機の読み出し中にシリアルポートが閉じました。"
 
 #. {cause} is the browser's own error message.
 #: src/backup/rt4d-stock.ts
 msgid "Lost the serial port: {cause}"
-msgstr ""
+msgstr "シリアルポートとの接続が切れました：{cause}"
 
 #: src/backup/rt950-stock.ts
 msgid "The radio stopped answering at the key exchange."
-msgstr ""
+msgstr "鍵交換の段階で無線機が応答しなくなりました。"
 
 #. {answer} is a byte in hex.
 #: src/backup/rt950-stock.ts
 msgid "The radio answered the key exchange with 0x{answer}, which is not what Radtel's firmware sends."
-msgstr ""
+msgstr "無線機は鍵交換に 0x{answer} と応答しました。これは Radtel のファームウェアが返す値ではありません。"
 
 #: src/backup/rt950-stock.ts
 msgid "The radio did not answer. Check that the programming cable is pushed in all the way, that the radio is switched on in normal mode, not flashing mode, and that it still runs Radtel's firmware."
-msgstr ""
+msgstr "無線機が応答しませんでした。プログラミングケーブルが奥まで差し込まれていること、無線機が書き込みモードではなく通常モードで起動していること、Radtel のファームウェアのままであることを確認してください。"
 
 #. {answer} is a byte in hex.
 #: src/backup/rt950-stock.ts
 msgid "The radio answered, but not the way Radtel's firmware does (0x{answer}). Check the cable, and that the radio still runs Radtel's firmware."
-msgstr ""
+msgstr "無線機は応答しましたが、Radtel のファームウェアの応答とは異なります（0x{answer}）。ケーブルと、無線機が Radtel のファームウェアのままであることを確認してください。"
 
 #: src/backup/rt950-stock.ts
 msgid "The radio stopped answering when asked to identify itself."
-msgstr ""
+msgstr "識別情報を要求したところ、無線機が応答しなくなりました。"
 
 #: src/backup/rt950-stock.ts
 msgid "The radio stopped answering when asked for its model."
-msgstr ""
+msgstr "モデル名を要求したところ、無線機が応答しなくなりました。"
 
 #. {model} is the model name the radio gave.
 #: src/backup/rt950-stock.ts
 msgid "This radio says it is \"{model}\", not an RT-950 Pro. Nothing was read."
-msgstr ""
+msgstr "この無線機は RT-950 Pro ではなく「{model}」と名乗っています。何も読み出していません。"
 
 #. {address} is a place in the radio's memory, such as 0xF000.
 #: src/backup/rt950-stock.ts
 msgid "The read stopped at {address}: the radio stopped answering. Nothing was saved; try again."
-msgstr ""
+msgstr "{address} で読み出しが止まりました。無線機が応答しなくなりました。何も保存されていません。もう一度試してください。"
 
 #. {address} is a place in the radio's memory; {got} and {wanted} are bytes in hex.
 #: src/backup/rt950-stock.ts
 msgid "The read stopped at {address}: the answer starts with {got}, not {wanted}. Nothing was saved; try again."
-msgstr ""
+msgstr "{address} で読み出しが止まりました。応答の先頭が {wanted} ではなく {got} です。何も保存されていません。もう一度試してください。"
 
 #. {radio} is the name of a radio, such as GD-77.
 #: src/backup/stock.ts
 msgid "The {radio} is not backed up through its original firmware."
-msgstr ""
+msgstr "{radio} は純正ファームウェア経由ではバックアップできません。"
 
 #: src/backup/tyt-stock.ts
 msgid "Nothing could be read from the radio. Switch it off and on again, check the cable and retry."
-msgstr ""
+msgstr "無線機から何も読み出せませんでした。電源を入れ直し、ケーブルを確認してから、もう一度試してください。"
 
 #: src/backup/tyt-stock.ts
 msgid "The radio is in flashing mode. A backup needs it in normal mode: turn it off, turn it on again without holding any key, and retry. Nothing was sent to it."
-msgstr ""
+msgstr "無線機が書き込みモードになっています。バックアップには通常モードが必要です。電源を切り、どのキーも押さずに電源を入れ直してから、もう一度試してください。無線機には何も送信していません。"
 
 #. {name} is what the radio calls its memory, as the radio sent it.
 #: src/backup/tyt-stock.ts
 msgid "This is not a radio running its original firmware, so nothing was sent to it. (It reported \"{name}\".)"
-msgstr ""
+msgstr "純正ファームウェアで動作している無線機ではないため、何も送信していません。（無線機は「{name}」と報告しました。）"
 
 #: src/backup/tyt-stock.ts
 #: src/flash/tyt.ts
 msgctxt "what a radio reported, in place of the name of its memory"
 msgid "no layout"
-msgstr ""
+msgstr "レイアウトなし"
 
 #: src/coverage.ts
 msgid "A radio that already runs OpenRTX cannot be backed up this way: the read is answered by the manufacturer's firmware, and OpenRTX has replaced it. OpenRTX has no backup command of its own yet."
-msgstr ""
+msgstr "すでに OpenRTX で動作している無線機は、この方法ではバックアップできません。読み出しに応答するのはメーカーのファームウェアですが、OpenRTX に置き換わっているためです。OpenRTX 自体には、まだバックアップ用のコマンドがありません。"
 
 #: src/coverage.ts
 msgid "Run from the first 16 KB of the firmware area (flash sector 3), which the read through the original firmware saves first, and send the rest of the program memory and the three security registers over USB."
-msgstr ""
+msgstr "ファームウェア領域の先頭 16 KB（フラッシュのセクター 3）から実行し、プログラムメモリーの残りと 3 つのセキュリティレジスターを USB で送信します。この先頭部分は、純正ファームウェア経由の読み出しで最初に保存されます。"
 
 #: src/coverage.ts
 msgid "On Linux the first read saves 4,096 bytes, not the 65,535 that cover sector 3, so the dumper must not be loaded from Linux. The snapshot also ends one byte before the end of sector 3."
-msgstr ""
+msgstr "Linux では、最初の読み出しで保存されるのはセクター 3 全体にあたる 65,535 バイトではなく 4,096 バイトです。そのため、ダンパーを Linux から読み込ませてはいけません。また、このスナップショットはセクター 3 の末尾の 1 バイト手前で終わります。"
 
 #: src/coverage.ts
 msgid "program memory (STM32F405)"
-msgstr ""
+msgstr "プログラムメモリー（STM32F405）"
 
 #: src/coverage.ts
 msgid "TYT's bootloader (the first 48 KB) and the original firmware"
-msgstr ""
+msgstr "TYT のブートローダー（先頭 48 KB）と純正ファームウェア"
 
 #: src/coverage.ts
 msgid "the first 65,535 bytes: the bootloader and the first 16 KB of the firmware. On Linux 4,096 bytes, because the system caps the request"
-msgstr ""
+msgstr "先頭の 65,535 バイト：ブートローダーとファームウェアの先頭 16 KB。Linux では、システムが要求サイズを制限するため 4,096 バイト"
 
 #: src/coverage.ts
 msgid "The original firmware as this radio had it (the other 960 KB). Flashing replaces it, and the only way back is the manufacturer's firmware file for this model and board."
-msgstr ""
+msgstr "この無線機に入っていた純正ファームウェア（残りの 960 KB）。書き込みによって置き換えられます。元に戻すには、このモデルと基板に合ったメーカーのファームウェアファイルを使うしかありません。"
 
 #: src/coverage.ts
 msgid "memory chip (W25Q128)"
-msgstr ""
+msgstr "メモリーチップ（W25Q128）"
 
 #: src/coverage.ts
 msgid "channels, contacts and settings, and the fonts and other resources of the original firmware"
-msgstr ""
+msgstr "チャンネル、コンタクト、設定のほか、純正ファームウェアのフォントなどのリソース"
 
 #: src/coverage.ts
 msgid "all 16 MiB"
-msgstr ""
+msgstr "16 MiB すべて"
 
 #: src/coverage.ts
 msgid "the memory chip's security registers"
-msgstr ""
+msgstr "メモリーチップのセキュリティレジスター"
 
 #: src/coverage.ts
 msgid "the factory calibration as stored (512 bytes in registers 1 and 2) and the hardware option block (64 bytes in register 3)"
-msgstr ""
+msgstr "保存されたままの工場出荷時キャリブレーションデータ（レジスター 1 と 2 の 512 バイト）と、ハードウェアオプションブロック（レジスター 3 の 64 バイト）"
 
 #: src/coverage.ts
 msgid "nothing of the registers themselves. The backup has what the firmware reports in their place: the calibration as loaded in RAM (info block 05) and the option block (info blocks 01 and 03)"
-msgstr ""
+msgstr "レジスターそのものは何も保存されません。バックアップに入るのは、ファームウェアが代わりに報告する内容です。RAM に読み込まれたキャリブレーションデータ（情報ブロック 05）とオプションブロック（情報ブロック 01 と 03）"
 
 #: src/coverage.ts
 msgid "The factory calibration in the form it is stored, which is not published. OpenRTX reads its calibration from these registers and does not write them."
-msgstr ""
+msgstr "保存されたままの形式の工場出荷時キャリブレーションデータ。この形式は公開されていません。OpenRTX はこれらのレジスターからキャリブレーションデータを読み取りますが、書き込みはしません。"
 
 #: src/coverage.ts
 msgid "A reader built from OpenRTX's drivers for these radios, loaded like firmware through the bootloader, that sends the whole EEPROM, the whole memory chip and the program memory over USB."
-msgstr ""
+msgstr "これらの無線機用の OpenRTX ドライバーから作った読み出しプログラム。ファームウェアと同じようにブートローダー経由で読み込ませると、EEPROM 全体、メモリーチップ全体、プログラムメモリーを USB で送信します。"
 
 #: src/coverage.ts
 msgid "The original firmware: the bootloader puts the dumper in its place. That comes back with the manufacturer’s firmware file."
-msgstr ""
+msgstr "純正ファームウェア：ブートローダーがダンパーに置き換えます。メーカーのファームウェアファイルで元に戻せます。"
 
 #: src/coverage.ts
 msgid "program memory (MK22FN512)"
-msgstr ""
+msgstr "プログラムメモリー（MK22FN512）"
 
 #: src/coverage.ts
 msgid "the bootloader and the original firmware"
-msgstr ""
+msgstr "ブートローダーと純正ファームウェア"
 
 #: src/coverage.ts
 msgid "nothing: neither the bootloader nor the programming protocol reads it"
-msgstr ""
+msgstr "なし：ブートローダーもプログラミングプロトコルも読み出せません"
 
 #: src/coverage.ts
 msgid "The original firmware as this radio had it. Flashing replaces it, and the only way back is the manufacturer's firmware file."
-msgstr ""
+msgstr "この無線機に入っていた純正ファームウェア。書き込みによって置き換えられます。元に戻すには、メーカーのファームウェアファイルを使うしかありません。"
 
 #: src/coverage.ts
 msgid "EEPROM"
-msgstr ""
+msgstr "EEPROM"
 
 #: src/coverage.ts
 msgid "channels, zones and settings"
-msgstr ""
+msgstr "チャンネル、ゾーン、設定"
 
 #: src/coverage.ts
 msgid "64,384 of 65,536 bytes: programming addresses 0x0080 to 0x7BFF and 0x8000 to 0xFFFF"
-msgstr ""
+msgstr "65,536 バイト中 64,384 バイト：プログラミングアドレス 0x0080～0x7BFF と 0x8000～0xFFFF"
 
 #: src/coverage.ts
 msgid "The first 128 bytes and 0x7C00 to 0x7FFF. What they hold is not known here."
-msgstr ""
+msgstr "先頭の 128 バイトと 0x7C00～0x7FFF。ここに何が入っているかは、わかっていません。"
 
 #: src/coverage.ts
 msgid "memory chip"
-msgstr ""
+msgstr "メモリーチップ"
 
 #. {addr} is an address in the memory chip, in hexadecimal: "8F000".
 #: src/coverage.ts
 msgid "the upper part of the codeplug, and the factory calibration (OpenRTX reads it at 0x{addr})"
-msgstr ""
+msgstr "コードプラグの上位部分と、工場出荷時キャリブレーションデータ（OpenRTX は 0x{addr} から読み取ります）"
 
 #. {bytes} is a number of bytes, written "61,088"; {end} is an address in hexadecimal: "1EE9F".
 #: src/coverage.ts
 msgid "{bytes} bytes: programming addresses 0x10000 to 0x{end}. Also the 4 KB the firmware returns at 0x7C00, which holds the calibration on the firmware versions that answer there"
-msgstr ""
+msgstr "{bytes} バイト：プログラミングアドレス 0x10000～0x{end}。加えて、ファームウェアが 0x7C00 で返す 4 KB。ここで応答するバージョンのファームウェアでは、キャリブレーションデータが入っています"
 
 #: src/coverage.ts
 msgid "The rest of the chip, and with it the factory calibration, which is not published, on a radio whose firmware does not give it at 0x7C00. The backup says when it did not."
-msgstr ""
+msgstr "チップの残りの部分。ファームウェアが 0x7C00 でキャリブレーションデータを返さない無線機では、公開されていない工場出荷時キャリブレーションデータもここに含まれます。返されなかった場合は、バックアップにその旨が記録されます。"
 
 #: src/coverage.ts
 msgid "Where the programming addresses land on the chip."
-msgstr ""
+msgstr "プログラミングアドレスがチップ上のどこに対応するか。"
 
 #: src/coverage.ts
 msgid "What the original firmware answers was measured on an MD-9600 only; this model is assumed to answer the same. Some early VHF MD-380s have a 1 MB memory chip, and what the read does past its end is not known."
-msgstr ""
+msgstr "純正ファームウェアの応答内容は MD-9600 でのみ実測したものです。このモデルも同じように応答すると仮定しています。初期の VHF 版 MD-380 の一部はメモリーチップが 1 MB で、その末尾を超えて読み出したときの動作はわかっていません。"
 
 #: src/coverage.ts
 msgid "What the original firmware answers was measured on an MD-9600 only; this model is assumed to answer the same."
-msgstr ""
+msgstr "純正ファームウェアの応答内容は MD-9600 でのみ実測したものです。このモデルも同じように応答すると仮定しています。"
 
 #: src/coverage.ts
 msgid "What the original firmware answers was measured on MD-9600s with other tools (RadioFoundry, and the maintainer’s own). This tool’s read has not been run on a radio."
-msgstr ""
+msgstr "純正ファームウェアの応答内容は、MD-9600 で別のツール（RadioFoundry とメンテナー自作のもの）を使って実測したものです。このツールの読み出しは、まだ実機で実行されていません。"
 
 #: src/coverage.ts
 msgid "all 1 MiB, in flashing mode; the page can write it back"
-msgstr ""
+msgstr "1 MiB すべて（書き込みモードで読み出し）。このページから書き戻せます"
 
 #: src/coverage.ts
 msgid "the factory calibration (OpenRTX reads it at 0x1000 to 0x10DC), other data from the maker, and the original firmware's channels and settings"
-msgstr ""
+msgstr "工場出荷時キャリブレーションデータ（OpenRTX は 0x1000～0x10DC から読み取ります）、メーカーによるその他のデータ、純正ファームウェアのチャンネルと設定"
 
 #: src/coverage.ts
 msgid "nothing: flashing mode reaches the program memory only"
-msgstr ""
+msgstr "なし：書き込みモードで届くのはプログラムメモリーだけです"
 
 #: src/coverage.ts
 msgid "The factory calibration, which is not published. OpenRTX erases 0x8000 to 0xBFFF of this chip for its own settings the first time it starts."
-msgstr ""
+msgstr "公開されていない工場出荷時キャリブレーションデータ。OpenRTX は初回起動時に、自身の設定用としてこのチップの 0x8000～0xBFFF を消去します。"
 
 #: src/coverage.ts
 msgid "A reader loaded over DFU in place of the firmware, once the program memory is saved, that sends the 16 MiB chip over USB. It must run before OpenRTX first starts."
-msgstr ""
+msgstr "プログラムメモリーを保存したあと、ファームウェアの代わりに DFU で読み込ませる読み出しプログラム。16 MiB のチップを USB で送信します。OpenRTX を初めて起動する前に実行する必要があります。"
 
 #: src/coverage.ts
 msgid "What OpenRTX erased (0x8000 to 0xBFFF) on a radio that has already run it."
-msgstr ""
+msgstr "すでに OpenRTX を実行したことのある無線機で、OpenRTX が消去した部分（0x8000～0xBFFF）。"
 
 #: src/coverage.ts
 msgid "program memory (STM32H743)"
-msgstr ""
+msgstr "プログラムメモリー（STM32H743）"
 
 #: src/coverage.ts
 msgid "the Connect Systems bootloader and both firmware slots"
-msgstr ""
+msgstr "Connect Systems のブートローダーと 2 つのファームウェアスロット"
 
 #: src/coverage.ts
 msgid "all 2 MiB in DFU mode, but only from a radio that lets itself be read. A radio with its Connect Systems firmware read-protects the chip and gives nothing, and robot mode (the command line) cannot read at all"
-msgstr ""
+msgstr "DFU モードで 2 MiB すべて。ただし、読み出しを許可している無線機に限ります。Connect Systems のファームウェアが入った無線機はチップを読み出し保護しているため何も得られず、ロボットモード（コマンドライン）ではまったく読み出せません"
 
 #: src/coverage.ts
 msgid "The bootloader and DMR firmware as this radio had them. Flashing OpenRTX leaves both in place, and Connect Systems publishes both."
-msgstr ""
+msgstr "この無線機に入っていたブートローダーと DMR ファームウェア。OpenRTX を書き込んでもどちらもそのまま残ります。また、どちらも Connect Systems が公開しています。"
 
 #: src/coverage.ts
 msgid "A reader written to the second firmware slot in robot mode, from the command line only, that sends the memory chip and the program memory over USB."
-msgstr ""
+msgstr "ロボットモードで 2 番目のファームウェアスロットに書き込む読み出しプログラム（コマンドラインのみ）。メモリーチップとプログラムメモリーを USB で送信します。"
 
 #: src/coverage.ts
 msgid "Whatever the second slot held before."
-msgstr ""
+msgstr "2 番目のスロットにそれまで入っていた内容。"
 
 #: src/coverage.ts
 msgid "Whether code in the second slot can read the protected program memory."
-msgstr ""
+msgstr "2 番目のスロットのコードから、保護されたプログラムメモリーを読み出せるかどうか。"
 
 #: src/coverage.ts
 msgid "nothing: neither flashing mode reaches it"
-msgstr ""
+msgstr "なし：どちらの書き込みモードでも届きません"
 
 #: src/coverage.ts
 msgid "The factory calibration, which is not published. OpenRTX erases 0x1000000 to 0x1003FFF of this chip for its own settings the first time it starts."
-msgstr ""
+msgstr "公開されていない工場出荷時キャリブレーションデータ。OpenRTX は初回起動時に、自身の設定用としてこのチップの 0x1000000～0x1003FFF を消去します。"
 
 #: src/coverage.ts
 msgid "The same reader in the second firmware slot: it sends all 32 MiB over USB. It must run before OpenRTX first starts."
-msgstr ""
+msgstr "2 番目のファームウェアスロットに入れた同じ読み出しプログラム。32 MiB すべてを USB で送信します。OpenRTX を初めて起動する前に実行する必要があります。"
 
 #: src/coverage.ts
 msgid "What OpenRTX erased (0x1000000 to 0x1003FFF) on a radio that has already run it."
-msgstr ""
+msgstr "すでに OpenRTX を実行したことのある無線機で、OpenRTX が消去した部分（0x1000000～0x1003FFF）。"
 
 #: src/coverage.ts
 msgid "program memory (AT32F423)"
-msgstr ""
+msgstr "プログラムメモリー（AT32F423）"
 
 #: src/coverage.ts
 msgid "A reader loaded like firmware through the bootloader that sends the program memory over the programming cable."
-msgstr ""
+msgstr "ファームウェアと同じようにブートローダー経由で読み込ませる読み出しプログラム。プログラムメモリーをプログラミングケーブル経由で送信します。"
 
 #: src/coverage.ts
 msgid "The original firmware: the bootloader puts the dumper in its place. Only the bootloader would be gained."
-msgstr ""
+msgstr "純正ファームウェア：ブートローダーがダンパーに置き換えます。得られるのはブートローダーだけです。"
 
 #: src/coverage.ts
 msgid "calibration, settings, channels, zones, contacts, the boot logo, fonts and voices in the first 4 MiB; the address book above it"
-msgstr ""
+msgstr "先頭の 4 MiB にキャリブレーションデータ、設定、チャンネル、ゾーン、コンタクト、起動ロゴ、フォント、音声。その上にアドレス帳"
 
 #: src/coverage.ts
 msgid "all 16 MiB, one 1,024-byte block at a time"
-msgstr ""
+msgstr "16 MiB すべて（1,024 バイトのブロックを 1 つずつ）"
 
 #: src/coverage.ts
 msgid "The tool this read follows stops at 4 MiB. That the original firmware also answers for the blocks above is taken from the block numbering and from open firmware for a sibling radio, not from an RT-4D. A read that stops there keeps the first 4 MiB and is marked incomplete."
-msgstr ""
+msgstr "この読み出しが手本にしたツールは 4 MiB で止まります。純正ファームウェアがそれより上のブロックにも応答するという判断は、ブロック番号の付け方と、兄弟機種用のオープンなファームウェアに基づくもので、RT-4D で確かめたものではありません。そこで止まった読み出しは、先頭の 4 MiB を保持し、不完全として記録されます。"
 
 #: src/coverage.ts
 msgid "program memory"
-msgstr ""
+msgstr "プログラムメモリー"
 
 #: src/coverage.ts
 msgid "Radtel's bootloader (the first 12 KiB, which flashing never writes) and the original firmware"
-msgstr ""
+msgstr "Radtel のブートローダー（先頭の 12 KiB。書き込みで上書きされることはありません）と純正ファームウェア"
 
 #: src/coverage.ts
 msgid "nothing: the bootloader cannot be read"
-msgstr ""
+msgstr "なし：ブートローダーは読み出せません"
 
 #: src/coverage.ts
 msgid "The original firmware as this radio had it. Flashing replaces it; Radtel publishes firmware files."
-msgstr ""
+msgstr "この無線機に入っていた純正ファームウェア。書き込みによって置き換えられます。Radtel はファームウェアファイルを公開しています。"
 
 #: src/coverage.ts
 msgid "A reader firmware for this radio. In progress on a branch (rt950pro-full-backup)."
-msgstr ""
+msgstr "この無線機用の読み出しファームウェア。ブランチ（rt950pro-full-backup）で開発中です。"
 
 #: src/coverage.ts
 msgid "The original firmware, where the reader takes its place. That comes back with Radtel’s file."
-msgstr ""
+msgstr "純正ファームウェア。読み出しプログラムに置き換えられます。Radtel のファイルで元に戻せます。"
 
 #: src/coverage.ts
 msgid "channels, settings and the calibration areas in the first 64 KiB; fonts, the start-up picture and the rest above"
-msgstr ""
+msgstr "先頭の 64 KiB にチャンネル、設定、キャリブレーション領域。その上にフォント、起動画像、その他"
 
 #: src/coverage.ts
 msgid "the first 64 KiB, which is as far as the programming protocol’s 16-bit address reaches"
-msgstr ""
+msgstr "先頭の 64 KiB。プログラミングプロトコルの 16 ビットアドレスで届く範囲です"
 
 #: src/coverage.ts
 msgid "Everything above 64 KiB, which is 63/64 of the chip: fonts, the start-up picture and whatever else Radtel keeps there."
-msgstr ""
+msgstr "64 KiB より上のすべて（チップの 63/64）：フォント、起動画像、そのほか Radtel がそこに置いているもの。"
 
 #: src/coverage.ts
 msgid "The same reader firmware sends the whole 4 MiB. In progress on a branch (rt950pro-full-backup)."
-msgstr ""
+msgstr "同じ読み出しファームウェアが 4 MiB 全体を送信します。ブランチ（rt950pro-full-backup）で開発中です。"
 
 #: src/coverage.ts
 msgid "the firmware, and settings and calibration in the last sector"
-msgstr ""
+msgstr "ファームウェアと、最終セクターにある設定とキャリブレーションデータ"
 
 #: src/coverage.ts
 msgid "flash of the ESP32-S3"
-msgstr ""
+msgstr "ESP32-S3 のフラッシュメモリー"
 
 #: src/coverage.ts
 msgid "the bootloader, the settings area (NVS), the firmware and an 11.7 MB storage area"
-msgstr ""
+msgstr "ブートローダー、設定領域（NVS）、ファームウェア、11.7 MB のストレージ領域"
 
 #: src/coverage.ts
 msgid "the firmware only, and only if you copy CURRENT.UF2 off the drive yourself: the tool reads nothing"
-msgstr ""
+msgstr "ファームウェアのみ。しかも、ドライブから CURRENT.UF2 を自分でコピーした場合に限ります。このツールは何も読み出しません"
 
 #: src/coverage.ts
 msgid "The bootloader, the settings area and the storage area as the radio came."
-msgstr ""
+msgstr "出荷時のままのブートローダー、設定領域、ストレージ領域。"
 
 #: src/coverage.ts
 msgid "In the ESP32-S3’s ROM download mode, esptool reads all 16 MB: `esptool.py read_flash 0 0x1000000 backup.bin`. The page could do the same with esptool-js; that is not built."
-msgstr ""
+msgstr "ESP32-S3 の ROM ダウンロードモードでは、esptool で 16 MB すべてを読み出せます：`esptool.py read_flash 0 0x1000000 backup.bin`。このページでも esptool-js を使えば同じことができますが、まだ実装されていません。"
 
 #: src/coverage.ts
 msgid "the radio module (SA868S)"
-msgstr ""
+msgstr "無線モジュール（SA868S）"
 
 #: src/coverage.ts
 msgid "the module's own firmware, which the open sa8x8 firmware replaces before OpenRTX can be used"
-msgstr ""
+msgstr "モジュール自体のファームウェア。OpenRTX を使うには、先にオープンな sa8x8 ファームウェアに置き換える必要があります"
 
 #: src/coverage.ts
 msgid "nothing"
-msgstr ""
+msgstr "なし"
 
 #: src/coverage.ts
 msgid "The module's original firmware."
-msgstr ""
+msgstr "モジュールの純正ファームウェア。"
 
 #: src/coverage.ts
 msgid "Not worked out: no way to read the module is known here."
-msgstr ""
+msgstr "未解決：このモジュールを読み出す方法は、わかっていません。"
 
 #: src/coverage.ts
 msgid "How much memory the module has, and whether it can be read at all."
-msgstr ""
+msgstr "モジュールのメモリー容量と、そもそも読み出せるのかどうか。"
 
 #: src/coverage.ts
 msgid "flash of the CSK6 module"
-msgstr ""
+msgstr "CSK6 モジュールのフラッシュメモリー"
 
 #: src/coverage.ts
 msgid "firmware, DSP image, calibration, channels and settings"
-msgstr ""
+msgstr "ファームウェア、DSP イメージ、キャリブレーションデータ、チャンネル、設定"
 
 #: src/coverage.ts
 msgid "all 4 MiB, checked against an MD5 the chip computes; the page can write it back"
-msgstr ""
+msgstr "4 MiB すべて（チップが計算する MD5 と照合済み）。このページから書き戻せます"
 
 #: src/coverage.ts
 msgid "Writing a backup back from the page has not been tried on a radio."
-msgstr ""
+msgstr "このページからバックアップを書き戻す操作は、まだ実機で試されていません。"
 
 #. {radio} is a radio's short id, such as "md9600".
 #: src/coverage.ts
 msgid "No backup coverage is recorded for \"{radio}\"."
-msgstr ""
+msgstr "「{radio}」のバックアップ範囲は記録されていません。"
 
 #: src/coverage.ts
 msgid "size not known"
-msgstr ""
+msgstr "サイズ不明"
 
 #: src/coverage.ts
 msgid "{n} MiB"
-msgstr ""
+msgstr "{n} MiB"
 
 #: src/coverage.ts
 msgid "{n} KiB"
-msgstr ""
+msgstr "{n} KiB"
 
 #: src/coverage.ts
 msgid "{n} bytes"
-msgstr ""
+msgstr "{n} バイト"
 
 #. how a gap in a backup can be closed; follows "saved in part;" or stands in a table cell.
 #: src/coverage.ts
 msgid "nothing to close"
-msgstr ""
+msgstr "対処不要"
 
 #. how a gap in a backup can be closed; "it" is the memory that is not saved.
 #: src/coverage.ts
 msgid "the same read can be made to reach it"
-msgstr ""
+msgstr "同じ読み出しを拡張すれば届く"
 
 #. {tool} is the name of a program, such as "esptool"; "it" is the memory that is not saved.
 #: src/coverage.ts
 msgid "{tool} reads it"
-msgstr ""
+msgstr "{tool} で読み出せる"
 
 #. how a gap in a backup can be closed; a dumper is a small reader firmware.
 #: src/coverage.ts
 msgid "needs a dumper"
-msgstr ""
+msgstr "ダンパーが必要"
 
 #. {memory} names a memory ("memory chip"), {size} is its size ("16 MiB"), {closing} says how the gap closes ("needs a dumper").
 #: src/coverage.ts
 msgid "{memory}, {size}: not saved; {closing}"
-msgstr ""
+msgstr "{memory}（{size}）：保存されない。{closing}"
 
 #. {memory} names a memory ("memory chip"), {size} is its size ("16 MiB"), {closing} says how the gap closes ("needs a dumper").
 #: src/coverage.ts
 msgid "{memory}, {size}: saved in part; {closing}"
-msgstr ""
+msgstr "{memory}（{size}）：一部のみ保存。{closing}"
 
 #: src/credits.ts
 msgid "Copyright (c) 2020 v0l"
-msgstr ""
+msgstr "Copyright (c) 2020 v0l"
 
 #: src/credits.ts
 msgid "The TYT flasher is a port of it."
-msgstr ""
+msgstr "TYT 用の書き込み処理は、その移植版です。"
 
 #: src/credits.ts
 msgid "Copyright Roger Clark VK3KYY and the OpenGD77 contributors"
-msgstr ""
+msgstr "Copyright Roger Clark VK3KYY and the OpenGD77 contributors"
 
 #: src/credits.ts
 msgid "GPL-2.0-or-later, used here under version 3 or later"
-msgstr ""
+msgstr "GPL-2.0-or-later（ここではバージョン 3 以降の条件で使用）"
 
 #: src/credits.ts
 msgid "The GD-77 and DM-1801 flasher is a port of it, as carried in OpenRTX."
-msgstr ""
+msgstr "GD-77 と DM-1801 用の書き込み処理は、OpenRTX に収録されているものの移植版です。"
 
 #: src/credits.ts
 msgid "The RT-4D flasher is a port of it."
-msgstr ""
+msgstr "RT-4D 用の書き込み処理は、その移植版です。"
 
 #: src/credits.ts
 msgid "Marko13 and the OpenRTX contributors"
-msgstr ""
+msgstr "Marko13 と OpenRTX のコントリビューター"
 
 #: src/credits.ts
 msgid "The RT-950 Pro flasher follows the bootloader protocol in its rt950_flash.py."
-msgstr ""
+msgstr "RT-950 Pro 用の書き込み処理は、その rt950_flash.py のブートローダープロトコルに従っています。"
 
 #: src/credits.ts
 msgid "Hertzz58 and contributors"
-msgstr ""
+msgstr "Hertzz58 とコントリビューター"
 
 #: src/credits.ts
 msgid "The RT-950 Pro backup is a port of the read path of its cps_flash.py."
-msgstr ""
+msgstr "RT-950 Pro のバックアップは、その cps_flash.py の読み出し処理の移植版です。"
 
 #: src/credits.ts
 msgid "Copyright (c) 2026 The RadioFoundry Authors"
-msgstr ""
+msgstr "Copyright (c) 2026 The RadioFoundry Authors"
 
 #: src/credits.ts
 msgid "The TYT backup through the original firmware is a port of it."
-msgstr ""
+msgstr "純正ファームウェア経由の TYT のバックアップは、その移植版です。"
 
 #: src/credits.ts
 msgid "Copyright (C) 2018-2019 Serge Vakulenko KK6ABQ"
-msgstr ""
+msgstr "Copyright (C) 2018-2019 Serge Vakulenko KK6ABQ"
 
 #: src/credits.ts
 msgid "Codeplug ranges, and the GD-77 and DM-1801 programming protocol."
-msgstr ""
+msgstr "コードプラグの範囲と、GD-77 および DM-1801 のプログラミングプロトコル。"
 
 #: src/credits.ts
 msgid "The CS7000-M17 Plus robot-mode protocol and its table, for the command line."
-msgstr ""
+msgstr "コマンドライン用の、CS7000-M17 Plus のロボットモードのプロトコルとそのテーブル。"
 
 #: src/credits.ts
 msgid "The read command of the RT-4D backup."
-msgstr ""
+msgstr "RT-4D のバックアップで使う読み出しコマンド。"
 
 #: src/credits.ts
 msgid "Two ideas in the USB DFU code; no code is taken from it."
-msgstr ""
+msgstr "USB DFU のコードで 2 つのアイデアを参考にしました。コードは流用していません。"
 
 #: src/credits.ts
 msgid "Flashes the Retevis C62. Compiled to WebAssembly unchanged, with its burner images."
-msgstr ""
+msgstr "Retevis C62 への書き込みに使用。バーナーイメージとともに、無改変で WebAssembly にコンパイルしています。"
 
 #: src/credits.ts
 msgid "Copyright (c) 2010-2014 Emscripten authors"
-msgstr ""
+msgstr "Copyright (c) 2010-2014 Emscripten authors"
 
 #: src/credits.ts
 msgid "Its runtime is part of the compiled cskburn, with musl libc (MIT, Rich Felker and others)."
-msgstr ""
+msgstr "そのランタイムは、musl libc（MIT、Rich Felker ほか）とともに、コンパイル済みの cskburn に含まれています。"
 
 #: src/credits.ts
 msgid "Copyright (c) 2015-present Jason Miller"
-msgstr ""
+msgstr "Copyright (c) 2015-present Jason Miller"
 
 #: src/credits.ts
 msgid "Draws the page."
-msgstr ""
+msgstr "ページの描画に使用。"
 
 #: src/credits.ts
 msgid "Copyright (c) Arjun Barrett"
-msgstr ""
+msgstr "Copyright (c) Arjun Barrett"
 
 #: src/credits.ts
 msgid "Reads and writes zip files."
-msgstr ""
+msgstr "zip ファイルの読み書きに使用。"
 
 #: src/credits.ts
 msgid "Copyright Canonical Ltd."
-msgstr ""
+msgstr "Copyright Canonical Ltd."
 
 #: src/credits.ts
 msgid "The typefaces Ubuntu and Ubuntu Mono, as packaged by Fontsource."
-msgstr ""
+msgstr "書体 Ubuntu と Ubuntu Mono（Fontsource のパッケージ版）。"
 
 #: src/credits.ts
 msgid "Copyright 2011, The VT323 Project Authors (Peter Hull)"
-msgstr ""
+msgstr "Copyright 2011, The VT323 Project Authors (Peter Hull)"
 
 #: src/credits.ts
 msgid "The figures in the style of a radio display, as packaged by Fontsource."
-msgstr ""
+msgstr "無線機のディスプレイ風の数字（Fontsource のパッケージ版）。"
 
 #: src/credits.ts
 msgid "The CS7000 and MD-380 drawings are his; the other radios are drawn in his style."
-msgstr ""
+msgstr "CS7000 と MD-380 のイラストは本人の作品です。ほかの無線機は、その画風にならって描いています。"
 
 #: src/credits.ts
 msgid "The OpenRTX project"
-msgstr ""
+msgstr "OpenRTX プロジェクト"
 
 #: src/credits.ts
 msgid "From the OpenRTX website"
-msgstr ""
+msgstr "OpenRTX のウェブサイトより"
 
 #: src/credits.ts
 msgid "The page icon and header."
-msgstr ""
+msgstr "ページのアイコンとヘッダー。"
 
 #: src/drivers/cs7000-robot.ts
 msgid "A radio with its Connect Systems firmware cannot be backed up: that firmware read-protects the chip, and the flashing mode has no way to read. Flashing OpenRTX leaves the bootloader and the DMR firmware in place, and Connect Systems publishes both. The 32 MB memory chip, which holds the factory calibration, cannot be read either, and OpenRTX erases a part of that chip for its own settings the first time it starts."
-msgstr ""
+msgstr "Connect Systems のファームウェアが入った無線機はバックアップできません。このファームウェアがチップを読み出し保護しており、書き込みモードには読み出す手段がないためです。OpenRTX を書き込んでもブートローダーと DMR ファームウェアはそのまま残ります。また、どちらも Connect Systems が公開しています。工場出荷時キャリブレーションデータが入っている 32 MB のメモリーチップも読み出せません。OpenRTX は初回起動時に、自身の設定用としてこのチップの一部を消去します。"
 
 #: src/drivers/cs7000-robot.ts
 msgid "A backup cannot be written in this flashing mode."
-msgstr ""
+msgstr "この書き込みモードでは、バックアップを書き戻せません。"
 
 #: src/drivers/cs7000-robot.ts
 #: src/flash/cs7000-robot.ts
 msgid "This firmware is not built for the radio's second firmware slot, where OpenRTX goes. Nothing was sent to the radio."
-msgstr ""
+msgstr "このファームウェアは、OpenRTX の書き込み先である無線機の 2 番目のファームウェアスロット用にビルドされていません。無線機には何も送信していません。"
 
 #: src/drivers/csk-serial.ts
 msgid "about ten minutes"
-msgstr ""
+msgstr "約 10 分"
 
 #: src/drivers/csk-serial.ts
 msgid "the whole flash: firmware, calibration, channels and settings"
-msgstr ""
+msgstr "フラッシュメモリー全体：ファームウェア、キャリブレーションデータ、チャンネル、設定"
 
 #: src/drivers/gd77-hid.ts
 msgid "about a minute"
-msgstr ""
+msgstr "約 1 分"
 
 #: src/drivers/gd77-hid.ts
 msgid "your channels and settings (most of the 64 KB EEPROM and about 60 KB of the memory chip) and, where the firmware allows it, the factory calibration"
-msgstr ""
+msgstr "チャンネルと設定（64 KB の EEPROM の大部分と、メモリーチップの約 60 KB）、およびファームウェアが許可している場合は工場出荷時キャリブレーションデータ"
 
 #: src/drivers/gd77-hid.ts
 msgid "Not every firmware version lets the calibration be read this way. The backup says if it could not. This read has not been run on a real radio from this page yet."
-msgstr ""
+msgstr "この方法でキャリブレーションデータを読み出せないバージョンのファームウェアもあります。読み出せなかった場合は、バックアップにその旨が記録されます。この読み出しは、まだこのページから実機で実行されていません。"
 
 #. ends with "See" because a link follows it, with the text "what each backup holds".
 #: src/drivers/gd77-hid.ts
 msgid "Not in the backup: the radio's firmware (the program memory is not read at all) and the rest of the 1 MB memory chip. See"
-msgstr ""
+msgstr "バックアップに含まれないもの：無線機のファームウェア（プログラムメモリーはまったく読み出しません）と、1 MB のメモリーチップの残りの部分。参照："
 
 #: src/drivers/rt4d-serial.ts
 msgid "about half an hour"
-msgstr ""
+msgstr "約 30 分"
 
 #: src/drivers/rt4d-serial.ts
 msgid "the whole 16 MB memory chip: calibration, settings, channels, zones, contacts, the logo, fonts, voices and the address book"
-msgstr ""
+msgstr "16 MB のメモリーチップ全体：キャリブレーションデータ、設定、チャンネル、ゾーン、コンタクト、ロゴ、フォント、音声、アドレス帳"
 
 #: src/drivers/rt4d-serial.ts
 msgid "This read has not been run on a real RT-4D yet. Other tools read the first 4 MB this way; if your radio does not give the rest, the backup keeps what was read and says so."
-msgstr ""
+msgstr "この読み出しは、まだ RT-4D の実機で実行されていません。ほかのツールは、この方法で先頭の 4 MB を読み出しています。お使いの無線機が残りを返さない場合は、読み出せた分をバックアップに保存し、その旨を記録します。"
 
 #. ends with "See" because a link follows it, with the text "what each backup holds".
 #: src/drivers/rt4d-serial.ts
 msgid "Not in the backup: the radio's firmware. The program memory (256 KB) cannot be read. See"
-msgstr ""
+msgstr "バックアップに含まれないもの：無線機のファームウェア。プログラムメモリー（256 KB）は読み出せません。参照："
 
 #: src/drivers/rt950-serial.ts
 #: src/drivers/stm32-dfu.ts
 msgid "under a minute"
-msgstr ""
+msgstr "1 分未満"
 
 #: src/drivers/rt950-serial.ts
 msgid "your channels and settings and the factory calibration: the first 64 KB of the 4 MB memory chip, which is as far as the programming cable reaches"
-msgstr ""
+msgstr "チャンネル、設定、工場出荷時キャリブレーションデータ：4 MB のメモリーチップの先頭 64 KB。プログラミングケーブルで届くのはここまでです"
 
 #: src/drivers/rt950-serial.ts
 msgid "This read has not been run on a real RT-950 Pro yet. It follows the programming protocol as others worked it out; if your radio answers differently, the page says so and saves nothing."
-msgstr ""
+msgstr "この読み出しは、まだ RT-950 Pro の実機で実行されていません。ほかの人たちが解析したプログラミングプロトコルに従っています。お使いの無線機の応答がそれと異なる場合は、このページがその旨を表示し、何も保存しません。"
 
 #. ends with a colon because a link follows it, with the text "Radtel's downloads".
 #: src/drivers/rt950-serial.ts
 msgid "Not in the backup: the rest of the memory chip (fonts, the start-up picture) and the original firmware, because the radio's bootloader cannot be read. Download the firmware version your radio runs before you flash:"
-msgstr ""
+msgstr "バックアップに含まれないもの：メモリーチップの残りの部分（フォント、起動画像）と純正ファームウェア。無線機のブートローダーを読み出せないためです。書き込む前に、お使いの無線機で動いているバージョンのファームウェアをダウンロードしておいてください："
 
 #. the text of a link to Radtel's download page.
 #: src/drivers/rt950-serial.ts
 msgid "Radtel's downloads"
-msgstr ""
+msgstr "Radtel のダウンロードページ"
 
 #. the text of a link, after a sentence that ends with "See".
 #: src/drivers/shared.ts
 msgid "what each backup holds"
-msgstr ""
+msgstr "各バックアップの内容"
 
 #: src/drivers/stm32-dfu.ts
 msgid "the whole program memory: firmware, settings and calibration"
-msgstr ""
+msgstr "プログラムメモリー全体：ファームウェア、設定、キャリブレーションデータ"
 
 #: src/drivers/stm32-dfu.ts
 msgid "the whole program memory, bootloader included"
-msgstr ""
+msgstr "プログラムメモリー全体（ブートローダーを含む）"
 
 #. {radio} is the radio's name, such as "Module 17".
 #: src/drivers/stm32-dfu.ts
 msgid "This read has not been run on a real {radio} from this page yet. A chip that is read-protected refuses it, and the page says so; nothing is changed by trying."
-msgstr ""
+msgstr "この読み出しは、まだこのページから {radio} の実機で実行されていません。読み出し保護されたチップは読み出しを拒否し、このページがその旨を表示します。試しても何も変更されません。"
 
 #. {size} is a number of megabytes. Ends with "See" because a link follows it, with the text "what each backup holds".
 #: src/drivers/stm32-dfu.ts
 msgid "Not in the backup: the {size} MB memory chip beside the processor, which holds the factory calibration. This page cannot read it, and OpenRTX erases a part of that chip for its own settings the first time it starts. See"
-msgstr ""
+msgstr "バックアップに含まれないもの：プロセッサーの隣にある {size} MB のメモリーチップ。工場出荷時キャリブレーションデータが入っています。このページでは読み出せません。また、OpenRTX は初回起動時に、自身の設定用としてこのチップの一部を消去します。参照："
 
 #: src/drivers/tyt-dfu.ts
 msgid "up to six minutes"
-msgstr ""
+msgstr "最大 6 分"
 
 #: src/drivers/tyt-dfu.ts
 msgid "the factory info blocks, the first 64 KB of the program memory (the bootloader; 4 KB on Linux) and the whole 16 MB memory chip with your channels and settings"
-msgstr ""
+msgstr "工場出荷時の情報ブロック、プログラムメモリーの先頭 64 KB（ブートローダー。Linux では 4 KB）、チャンネルと設定が入った 16 MB のメモリーチップ全体"
 
 #: src/drivers/tyt-dfu.ts
 msgid "The radio restarts by itself when the read is done."
-msgstr ""
+msgstr "読み出しが終わると、無線機は自動的に再起動します。"
 
 #: src/drivers/tyt-dfu.ts
 msgid "What an MD-9600 answers to this read was measured with other tools. The read from this page has not been run on a real radio yet. Keep a codeplug read with the programming software as well."
-msgstr ""
+msgstr "この読み出しに対する MD-9600 の応答内容は、別のツールで実測したものです。このページからの読み出しは、まだ実機で実行されていません。プログラミングソフトウェアで読み出したコードプラグも、あわせて保管しておいてください。"
 
 #: src/drivers/tyt-dfu.ts
 msgid "This read has been measured on the MD-9600 only, and with other tools. This model may give less; whatever it gives is kept, and the backup says what is missing. Keep a codeplug read with the programming software as well."
-msgstr ""
+msgstr "この読み出しは MD-9600 でのみ、しかも別のツールで実測したものです。このモデルでは得られる内容が少ないかもしれません。得られた分はすべて保存し、欠けている部分はバックアップに記録します。プログラミングソフトウェアで読み出したコードプラグも、あわせて保管しておいてください。"
 
 #. ends with "See" because a link follows it, with the text "what each backup holds".
 #: src/drivers/tyt-dfu.ts
 msgid "Not in the backup: the radio's firmware (the other 960 KB of the program memory) and the factory calibration as it is stored, in the memory chip's security registers. The backup has the firmware's own copy of the calibration. See"
-msgstr ""
+msgstr "バックアップに含まれないもの：無線機のファームウェア（プログラムメモリーの残りの 960 KB）と、メモリーチップのセキュリティレジスターに保存されたままの工場出荷時キャリブレーションデータ。バックアップには、ファームウェアが持つキャリブレーションデータのコピーが入ります。参照："
 
 #: src/drivers/uf2-copy.ts
 msgid "This radio is flashed by copying the file onto its USB drive."
-msgstr ""
+msgstr "この無線機への書き込みは、USB ドライブにファイルをコピーして行います。"
 
 #: src/drivers/uf2-copy.ts
 msgid "The drive holds the firmware the radio runs now as CURRENT.UF2. Copy that file to your computer before you copy the new one over. It is the firmware only: the bootloader, the settings area and the rest of the 16 MB flash are not in it, and neither is the firmware of the radio module (SA868S)."
-msgstr ""
+msgstr "ドライブには、無線機で現在動いているファームウェアが CURRENT.UF2 として入っています。新しいファイルをコピーする前に、このファイルをパソコンにコピーしてください。これはファームウェアだけです。ブートローダー、設定領域、16 MB のフラッシュメモリーの残りの部分は含まれず、無線モジュール（SA868S）のファームウェアも含まれません。"
 
 #. {file} is the name of a firmware file.
 #: src/firmware/builds.ts
 #: cli/firmware.ts
 msgid "{file} has no data"
-msgstr ""
+msgstr "{file} にデータがありません"
 
 #. {file} is the name of a firmware file; {status} is a number, such as 404.
 #: src/firmware/builds.ts
 msgid "Could not download {file} (HTTP {status})"
-msgstr ""
+msgstr "{file} をダウンロードできませんでした（HTTP {status}）"
 
 #. {file} is the name of a firmware file.
 #: src/firmware/builds.ts
 msgid "{file} does not match its checksum; reload the page and try again"
-msgstr ""
+msgstr "{file} がチェックサムと一致しません。ページを再読み込みして、もう一度試してください"
 
 #. the name of a backup in the list of firmware to choose from; {date} is the day it was made.
 #: src/firmware/builds.ts
 msgid "Backup of {date}"
-msgstr ""
+msgstr "{date} のバックアップ"
 
 #: src/firmware/github.ts
 msgid "Could not reach GitHub. Check your connection and try again."
-msgstr ""
+msgstr "GitHub に接続できませんでした。接続を確認して、もう一度試してください。"
 
 #: src/firmware/github.ts
 msgid "GitHub does not know that repository, branch or pull request."
-msgstr ""
+msgstr "そのリポジトリ、ブランチ、またはプルリクエストは GitHub に見つかりません。"
 
 #: src/firmware/github.ts
 msgid "GitHub refused the lookup (HTTP {status})."
-msgstr ""
+msgstr "GitHub が照会を拒否しました（HTTP {status}）。"
 
 #: src/firmware/github.ts
 msgid "GitHub answered with an error (HTTP {status})."
-msgstr ""
+msgstr "GitHub がエラーを返しました（HTTP {status}）。"
 
 #: src/firmware/github.ts
 msgid "GitHub allows 60 lookups an hour from one address and they are used up. Try again later."
-msgstr ""
+msgstr "GitHub が 1 つのアドレスに許可している照会は 1 時間に 60 回までで、すでに使い切りました。しばらくしてから、もう一度試してください。"
 
 #. {time} is a time of day, such as 14:05.
 #: src/firmware/github.ts
 msgid "GitHub allows 60 lookups an hour from one address and they are used up. They come back at {time}."
-msgstr ""
+msgstr "GitHub が 1 つのアドレスに許可している照会は 1 時間に 60 回までで、すでに使い切りました。{time} に回復します。"
 
 #. {repo} is a GitHub repository, such as OpenRTX/OpenRTX.
 #: src/firmware/github.ts
 msgid "GitHub does not know the repository {repo}."
-msgstr ""
+msgstr "リポジトリ {repo} は GitHub に見つかりません。"
 
 #. {number} is a pull request's number; {repo} is a GitHub repository, such as OpenRTX/OpenRTX.
 #: src/firmware/github.ts
 msgid "GitHub does not know pull request #{number} in {repo}."
-msgstr ""
+msgstr "{repo} のプルリクエスト #{number} は GitHub に見つかりません。"
 
 #. {label} is a branch or a pull request ("PR #588"), {repo} a GitHub repository; {url} is a web address.
 #: src/firmware/github.ts
 msgid "The build for {label} in {repo} is still running. Try again when it has finished: {url}"
-msgstr ""
+msgstr "{repo} の {label} のビルドは、まだ実行中です。完了してから、もう一度試してください：{url}"
 
 #. {label} is a branch or a pull request ("PR #588"), {repo} a GitHub repository.
 #: src/firmware/github.ts
 msgid "No finished builds found for {label}. Looked in {repo}: check the name; a branch has builds once it was pushed with the project’s GitHub workflow."
-msgstr ""
+msgstr "{label} の完了したビルドが見つかりません。{repo} を探しました。名前を確認してください。ブランチのビルドは、プロジェクトの GitHub ワークフローを含めてプッシュしたあとに作られます。"
 
 #. {label} is a branch or a pull request ("PR #588"), {repo} a GitHub repository.
 #: src/firmware/github.ts
 msgid "The finished builds for {label} in {repo} have no firmware files."
-msgstr ""
+msgstr "{repo} の {label} の完了したビルドに、ファームウェアファイルがありません。"
 
 #. {label} is a branch or a pull request ("PR #588"), {repo} a GitHub repository; {url} is a web address.
 #: src/firmware/github.ts
 msgid "The newest build for {label} in {repo} did not succeed (no result), so it has no firmware files: {url}"
-msgstr ""
+msgstr "{repo} の {label} の最新のビルドは成功しなかった（結果なし）ため、ファームウェアファイルがありません：{url}"
 
 #. {label} is a branch or a pull request ("PR #588"), {repo} a GitHub repository; {result} is GitHub's word for how the build ended, such as failure or cancelled; {url} is a web address.
 #: src/firmware/github.ts
 msgid "The newest build for {label} in {repo} did not succeed ({result}), so it has no firmware files: {url}"
-msgstr ""
+msgstr "{repo} の {label} の最新のビルドは成功しなかった（{result}）ため、ファームウェアファイルがありません：{url}"
 
 #: src/flash/cs7000-robot.ts
 #: src/flash/stm32dfu.ts
 msgid "There is no firmware to write."
-msgstr ""
+msgstr "書き込むファームウェアがありません。"
 
 #: src/flash/cs7000-robot.ts
 msgid "This firmware is larger than the radio's second firmware slot."
-msgstr ""
+msgstr "このファームウェアは、無線機の 2 番目のファームウェアスロットに収まりません。"
 
 #: src/flash/cs7000-robot.ts
 msgid "{step, select, connect {The radio did not take the connect request.} commit {The radio did not take the commit.} other {The radio did not take block {block} of {blocks}.}}"
-msgstr ""
+msgstr "{step, select, connect {無線機が接続要求を受け付けませんでした。} commit {無線機がコミットを受け付けませんでした。} other {無線機がブロック {block}/{blocks} を受け付けませんでした。}}"
 
 #: src/flash/cs7000-robot.ts
 msgid "{step, select, connect {The radio did not answer the connect request.} commit {The radio did not answer the commit.} other {The radio did not answer block {block} of {blocks}.}}"
-msgstr ""
+msgstr "{step, select, connect {無線機が接続要求に応答しませんでした。} commit {無線機がコミットに応答しませんでした。} other {無線機がブロック {block}/{blocks} に応答しませんでした。}}"
 
 #. {bytes} is the start of what the radio sent, in hex.
 #: src/flash/cs7000-robot.ts
 msgid "{step, select, connect {The radio answered the connect request with something else ({bytes}).} commit {The radio answered the commit with something else ({bytes}).} other {The radio answered block {block} of {blocks} with something else ({bytes}).}}"
-msgstr ""
+msgstr "{step, select, connect {無線機が接続要求に想定外の応答を返しました（{bytes}）。} commit {無線機がコミットに想定外の応答を返しました（{bytes}）。} other {無線機がブロック {block}/{blocks} に想定外の応答を返しました（{bytes}）。}}"
 
 #. {cause} is the browser's own error message.
 #: src/flash/csk.ts
 msgid "The serial port could not be opened: {cause}"
-msgstr ""
+msgstr "シリアルポートを開けませんでした：{cause}"
 
 #. {cause} is the browser's own error message.
 #: src/flash/csk.ts
 msgid "The connection to the radio was lost: {cause}"
-msgstr ""
+msgstr "無線機との接続が切れました：{cause}"
 
 #: src/flash/csk.ts
 msgid "What was read does not match the checksum the radio computed itself, so the data cannot be trusted. Check the cable and try again."
-msgstr ""
+msgstr "読み出した内容が、無線機自身が計算したチェックサムと一致しないため、このデータは信頼できません。ケーブルを確認して、もう一度試してください。"
 
 #: src/flash/csk.ts
 msgid "The radio did not answer. Put it in flashing mode (off, hold the secondary PTT, power on, release) and try again."
-msgstr ""
+msgstr "無線機が応答しませんでした。書き込みモードにして（電源を切り、セカンダリ PTT を押したまま電源を入れてから離す）、もう一度試してください。"
 
 #. cskburn is the name of the program that talks to the radio; {code} is a number.
 #: src/flash/csk.ts
 msgid "cskburn exited with code {code}"
-msgstr ""
+msgstr "cskburn がコード {code} で終了しました"
 
 #. {first} and {second} are places in the radio's memory, in hex.
 #: src/flash/csk.ts
 msgid "The image written at 0x{first} ({size} bytes) runs into the one written at 0x{second}. Nothing was sent to the radio."
-msgstr ""
+msgstr "0x{first} に書き込むイメージ（{size} バイト）が、0x{second} に書き込むイメージと重なっています。無線機には何も送信していません。"
 
 #. {theirs} and {ours} are the last eight characters of two radios' chip IDs.
 #: src/flash/csk.ts
 msgid "This backup is of another radio (ID ending {theirs}); the one connected ends {ours}. Nothing was written to it."
-msgstr ""
+msgstr "このバックアップは別の無線機のものです（ID の末尾 {theirs}）。接続中の無線機の末尾は {ours} です。無線機には何も書き込んでいません。"
 
 #: src/flash/csk.ts
 msgid "The radio did not give its chip ID, so it cannot be told whether this backup is its own. Nothing was written to it."
-msgstr ""
+msgstr "無線機がチップ ID を返さなかったため、このバックアップがこの無線機のものかどうか判別できません。無線機には何も書き込んでいません。"
 
 #: src/flash/csk.ts
 msgid "Read {got} of {size} bytes from the radio."
-msgstr ""
+msgstr "無線機から {size} バイト中 {got} バイトを読み出しました。"
 
 #: src/flash/dfu.ts
 msgid "errTARGET: the file is not for this device, or the address is not valid"
-msgstr ""
+msgstr "errTARGET：ファイルがこのデバイス用ではないか、アドレスが無効です"
 
 #: src/flash/dfu.ts
 msgid "errFILE: the device rejected the file"
-msgstr ""
+msgstr "errFILE：デバイスがファイルを拒否しました"
 
 #: src/flash/dfu.ts
 msgid "errWRITE: the device could not write its memory"
-msgstr ""
+msgstr "errWRITE：デバイスがメモリーに書き込めませんでした"
 
 #: src/flash/dfu.ts
 msgid "errERASE: the erase failed"
-msgstr ""
+msgstr "errERASE：消去に失敗しました"
 
 #: src/flash/dfu.ts
 msgid "errCHECK_ERASE: the memory was not blank after the erase"
-msgstr ""
+msgstr "errCHECK_ERASE：消去後のメモリーが空になっていませんでした"
 
 #: src/flash/dfu.ts
 msgid "errPROG: programming failed"
-msgstr ""
+msgstr "errPROG：書き込みに失敗しました"
 
 #: src/flash/dfu.ts
 msgid "errVERIFY: the device failed its own verify"
-msgstr ""
+msgstr "errVERIFY：デバイス自身のベリファイに失敗しました"
 
 #: src/flash/dfu.ts
 msgid "errADDRESS: the address is out of range"
-msgstr ""
+msgstr "errADDRESS：アドレスが範囲外です"
 
 #: src/flash/dfu.ts
 msgid "errNOTDONE: the device expected more data"
-msgstr ""
+msgstr "errNOTDONE：デバイスはさらにデータを待っていました"
 
 #: src/flash/dfu.ts
 msgid "errFIRMWARE: the firmware on the device is corrupt"
-msgstr ""
+msgstr "errFIRMWARE：デバイス上のファームウェアが壊れています"
 
 #: src/flash/dfu.ts
 msgid "errVENDOR: vendor error (on STM32 usually read or write protection)"
-msgstr ""
+msgstr "errVENDOR：ベンダー固有のエラー（STM32 ではたいてい読み出し保護または書き込み保護）"
 
 #: src/flash/dfu.ts
 msgid "errUSBR: unexpected USB reset"
-msgstr ""
+msgstr "errUSBR：予期しない USB リセット"
 
 #: src/flash/dfu.ts
 msgid "errPOR: unexpected power-on reset"
-msgstr ""
+msgstr "errPOR：予期しないパワーオンリセット"
 
 #: src/flash/dfu.ts
 msgid "errUNKNOWN: unknown error"
-msgstr ""
+msgstr "errUNKNOWN：不明なエラー"
 
 #: src/flash/dfu.ts
 msgid "errSTALLEDPKT: the device stalled a request it did not expect"
-msgstr ""
+msgstr "errSTALLEDPKT：デバイスが想定外の要求をストールしました"
 
 #. {address} is a place in the device's memory, such as 0x08100000.
 #: src/flash/dfu.ts
 msgid "The firmware does not fit this device: {address} is outside its flash memory."
-msgstr ""
+msgstr "このファームウェアはこのデバイスに合いません。{address} はフラッシュメモリーの範囲外です。"
 
 #. {cause} is the browser's own error message.
 #. {cause} is the browser's or the USB library's own error message.
 #: src/flash/dfu.ts
 #: src/flash/usb-storage.ts
 msgid "Could not open the USB device: {cause}"
-msgstr ""
+msgstr "USB デバイスを開けませんでした：{cause}"
 
 #: src/flash/dfu.ts
 msgid "This USB device has no DFU interface. Is it in bootloader mode?"
-msgstr ""
+msgstr "この USB デバイスには DFU インターフェースがありません。ブートローダーモードになっていますか？"
 
 #. {cause} is the browser's own error message.
 #: src/flash/dfu.ts
 msgid "Could not claim the DFU interface: {cause}"
-msgstr ""
+msgstr "DFU インターフェースを確保できませんでした：{cause}"
 
 #. {setting} is a number; {cause} is the browser's own error message.
 #: src/flash/dfu.ts
 msgid "Could not select DFU alternate setting {setting}: {cause}"
-msgstr ""
+msgstr "DFU の代替設定 {setting} を選択できませんでした：{cause}"
 
 #: src/flash/dfu.ts
 msgid "The device sent a short DFU status reply."
-msgstr ""
+msgstr "デバイスが返した DFU ステータス応答が短すぎます。"
 
 #: src/flash/dfu.ts
 msgid "The device sent an empty DFU state reply."
-msgstr ""
+msgstr "デバイスが返した DFU 状態応答が空でした。"
 
 #. {what} is what was being done, such as "erase of sector 0x08000000" or "write at 0x08000000".
 #: src/flash/dfu.ts
 msgid "The device stayed busy during {what}."
-msgstr ""
+msgstr "{what}の途中で、デバイスがビジー状態のままになりました。"
 
 #. {what} is what was being done, such as "write at 0x08000000"; {status} is what the device said went wrong, which starts with a DFU name such as errWRITE.
 #: src/flash/dfu.ts
 msgid "The device reported an error during {what}: {status}."
-msgstr ""
+msgstr "{what}の途中で、デバイスがエラーを報告しました：{status}。"
 
 #. {state} is the name of a DFU state, such as dfuIDLE; {what} is what was being done, such as "write at 0x08000000".
 #: src/flash/dfu.ts
 msgid "Unexpected DFU state {state} after {what}."
-msgstr ""
+msgstr "{what}のあと、想定外の DFU 状態 {state} になりました。"
 
 #. dfuIDLE and {state} are names of DFU states; they are not translated.
 #: src/flash/dfu.ts
 msgid "The device did not return to dfuIDLE (it is in {state})."
-msgstr ""
+msgstr "デバイスが dfuIDLE に戻りませんでした（現在の状態は {state}）。"
 
 #. goes into a sentence: "The device reported an error during set address 0x08000000: …"
 #: src/flash/dfu.ts
 msgid "set address {address}"
-msgstr ""
+msgstr "アドレス {address} の設定"
 
 #. goes into a sentence: "The device reported an error during erase of sector 0x08000000: …"
 #: src/flash/dfu.ts
 msgid "erase of sector {address}"
-msgstr ""
+msgstr "セクター {address} の消去"
 
 #. {name} is a DFU request, such as DNLOAD; {cause} is the browser's own error message.
 #: src/flash/dfu.ts
 msgid "USB {name} failed: {cause}"
-msgstr ""
+msgstr "USB の {name} に失敗しました：{cause}"
 
 #. {name} is a DFU request, such as DNLOAD; {status} is the USB transfer status, a word such as stall.
 #: src/flash/dfu.ts
 msgid "The device refused DFU {name} ({status})."
-msgstr ""
+msgstr "デバイスが DFU の {name} を拒否しました（{status}）。"
 
 #: src/flash/gd77.ts
 msgid "This is not an SGL firmware file: the \"SGL!\" header is missing."
-msgstr ""
+msgstr "これは SGL ファームウェアファイルではありません。「SGL!」ヘッダーがありません。"
 
 #: src/flash/gd77.ts
 msgid "The SGL firmware file is truncated."
-msgstr ""
+msgstr "SGL ファームウェアファイルが途中で切れています。"
 
 #: src/flash/gd77.ts
 msgid "The SGL firmware file is damaged: its length field does not fit the file."
-msgstr ""
+msgstr "SGL ファームウェアファイルが壊れています。長さフィールドがファイルと合いません。"
 
 #. {what} is what was being done, such as "sending the erase command" or "writing at 0x1c00".
 #: src/flash/gd77.ts
 msgid "No response from the radio while {what}. Is it in firmware update mode and still connected?"
-msgstr ""
+msgstr "{what}の途中で、無線機からの応答がなくなりました。ファームウェア更新モードのまま、接続されていますか？"
 
 #. {what} is what was being done, such as "sending the erase command" or "writing at 0x1c00"; {cause} is the browser's own error message.
 #: src/flash/gd77.ts
 msgid "USB write failed while {what}: {cause}"
-msgstr ""
+msgstr "{what}の途中で、USB への書き込みに失敗しました：{cause}"
 
 #. {what} is what was being done, such as "sending the erase command" or "writing at 0x1c00"; {got} and {expected} are bytes in hex.
 #: src/flash/gd77.ts
 msgid "Unexpected response from the radio while {what}: got [{got}], expected [{expected}]."
-msgstr ""
+msgstr "{what}の途中で、無線機から想定外の応答がありました。受信 [{got}]、期待値 [{expected}]。"
 
 #. goes into a sentence, after "while": "No response from the radio while sending the download command."
 #: src/flash/gd77.ts
 msgid "sending the download command"
-msgstr ""
+msgstr "ダウンロードコマンドの送信"
 
 #. goes into a sentence, after "while".
 #: src/flash/gd77.ts
 msgid "sending the ACK"
-msgstr ""
+msgstr "ACK の送信"
 
 #. goes into a sentence, after "while".
 #: src/flash/gd77.ts
 msgid "sending the encryption key"
-msgstr ""
+msgstr "暗号鍵の送信"
 
 #. goes into a sentence, after "while".
 #: src/flash/gd77.ts
 msgid "sending the F-PROG command"
-msgstr ""
+msgstr "F-PROG コマンドの送信"
 
 #. goes into a sentence, after "while".
 #: src/flash/gd77.ts
 msgid "sending the radio model number"
-msgstr ""
+msgstr "無線機のモデル番号の送信"
 
 #. goes into a sentence, after "while".
 #: src/flash/gd77.ts
 msgid "sending the radio model number 2"
-msgstr ""
+msgstr "無線機のモデル番号 2 の送信"
 
 #. goes into a sentence, after "while".
 #: src/flash/gd77.ts
 msgid "sending the version"
-msgstr ""
+msgstr "バージョンの送信"
 
 #. goes into a sentence, after "while".
 #: src/flash/gd77.ts
 msgid "sending the erase command"
-msgstr ""
+msgstr "消去コマンドの送信"
 
 #. goes into a sentence, after "while".
 #: src/flash/gd77.ts
 msgid "sending the post-erase command"
-msgstr ""
+msgstr "消去後コマンドの送信"
 
 #. goes into a sentence, after "while".
 #: src/flash/gd77.ts
 msgid "sending the program command"
-msgstr ""
+msgstr "書き込みコマンドの送信"
 
 #. goes into a sentence, after "while"; {address} is a place in the radio's memory, in hex.
 #: src/flash/gd77.ts
 msgid "writing at 0x{address}"
-msgstr ""
+msgstr "0x{address} への書き込み"
 
 #. goes into a sentence, after "while"; {address} is a place in the radio's memory, in hex.
 #: src/flash/gd77.ts
 msgid "writing at 0x{address} (checksum)"
-msgstr ""
+msgstr "0x{address} への書き込み（チェックサム）"
 
 #. {other} and {model} are names of radios, such as GD-77.
 #: src/flash/gd77.ts
 msgid "The firmware doesn't match the transceiver model: this file is for the {other}, not the {model}."
-msgstr ""
+msgstr "ファームウェアが無線機のモデルと合いません。このファイルは {model} 用ではなく {other} 用です。"
 
 #. {model} is the name of a radio, such as GD-77.
 #: src/flash/gd77.ts
 msgid "The firmware doesn't match the transceiver model: this file is for another radio, not the {model}."
-msgstr ""
+msgstr "ファームウェアが無線機のモデルと合いません。このファイルは {model} 用ではなく、別の無線機用です。"
 
 #: src/flash/gd77.ts
 msgid "The firmware file is too large."
-msgstr ""
+msgstr "ファームウェアファイルが大きすぎます。"
 
 #: src/flash/rt4d.ts
 msgid "The firmware file is empty."
-msgstr ""
+msgstr "ファームウェアファイルが空です。"
 
 #: src/flash/rt4d.ts
 msgid "The firmware is too large for the RT-4D: {size} bytes, and the bootloader has room for {room}."
-msgstr ""
+msgstr "このファームウェアは RT-4D には大きすぎます。サイズは {size} バイトですが、ブートローダーが受け入れられるのは {room} バイトまでです。"
 
 #: src/flash/rt4d.ts
 msgid "Could not erase the radio memory: the radio did not answer."
-msgstr ""
+msgstr "無線機のメモリーを消去できませんでした。無線機が応答しませんでした。"
 
 #. {answer} is a byte in hex, such as 0x15.
 #: src/flash/rt4d.ts
 msgid "Could not erase the radio memory: the radio answered {answer}."
-msgstr ""
+msgstr "無線機のメモリーを消去できませんでした。無線機の応答は {answer} でした。"
 
 #: src/flash/rt4d.ts
 msgid "The radio did not answer. Is it connected and in flashing mode?"
-msgstr ""
+msgstr "無線機が応答しませんでした。接続されていて、書き込みモードになっていますか？"
 
 #. {answer} is a byte in hex, such as 0x15.
 #: src/flash/rt4d.ts
 msgid "The radio is not in flashing mode (it answered {answer})."
-msgstr ""
+msgstr "無線機が書き込みモードになっていません（応答は {answer}）。"
 
 #. {address} is a place in the radio's memory, in hex.
 #: src/flash/rt4d.ts
 msgid "Writing failed at 0x{address}: the radio did not answer."
-msgstr ""
+msgstr "0x{address} で書き込みに失敗しました。無線機が応答しませんでした。"
 
 #. {address} is a place in the radio's memory and {answer} a byte, both in hex.
 #: src/flash/rt4d.ts
 msgid "Writing failed at 0x{address}: the radio answered {answer}."
-msgstr ""
+msgstr "0x{address} で書き込みに失敗しました。無線機の応答は {answer} でした。"
 
 #: src/flash/rt950.ts
 msgctxt "answer of a radio’s bootloader"
 msgid "wrong data length"
-msgstr ""
+msgstr "データ長が不正"
 
 #: src/flash/rt950.ts
 msgctxt "answer of a radio’s bootloader"
 msgid "data verification error"
-msgstr ""
+msgstr "データ検証エラー"
 
 #: src/flash/rt950.ts
 msgctxt "answer of a radio’s bootloader"
 msgid "flash write error"
-msgstr ""
+msgstr "フラッシュ書き込みエラー"
 
 #: src/flash/rt950.ts
 msgctxt "answer of a radio’s bootloader"
 msgid "ready"
-msgstr ""
+msgstr "準備完了"
 
 #: src/flash/rt950.ts
 msgctxt "answer of a radio’s bootloader"
 msgid "model mismatch"
-msgstr ""
+msgstr "モデル不一致"
 
 #: src/flash/rt950.ts
 msgid "This is not an RT-950 Pro .BTF file: it is only {size} bytes."
-msgstr ""
+msgstr "これは RT-950 Pro の .BTF ファイルではありません。サイズが {size} バイトしかありません。"
 
 #: src/flash/rt950.ts
 msgid "This is not an RT-950 Pro .BTF file: it does not carry the model name the bootloader looks for. Nothing was sent to the radio."
-msgstr ""
+msgstr "これは RT-950 Pro の .BTF ファイルではありません。ブートローダーが確認するモデル名が入っていません。無線機には何も送信していません。"
 
 #: src/flash/rt950.ts
 msgid "Version check failed: the radio did not answer. Is it connected and in flashing mode?"
-msgstr ""
+msgstr "バージョン確認に失敗しました。無線機が応答しませんでした。接続されていて、書き込みモードになっていますか？"
 
 #. {answer} is what the radio's bootloader said, such as "model mismatch", or a byte in hex.
 #: src/flash/rt950.ts
 msgid "Version check failed: the radio answered \"{answer}\"."
-msgstr ""
+msgstr "バージョン確認に失敗しました。無線機の応答は「{answer}」でした。"
 
 #: src/flash/rt950.ts
 msgid "The radio refused the firmware: the radio did not answer. Is it connected and in flashing mode?"
-msgstr ""
+msgstr "無線機がファームウェアを拒否しました。無線機が応答しませんでした。接続されていて、書き込みモードになっていますか？"
 
 #. {answer} is what the radio's bootloader said, such as "model mismatch", or a byte in hex.
 #: src/flash/rt950.ts
 msgid "The radio refused the firmware: the radio answered \"{answer}\"."
-msgstr ""
+msgstr "無線機がファームウェアを拒否しました。無線機の応答は「{answer}」でした。"
 
 #: src/flash/rt950.ts
 msgid "The radio refused the size of the firmware: the radio did not answer. Is it connected and in flashing mode?"
-msgstr ""
+msgstr "無線機がファームウェアのサイズを拒否しました。無線機が応答しませんでした。接続されていて、書き込みモードになっていますか？"
 
 #. {answer} is what the radio's bootloader said, such as "model mismatch", or a byte in hex.
 #: src/flash/rt950.ts
 msgid "The radio refused the size of the firmware: the radio answered \"{answer}\"."
-msgstr ""
+msgstr "無線機がファームウェアのサイズを拒否しました。無線機の応答は「{answer}」でした。"
 
 #: src/flash/rt950.ts
 msgid "Writing stopped at block {block} of {blocks}: the radio no longer answers."
-msgstr ""
+msgstr "ブロック {block}/{blocks} で書き込みが止まりました。無線機が応答しなくなりました。"
 
 #. {answer} is what the radio's bootloader said, such as "flash write error", or a byte in hex.
 #: src/flash/rt950.ts
 msgid "Writing failed at block {block} of {blocks}: the radio answered \"{answer}\"."
-msgstr ""
+msgstr "ブロック {block}/{blocks} で書き込みに失敗しました。無線機の応答は「{answer}」でした。"
 
 #: src/flash/rt950.ts
 msgid "The radio did not confirm the end of the update."
-msgstr ""
+msgstr "無線機が更新の完了を確認しませんでした。"
 
 #: src/flash/run.ts
 msgid "This radio cannot be read out."
-msgstr ""
+msgstr "この無線機は読み出せません。"
 
 #: src/flash/run.ts
 msgid "This backup was read from a simulated radio, not a real one, so it cannot be written to a real radio. Nothing was sent to the radio."
-msgstr ""
+msgstr "このバックアップは実機ではなくシミュレートされた無線機から読み出したものなので、実機には書き込めません。無線機には何も送信していません。"
 
 #. {theirs} and {ours} are the last eight characters of two radios' serial numbers.
 #: src/flash/run.ts
 msgid "This backup is of another radio (ID ending {theirs}); the one connected ends {ours}. Nothing was sent to it."
-msgstr ""
+msgstr "このバックアップは別の無線機のものです（ID の末尾 {theirs}）。接続中の無線機の末尾は {ours} です。無線機には何も送信していません。"
 
 #: src/flash/serial.ts
 msgid "The serial port closed while talking to the radio."
-msgstr ""
+msgstr "無線機との通信中にシリアルポートが閉じました。"
 
 #. {cause} is the browser's own error message.
 #: src/flash/serial.ts
 msgid "Could not open the serial port: {cause}"
-msgstr ""
+msgstr "シリアルポートを開けませんでした：{cause}"
 
 #: src/flash/serial.ts
 msgid "The serial port has no data streams."
-msgstr ""
+msgstr "シリアルポートにデータストリームがありません。"
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: it is too short."
-msgstr ""
+msgstr "有効な DfuSe .dfu ファイルではありません。短すぎます。"
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: the \"DfuSe\" signature is missing."
-msgstr ""
+msgstr "有効な DfuSe .dfu ファイルではありません。「DfuSe」シグネチャがありません。"
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: unsupported format version {version}."
-msgstr ""
+msgstr "有効な DfuSe .dfu ファイルではありません。フォーマットバージョン {version} には対応していません。"
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: the DFU suffix is missing."
-msgstr ""
+msgstr "有効な DfuSe .dfu ファイルではありません。DFU サフィックスがありません。"
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: the image size does not match the file."
-msgstr ""
+msgstr "有効な DfuSe .dfu ファイルではありません。イメージサイズがファイルと一致しません。"
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: the checksum does not match (corrupt download?)."
-msgstr ""
+msgstr "有効な DfuSe .dfu ファイルではありません。チェックサムが一致しません（ダウンロード時に壊れた可能性があります）。"
 
 #. a .dfu file holds numbered "targets", each with numbered "elements"; {target} is a number.
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: target {target} is truncated."
-msgstr ""
+msgstr "有効な DfuSe .dfu ファイルではありません。ターゲット {target} が途中で切れています。"
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: target {target} has a bad signature."
-msgstr ""
+msgstr "有効な DfuSe .dfu ファイルではありません。ターゲット {target} のシグネチャが不正です。"
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: target {target} is for alternate setting {setting}, only internal flash is supported."
-msgstr ""
+msgstr "有効な DfuSe .dfu ファイルではありません。ターゲット {target} は代替設定 {setting} 用です。対応しているのは内蔵フラッシュのみです。"
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: target {target} is larger than the file."
-msgstr ""
+msgstr "有効な DfuSe .dfu ファイルではありません。ターゲット {target} がファイルより大きくなっています。"
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: element {element} of target {target} is truncated."
-msgstr ""
+msgstr "有効な DfuSe .dfu ファイルではありません。ターゲット {target} のエレメント {element} が途中で切れています。"
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: element {element} of target {target} is larger than its target."
-msgstr ""
+msgstr "有効な DfuSe .dfu ファイルではありません。ターゲット {target} のエレメント {element} がターゲットより大きくなっています。"
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: target {target} has data after its last element."
-msgstr ""
+msgstr "有効な DfuSe .dfu ファイルではありません。ターゲット {target} の最後のエレメントのあとにデータがあります。"
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: there is data after the last target."
-msgstr ""
+msgstr "有効な DfuSe .dfu ファイルではありません。最後のターゲットのあとにデータがあります。"
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: it holds no firmware."
-msgstr ""
+msgstr "有効な DfuSe .dfu ファイルではありません。ファームウェアが入っていません。"
 
 #. {address} is where the sector starts in the device's memory, such as 0x08000000.
 #: src/flash/stm32dfu.ts
 msgid "Flash sector {address} is not writable on this device."
-msgstr ""
+msgstr "このデバイスでは、フラッシュのセクター {address} に書き込めません。"
 
 #. {address} is a place in the device's memory, such as 0x08000000.
 #: src/flash/stm32dfu.ts
 msgid "The segment at {address} is too large for one DFU transfer."
-msgstr ""
+msgstr "{address} のセグメントは、1 回の DFU 転送には大きすぎます。"
 
 #. goes into a sentence: "The device reported an error during write at 0x08000000: …"
 #: src/flash/stm32dfu.ts
 msgid "write at {address}"
-msgstr ""
+msgstr "{address} への書き込み"
 
 #. {address} is a place in the device's memory; {why} is the error that stopped the read, a sentence of its own.
 #: src/flash/stm32dfu.ts
 msgid "Could not read the flash back at {address} to verify it (is the chip read-protected?): {why}"
-msgstr ""
+msgstr "ベリファイのために {address} のフラッシュを読み戻せませんでした（チップが読み出し保護されていませんか？）：{why}"
 
 #. {address} is a place in the device's memory, such as 0x08000000.
 #: src/flash/stm32dfu.ts
 msgid "Verify failed at {address}: the device returned {got} of {wanted} bytes."
-msgstr ""
+msgstr "{address} でベリファイに失敗しました。デバイスは {wanted} バイト中 {got} バイトしか返しませんでした。"
 
 #. {address} is a place in the device's memory; {wrote} and {read} are a byte each, in hex.
 #: src/flash/stm32dfu.ts
 msgid "Verify failed at {address}: wrote 0x{wrote}, read back 0x{read}."
-msgstr ""
+msgstr "{address} でベリファイに失敗しました。書き込んだ値は 0x{wrote}、読み戻した値は 0x{read} です。"
 
 #. {address} is a place in the radio's memory; {why} is the error that stopped the read, a sentence of its own.
 #: src/flash/stm32dfu.ts
 msgid "The radio would not let its flash be read at {address}. Its chip is probably read-protected, so it cannot be backed up this way. ({why})"
-msgstr ""
+msgstr "無線機が {address} のフラッシュの読み出しを許可しませんでした。チップが読み出し保護されている可能性が高く、この方法ではバックアップできません。（{why}）"
 
 #. {address} is a place in the radio's memory, such as 0x08000000.
 #: src/flash/stm32dfu.ts
 msgid "Reading stopped at {address}: the device returned {got} of {wanted} bytes."
-msgstr ""
+msgstr "{address} で読み出しが止まりました。デバイスは {wanted} バイト中 {got} バイトしか返しませんでした。"
 
 #: src/flash/tyt.ts
 msgid "Not a valid TYT firmware file: it is too short."
-msgstr ""
+msgstr "有効な TYT ファームウェアファイルではありません。短すぎます。"
 
 #: src/flash/tyt.ts
 msgid "Not a valid TYT firmware file: the \"OutSecurityBin\" magic is missing."
-msgstr ""
+msgstr "有効な TYT ファームウェアファイルではありません。「OutSecurityBin」マジックがありません。"
 
 #: src/flash/tyt.ts
 msgid "Not a valid TYT firmware file: the counter magic length is wrong."
-msgstr ""
+msgstr "有効な TYT ファームウェアファイルではありません。カウンターマジックの長さが正しくありません。"
 
 #: src/flash/tyt.ts
 msgid "Not a valid TYT firmware file: it is for a radio model that is not supported."
-msgstr ""
+msgstr "有効な TYT ファームウェアファイルではありません。対応していない無線機モデル用です。"
 
 #: src/flash/tyt.ts
 msgid "Not a valid TYT firmware file: the region count is out of bounds."
-msgstr ""
+msgstr "有効な TYT ファームウェアファイルではありません。リージョン数が範囲外です。"
 
 #: src/flash/tyt.ts
 msgid "Not a valid TYT firmware file: it is truncated."
-msgstr ""
+msgstr "有効な TYT ファームウェアファイルではありません。途中で切れています。"
 
 #: src/flash/tyt.ts
 msgid "Not a valid TYT firmware file: it holds no firmware."
-msgstr ""
+msgstr "有効な TYT ファームウェアファイルではありません。ファームウェアが入っていません。"
 
 #. {address} is a place in the radio's memory, such as 0x08100000.
 #: src/flash/tyt.ts
 msgid "The firmware does not fit the radio: {address} is outside its flash memory."
-msgstr ""
+msgstr "このファームウェアはこの無線機に合いません。{address} はフラッシュメモリーの範囲外です。"
 
 #. {state} is the name of a DFU state, such as dfuDNBUSY; it is not translated.
 #: src/flash/tyt.ts
 msgid "The radio is stuck in DFU state {state}. Restart it in bootloader mode."
-msgstr ""
+msgstr "無線機が DFU 状態 {state} のまま動きません。ブートローダーモードで再起動してください。"
 
 #. {state} is the name of a DFU state, such as dfuERROR; {address} is a place in the radio's memory.
 #: src/flash/tyt.ts
 msgid "{step, select, upgrade {The radio rejected the firmware upgrade command (is this a TYT radio in bootloader mode?) (DFU state {state}).} erase {The radio rejected the erase at {address} (DFU state {state}).} address {The radio rejected the set address {address} (DFU state {state}).} other {The radio rejected the write at {address} (DFU state {state}).}}"
-msgstr ""
+msgstr "{step, select, upgrade {無線機がファームウェアアップグレードコマンドを拒否しました（ブートローダーモードの TYT 無線機ですか？）（DFU 状態 {state}）。} erase {無線機が {address} の消去を拒否しました（DFU 状態 {state}）。} address {無線機がアドレス {address} の設定を拒否しました（DFU 状態 {state}）。} other {無線機が {address} への書き込みを拒否しました（DFU 状態 {state}）。}}"
 
 #. {state} is the name of a DFU state, such as dfuERROR; {address} is a place in the radio's memory.
 #: src/flash/tyt.ts
 msgid "{step, select, upgrade {The radio failed the firmware upgrade command (is this a TYT radio in bootloader mode?) (DFU state {state}).} erase {The radio failed the erase at {address} (DFU state {state}).} address {The radio failed the set address {address} (DFU state {state}).} other {The radio failed the write at {address} (DFU state {state}).}}"
-msgstr ""
+msgstr "{step, select, upgrade {無線機がファームウェアアップグレードコマンドに失敗しました（ブートローダーモードの TYT 無線機ですか？）（DFU 状態 {state}）。} erase {無線機が {address} の消去に失敗しました（DFU 状態 {state}）。} address {無線機がアドレス {address} の設定に失敗しました（DFU 状態 {state}）。} other {無線機が {address} への書き込みに失敗しました（DFU 状態 {state}）。}}"
 
 #: src/flash/tyt.ts
 msgid "Two regions of this firmware file share a flash sector; it cannot be flashed safely."
-msgstr ""
+msgstr "このファームウェアファイルの 2 つのリージョンが同じフラッシュセクターを使っています。安全に書き込めません。"
 
 #: src/flash/tyt.ts
 msgid "The radio is not in flashing mode: it is in normal mode. Nothing was sent to it. Turn it off, hold the keys shown in the flashing mode step, turn it on and try again."
-msgstr ""
+msgstr "無線機が書き込みモードではなく、通常モードになっています。無線機には何も送信していません。電源を切り、「書き込みモード」の手順に示されたキーを押したまま電源を入れてから、もう一度試してください。"
 
 #. {name} is what the radio calls its memory, as the radio sent it.
 #: src/flash/tyt.ts
 msgid "Could not tell whether the radio is in flashing mode, so nothing was sent to it. (It reported \"{name}\".)"
-msgstr ""
+msgstr "無線機が書き込みモードかどうか判別できなかったため、何も送信していません。（無線機は「{name}」と報告しました。）"
 
 #: src/flash/usb-storage.ts
 msgid "This USB device is not a USB drive. Is the radio in flashing mode?"
-msgstr ""
+msgstr "この USB デバイスは USB ドライブではありません。無線機は書き込みモードになっていますか？"
 
 #. {cause} is the USB library's own error message.
 #: src/flash/usb-storage.ts
 msgid "Could not take over the radio's USB drive: {cause}"
-msgstr ""
+msgstr "無線機の USB ドライブの制御を取得できませんでした：{cause}"
 
 #. {status} is the USB transfer status, a word such as stall.
 #: src/flash/usb-storage.ts
 msgid "The radio's USB drive stopped answering: the command was refused ({status})"
-msgstr ""
+msgstr "無線機の USB ドライブが応答しなくなりました：コマンドが拒否されました（{status}）"
 
 #: src/flash/usb-storage.ts
 msgid "The radio's USB drive stopped answering: its status reply was not valid"
-msgstr ""
+msgstr "無線機の USB ドライブが応答しなくなりました：ステータス応答が不正でした"
 
 #. {cause} is the browser's or the USB library's own error message.
 #: src/flash/usb-storage.ts
 msgid "The radio's USB drive stopped answering: {cause}"
-msgstr ""
+msgstr "無線機の USB ドライブが応答しなくなりました：{cause}"
 
 #: src/radios.ts
 msgid "M17 built in"
-msgstr ""
+msgstr "M17 対応"
 
 #: src/radios.ts
 msgid "M17 after a hardware mod"
-msgstr ""
+msgstr "ハードウェア改造で M17 対応"
 
 #: src/radios.ts
 msgid "No M17: the hardware cannot"
-msgstr ""
+msgstr "M17 非対応：ハードウェアの制約"
 
 #: src/radios.ts
 msgid "M17 not working yet"
-msgstr ""
+msgstr "M17 はまだ動作しません"
 
 #: src/radios.ts
 msgid "M17 not known yet"
-msgstr ""
+msgstr "M17 対応は未確認"
 
 #. {note} is a qualification, such as "UHF; VHF models receive only".
 #: src/radios.ts
 msgid "M17 built in ({note})"
-msgstr ""
+msgstr "M17 対応（{note}）"
 
 #. {note} is a qualification, such as "UHF; VHF models receive only".
 #: src/radios.ts
 msgid "M17 after a hardware mod ({note})"
-msgstr ""
+msgstr "ハードウェア改造で M17 対応（{note}）"
 
 #. {note} is a qualification, such as "UHF; VHF models receive only".
 #: src/radios.ts
 msgid "No M17: the hardware cannot ({note})"
-msgstr ""
+msgstr "M17 非対応：ハードウェアの制約（{note}）"
 
 #. {note} is a qualification, such as "UHF; VHF models receive only".
 #: src/radios.ts
 msgid "M17 not working yet ({note})"
-msgstr ""
+msgstr "M17 はまだ動作しません（{note}）"
 
 #. {note} is a qualification, such as "UHF; VHF models receive only".
 #: src/radios.ts
 msgid "M17 not known yet ({note})"
-msgstr ""
+msgstr "M17 対応は未確認（{note}）"
 
 #: src/radios.ts
 msgid "On Windows you can also use the manufacturer’s firmware upgrade tool with this file."
-msgstr ""
+msgstr "Windows では、このファイルをメーカーのファームウェアアップグレードツールで書き込むこともできます。"
 
 #: src/radios.ts
 msgid "UHF; VHF models receive only"
-msgstr ""
+msgstr "UHF のみ。VHF モデルは受信のみ"
 
 #: src/radios.ts
 msgid "Turn the radio off and connect the programming cable."
-msgstr ""
+msgstr "無線機の電源を切り、プログラミングケーブルを接続します。"
 
 #: src/radios.ts
 msgid "Hold PTT and the side button above it, then turn the radio on."
-msgstr ""
+msgstr "PTT とその上のサイドボタンを押したまま、無線機の電源を入れます。"
 
 #: src/radios.ts
 msgid "The screen stays dark and the LED blinks: the radio is in flashing mode (TYT calls it firmware upgrade mode)."
-msgstr ""
+msgstr "画面は暗いままで LED が点滅します。これで無線機は書き込みモードです（TYT は「ファームウェアアップグレードモード」と呼んでいます）。"
 
 #: src/radios.ts
 msgid "Turn the radio off and on again."
-msgstr ""
+msgstr "無線機の電源を入れ直します。"
 
 #: src/radios.ts
 msgid "Remove power and connect the programming cable."
-msgstr ""
+msgstr "電源を外し、プログラミングケーブルを接続します。"
 
 #: src/radios.ts
 msgid "Hold the orange button and P1 (the two keys at the lower left of the front panel), then apply power."
-msgstr ""
+msgstr "オレンジ色のボタンと P1（フロントパネル左下の 2 つのキー）を押したまま、電源をつなぎます。"
 
 #: src/radios.ts
 msgid "The screen blinks on and off with nothing on it: the radio is in flashing mode (TYT calls it firmware upgrade mode)."
-msgstr ""
+msgstr "画面が何も表示しないまま点滅します。これで無線機は書き込みモードです（TYT は「ファームウェアアップグレードモード」と呼んでいます）。"
 
 #: src/radios.ts
 msgid "Remove power and apply it again."
-msgstr ""
+msgstr "電源を外し、もう一度つなぎます。"
 
 #: src/radios.ts
 msgid "Hold PTT and the side button above it (SK1), then turn the radio on."
-msgstr ""
+msgstr "PTT とその上のサイドボタン（SK1）を押したまま、無線機の電源を入れます。"
 
 #: src/radios.ts
 msgid "The screen stays dark: the radio is in flashing mode."
-msgstr ""
+msgstr "画面は暗いままです。これで無線機は書き込みモードです。"
 
 #: src/radios.ts
 msgid "Hold the two side buttons below PTT, then turn the radio on."
-msgstr ""
+msgstr "PTT の下にある 2 つのサイドボタンを押したまま、無線機の電源を入れます。"
 
 #: src/radios.ts
 msgid "The screen stays dark and the LED lights: the radio is in flashing mode."
-msgstr ""
+msgstr "画面は暗いままで LED が点灯します。これで無線機は書き込みモードです。"
 
 #: src/radios.ts
 msgid "Turn the radio off and connect the USB cable."
-msgstr ""
+msgstr "無線機の電源を切り、USB ケーブルを接続します。"
 
 #: src/radios.ts
 msgid "Hold the top side key (SK1), then turn the radio on."
-msgstr ""
+msgstr "上側のサイドキー（SK1）を押したまま、無線機の電源を入れます。"
 
 #: src/radios.ts
 msgid "The computer sees an “STM32 BOOTLOADER” device."
-msgstr ""
+msgstr "パソコンに「STM32 BOOTLOADER」というデバイスが表示されます。"
 
 #: src/radios.ts
 msgid "On Windows, STM32CubeProgrammer or DfuSe Demo can write the same .dfu file."
-msgstr ""
+msgstr "Windows では、STM32CubeProgrammer または DfuSe Demo でも同じ .dfu ファイルを書き込めます。"
 
 #: src/radios.ts
 msgid "Hold the top side key (SK1), then turn the radio on. The screen turns grey."
-msgstr ""
+msgstr "上側のサイドキー（SK1）を押したまま、無線機の電源を入れます。画面がグレーになります。"
 
 #: src/radios.ts
 msgid "Wait ten seconds, then turn the radio off. Hold SK3 while turning it on to start OpenRTX; without a key it starts the DMR firmware."
-msgstr ""
+msgstr "10 秒待ってから、無線機の電源を切ります。SK3 を押したまま電源を入れると OpenRTX が起動します。キーを押さずに入れると DMR ファームウェアが起動します。"
 
 #: src/radios.ts
 msgid "OpenRTX goes in the second firmware slot; the Connect Systems bootloader and DMR firmware stay."
-msgstr ""
+msgstr "OpenRTX は 2 番目のファームウェアスロットに入ります。Connect Systems のブートローダーと DMR ファームウェアはそのまま残ります。"
 
 #: src/radios.ts
 msgid "Writing takes a while and the radio shows nothing while it happens."
-msgstr ""
+msgstr "書き込みにはしばらく時間がかかり、その間、無線機には何も表示されません。"
 
 #: src/radios.ts
 msgid "A radio that still has its Connect Systems firmware refuses this flashing mode. Use one of the other tools below."
-msgstr ""
+msgstr "Connect Systems のファームウェアが残っている無線機は、この書き込みモードを受け付けません。下記のほかのツールを使ってください。"
 
 #: src/radios.ts
 msgid "Use the .bin file with the Factory Tool (hold PTT and the orange button while turning on). The .dfu file works with dfu-util or DfuSe Demo in DFU mode."
-msgstr ""
+msgstr ".bin ファイルは Factory Tool で使います（PTT とオレンジ色のボタンを押したまま電源を入れます）。.dfu ファイルは、DFU モードで dfu-util または DfuSe Demo から使えます。"
 
 #: src/radios.ts
 msgid "A radio with its Connect Systems firmware on it, as it comes from the factory, cannot be flashed from a browser: that firmware locks the flashing mode a browser can use. Flash it with one of these tools and the .bin file of the build instead. They write OpenRTX into the second firmware slot and leave the Connect Systems bootloader and DMR firmware in place. The steps on this page are for a radio without that firmware."
-msgstr ""
+msgstr "工場出荷時のまま Connect Systems のファームウェアが入っている無線機には、ブラウザーから書き込めません。ブラウザーで使える書き込みモードを、このファームウェアがロックしているためです。代わりに、次のいずれかのツールとビルドの .bin ファイルで書き込んでください。これらのツールは OpenRTX を 2 番目のファームウェアスロットに書き込み、Connect Systems のブートローダーと DMR ファームウェアはそのまま残します。このページの手順は、そのファームウェアが入っていない無線機向けです。"
 
 #: src/radios.ts
 msgid "Windows. Hold PTT and the orange button on top while turning the radio on, then load the .bin file."
-msgstr ""
+msgstr "Windows 用。PTT と上面のオレンジ色のボタンを押したまま無線機の電源を入れ、.bin ファイルを読み込みます。"
 
 #: src/radios.ts
 msgid "Linux. The same flashing mode; give it the .bin file."
-msgstr ""
+msgstr "Linux 用。書き込みモードは同じです。.bin ファイルを指定します。"
 
 #: src/radios.ts
 msgid "Hold PTT and the orange button on top, then turn the radio on."
-msgstr ""
+msgstr "PTT と上面のオレンジ色のボタンを押したまま、無線機の電源を入れます。"
 
 #: src/radios.ts
 msgid "The LED changes colour in a loop: the radio is in flashing mode (Connect Systems calls it robot mode)."
-msgstr ""
+msgstr "LED の色が繰り返し変わります。これで無線機は書き込みモードです（Connect Systems は「ロボットモード」と呼んでいます）。"
 
 #: src/radios.ts
 msgid "Leave the radio on. Its screen stays grey for about a minute while the bootloader loads the new firmware, then the radio starts it by itself. Do not turn it off while it does."
-msgstr ""
+msgstr "無線機の電源は入れたままにします。ブートローダーが新しいファームウェアを読み込む約 1 分間、画面はグレーのままです。そのあと、無線機が自動的に新しいファームウェアを起動します。その間は電源を切らないでください。"
 
 #: src/radios.ts
 msgid "The radio cannot be read in this mode, so what was written is not compared afterwards."
-msgstr ""
+msgstr "このモードでは無線機を読み出せないため、書き込んだ内容の照合は行いません。"
 
 #: src/radios.ts
 msgid "Use the .bin file with the Factory Tool, with the radio in the same flashing mode."
-msgstr ""
+msgstr "無線機を同じ書き込みモードにして、.bin ファイルを Factory Tool で使います。"
 
 #: src/radios.ts
 msgid "Turn the radio off and plug the two-pin programming cable into the side of the radio."
-msgstr ""
+msgstr "無線機の電源を切り、2 ピンのプログラミングケーブルを無線機の側面に差し込みます。"
 
 #: src/radios.ts
 msgid "Hold PTT, then turn the radio on."
-msgstr ""
+msgstr "PTT を押したまま、無線機の電源を入れます。"
 
 #: src/radios.ts
 msgid "Turn the radio off and plug the programming cable into the side of the radio."
-msgstr ""
+msgstr "無線機の電源を切り、プログラミングケーブルを無線機の側面に差し込みます。"
 
 #: src/radios.ts
 msgid "Hold both side keys below the PTT, then turn the radio on."
-msgstr ""
+msgstr "PTT の下にある両方のサイドキーを押したまま、無線機の電源を入れます。"
 
 #: src/radios.ts
 msgid "It does not start as usual: the radio is in flashing mode (Radtel calls it update mode)."
-msgstr ""
+msgstr "通常どおりには起動しません。これで無線機は書き込みモードです（Radtel は「アップデートモード」と呼んでいます）。"
 
 #: src/radios.ts
 msgid "The radio restarts by itself with the new firmware."
-msgstr ""
+msgstr "無線機は新しいファームウェアで自動的に再起動します。"
 
 #: src/radios.ts
 msgid "The radio's own bootloader is kept, so Radtel's update tool can put the original firmware back."
-msgstr ""
+msgstr "無線機自身のブートローダーは残るので、Radtel のアップデートツールで純正ファームウェアに戻せます。"
 
 #: src/radios.ts
 msgid "Connect the USB cable."
-msgstr ""
+msgstr "USB ケーブルを接続します。"
 
 #: src/radios.ts
 msgid "Hold Esc (upper left) and press the reset switch. With the rev 1.0 enclosure, set the rear switch to “FW Update” and press reset."
-msgstr ""
+msgstr "Esc（左上）を押したまま、リセットスイッチを押します。rev 1.0 の筐体では、背面のスイッチを「FW Update」に切り替えてからリセットを押します。"
 
 #: src/radios.ts
 msgid "Press reset (and set the rear switch back, if you used it)."
-msgstr ""
+msgstr "リセットを押します（背面のスイッチを使った場合は、元に戻します）。"
 
 #: src/radios.ts
 msgid "Connect the USB-C cable."
-msgstr ""
+msgstr "USB-C ケーブルを接続します。"
 
 #: src/radios.ts
 msgid "Turn the radio on and press BOOT (Volume −) right after."
-msgstr ""
+msgstr "無線機の電源を入れ、すぐに BOOT（音量 −）を押します。"
 
 #: src/radios.ts
 msgid "A USB drive appears on the computer."
-msgstr ""
+msgstr "パソコンに USB ドライブが表示されます。"
 
 #: src/radios.ts
 msgid "The radio restarts by itself. If it does not, hold the power button for ten seconds and press it again."
-msgstr ""
+msgstr "無線機は自動的に再起動します。再起動しない場合は、電源ボタンを 10 秒間押し続けてから、もう一度押します。"
 
 #: src/radios.ts
 msgid "The radio module (SA868S) needs the open sa8x8 firmware first; see the OpenRTX T-TWR Plus page."
-msgstr ""
+msgstr "無線モジュール（SA868S）には、先にオープンな sa8x8 ファームウェアを入れておく必要があります。OpenRTX の T-TWR Plus のページを参照してください。"
 
 #: src/radios.ts
 msgid "The original firmware cannot be flashed back."
-msgstr ""
+msgstr "純正ファームウェアを書き戻すことはできません。"
 
 #: src/radios.ts
 msgid "your file manager"
-msgstr ""
+msgstr "ファイルマネージャー"
 
 #: src/radios.ts
 msgid "DSP image"
-msgstr ""
+msgstr "DSP イメージ"
 
 #: src/radios.ts
 msgid "Turn the radio off and plug a K-plug serial programming cable into the side of the radio."
-msgstr ""
+msgstr "無線機の電源を切り、K プラグのシリアルプログラミングケーブルを無線機の側面に差し込みます。"
 
 #: src/radios.ts
 msgid "Hold the secondary PTT (the lower side button), turn the radio on, then release."
-msgstr ""
+msgstr "セカンダリ PTT（下側のサイドボタン）を押したまま無線機の電源を入れ、そのあと離します。"
 
 #: src/radios.ts
 msgid "The screen stays dark: the radio is in flashing mode (LISTENAI calls it burn mode). Do not press the main PTT while flashing."
-msgstr ""
+msgstr "画面は暗いままです。これで無線機は書き込みモードです（LISTENAI は「バーンモード」と呼んでいます）。書き込み中はメイン PTT を押さないでください。"
 
 #: src/ui/Activity.tsx
 #: cli/io.ts
 msgid "Connecting to the radio"
-msgstr ""
+msgstr "無線機に接続中"
 
 #. start of the status line while a radio's memory is read, e.g. "Reading · 128 KB of 4.0 MB · 0:25 elapsed"
 #: src/ui/Activity.tsx
 msgid "Reading"
-msgstr ""
+msgstr "読み出し中"
 
 #. start of the status line while a radio's memory is erased
 #: src/ui/Activity.tsx
 msgid "Erasing"
-msgstr ""
+msgstr "消去中"
 
 #. start of the status line while firmware is written to a radio
 #: src/ui/Activity.tsx
 msgid "Writing"
-msgstr ""
+msgstr "書き込み中"
 
 #: src/ui/Activity.tsx
 msgid "Checking what was written"
-msgstr ""
+msgstr "書き込んだ内容を確認中"
 
 #. start of the status line when a read or a write has finished
 #: src/ui/Activity.tsx
 #: cli/io.ts
 msgid "Done"
-msgstr ""
+msgstr "完了"
 
 #. time left in a read or a write; one item of the status line
 #: src/ui/Activity.tsx
 msgid "under a minute left"
-msgstr ""
+msgstr "残り 1 分未満"
 
 #. time left in a read or a write; one item of the status line
 #: src/ui/Activity.tsx
 msgid "about a minute left"
-msgstr ""
+msgstr "残り約 1 分"
 
 #. time left in a read or a write; {n} is a number of minutes, 2 or more
 #: src/ui/Activity.tsx
 msgid "about {n} min left"
-msgstr ""
+msgstr "残り約 {n} 分"
 
 #. how much of a read or a write is done; both are sizes, e.g. "128 KB of 4.0 MB"
 #: src/ui/Activity.tsx
 msgid "{done} of {total}"
-msgstr ""
+msgstr "{done} / {total}"
 
 #. {time} is minutes and seconds since the read or write began, e.g. "0:25"
 #: src/ui/Activity.tsx
 msgid "{time} elapsed"
-msgstr ""
+msgstr "経過 {time}"
 
 #. heading of the folded box with the log; {n} is how many lines it holds
 #: src/ui/Activity.tsx
 msgid "Console ({n, plural, one {# line} other {# lines}})"
-msgstr ""
+msgstr "コンソール（{n, plural, other {# 行}}）"
 
 #. heading of the folded box with the log, while it is empty
 #: src/ui/Activity.tsx
 msgid "Console"
-msgstr ""
+msgstr "コンソール"
 
 #: src/ui/Activity.tsx
 msgid "Nothing yet."
-msgstr ""
+msgstr "まだ何もありません。"
 
 #. stands where a radio's ID would, for a radio that reports none: "radio no ID".
 #: src/ui/BackupStep.tsx
 msgid "no ID"
-msgstr ""
+msgstr "ID なし"
 
 #: src/ui/BackupStep.tsx
 msgid "Continue"
-msgstr ""
+msgstr "続ける"
 
 #: src/ui/BackupStep.tsx
 msgid "{n, plural, one {# backup} other {# backups}} of this model in this browser."
-msgstr ""
+msgstr "このブラウザーには、このモデルのバックアップが {n, plural, other {# 件}}あります。"
 
 #. a link after "{n} backups of this model in this browser."; {n} is how many there are.
 #: src/ui/BackupStep.tsx
 msgid "{n, plural, one {See it} other {See them}}"
-msgstr ""
+msgstr "{n, plural, other {表示する}}"
 
 #: src/ui/BackupStep.tsx
 msgid "What does the radio run now?"
-msgstr ""
+msgstr "無線機で現在動いているのは？"
 
 #: src/ui/BackupStep.tsx
 msgctxt "answer to: what does the radio run now?"
 msgid "The original firmware"
-msgstr ""
+msgstr "純正ファームウェア"
 
 #: src/ui/BackupStep.tsx
 msgctxt "answer to: what does the radio run now?"
 msgid "OpenRTX already"
-msgstr ""
+msgstr "すでに OpenRTX"
 
 #: src/ui/BackupStep.tsx
 msgid "The page reads this radio through the firmware its maker put on it. It remembers your answer for the {radio}."
-msgstr ""
+msgstr "このページは、メーカーが入れたファームウェアを通じてこの無線機を読み出します。{radio} についての回答は記憶されます。"
 
 #: src/ui/BackupStep.tsx
 msgid "Nothing can be read through OpenRTX: the page reads the {radio} through its original firmware only. There is no backup to take now."
-msgstr ""
+msgstr "OpenRTX 経由では何も読み出せません。このページが {radio} を読み出せるのは、純正ファームウェア経由のみです。いま取れるバックアップはありません。"
 
 #: src/ui/BackupStep.tsx
 msgid "This browser holds no backup of this model from before."
-msgstr ""
+msgstr "このブラウザーには、このモデルの以前のバックアップがありません。"
 
 #: src/ui/BackupStep.tsx
 msgid "Continue without a backup"
-msgstr ""
+msgstr "バックアップなしで続ける"
 
 #: src/ui/BackupStep.tsx
 msgid "Save what the radio holds before you flash it."
-msgstr ""
+msgstr "書き込む前に、無線機の内容を保存してください。"
 
 #: src/ui/BackupStep.tsx
 msgid "Put the radio in normal mode: switch it on without holding any keys, and connect the programming cable."
-msgstr ""
+msgstr "無線機を通常モードにします。どのキーも押さずに電源を入れ、プログラミングケーブルを接続してください。"
 
 #. {text} is a whole sentence on what the backup leaves out, {label} the words of a link to more.
 #: src/ui/BackupStep.tsx
 msgid "{text} <a>{label}</a>."
-msgstr ""
+msgstr "{text}<a>{label}</a>。"
 
 #: src/ui/BackupStep.tsx
 msgid "This backup will not hold everything in the {radio}. Not saved, or saved only in part:"
-msgstr ""
+msgstr "このバックアップには、{radio} の内容がすべて入るわけではありません。保存されない、または一部しか保存されないもの："
 
 #: src/ui/BackupStep.tsx
 msgid "What would be lost, and how each gap can be closed"
-msgstr ""
+msgstr "失われるものと、それぞれの欠落を埋める方法"
 
 #: src/ui/BackupStep.tsx
 msgid "This browser cannot read this radio."
-msgstr ""
+msgstr "このブラウザーでは、この無線機を読み出せません。"
 
 #: src/ui/BackupStep.tsx
 msgid "With the usual tool:"
-msgstr ""
+msgstr "通常のツールを使う場合："
 
 #: src/ui/BackupStep.tsx
 msgid "Your programming software can save the channels and settings."
-msgstr ""
+msgstr "プログラミングソフトウェアで、チャンネルと設定を保存できます。"
 
 #. {id} is the end of the radio's ID ("…1A2B3C4D"), or the words for a radio without one.
 #: src/ui/BackupStep.tsx
 msgid "This radio ({id}) was already backed up in this browser on {date}, so the page did not read it again. <a>Save a copy of that backup</a>"
-msgstr ""
+msgstr "この無線機（{id}）は {date} にこのブラウザーでバックアップ済みのため、読み出しは行いませんでした。<a>そのバックアップのコピーを保存</a>"
 
 #. {file} is the backup's file name, {size} its size ("1.2 MB").
 #: src/ui/BackupStep.tsx
 msgid "Saved <b>{file}</b> ({size}) to your downloads, and kept a copy in this browser. <a>Save it again</a>"
-msgstr ""
+msgstr "<b>{file}</b>（{size}）をダウンロードフォルダーに保存し、このブラウザーにもコピーを残しました。<a>もう一度保存</a>"
 
 #. {file} is the backup's file name, {size} its size ("1.2 MB").
 #: src/ui/BackupStep.tsx
 msgid "Saved <b>{file}</b> ({size}) to your downloads. <a>Save it again</a>"
-msgstr ""
+msgstr "<b>{file}</b>（{size}）をダウンロードフォルダーに保存しました。<a>もう一度保存</a>"
 
 #: src/ui/BackupStep.tsx
 #: cli/main.ts
 msgid "Radio ID: {id}"
-msgstr ""
+msgstr "無線機 ID：{id}"
 
 #: src/ui/BackupStep.tsx
 #: cli/main.ts
 msgid "Radio ID: this radio does not report one"
-msgstr ""
+msgstr "無線機 ID：この無線機は ID を報告しません"
 
 #. {firmware} is the firmware's name and version, as the radio reports it
 #: src/ui/BackupStep.tsx
 #: cli/main.ts
 msgid "Firmware on the radio: {firmware}"
-msgstr ""
+msgstr "無線機のファームウェア：{firmware}"
 
 #. {file} is a file inside the backup, {note} what the reader said about it.
 #. {file} is the name of a file in the backup; {note} is the reader's own note on what is missing
 #: src/ui/BackupStep.tsx
 #: cli/main.ts
 msgid "{file} is incomplete: {note}"
-msgstr ""
+msgstr "{file} は不完全です：{note}"
 
 #. {file} is a file inside the backup.
 #: src/ui/BackupStep.tsx
 #: cli/main.ts
 msgid "{file} is incomplete."
-msgstr ""
+msgstr "{file} は不完全です。"
 
 #: src/ui/BackupStep.tsx
 msgid "Reading changes nothing on the radio."
-msgstr ""
+msgstr "読み出しでは、無線機の内容は何も変わりません。"
 
 #: src/ui/BackupStep.tsx
 msgid "Reading the radio…"
-msgstr ""
+msgstr "無線機を読み出し中…"
 
 #: src/ui/BackupStep.tsx
 msgid "Back up again"
-msgstr ""
+msgstr "もう一度バックアップ"
 
 #: src/ui/BackupStep.tsx
 msgid "Back up again anyway"
-msgstr ""
+msgstr "それでももう一度バックアップ"
 
 #: src/ui/BackupStep.tsx
 #: src/ui/FlashStep.tsx
 msgid "Try again"
-msgstr ""
+msgstr "もう一度試す"
 
 #: src/ui/BackupStep.tsx
 msgid "Back up now"
-msgstr ""
+msgstr "今すぐバックアップ"
 
 #. {time} is how long the read takes: "about a minute".
 #: src/ui/BackupStep.tsx
 msgid "Takes {time}."
-msgstr ""
+msgstr "所要時間：{time}。"
 
 #: src/ui/BackupStep.tsx
 msgid "Put the radio in flashing mode again first."
-msgstr ""
+msgstr "先に、無線機をもう一度書き込みモードにしてください。"
 
 #: src/ui/BackupStep.tsx
 msgid "Unchecked on this model"
-msgstr ""
+msgstr "このモデルでは未確認"
 
 #: src/ui/BackupStep.tsx
 #: cli/main.ts
 msgid "Do not unplug or switch off the radio."
-msgstr ""
+msgstr "ケーブルを抜いたり、無線機の電源を切ったりしないでください。"
 
 #: src/ui/BackupStep.tsx
 msgid "Skip the backup"
-msgstr ""
+msgstr "バックアップをスキップ"
 
 #: src/ui/BackupStep.tsx
 msgid "The page first checks which radio this is, and does not read one it already has again."
-msgstr ""
+msgstr "このページは最初にどの無線機かを確認し、すでにバックアップのある無線機は読み出し直しません。"
 
 #: src/ui/BackupStep.tsx
 msgid "What is in the backup?"
-msgstr ""
+msgstr "バックアップには何が入りますか？"
 
 #. {holds} says what the backup holds: "the radio’s whole flash memory".
 #: src/ui/BackupStep.tsx
 msgid "The page reads {holds} and saves it as one zip file."
-msgstr ""
+msgstr "このページが読み出して 1 つの zip ファイルに保存する内容：{holds}。"
 
 #: src/ui/BackupStep.tsx
 msgid "That file is the way back to what the radio runs now: the page can flash it back."
-msgstr ""
+msgstr "このファイルがあれば、無線機を現在の状態に戻せます。このページから書き戻せます。"
 
 #: src/ui/BackupStep.tsx
 msgid "The page cannot write it back. It is a record of what the page could read from your radio, not of everything in it."
-msgstr ""
+msgstr "このページから書き戻すことはできません。これは、このページが無線機から読み出せた内容の記録であり、無線機の中身すべての記録ではありません。"
 
 #: src/ui/BackupStep.tsx
 #: cli/main.ts
 msgid "Keep it, and keep it private: it is specific to your radio."
-msgstr ""
+msgstr "大切に保管し、他人には渡さないでください。お使いの無線機に固有のデータです。"
 
 #: src/ui/BackupStep.tsx
 msgid "The copy kept in this browser is a convenience. It goes when the browser’s site data is cleared and does not follow you to another computer: the downloaded file is the backup."
-msgstr ""
+msgstr "このブラウザーに残るコピーは、便宜上のものです。ブラウザーのサイトデータを消去すると消え、別のパソコンには引き継がれません。ダウンロードしたファイルこそがバックアップです。"
 
 #: src/ui/BackupStep.tsx
 msgid "From this read:"
-msgstr ""
+msgstr "今回の読み出しから："
 
 #: src/ui/BackupsSection.tsx
 msgid "Backups in this browser"
-msgstr ""
+msgstr "このブラウザー内のバックアップ"
 
 #. one stored backup: {date} it was taken, {id} the end of the radio's serial number or "no ID", {size} of the file
 #: src/ui/BackupsSection.tsx
 msgid "{date} · radio {id} · {size}"
-msgstr ""
+msgstr "{date} · 無線機 {id} · {size}"
 
 #. {build} is a firmware version's label, {commit} its commit, {date} when it was flashed
 #: src/ui/BackupsSection.tsx
 msgid "Last flashed here: {build} ({commit}), {date}"
-msgstr ""
+msgstr "ここでの最後の書き込み：{build}（{commit}）、{date}"
 
 #. {build} is a firmware version's label, {date} when it was flashed
 #: src/ui/BackupsSection.tsx
 msgid "Last flashed here: {build}, {date}"
-msgstr ""
+msgstr "ここでの最後の書き込み：{build}、{date}"
 
 #: src/ui/BackupsSection.tsx
 msgid "Save a copy"
-msgstr ""
+msgstr "コピーを保存"
 
 #: src/ui/BackupsSection.tsx
 msgctxt "button: flash this backup onto its radio"
 msgid "Restore"
-msgstr ""
+msgstr "復元"
 
 #: src/ui/BackupsSection.tsx
 msgid "Really forget it?"
-msgstr ""
+msgstr "本当に削除しますか？"
 
 #: src/ui/BackupsSection.tsx
 msgctxt "button: delete this stored backup"
 msgid "Forget"
-msgstr ""
+msgstr "削除"
 
 #: src/ui/BackupsSection.tsx
 msgid "Copies kept by this browser. They go when its site data is cleared and do not follow you to another computer: the downloaded file is the backup. Only restore a backup onto the radio it came from."
-msgstr ""
+msgstr "このブラウザーが保持しているコピーです。サイトデータを消去すると消え、別のパソコンには引き継がれません。ダウンロードしたファイルこそがバックアップです。バックアップは、必ず読み出し元の無線機にだけ復元してください。"
 
 #: src/ui/BeforeYouStart.tsx
 msgid "Before you start"
-msgstr ""
+msgstr "始める前に"
 
 #: src/ui/BeforeYouStart.tsx
 msgid "What you need"
-msgstr ""
+msgstr "必要なもの"
 
 #: src/ui/BeforeYouStart.tsx
 msgid "Chrome or Edge on a computer, not a phone or a tablet. The radio’s programming cable. About ten minutes."
-msgstr ""
+msgstr "パソコンの Chrome または Edge（スマートフォンやタブレットは不可）。無線機のプログラミングケーブル。約 10 分の時間。"
 
 #: src/ui/BeforeYouStart.tsx
 msgid "What flashing changes"
-msgstr ""
+msgstr "書き込みで変わるもの"
 
 #. the words in “…” quote OpenRTX's English users' guide, which <a> links to
 #: src/ui/BeforeYouStart.tsx
 msgid "The firmware. The OpenRTX <a>users’ guide</a> says it “will just replace your firmware without erasing your codeplug or other settings”. The backup step saves what the page can read first."
-msgstr ""
+msgstr "ファームウェアです。OpenRTX の<a>ユーザーガイド</a>には、「コードプラグやその他の設定を消去することなく、ファームウェアだけを置き換える」（“will just replace your firmware without erasing your codeplug or other settings”）とあります。その前に、バックアップの手順で、このページが読み出せる内容を保存します。"
 
 #: src/ui/BeforeYouStart.tsx
 msgid "What does not work yet"
-msgstr ""
+msgstr "まだ動作しないもの"
 
 #: src/ui/BeforeYouStart.tsx
 msgid "OpenRTX does not do everything the original firmware does, and it differs per radio. Look your radio up on the <a>development status</a> page before you flash."
-msgstr ""
+msgstr "OpenRTX は純正ファームウェアの機能をすべて備えているわけではなく、対応状況は無線機ごとに異なります。書き込む前に、<a>開発状況</a>のページでお使いの無線機を確認してください。"
 
 #: src/ui/BeforeYouStart.tsx
 msgid "How to go back"
-msgstr ""
+msgstr "元に戻す方法"
 
 #: src/ui/BeforeYouStart.tsx
 msgid "For most radios: flash the manufacturer’s firmware with the manufacturer’s tool, as for one of its own updates. The flash step says where a radio differs. Where the page can read a radio’s whole memory, the backup step keeps a copy it can flash back."
-msgstr ""
+msgstr "ほとんどの無線機では、メーカーのアップデートと同じように、メーカーのツールでメーカーのファームウェアを書き込みます。手順が異なる無線機については、書き込みの手順に説明があります。このページが無線機のメモリー全体を読み出せる場合は、バックアップの手順で、書き戻せるコピーを保存します。"
 
 #. {sha} is the short form of a commit, e.g. "commit fa09ad4"
 #: src/ui/BuildFacts.tsx
 msgid "commit {sha}"
-msgstr ""
+msgstr "コミット {sha}"
 
 #. when a backup was taken; {date} is a date and time, e.g. "taken 25 Nov 2026, 11:20"
 #: src/ui/BuildFacts.tsx
 msgid "taken {date}"
-msgstr ""
+msgstr "取得：{date}"
 
 #. when an OpenRTX release was published; {date} is a date and time
 #: src/ui/BuildFacts.tsx
 msgid "released {date}"
-msgstr ""
+msgstr "リリース：{date}"
 
 #. when a firmware build was made; {date} is a date and time
 #: src/ui/BuildFacts.tsx
 msgid "built {date}"
-msgstr ""
+msgstr "ビルド：{date}"
 
 #: src/ui/BuildFacts.tsx
 #: src/ui/FirmwareStep.tsx
 msgid "Release notes"
-msgstr ""
+msgstr "リリースノート"
 
 #: src/ui/BuildFacts.tsx
 #: src/ui/FirmwareStep.tsx
 msgid "CI run"
-msgstr ""
+msgstr "CI 実行"
 
 #: src/ui/Chooser.tsx
 msgid "Pick the serial port of the programming cable: the entry that goes away when you unplug the cable."
-msgstr ""
+msgstr "プログラミングケーブルのシリアルポートを選んでください。ケーブルを抜くと一覧から消える項目です。"
 
 #: src/ui/Chooser.tsx
 msgid "Pick the radio: it is usually the only entry, and may be listed without a name."
-msgstr ""
+msgstr "無線機を選んでください。たいてい項目は 1 つだけで、名前なしで表示されることもあります。"
 
 #. “Digital Radio in USB mode” is the name the radio gives itself; do not translate it
 #: src/ui/Chooser.tsx
 msgid "Pick the radio: it is usually the only entry, listed as “Digital Radio in USB mode”."
-msgstr ""
+msgstr "無線機を選んでください。たいてい項目は 1 つだけで、「Digital Radio in USB mode」と表示されます。"
 
 #. “STM32 BOOTLOADER” is the name the radio gives itself; do not translate it
 #: src/ui/Chooser.tsx
 msgid "Pick the radio: it is usually the only entry, listed as “STM32 BOOTLOADER”."
-msgstr ""
+msgstr "無線機を選んでください。たいてい項目は 1 つだけで、「STM32 BOOTLOADER」と表示されます。"
 
 #: src/ui/Chooser.tsx
 msgid "Your browser will show a list of devices."
-msgstr ""
+msgstr "ブラウザーにデバイスの一覧が表示されます。"
 
 #: src/ui/Chooser.tsx
 msgid "The cable carries data and is pushed in all the way. Some USB cables only charge."
-msgstr ""
+msgstr "ケーブルがデータ通信に対応していて、奥まで差し込まれている。充電専用の USB ケーブルもあります。"
 
 #: src/ui/Chooser.tsx
 msgid "The radio is switched on in normal mode, without any key held."
-msgstr ""
+msgstr "無線機が、どのキーも押さずに通常モードで起動している。"
 
 #: src/ui/Chooser.tsx
 msgid "The radio is in flashing mode. If you are not sure, switch it off and do the flashing mode step again."
-msgstr ""
+msgstr "無線機が書き込みモードになっている。わからない場合は、電源を切って「書き込みモード」の手順をやり直してください。"
 
 #. “OpenRTX already” is the label of a choice in the backup step; translate it the same way there
 #: src/ui/Chooser.tsx
 msgid "The radio still runs its original firmware. One that already runs OpenRTX cannot be read: answer “OpenRTX already” above."
-msgstr ""
+msgstr "無線機が純正ファームウェアのままである。すでに OpenRTX で動作している無線機は読み出せません。上の質問で「すでに OpenRTX」と答えてください。"
 
 #. Zadig is a program's name
 #: src/ui/Chooser.tsx
 msgid "On Windows, the radio needs the WinUSB driver before the browser can see it. Install it once with <a>Zadig</a> while the radio is connected in this mode."
-msgstr ""
+msgstr "Windows では、ブラウザーが無線機を認識するために WinUSB ドライバーが必要です。無線機をこのモードで接続した状態で、<a>Zadig</a> を使って一度だけインストールしてください。"
 
 #. "dialout" is the name of a group on Linux; do not translate it
 #: src/ui/Chooser.tsx
 msgid "On Linux, your user needs permission for serial ports: usually membership of the dialout group."
-msgstr ""
+msgstr "Linux では、ユーザーにシリアルポートの権限が必要です。通常は dialout グループに所属させます。"
 
 #: src/ui/Chooser.tsx
 msgid "On Linux, your user needs permission for the device: a udev rule that lets you open it."
-msgstr ""
+msgstr "Linux では、ユーザーにデバイスの権限が必要です。デバイスを開けるようにする udev ルールを追加します。"
 
 #: src/ui/Chooser.tsx
 msgid "No other program has the radio open: programming software, or another tab of this page."
-msgstr ""
+msgstr "ほかのプログラム（プログラミングソフトウェアや、このページの別のタブ）が無線機を開いていない。"
 
 #: src/ui/Chooser.tsx
 msgid "Radio not in the list?"
-msgstr ""
+msgstr "無線機が一覧にありませんか？"
 
 #: src/ui/Chooser.tsx
 msgid "Then press the button again."
-msgstr ""
+msgstr "確認したら、もう一度ボタンを押してください。"
 
 #: src/ui/EnterStep.tsx
 msgid "Reading the radio ended flashing mode. Put the radio in it again."
-msgstr ""
+msgstr "無線機を読み出したため、書き込みモードが終了しました。もう一度書き込みモードにしてください。"
 
 #: src/ui/EnterStep.tsx
 msgid "The keys to hold are shown in gold."
-msgstr ""
+msgstr "押したままにするキーは金色で示されています。"
 
 #: src/ui/EnterStep.tsx
 msgid "OpenRTX’s documentation does not give the key combination for this radio yet; this is the usual one. If the radio starts in normal mode, check its manual."
-msgstr ""
+msgstr "OpenRTX のドキュメントには、この無線機のキーの組み合わせがまだ載っていません。ここに示したのは一般的な組み合わせです。無線機が通常モードで起動する場合は、取扱説明書を確認してください。"
 
 #: src/ui/EnterStep.tsx
 msgid "It is in flashing mode"
-msgstr ""
+msgstr "書き込みモードになった"
 
 #. {radio} is a radio model, e.g. "TYT MD-UV380"
 #: src/ui/Experimental.tsx
 msgid "Flashing the {radio} from this page is not checked yet."
-msgstr ""
+msgstr "このページからの {radio} への書き込みは、まだ確認されていません。"
 
 #. {radio} is a radio model, {tool} the name of a program
 #: src/ui/Experimental.tsx
 msgid "Nobody has confirmed a flash from this page on a real {radio}. If a flash goes wrong, the radio can be left without working firmware until it is flashed again, from this page or with <a>{tool}</a>, the tool that recovers it."
-msgstr ""
+msgstr "このページから {radio} の実機への書き込みに成功したという報告は、まだありません。書き込みに失敗すると、このページか、復旧用のツール <a>{tool}</a> でもう一度書き込むまで、無線機に動作するファームウェアがない状態になることがあります。"
 
 #: src/ui/Experimental.tsx
 msgid "If this is the first radio you flash, you may prefer to wait until this model is checked."
-msgstr ""
+msgstr "無線機への書き込みが初めての場合は、このモデルが確認されるまで待つほうがよいかもしれません。"
 
 #: src/ui/Experimental.tsx
 msgid "I can recover my radio: turn on experimental flashing"
-msgstr ""
+msgstr "自分で無線機を復旧できます：実験的な書き込みを有効にする"
 
 #. {build} is a build's name ("v0.4.2", a file name), {names} a list of file names.
 #: src/ui/FirmwareStep.tsx
 msgid "{build} has no file for the {radio}. It contains: {names}."
-msgstr ""
+msgstr "{build} には {radio} 用のファイルがありません。含まれているファイル：{names}。"
 
 #: src/ui/FirmwareStep.tsx
 msgid "{build} has no file for the {radio}. It contains: nothing."
-msgstr ""
+msgstr "{build} には {radio} 用のファイルがありません。何も含まれていません。"
 
 #. {model} and {radio} are radio models.
 #: src/ui/FirmwareStep.tsx
 msgid "This is a backup of a {model}, not of the {radio}."
-msgstr ""
+msgstr "これは {radio} ではなく {model} のバックアップです。"
 
 #: src/ui/FirmwareStep.tsx
 msgid "This backup was read through the radio’s original firmware. It is a record of what the page could read from the radio; this page cannot write it back."
-msgstr ""
+msgstr "このバックアップは、無線機の純正ファームウェア経由で読み出したものです。このページが無線機から読み出せた内容の記録であり、このページから書き戻すことはできません。"
 
 #: src/ui/FirmwareStep.tsx
 msgid "This backup is incomplete, so the page will not write it back."
-msgstr ""
+msgstr "このバックアップは不完全なため、このページからは書き戻しません。"
 
 #: src/ui/FirmwareStep.tsx
 msgctxt "badge on a file that was loaded"
 msgid "Not usable"
-msgstr ""
+msgstr "使用不可"
 
 #: src/ui/FirmwareStep.tsx
 msgctxt "badge on a file that was loaded"
 msgid "Loaded"
-msgstr ""
+msgstr "読み込み済み"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Choose another"
-msgstr ""
+msgstr "別のファイルを選ぶ"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Write the repository as owner/name, for example OpenRTX/OpenRTX."
-msgstr ""
+msgstr "リポジトリは owner/name の形式で入力してください。例：OpenRTX/OpenRTX。"
 
 #: src/ui/FirmwareStep.tsx
 msgid "{file} is not the build zip. Download it with the link above first."
-msgstr ""
+msgstr "{file} はビルドの zip ではありません。先に、上のリンクからダウンロードしてください。"
 
 #. {file} is the file that was dropped, {build} the build's name ("PR #588"), {artifact}.zip the file GitHub offers.
 #: src/ui/FirmwareStep.tsx
 msgid "{file} is not the zip of {build}: its SHA-256 is not the one GitHub lists for {artifact}.zip of that build. It was not loaded. Download the zip again with the link above, and drop that one."
-msgstr ""
+msgstr "{file} は {build} の zip ではありません。SHA-256 が、GitHub がそのビルドの {artifact}.zip として掲載している値と一致しません。読み込みは行いませんでした。上のリンクから zip をもう一度ダウンロードし、そのファイルをドロップしてください。"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Repository"
-msgstr ""
+msgstr "リポジトリ"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Branch or pull request"
-msgstr ""
+msgstr "ブランチまたはプルリクエスト"
 
 #: src/ui/FirmwareStep.tsx
 msgid "my-branch, #588 or a GitHub link"
-msgstr ""
+msgstr "my-branch、#588、または GitHub のリンク"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Looking…"
-msgstr ""
+msgstr "検索中…"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Find build"
-msgstr ""
+msgstr "ビルドを検索"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Leave the repository empty for OpenRTX itself, or name a fork that builds with the project’s GitHub workflow."
-msgstr ""
+msgstr "OpenRTX 本体の場合は、リポジトリを空のままにしてください。プロジェクトの GitHub ワークフローでビルドしているフォークを指定することもできます。"
 
 #. {build} is the build's name ("PR #588"), {commit} a short commit hash, {date} a date and time.
 #: src/ui/FirmwareStep.tsx
 msgid "Found <a>{build}</a> <s>· commit <code>{commit}</code> · built {date}</s>"
-msgstr ""
+msgstr "<a>{build}</a> が見つかりました <s>· コミット <code>{commit}</code> · ビルド：{date}</s>"
 
 #: src/ui/FirmwareStep.tsx
 msgid "This build has no file for the {radio}."
-msgstr ""
+msgstr "このビルドには {radio} 用のファイルがありません。"
 
 #: src/ui/FirmwareStep.tsx
 msgid "GitHub keeps a build’s files for a limited time and has deleted these. Push to the branch again or re-run the workflow to get new ones."
-msgstr ""
+msgstr "GitHub がビルドのファイルを保持する期間は限られており、これらのファイルはすでに削除されています。新しいファイルを得るには、ブランチにもう一度プッシュするか、ワークフローを再実行してください。"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Browsers cannot fetch GitHub build files for a page, so there are two steps:"
-msgstr ""
+msgstr "ブラウザーは、ページの代わりに GitHub のビルドファイルを取得できません。そのため、手順が 2 つあります："
 
 #. {name}.zip is a file name, {size} its size ("1.2 MB").
 #: src/ui/FirmwareStep.tsx
 msgid "<a>Download {name}.zip</a> <s>({size}, opens in a new tab)</s>"
-msgstr ""
+msgstr "<a>{name}.zip をダウンロード</a> <s>（{size}、新しいタブで開きます）</s>"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Drop it here. The page checks that it is the zip of this build."
-msgstr ""
+msgstr "ここにドロップしてください。このビルドの zip であることを、ページが確認します。"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Drop {name}.zip here"
-msgstr ""
+msgstr "{name}.zip をここにドロップ"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Checked: this is the zip GitHub lists for the build (SHA-256)."
-msgstr ""
+msgstr "確認済み：GitHub がこのビルドのものとして掲載している zip です（SHA-256）。"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Could not be checked: GitHub lists no SHA-256 for this build’s zip, so the page cannot tell whether this is it."
-msgstr ""
+msgstr "確認できませんでした：GitHub がこのビルドの zip の SHA-256 を掲載していないため、この zip がそれかどうか判別できません。"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Could not read {file}."
-msgstr ""
+msgstr "{file} を読み込めませんでした。"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Drop a firmware file, a build zip or a backup here"
-msgstr ""
+msgstr "ファームウェアファイル、ビルドの zip、またはバックアップをここにドロップ"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Loading…"
-msgstr ""
+msgstr "読み込み中…"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Not bundled with this copy of the site"
-msgstr ""
+msgstr "このサイトのコピーには同梱されていません"
 
 #. {radio} is a radio model, {build} a build's name ("v0.4.2"), {commit} a short commit hash.
 #: src/ui/FirmwareStep.tsx
 msgid "Last flashed here onto a {radio}: {build} ({commit}), {date}."
-msgstr ""
+msgstr "ここで最後に {radio} へ書き込んだもの：{build}（{commit}）、{date}。"
 
 #. {radio} is a radio model, {build} a build's name ("v0.4.2").
 #: src/ui/FirmwareStep.tsx
 msgid "Last flashed here onto a {radio}: {build}, {date}."
-msgstr ""
+msgstr "ここで最後に {radio} へ書き込んだもの：{build}、{date}。"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Current release"
-msgstr ""
+msgstr "最新リリース"
 
 #: src/ui/FirmwareStep.tsx
 msgctxt "badge on the current release"
 msgid "Recommended"
-msgstr ""
+msgstr "推奨"
 
 #: src/ui/FirmwareStep.tsx
 msgid "None for this radio yet"
-msgstr ""
+msgstr "この無線機用はまだありません"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Use the development build"
-msgstr ""
+msgstr "開発版ビルドを使う"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Development build"
-msgstr ""
+msgstr "開発版ビルド"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Not built for this radio"
-msgstr ""
+msgstr "この無線機用にはビルドされていません"
 
 #. {date} is when the development build was made.
 #: src/ui/FirmwareStep.tsx
 msgid "{date} · newest changes, less tested"
-msgstr ""
+msgstr "{date} · 最新の変更を含むが、テストは少ない"
 
 #: src/ui/FirmwareStep.tsx
 msgctxt "firmware from somewhere else"
 msgid "Other"
-msgstr ""
+msgstr "その他"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Choose…"
-msgstr ""
+msgstr "選択…"
 
 #: src/ui/FirmwareStep.tsx
 msgid "A past release, a branch, a pull request, a fork, or a file"
-msgstr ""
+msgstr "過去のリリース、ブランチ、プルリクエスト、フォーク、またはファイル"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Where the firmware comes from"
-msgstr ""
+msgstr "ファームウェアの入手元"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Past release"
-msgstr ""
+msgstr "過去のリリース"
 
 #: src/ui/FirmwareStep.tsx
 msgctxt "where the firmware comes from"
 msgid "File"
-msgstr ""
+msgstr "ファイル"
 
 #: src/ui/FirmwareStep.tsx
 msgctxt "label of the list of past releases"
 msgid "Release"
-msgstr ""
+msgstr "リリース"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Choose a release…"
-msgstr ""
+msgstr "リリースを選択…"
 
 #. {release} is a release's name ("v0.4.1"), {date} its date.
 #: src/ui/FirmwareStep.tsx
 msgid "{release} · {date} · not built for this radio"
-msgstr ""
+msgstr "{release} · {date} · この無線機用にはビルドされていません"
 
 #: src/ui/FirmwareStep.tsx
 msgid "No earlier release has a build for the {radio}."
-msgstr ""
+msgstr "{radio} 用のビルドがある過去のリリースはありません。"
 
 #: src/ui/FlashStep.tsx
 msgid "Download {file}"
-msgstr ""
+msgstr "{file} をダウンロード"
 
 #. {build} is a build's name ("v0.4.2", "PR #588"), {radio} a radio model.
 #. heads what is about to be written: {build} names a release or a build ("v0.4.5"), {radio} is the radio's name
 #: src/ui/FlashStep.tsx
 #: cli/main.ts
 msgid "{build} for the {radio}"
-msgstr ""
+msgstr "{radio} 用の {build}"
 
 #: src/ui/FlashStep.tsx
 #: cli/main.ts
 msgid "This is a backup. Only restore it onto the radio it came from."
-msgstr ""
+msgstr "これはバックアップです。必ず読み出し元の無線機にだけ復元してください。"
 
 #. {file} is a file name, {what} what the file is ("DSP image"), {address} a flash address in hex.
 #: src/ui/FlashStep.tsx
 msgid "<code>{file}</code> · {size} · the {what}, written at 0x{address} in the same run"
-msgstr ""
+msgstr "<code>{file}</code> · {size} · {what}。同じ実行の中で 0x{address} に書き込まれます"
 
 #. {companion} and {file} are file names, {what} what the missing file is ("DSP image").
 #: src/ui/FlashStep.tsx
 msgid "This build has no {companion}. OpenRTX on the {radio} needs its {what} as well as {file}: without it the radio starts with a black screen. Use the build zip, which has both, unless this radio already runs OpenRTX."
-msgstr ""
+msgstr "このビルドには {companion} がありません。{radio} の OpenRTX には、{file} に加えて {what} も必要です。これがないと、無線機は黒い画面のまま起動します。この無線機がすでに OpenRTX で動作している場合を除き、両方が入っているビルドの zip を使ってください。"
 
 #. {build} is a build's name ("v0.4.2").
 #: src/ui/FlashStep.tsx
 msgid "{build} is what this browser last flashed onto this radio, on {date}. Flashing it again changes nothing unless that flash went wrong."
-msgstr ""
+msgstr "{build} は、このブラウザーが {date} にこの無線機へ最後に書き込んだものです。その書き込みが失敗していない限り、もう一度書き込んでも何も変わりません。"
 
 #. {build} is a build's name ("v0.4.2"), {radio} a radio model.
 #: src/ui/FlashStep.tsx
 msgid "{build} is what this browser last flashed onto a {radio}, on {date}. Flashing it again changes nothing unless that flash went wrong."
-msgstr ""
+msgstr "{build} は、このブラウザーが {date} に {radio} へ最後に書き込んだものです。その書き込みが失敗していない限り、もう一度書き込んでも何も変わりません。"
 
 #: src/ui/FlashStep.tsx
 msgid "Download the file and copy it onto the USB drive that appeared."
-msgstr ""
+msgstr "ファイルをダウンロードし、表示された USB ドライブにコピーしてください。"
 
 #. {api} is the name of a browser feature: WebUSB, Web Serial or WebHID.
 #: src/ui/FlashStep.tsx
 msgid "This browser has no {api}, which the page needs to talk to this radio. Use Chrome or Edge on a computer, or flash it yourself with the file below."
-msgstr ""
+msgstr "このブラウザーには、このページがこの無線機と通信するために必要な {api} がありません。パソコンの Chrome または Edge を使うか、下のファイルを使って自分で書き込んでください。"
 
 #: src/ui/FlashStep.tsx
 msgctxt "badge: flashing this radio was checked on hardware"
 msgid "Checked"
-msgstr ""
+msgstr "確認済み"
 
 #. {details} lists the firmware version, the computer and the date of the check.
 #: src/ui/FlashStep.tsx
 msgid "Checked on a real radio: {details}."
-msgstr ""
+msgstr "実機で確認済み：{details}。"
 
 #: src/ui/FlashStep.tsx
 msgctxt "badge: flashing this radio was not checked on hardware"
 msgid "Not checked yet"
-msgstr ""
+msgstr "未確認"
 
 #: src/ui/FlashStep.tsx
 msgid "Experimental flashing is on."
-msgstr ""
+msgstr "実験的な書き込みが有効です。"
 
 #: src/ui/FlashStep.tsx
 msgctxt "button: turn experimental flashing off"
 msgid "Turn off"
-msgstr ""
+msgstr "無効にする"
 
 #: src/ui/FlashStep.tsx
 msgid "The radio was partly written. It may not start until a flash completes: put it in flashing mode again and try again."
-msgstr ""
+msgstr "無線機への書き込みが途中までしか行われませんでした。書き込みが最後まで完了しないと、起動しないことがあります。もう一度書き込みモードにして、やり直してください。"
 
 #: src/ui/FlashStep.tsx
 msgid "Nothing was written to the radio."
-msgstr ""
+msgstr "無線機には何も書き込んでいません。"
 
 #. {build} describes the build: "v0.4.2, commit feedc0d, built 20 Nov 2026".
 #: src/ui/FlashStep.tsx
 msgid "Done. The {radio} now holds <b>{build}</b>."
-msgstr ""
+msgstr "完了しました。{radio} には現在 <b>{build}</b> が入っています。"
 
 #. {after} is a whole sentence: what to do with this radio after a flash.
 #: src/ui/FlashStep.tsx
 msgid "Next: {after}"
-msgstr ""
+msgstr "次の手順：{after}"
 
 #. {after} is a whole sentence: what to do with this radio after a flash.
 #: src/ui/FlashStep.tsx
 msgid "Next: {after} It should start OpenRTX."
-msgstr ""
+msgstr "次の手順：{after}OpenRTX が起動するはずです。"
 
 #: src/ui/FlashStep.tsx
 msgid "The <a>users’ guide</a> covers the screens, the menus and M17."
-msgstr ""
+msgstr "画面、メニュー、M17 については<a>ユーザーガイド</a>で説明しています。"
 
 #. {tool} is the name of a program, such as radio_tool. “Flash again” is the button below.
 #: src/ui/FlashStep.tsx
 msgid "If the radio does not start: put it in flashing mode again and press “Flash again”. The way back is the manufacturer’s firmware, written with <a>{tool}</a>, or a backup this page took: restore it from the Backups list below."
-msgstr ""
+msgstr "無線機が起動しない場合：もう一度書き込みモードにして「もう一度書き込む」を押してください。元に戻すには、<a>{tool}</a> でメーカーのファームウェアを書き込むか、このページで取ったバックアップを使います。バックアップは、下の「このブラウザー内のバックアップ」の一覧から復元できます。"
 
 #. {tool} is the name of a program, such as radio_tool. “Flash again” is the button below.
 #: src/ui/FlashStep.tsx
 msgid "If the radio does not start: put it in flashing mode again and press “Flash again”. The way back is the manufacturer’s firmware, written with <a>{tool}</a>."
-msgstr ""
+msgstr "無線機が起動しない場合：もう一度書き込みモードにして「もう一度書き込む」を押してください。元に戻すには、<a>{tool}</a> でメーカーのファームウェアを書き込みます。"
 
 #: src/ui/FlashStep.tsx
 msgid "On Windows the radio needs the WinUSB driver before the browser can see it. Install it once with <a>Zadig</a> while the radio is in flashing mode."
-msgstr ""
+msgstr "Windows では、ブラウザーが無線機を認識するために WinUSB ドライバーが必要です。無線機を書き込みモードにした状態で、<a>Zadig</a> を使って一度だけインストールしてください。"
 
 #: src/ui/FlashStep.tsx
 msgid "Flash another {radio}"
-msgstr ""
+msgstr "別の {radio} に書き込む"
 
 #: src/ui/FlashStep.tsx
 msgid "Flashing…"
-msgstr ""
+msgstr "書き込み中…"
 
 #: src/ui/FlashStep.tsx
 msgid "Connect and flash"
-msgstr ""
+msgstr "接続して書き込む"
 
 #: src/ui/FlashStep.tsx
 msgid "Flash again"
-msgstr ""
+msgstr "もう一度書き込む"
 
 #: src/ui/FlashStep.tsx
 msgid "Do not unplug or switch off the radio, and keep this tab open."
-msgstr ""
+msgstr "ケーブルを抜いたり、無線機の電源を切ったりしないでください。このタブも開いたままにしてください。"
 
 #: src/ui/FlashStep.tsx
 msgid "Did the radio start OpenRTX? Your answer helps get the {radio} checked."
-msgstr ""
+msgstr "無線機で OpenRTX は起動しましたか？ ご回答は、{radio} を確認済みにするために役立ちます。"
 
 #: src/ui/FlashStep.tsx
 msgid "Yes, report that it worked"
-msgstr ""
+msgstr "はい、動作したことを報告する"
 
 #: src/ui/FlashStep.tsx
 msgid "No, report a problem"
-msgstr ""
+msgstr "いいえ、問題を報告する"
 
 #: src/ui/FlashStep.tsx
 msgid "Not working?"
-msgstr ""
+msgstr "うまくいきませんか？"
 
 #: src/ui/FlashStep.tsx
 msgid "Report a problem"
-msgstr ""
+msgstr "問題を報告"
 
 #: src/ui/FlashStep.tsx
 msgid "Use another tool instead"
-msgstr ""
+msgstr "代わりに別のツールを使う"
 
 #: src/ui/FlashStep.tsx
 msgid "Download the .bin file and write it with one of these:"
-msgstr ""
+msgstr ".bin ファイルをダウンロードし、次のいずれかで書き込んでください："
 
 #. {tool} is the name of a program, such as radio_tool.
 #: src/ui/FlashStep.tsx
 msgid "Download the file and write it with <a>{tool}</a>."
-msgstr ""
+msgstr "ファイルをダウンロードし、<a>{tool}</a> で書き込んでください。"
 
 #. where the reader is, on a narrow screen: "Step 2 of 5 · Firmware"; {title} is the step's name
 #: src/ui/ProgressRail.tsx
 msgid "Step {n} of {total} · {title}"
-msgstr ""
+msgstr "手順 {n}/{total} · {title}"
 
 #. what a screen reader calls the list of the page's steps
 #. what a screen reader calls the progress bar of a read or a write
 #: src/ui/ProgressRail.tsx
 #: src/ui/common.tsx
 msgid "Progress"
-msgstr ""
+msgstr "進行状況"
 
 #: src/ui/RadioPicker.tsx
 msgctxt "filter: radios of every maker"
 msgid "All"
-msgstr ""
+msgstr "すべて"
 
 #: src/ui/RadioPicker.tsx
 msgid "Maker"
-msgstr ""
+msgstr "メーカー"
 
 #: src/ui/RadioPicker.tsx
 msgid "M17 without a hardware mod"
-msgstr ""
+msgstr "ハードウェア改造なしで M17 対応"
 
 #: src/ui/RadioPicker.tsx
 msgid "Every radio here runs OpenRTX. Some need a small hardware modification before they can use M17 digital voice; each card says which, from the <a>M17 page</a>."
-msgstr ""
+msgstr "ここにある無線機はすべて OpenRTX が動作します。一部の無線機は、M17 デジタル音声を使うために小さなハードウェア改造が必要です。どの無線機が該当するかは、<a>M17 のページ</a>に基づいて各カードに表示しています。"
 
 #: src/ui/RadioPicker.tsx
 msgid "No radio matches."
-msgstr ""
+msgstr "該当する無線機がありません。"
 
 #: src/ui/RadioPicker.tsx
 msgid "Show all radios"
-msgstr ""
+msgstr "すべての無線機を表示"
 
 #. heading of the folded group of radios OpenRTX has not released firmware for; {n} is how many it holds
 #: src/ui/RadioPicker.tsx
 msgid "No release yet ({n})"
-msgstr ""
+msgstr "リリース未公開（{n}）"
 
 #: src/ui/RadioPicker.tsx
 msgid "OpenRTX has not released firmware for these radios yet. They take a development build, or a file you bring."
-msgstr ""
+msgstr "これらの無線機用のファームウェアは、まだ OpenRTX からリリースされていません。開発版ビルドか、自分で用意したファイルを使います。"
 
 #. on the button that copied the report, once it has
 #: src/ui/Report.tsx
 msgid "Copied"
-msgstr ""
+msgstr "コピーしました"
 
 #: src/ui/Report.tsx
 msgid "This browser would not copy it"
-msgstr ""
+msgstr "このブラウザーではコピーできませんでした"
 
 #: src/ui/Report.tsx
 msgid "Copy report"
-msgstr ""
+msgstr "レポートをコピー"
 
 #: src/ui/Report.tsx
 msgid "The report opens on the project’s issue tracker, where you can read and change it before you send it. It is public once sent. The page sends nothing by itself."
-msgstr ""
+msgstr "レポートはプロジェクトの課題トラッカーで開き、送信する前に内容を読んで変更できます。送信すると公開されます。このページが自動的に何かを送信することはありません。"
 
 #: src/ui/Report.tsx
 msgid "Still failing? What to check, and how to report it"
-msgstr ""
+msgstr "まだ失敗しますか？ 確認する点と報告の方法"
 
 #: src/ui/Report.tsx
 msgid "Report this"
-msgstr ""
+msgstr "これを報告"
 
 #: src/ui/common.tsx
 msgctxt "what pressing a folded step does"
 msgid "open"
-msgstr ""
+msgstr "開く"
 
 #: src/ui/common.tsx
 msgid "Choose a file"
-msgstr ""
+msgstr "ファイルを選択"
 
 #: cli/args.ts
 msgid "the radios, or what one of them needs"
-msgstr ""
+msgstr "無線機の一覧、または特定の無線機に必要なもの"
 
 #: cli/args.ts
 msgid "the releases and the development build"
-msgstr ""
+msgstr "リリースと開発版ビルド"
 
 #: cli/args.ts
 msgid "save a radio's firmware files"
-msgstr ""
+msgstr "無線機のファームウェアファイルを保存する"
 
 #: cli/args.ts
 msgid "read the radio into a backup zip"
-msgstr ""
+msgstr "無線機を読み出してバックアップ zip にする"
 
 #: cli/args.ts
 msgid "write firmware, or a backup zip, to the radio"
-msgstr ""
+msgstr "ファームウェアまたはバックアップ zip を無線機に書き込む"
 
 #: cli/args.ts
 msgid "the serial ports on this computer"
-msgstr ""
+msgstr "このコンピューターのシリアルポート"
 
 #: cli/args.ts
 msgid "let this computer reach radios without sudo (Linux)"
-msgstr ""
+msgstr "sudo なしで無線機にアクセスできるようにする（Linux）"
 
 #: cli/args.ts
 msgid "openrtx-flasher: back up and flash radios with OpenRTX from a terminal."
-msgstr ""
+msgstr "openrtx-flasher：ターミナルから無線機をバックアップし、OpenRTX を書き込みます。"
 
 #. <radio> and "radios" are words of the command line and stay as they are
 #: cli/args.ts
 msgid "<radio> is a name from \"radios\", such as c62 or mduv3x0."
-msgstr ""
+msgstr "<radio> は \"radios\" に表示される名前です（例：c62、mduv3x0）。"
 
 #. <firmware> is a word of the command line and stays as it is
 #: cli/args.ts
 msgid "<firmware> is one of:"
-msgstr ""
+msgstr "<firmware> は次のいずれかです："
 
 #: cli/args.ts
 msgid "the current release"
-msgstr ""
+msgstr "最新リリース"
 
 #: cli/args.ts
 msgid "a past release"
-msgstr ""
+msgstr "過去のリリース"
 
 #: cli/args.ts
 msgid "the development build (the latest CI build of master)"
-msgstr ""
+msgstr "開発版ビルド（master の最新の CI ビルド）"
 
 #. a list of examples of what can be typed; 588 is a pull request's number
 #: cli/args.ts
 msgid "588, my-branch, owner:branch, or a github.com pull request or branch address"
-msgstr ""
+msgstr "588、my-branch、owner:branch、または github.com のプルリクエストかブランチのアドレス"
 
 #: cli/args.ts
 msgid "the CI build of a pull request, branch or fork"
-msgstr ""
+msgstr "プルリクエスト、ブランチ、またはフォークの CI ビルド"
 
 #. one of the things <firmware> can be, in a list: "a file" on this computer
 #: cli/args.ts
 msgid "a file"
-msgstr ""
+msgstr "ファイル"
 
 #. one of the things <firmware> can be, in a list: "a file" on this computer
 #: cli/args.ts
 msgid "firmware, a CI zip, or a backup zip made by \"backup\" or the web page"
-msgstr ""
+msgstr "ファームウェア、CI の zip、または \"backup\" かウェブページで作ったバックアップ zip"
 
 #: cli/args.ts
 msgid "Options:"
-msgstr ""
+msgstr "オプション："
 
 #: cli/args.ts
 msgid "the serial port the radio is on (RT-4D, C62); see \"ports\""
-msgstr ""
+msgstr "無線機がつながっているシリアルポート（RT-4D、C62）。\"ports\" を参照"
 
 #: cli/args.ts
 msgid "where \"backup\" and \"fetch\" save (default: this folder)"
-msgstr ""
+msgstr "\"backup\" と \"fetch\" の保存先（既定：このフォルダー）"
 
 #: cli/args.ts
 msgid "back up a radio that already has a backup in --out"
-msgstr ""
+msgstr "--out にすでにバックアップがある無線機をバックアップする"
 
 #: cli/args.ts
 msgid "do not ask before writing"
-msgstr ""
+msgstr "書き込む前に確認しない"
 
 #: cli/args.ts
 msgid "go on with a radio nobody has checked this tool on"
-msgstr ""
+msgstr "このツールがまだ実機で確認されていない無線機でも続行する"
 
 #: cli/args.ts
 msgid "where firmware comes from (default OpenRTX/OpenRTX)"
-msgstr ""
+msgstr "ファームウェアの入手元（既定：OpenRTX/OpenRTX）"
 
 #: cli/args.ts
 msgid "use this cskburn for the C62 instead of the pinned download"
-msgstr ""
+msgstr "C62 用に、固定バージョンのダウンロードの代わりにこの cskburn を使う"
 
 #. fail, protected, wrongmode and slow are values to type and stay as they are
 #: cli/args.ts
 msgid "simulated radio, no hardware: fail, protected, wrongmode or slow"
-msgstr ""
+msgstr "シミュレートされた無線機（実機なし）：fail、protected、wrongmode、slow のいずれか"
 
 #: cli/args.ts
 msgid "\"setup\": print the udev rule file and change nothing"
-msgstr ""
+msgstr "\"setup\"：udev ルールファイルを表示するだけで、何も変更しない"
 
 #. {languages} is a list of language codes: en, es, fr
 #: cli/args.ts
 msgid "the language to speak ({languages}); default: this computer's"
-msgstr ""
+msgstr "表示言語（{languages}）。既定：このコンピューターの言語"
 
 #. two lines of at most 80 characters; break the translation where it fits
 #: cli/args.ts
@@ -2929,155 +2929,157 @@ msgid ""
 "Listing and release files need no login. GitHub only gives CI builds to logged-in\n"
 "users: without GITHUB_TOKEN they are downloaded through nightly.link instead."
 msgstr ""
+"一覧とリリースファイルの取得にログインは不要です。CI ビルドは、GitHub への\n"
+"ログインが必要なため、GITHUB_TOKEN がなければ nightly.link 経由で取得します。"
 
 #: cli/args.ts
 msgid "There is no \"{name}\" command."
-msgstr ""
+msgstr "\"{name}\" というコマンドはありません。"
 
 #: cli/args.ts
 msgid "\"backup\" needs a radio."
-msgstr ""
+msgstr "\"backup\" には無線機の指定が必要です。"
 
 #. {name} is the command that was typed: fetch or flash
 #: cli/args.ts
 msgid "\"{name}\" needs a radio and a firmware."
-msgstr ""
+msgstr "\"{name}\" には無線機とファームウェアの指定が必要です。"
 
 #. {name} is a command and {word} is the first word typed after everything the command takes
 #: cli/args.ts
 msgid "\"{name}\" does not take \"{word}\"."
-msgstr ""
+msgstr "\"{name}\" は \"{word}\" を受け付けません。"
 
 #. {folder} is a folder's path and {why} is the operating system's reason, in its own words
 #: cli/backups.ts
 msgid "Backups cannot be saved in {folder}: {why}. Nothing was read. Name another folder with --out."
-msgstr ""
+msgstr "{folder} にバックアップを保存できません：{why}。何も読み出していません。--out で別のフォルダーを指定してください。"
 
 #: cli/bin.ts
 msgid "Downloading cskburn {version} from LISTENAI (once)"
-msgstr ""
+msgstr "LISTENAI から cskburn {version} をダウンロード中（初回のみ）"
 
 #. {why} is the reason as the network library gives it
 #: cli/cskburn.ts
 msgid "Could not download cskburn ({why}). Check your connection, or name a cskburn you already have with --cskburn."
-msgstr ""
+msgstr "cskburn をダウンロードできませんでした（{why}）。接続を確認するか、手元にある cskburn を --cskburn で指定してください。"
 
 #. {actual} is a checksum, 64 hex digits
 #: cli/cskburn.ts
 msgid "The cskburn download does not match its checksum (got {actual}), so it was not used."
-msgstr ""
+msgstr "ダウンロードした cskburn がチェックサムと一致しない（実際の値は {actual}）ため、使用しませんでした。"
 
 #: cli/cskburn.ts
 msgid "Could not unpack the cskburn download. Install cskburn yourself and name it with --cskburn."
-msgstr ""
+msgstr "ダウンロードした cskburn を展開できませんでした。cskburn を自分でインストールし、--cskburn で指定してください。"
 
 #: cli/cskburn.ts
 msgid "The simulated C62 runs the WebAssembly build of cskburn, and this computer has none. In a checkout of the project, \"npm run vendor\" builds it."
-msgstr ""
+msgstr "シミュレートされた C62 は WebAssembly 版の cskburn で動作しますが、このコンピューターにはありません。プロジェクトをチェックアウトしたフォルダーで \"npm run vendor\" を実行するとビルドできます。"
 
 #. {what} names a file and the build it is from: "openrtx_c62.bin of v0.4.5"
 #: cli/firmware.ts
 msgid "Downloading {what}"
-msgstr ""
+msgstr "{what} をダウンロード中"
 
 #. {what} names a file and the build it is from: "openrtx_c62.bin of v0.4.5"
 #: cli/firmware.ts
 msgid "Could not download {what}. Check your connection and try again."
-msgstr ""
+msgstr "{what} をダウンロードできませんでした。接続を確認して、もう一度試してください。"
 
 #. {what} names a file and the build it is from: "openrtx_c62.bin of v0.4.5"
 #: cli/firmware.ts
 msgid "Could not download {what} (HTTP {status})."
-msgstr ""
+msgstr "{what} をダウンロードできませんでした（HTTP {status}）。"
 
 #. {what} names a file and the build it is from: "openrtx_c62.bin of v0.4.5"
 #: cli/firmware.ts
 msgid "{what} is not the file GitHub described, so it was not used."
-msgstr ""
+msgstr "{what} は GitHub が示したファイルと異なるため、使用しませんでした。"
 
 #. {why} is the operating system's reason, in its own words
 #: cli/firmware.ts
 msgid "The download could not be kept in the cache ({why}); it is used all the same."
-msgstr ""
+msgstr "ダウンロードしたファイルをキャッシュに保存できませんでした（{why}）。ファイルはそのまま使用します。"
 
 #: cli/firmware.ts
 msgid "\"{text}\" is not a repository. Write it as owner/name."
-msgstr ""
+msgstr "\"{text}\" はリポジトリではありません。owner/name の形式で指定してください。"
 
 #. {build} names a CI build, such as "pull request #588"; {radio} is a radio's name
 #: cli/firmware.ts
 msgid "The build of {build} has no firmware for the {radio}."
-msgstr ""
+msgstr "{build} のビルドには {radio} 用のファームウェアがありません。"
 
 #: cli/firmware.ts
 msgid "GitHub no longer keeps the build of {build}. Run it again, or pick another."
-msgstr ""
+msgstr "{build} のビルドは、もう GitHub に保持されていません。ビルドを再実行するか、別のビルドを選んでください。"
 
 #. names a download, as in "Downloading {file} of {build} from GitHub"; {build} is such as "pull request #588"
 #: cli/firmware.ts
 msgid "{file} of {build} from GitHub"
-msgstr ""
+msgstr "GitHub から {build} の {file}"
 
 #. names a download, as in "Downloading {file} of {build} through …"; {build} is such as "pull request #588"
 #: cli/firmware.ts
 msgid "{file} of {build} through nightly.link (GitHub wants a login for CI builds; set GITHUB_TOKEN to use yours)"
-msgstr ""
+msgstr "nightly.link 経由で {build} の {file}（GitHub は CI ビルドの取得にログインを求めます。自分のアカウントを使うには GITHUB_TOKEN を設定してください）"
 
 #: cli/firmware.ts
 msgid "{repo} has no release with firmware."
-msgstr ""
+msgstr "{repo} には、ファームウェアを含むリリースがありません。"
 
 #: cli/firmware.ts
 msgid "There is no file {file}."
-msgstr ""
+msgstr "ファイル {file} がありません。"
 
 #: cli/firmware.ts
 msgid "{repo} has no release {release}."
-msgstr ""
+msgstr "{repo} にはリリース {release} がありません。"
 
 #. names a download, as in "Downloading {file} of {build}"; {build} is a release or a build, such as "v0.4.5"
 #: cli/firmware.ts
 msgid "{file} of {build}"
-msgstr ""
+msgstr "{build} の {file}"
 
 #. {done} and {total} are sizes such as "120 KB"
 #: cli/io.ts
 msgid "Reading {done} of {total} ({percent}%)"
-msgstr ""
+msgstr "読み出し中 {done} / {total}（{percent}%）"
 
 #: cli/io.ts
 msgid "Erasing ({percent}%)"
-msgstr ""
+msgstr "消去中（{percent}%）"
 
 #. {done} and {total} are sizes such as "120 KB"
 #: cli/io.ts
 msgid "Writing {done} of {total} ({percent}%)"
-msgstr ""
+msgstr "書き込み中 {done} / {total}（{percent}%）"
 
 #. {done} and {total} are sizes such as "120 KB"
 #: cli/io.ts
 msgid "Checking what was written {done} of {total} ({percent}%)"
-msgstr ""
+msgstr "書き込んだ内容を確認中 {done} / {total}（{percent}%）"
 
 #. {asked} is what was typed after --lang; {languages} is a list of language codes: en, es, fr
 #: cli/locale.ts
 msgid "There is no language \"{asked}\". --lang takes one of: {languages}."
-msgstr ""
+msgstr "\"{asked}\" という言語はありません。--lang に指定できるのは次のいずれかです：{languages}。"
 
 #. {platform} is the computer's kind as Node names it: linux-arm64
 #: cli/main.ts
 msgid "There is no ready-made cskburn for this computer ({platform}). Build it from https://github.com/LISTENAI/cskburn and name it with --cskburn."
-msgstr ""
+msgstr "このコンピューター（{platform}）用のビルド済み cskburn はありません。https://github.com/LISTENAI/cskburn からビルドし、--cskburn で指定してください。"
 
 #. {file} is the path of the udev rule file
 #: cli/main.ts
 msgid "{file} is from another version of this tool; this one replaces it."
-msgstr ""
+msgstr "{file} はこのツールの別のバージョンのものです。このバージョンのもので置き換えます。"
 
 #. {file} is the path of the udev rule file, which is printed below this
 #: cli/main.ts
 msgid "Linux gives a new USB device to root. A udev rule hands radios in flashing mode to whoever is logged in at this computer, so this tool can reach them as you. It is one file, {file}:"
-msgstr ""
+msgstr "Linux では、新しい USB デバイスは root のものになります。udev ルールを使うと、書き込みモードの無線機が、このコンピューターにログインしているユーザーに渡されるので、このツールが自分の権限で無線機にアクセスできます。ルールは 1 つのファイル {file} です："
 
 #. two lines of at most 100 characters; break the translation where it fits
 #: cli/main.ts
@@ -3085,23 +3087,25 @@ msgid ""
 "Installing it takes three commands: copy the file into place, reload the rules, apply them to\n"
 "devices already connected."
 msgstr ""
+"インストールには 3 つのコマンドを使います：ファイルを所定の場所にコピーし、ルールを\n"
+"再読み込みし、接続済みのデバイスに適用します。"
 
 #: cli/main.ts
 msgid "Run them now? sudo asks for your password."
-msgstr ""
+msgstr "いま実行しますか？ sudo がパスワードを尋ねます。"
 
 #. {file} is the path of a copy of the udev rule file
 #: cli/main.ts
 msgid "Nothing was changed. Run the commands above yourself, then try again. {file} holds the file."
-msgstr ""
+msgstr "何も変更していません。上のコマンドを自分で実行してから、もう一度試してください。ファイルは {file} にあります。"
 
 #: cli/main.ts
 msgid "That failed (exit code {code}), and the rest was not run."
-msgstr ""
+msgstr "失敗しました（終了コード {code}）。残りのコマンドは実行していません。"
 
 #: cli/main.ts
 msgid "Installed {file}. Delete it to undo this."
-msgstr ""
+msgstr "{file} をインストールしました。元に戻すには、このファイルを削除してください。"
 
 #. {file} is the path of the udev rule file; {command} is a command to type, on a line of its own
 #: cli/main.ts
@@ -3109,772 +3113,774 @@ msgid ""
 "{file} is installed, and the radio is still refused. The rule gives devices to someone logged in at this computer: not over SSH, and not where systemd-logind does not run. Unplug the radio, put it in flashing mode again and try once more. If it is still refused, run this once as root:\n"
 "  {command}"
 msgstr ""
+"{file} はインストール済みですが、無線機へのアクセスがまだ拒否されます。このルールがデバイスを渡す相手は、このコンピューターに直接ログインしているユーザーです。SSH 経由の場合や、systemd-logind が動作していない環境では渡されません。無線機のケーブルを抜き、もう一度書き込みモードにしてから、再度試してください。それでも拒否される場合は、root で次のコマンドを一度実行してください：\n"
+"  {command}"
 
 #: cli/main.ts
 msgid "Looking for the {radio} again."
-msgstr ""
+msgstr "{radio} をもう一度探しています。"
 
 #: cli/main.ts
 msgid "There is no radio \"{id}\". \"openrtx-flasher radios\" lists them."
-msgstr ""
+msgstr "\"{id}\" という無線機はありません。\"openrtx-flasher radios\" で一覧を表示できます。"
 
 #: cli/main.ts
 #: cli/node-env.ts
 msgid "Windows keeps this kind of USB device to itself. Use the Connect Systems Factory Tool with the .bin file instead."
-msgstr ""
+msgstr "Windows はこの種類の USB デバイスを占有します。代わりに、Connect Systems の Factory Tool と .bin ファイルを使ってください。"
 
 #: cli/main.ts
 msgid "macOS keeps USB drives to itself, and only an administrator can take one over. Run this command with \"sudo\" in front."
-msgstr ""
+msgstr "macOS は USB ドライブを占有し、制御を取得できるのは管理者だけです。このコマンドの先頭に \"sudo\" を付けて実行してください。"
 
 #: cli/main.ts
 msgid "On Windows the radio needs the WinUSB driver. Install it once with Zadig while the radio is in flashing mode."
-msgstr ""
+msgstr "Windows では、無線機に WinUSB ドライバーが必要です。無線機を書き込みモードにした状態で、Zadig を使って一度だけインストールしてください。"
 
 #: cli/main.ts
 msgctxt "how a radio is connected"
 msgid "serial programming cable"
-msgstr ""
+msgstr "シリアルプログラミングケーブル"
 
 #: cli/main.ts
 msgctxt "how a radio is connected"
 msgid "USB drive"
-msgstr ""
+msgstr "USB ドライブ"
 
 #: cli/main.ts
 msgctxt "how a radio is connected"
 msgid "USB"
-msgstr ""
+msgstr "USB"
 
 #: cli/main.ts
 msgctxt "what a backup of a radio is"
 msgid "not possible"
-msgstr ""
+msgstr "不可"
 
 #: cli/main.ts
 msgctxt "what a backup of a radio is"
 msgid "copy a file off its drive"
-msgstr ""
+msgstr "ドライブからファイルをコピー"
 
 #. what a backup of a radio is, after "backup:"; {time} is how long it takes, such as "about 2 minutes"
 #: cli/main.ts
 msgid "read in {mode, select, normal {normal} other {flashing}} mode, {time}; {restorable, select, yes {can be flashed back} other {a record, cannot be written back}}"
-msgstr ""
+msgstr "{mode, select, normal {通常} other {書き込み}}モードで読み出し、{time}。{restorable, select, yes {書き戻し可能} other {記録のみで書き戻し不可}}"
 
 #: cli/main.ts
 msgid "That is every memory the radio has."
-msgstr ""
+msgstr "これが、この無線機のメモリーのすべてです。"
 
 #. heads a list of the memories of the radio that a backup does not hold completely
 #: cli/main.ts
 msgid "Not saved whole, each a critical gap:"
-msgstr ""
+msgstr "完全には保存されないもの（いずれも重大な欠落）："
 
 #: cli/main.ts
 msgid "What is lost, and how each gap can be closed: {url}"
-msgstr ""
+msgstr "失われるものと、それぞれの欠落を埋める方法：{url}"
 
 #. {flashed}, {backedUp} and {pageDate} are dates: 2026-11-26; "one" is the radio
 #: cli/main.ts
 msgid "On real hardware: {tool, select, both {this tool was checked on a real one for flashing ({flashed}) and backing up ({backedUp})} flash {this tool was checked on a real one for flashing ({flashed})} backup {this tool was checked on a real one for backing up ({backedUp})} other {this tool has not been checked on a real one}}; {page, select, yes {the web page was ({pageDate})} other {nor has the web page}}"
-msgstr ""
+msgstr "実機での確認：{tool, select, both {このツールは書き込み（{flashed}）とバックアップ（{backedUp}）を実機で確認済み} flash {このツールは書き込みを実機で確認済み（{flashed}）} backup {このツールはバックアップを実機で確認済み（{backedUp}）} other {このツールは実機で未確認}}。{page, select, yes {ウェブページは確認済み（{pageDate}）} other {ウェブページは未確認}}"
 
 #. <radio> is a word of the command line and stays as it is
 #: cli/main.ts
 msgid "Radios, by the name to use for <radio>:"
-msgstr ""
+msgstr "無線機の一覧（<radio> に指定する名前順）："
 
 #. one line about a radio: {connection} is how it is connected ("USB"), {backup} what a backup of it is ("not possible")
 #: cli/main.ts
 msgid "{connection}; backup: {backup}"
-msgstr ""
+msgstr "{connection}。バックアップ：{backup}"
 
 #. {radios} is a list of radios' names for the command line: c62, mduv3x0
 #: cli/main.ts
 msgid "Flashing was checked with this tool on real hardware for: {radios}."
-msgstr ""
+msgstr "このツールによる書き込みを実機で確認済みの無線機：{radios}。"
 
 #: cli/main.ts
 msgid "Flashing was checked with this tool on real hardware for: none of them yet."
-msgstr ""
+msgstr "このツールによる書き込みを実機で確認済みの無線機：まだありません。"
 
 #. {radios} is a list of radios' names for the command line: c62, mduv3x0
 #: cli/main.ts
 msgid "Backing up was checked with this tool on real hardware for: {radios}."
-msgstr ""
+msgstr "このツールによるバックアップを実機で確認済みの無線機：{radios}。"
 
 #: cli/main.ts
 msgid "Backing up was checked with this tool on real hardware for: none of them yet."
-msgstr ""
+msgstr "このツールによるバックアップを実機で確認済みの無線機：まだありません。"
 
 #. the part in quotes is a command to type and stays as it is
 #: cli/main.ts
 msgid "\"openrtx-flasher radios <radio>\" says what one of them needs."
-msgstr ""
+msgstr "\"openrtx-flasher radios <radio>\" で、特定の無線機に必要なものを表示します。"
 
 #. {connection} is how the radio is connected: "USB", "USB drive", "serial programming cable"
 #: cli/main.ts
 msgid "Connection: {connection}"
-msgstr ""
+msgstr "接続：{connection}"
 
 #. {ext} is the ending of a file's name: bin
 #: cli/main.ts
 msgid "Firmware: a .{ext} file"
-msgstr ""
+msgstr "ファームウェア：.{ext} ファイル"
 
 #. {file} is a file's name, {what} says what the file is ("DSP image") and {address} is a hex number
 #: cli/main.ts
 msgid "Also needs {file} from the same build: the {what}, written at 0x{address}"
-msgstr ""
+msgstr "同じビルドの {file} も必要です：{what}。0x{address} に書き込まれます"
 
 #. heads the steps that put the radio in flashing mode
 #: cli/main.ts
 msgid "Flashing mode:"
-msgstr ""
+msgstr "書き込みモード："
 
 #: cli/main.ts
 msgid "Flashing mode (a best guess: the OpenRTX documentation does not say):"
-msgstr ""
+msgstr "書き込みモード（推定です。OpenRTX のドキュメントには記載がありません）："
 
 #. {after} is a sentence or more about what the radio does once it is flashed
 #: cli/main.ts
 msgid "After flashing: {after}"
-msgstr ""
+msgstr "書き込み後：{after}"
 
 #. {summary} is what a backup of the radio is: "read in flashing mode, about 2 minutes; can be flashed back"
 #: cli/main.ts
 msgid "Backup: {summary}."
-msgstr ""
+msgstr "バックアップ：{summary}。"
 
 #. {holds} is what the backup holds, as the page words it: "the whole internal flash (1 MB)"
 #: cli/main.ts
 msgid "It holds {holds}."
-msgstr ""
+msgstr "内容：{holds}。"
 
 #. {text} is a sentence or more about how this radio is backed up, or why it cannot be
 #: cli/main.ts
 msgid "Backup: {text}"
-msgstr ""
+msgstr "バックアップ：{text}"
 
 #. {tool} is the name of the program people usually flash this radio with, {url} its address
 #: cli/main.ts
 msgid "The usual tool: {tool}, {url}"
-msgstr ""
+msgstr "通常のツール：{tool}、{url}"
 
 #. {repo} is a GitHub repository: OpenRTX/OpenRTX; <firmware> is a word of the command line and stays as it is
 #: cli/main.ts
 msgid "Firmware from {repo}, by the word to use for <firmware>:"
-msgstr ""
+msgstr "{repo} のファームウェア（<firmware> に指定する語ごと）："
 
 #: cli/main.ts
 msgid "No release has firmware attached."
-msgstr ""
+msgstr "ファームウェアが添付されたリリースはありません。"
 
 #. follows the name of a branch; {date} is a date (2026-10-04) and {commit} seven hex digits
 #: cli/main.ts
 msgid "the development build of {date}, commit {commit}"
-msgstr ""
+msgstr "{date} の開発版ビルド、コミット {commit}"
 
 #. {problem} is a sentence saying why the development build could not be looked up
 #: cli/main.ts
 msgid "The development build: {problem}"
-msgstr ""
+msgstr "開発版ビルド：{problem}"
 
 #. ends the list of what can be typed for <firmware>
 #: cli/main.ts
 msgid "Also: a pull request number, a branch, owner:branch for a fork, or a file."
-msgstr ""
+msgstr "このほか、プルリクエスト番号、ブランチ、フォークの owner:branch、ファイルも指定できます。"
 
 #: cli/main.ts
 msgid "A simulated radio needs no port."
-msgstr ""
+msgstr "シミュレートされた無線機にポートは不要です。"
 
 #: cli/main.ts
 #: cli/node-env.ts
 msgid "This computer has no serial port. Plug in the programming cable."
-msgstr ""
+msgstr "このコンピューターにはシリアルポートがありません。プログラミングケーブルを接続してください。"
 
 #. {model} and {radio} are radios' names
 #: cli/main.ts
 msgid "This backup is of a {model}, not a {radio}."
-msgstr ""
+msgstr "これは {radio} ではなく {model} のバックアップです。"
 
 #: cli/main.ts
 msgid "This backup was read through the radio’s original firmware. It is a record of what could be read from the radio and cannot be written back."
-msgstr ""
+msgstr "このバックアップは、無線機の純正ファームウェア経由で読み出したものです。無線機から読み出せた内容の記録であり、書き戻すことはできません。"
 
 #. {build} names a release or a build ("v0.4.5"); the file's name stays as it is
 #: cli/main.ts
 msgid "{build} has no firmware for the {radio}. Its file is called openrtx_{id}_<version>.{ext} (or zephyr.bin)."
-msgstr ""
+msgstr "{build} には {radio} 用のファームウェアがありません。ファイル名は openrtx_{id}_<version>.{ext}（または zephyr.bin）です。"
 
 #. {build} names a release or a build ("v0.4.5"); the file's name stays as it is
 #: cli/main.ts
 msgid "{build} has no firmware for the {radio}. Its file is called openrtx_{id}_<version>.{ext}."
-msgstr ""
+msgstr "{build} には {radio} 用のファームウェアがありません。ファイル名は openrtx_{id}_<version>.{ext} です。"
 
 #: cli/main.ts
 msgid "That is a backup, not firmware."
-msgstr ""
+msgstr "これはバックアップであり、ファームウェアではありません。"
 
 #. {path} is a file's path, {size} is such as "237 KB" and {hash} is 64 hex digits
 #: cli/main.ts
 msgid "Saved {path} ({size}, SHA-256 {hash})"
-msgstr ""
+msgstr "{path} を保存しました（{size}、SHA-256 {hash}）"
 
 #. {tool} is the name of the program people usually flash this radio with, {url} its address
 #: cli/main.ts
 msgid "To write it yourself: {tool}, {url}"
-msgstr ""
+msgstr "自分で書き込む場合：{tool}、{url}"
 
 #: cli/main.ts
 msgid "Simulator: this goes to a simulated radio. Nothing is sent to real hardware."
-msgstr ""
+msgstr "シミュレーター：書き込み先はシミュレートされた無線機です。実機には何も送信されません。"
 
 #. {details} is the version, the computer and the date of the check, as they were noted
 #: cli/main.ts
 msgid "Flashing was checked on a real radio: {details}."
-msgstr ""
+msgstr "書き込みは実機で確認済みです：{details}。"
 
 #. {details} is the version, the computer and the date of the check, as they were noted
 #: cli/main.ts
 msgid "Backing up was checked on a real radio: {details}."
-msgstr ""
+msgstr "バックアップは実機で確認済みです：{details}。"
 
 #: cli/main.ts
 msgid "Nobody has checked flashing a real {radio} with this command-line tool yet. A failed flash can leave the radio without working firmware until you flash it again with the usual tool."
-msgstr ""
+msgstr "このコマンドラインツールによる {radio} の実機への書き込みは、まだ誰も確認していません。書き込みに失敗すると、通常のツールでもう一度書き込むまで、無線機に動作するファームウェアがない状態になることがあります。"
 
 #: cli/main.ts
 msgid "Nobody has checked backing up a real {radio} with this command-line tool yet. Reading does not change the radio, but what an unchecked reader saves may be wrong or incomplete."
-msgstr ""
+msgstr "このコマンドラインツールによる {radio} の実機のバックアップは、まだ誰も確認していません。読み出しで無線機の内容は変わりませんが、未確認の読み出し処理が保存した内容は、誤っていたり不完全だったりする可能性があります。"
 
 #. "one" is a radio of this kind; {date} is a date: 2026-11-26
 #: cli/main.ts
 msgid "Backing up one was checked ({date}); flashing is another path through this tool."
-msgstr ""
+msgstr "この機種のバックアップは確認済みです（{date}）。書き込みは、このツールの中で別の経路を通ります。"
 
 #. "one" is a radio of this kind; {date} is a date: 2026-11-26
 #: cli/main.ts
 msgid "Flashing one was checked ({date}); backing up is another path through this tool."
-msgstr ""
+msgstr "この機種への書き込みは確認済みです（{date}）。バックアップは、このツールの中で別の経路を通ります。"
 
 #: cli/main.ts
 msgid "The web page was checked on one; this tool reaches the radio another way."
-msgstr ""
+msgstr "ウェブページはこの機種で確認済みです。このツールは別の方法で無線機にアクセスします。"
 
 #: cli/main.ts
 msgid "I can recover my radio: go on?"
-msgstr ""
+msgstr "自分で無線機を復旧できます。続行しますか？"
 
 #: cli/main.ts
 msgid "Read the radio all the same?"
-msgstr ""
+msgstr "それでも無線機を読み出しますか？"
 
 #: cli/main.ts
 msgid "Stopped. Nothing was sent to the radio."
-msgstr ""
+msgstr "中止しました。無線機には何も送信していません。"
 
 #: cli/main.ts
 msgid "Stopped: add --experimental to go on. Nothing was sent to the radio."
-msgstr ""
+msgstr "中止しました。続行するには --experimental を付けてください。無線機には何も送信していません。"
 
 #: cli/main.ts
 msgid "The {radio} is flashed by copying a file onto its USB drive:"
-msgstr ""
+msgstr "{radio} への書き込みは、USB ドライブにファイルをコピーして行います："
 
 #. the part in quotes is a command to type; {id} and {firmware} are the words that were typed
 #: cli/main.ts
 msgid "Get the file with \"openrtx-flasher fetch {id} {firmware}\" and copy it onto the drive."
-msgstr ""
+msgstr "\"openrtx-flasher fetch {id} {firmware}\" でファイルを取得し、ドライブにコピーしてください。"
 
 #: cli/main.ts
 msgid "This is a backup of the whole flash. The flashing mode this tool uses for the {radio} cannot write one. Nothing was sent to the radio."
-msgstr ""
+msgstr "これはフラッシュメモリー全体のバックアップです。このツールが {radio} に使う書き込みモードでは、これを書き込めません。無線機には何も送信していません。"
 
 #. {file} is a file's name, {size} is such as "237 KB", {what} says what the file is ("DSP image"), {address} is a hex number
 #: cli/main.ts
 msgid "{file}, {size}: the {what}, written at 0x{address} in the same run"
-msgstr ""
+msgstr "{file}、{size}：{what}。同じ実行の中で 0x{address} に書き込まれます"
 
 #. {missing} and {file} are files' names; {what} says what the missing file is ("DSP image")
 #: cli/main.ts
 msgid "This build has no {missing}. OpenRTX on the {radio} needs its {what} as well as {file}: without it the radio starts with a black screen. Use the build zip, which has both, unless this radio already runs OpenRTX."
-msgstr ""
+msgstr "このビルドには {missing} がありません。{radio} の OpenRTX には、{file} に加えて {what} も必要です。これがないと、無線機は黒い画面のまま起動します。この無線機がすでに OpenRTX で動作している場合を除き、両方が入っているビルドの zip を使ってください。"
 
 #: cli/main.ts
 msgid "Put the radio in flashing mode (a best guess: the OpenRTX documentation does not say):"
-msgstr ""
+msgstr "無線機を書き込みモードにしてください（推定です。OpenRTX のドキュメントには記載がありません）："
 
 #: cli/main.ts
 msgid "Put the radio in flashing mode:"
-msgstr ""
+msgstr "無線機を書き込みモードにしてください："
 
 #. {file} is the firmware file's name and {radio} is the radio's name
 #: cli/main.ts
 msgid "Write {file} to the {radio} now?"
-msgstr ""
+msgstr "{file} を {radio} にいま書き込みますか？"
 
 #: cli/main.ts
 msgid "Stopped: add --yes to write without being asked. Nothing was sent to the radio."
-msgstr ""
+msgstr "中止しました。確認なしで書き込むには --yes を付けてください。無線機には何も送信していません。"
 
 #. {message} is a sentence or more saying what went wrong
 #: cli/main.ts
 msgid "Failed: {message} Put the radio back in flashing mode and try again."
-msgstr ""
+msgstr "失敗しました：{message}無線機をもう一度書き込みモードにして、やり直してください。"
 
 #. {url} is the address of the issue tracker, with the report filled in
 #: cli/main.ts
 msgid "To report this: {url}"
-msgstr ""
+msgstr "報告するには：{url}"
 
 #. {after} is a sentence or more about what the radio does once it is flashed
 #: cli/main.ts
 msgid "Done. {after}"
-msgstr ""
+msgstr "完了しました。{after}"
 
 #: cli/main.ts
 msgid "Simulator: the simulated radio holds exactly what was written."
-msgstr ""
+msgstr "シミュレーター：シミュレートされた無線機には、書き込んだ内容がそのまま入っています。"
 
 #: cli/main.ts
 msgid "Did the radio start OpenRTX? Your answer helps get the {radio} checked with this tool."
-msgstr ""
+msgstr "無線機で OpenRTX は起動しましたか？ ご回答は、このツールで {radio} を確認済みにするために役立ちます。"
 
 #. an answer to "Did the radio start OpenRTX?", before a link
 #: cli/main.ts
 msgctxt "answer to a question"
 msgid "Yes:"
-msgstr ""
+msgstr "はい："
 
 #. an answer to "Did the radio start OpenRTX?", before a link
 #: cli/main.ts
 msgctxt "answer to a question"
 msgid "No:"
-msgstr ""
+msgstr "いいえ："
 
 #: cli/main.ts
 msgid "A link opens the issue tracker with the report filled in, for you to read and send. Nothing is sent by itself."
-msgstr ""
+msgstr "リンクを開くと、レポートが入力された状態で課題トラッカーが開きます。内容を読んでから送信できます。自動的には何も送信されません。"
 
 #. {holds} is what the backup holds ("the whole internal flash (1 MB)"), {time} how long it takes ("about 2 minutes")
 #: cli/main.ts
 msgid "Backing up the {radio}: {holds}. It takes {time}."
-msgstr ""
+msgstr "{radio} をバックアップします：{holds}。所要時間：{time}。"
 
 #: cli/main.ts
 msgid "The backup is the way back to what the radio runs now: \"flash\" can write it back."
-msgstr ""
+msgstr "このバックアップがあれば、無線機を現在の状態に戻せます。\"flash\" で書き戻せます。"
 
 #: cli/main.ts
 msgid "The backup cannot be written back. It is a record of what could be read from the radio, not of everything in it."
-msgstr ""
+msgstr "このバックアップを書き戻すことはできません。これは無線機から読み出せた内容の記録であり、無線機の中身すべての記録ではありません。"
 
 #: cli/main.ts
 msgid "The radio must be in normal mode: switched on without holding any keys, with the programming cable connected."
-msgstr ""
+msgstr "無線機は通常モードにしておく必要があります。どのキーも押さずに電源を入れ、プログラミングケーブルを接続してください。"
 
 #: cli/main.ts
 msgid "The radio must be in flashing mode:"
-msgstr ""
+msgstr "無線機は書き込みモードにしておく必要があります："
 
 #. {id} is the end of the radio's ID, {folder} a folder's path and {file} the backup's file name
 #: cli/main.ts
 msgid "This radio (ID ending {id}) already has a backup in {folder}: {file}. Nothing more was read. Add --again to read it anyway."
-msgstr ""
+msgstr "この無線機（ID の末尾 {id}）のバックアップは、すでに {folder} にあります：{file}。追加の読み出しは行っていません。それでも読み出すには --again を付けてください。"
 
 #. {id} is the end of the radio's ID and {folder} a folder's path
 #: cli/main.ts
 msgid "This radio (ID ending {id}) already has a backup in {folder}: see there. Nothing more was read. Add --again to read it anyway."
-msgstr ""
+msgstr "この無線機（ID の末尾 {id}）のバックアップは、すでに {folder} にあります。そちらを確認してください。追加の読み出しは行っていません。それでも読み出すには --again を付けてください。"
 
 #. {folder} is a folder's path and {why} is the operating system's reason, in its own words
 #: cli/main.ts
 msgid "The radio was read, but the backup could not be saved in {folder}: {why}"
-msgstr ""
+msgstr "無線機は読み出しましたが、バックアップを {folder} に保存できませんでした：{why}"
 
 #: cli/main.ts
 msgid "Name a folder you can write to with --out and read the radio again."
-msgstr ""
+msgstr "--out で書き込み可能なフォルダーを指定し、無線機をもう一度読み出してください。"
 
 #. {path} is the backup file's path and {size} is such as "1.2 MB"
 #: cli/main.ts
 msgid "Saved {path} ({size})."
-msgstr ""
+msgstr "{path} を保存しました（{size}）。"
 
 #. {file} is the name of an earlier backup's file
 #: cli/main.ts
 msgid "That is the ID of {file} as well. It is not yet known whether two of these radios can have the same ID, so the radio was read again."
-msgstr ""
+msgstr "これは {file} の ID と同じです。この機種で 2 台の無線機が同じ ID を持つことがあるのかどうか、まだわかっていないため、無線機をもう一度読み出しました。"
 
 #: cli/main.ts
 msgid "Reading ended flashing mode. Put the radio in flashing mode again before you flash it."
-msgstr ""
+msgstr "読み出したため、書き込みモードが終了しました。書き込む前に、無線機をもう一度書き込みモードにしてください。"
 
 #: cli/main.ts
 msgid "Simulator: the backup holds exactly what the simulated radio held, and nothing was written to it."
-msgstr ""
+msgstr "シミュレーター：バックアップには、シミュレートされた無線機の内容がそのまま入っています。無線機には何も書き込んでいません。"
 
 #. {message} is a sentence or more saying what went wrong
 #: cli/main.ts
 msgid "Failed: {message} Check that the radio is in normal mode and try again."
-msgstr ""
+msgstr "失敗しました：{message}無線機が通常モードになっていることを確認して、もう一度試してください。"
 
 #: cli/main.ts
 msgid "macOS needs no setup. The one exception is the CS7000-M17 Plus in robot mode: it is a USB drive, which macOS keeps to itself, so flash it with \"sudo\" in front of the command."
-msgstr ""
+msgstr "macOS ではセットアップは不要です。唯一の例外は、ロボットモードの CS7000-M17 Plus です。これは USB ドライブであり、macOS が占有するため、コマンドの先頭に \"sudo\" を付けて書き込んでください。"
 
 #: cli/main.ts
 msgid "On Windows a USB radio needs the WinUSB driver: install it once with Zadig (https://zadig.akeo.ie) while the radio is in flashing mode. The CS7000-M17 Plus in robot mode cannot be reached from Windows; use the Connect Systems Factory Tool."
-msgstr ""
+msgstr "Windows では、USB 接続の無線機に WinUSB ドライバーが必要です。無線機を書き込みモードにした状態で、Zadig（https://zadig.akeo.ie）を使って一度だけインストールしてください。ロボットモードの CS7000-M17 Plus には、Windows からはアクセスできません。Connect Systems の Factory Tool を使ってください。"
 
 #: cli/main.ts
 msgid "There is nothing to set up here: \"setup\" is for Linux."
-msgstr ""
+msgstr "ここではセットアップするものはありません。\"setup\" は Linux 用です。"
 
 #. {file} is the path of the udev rule file
 #: cli/main.ts
 msgid "Already set up: {file} is current. Delete it to undo this."
-msgstr ""
+msgstr "セットアップ済みです。{file} は最新です。元に戻すには、このファイルを削除してください。"
 
 #. {radios} is a list of radios' names; the parts in quotes are commands and stay as they are
 #: cli/main.ts
 msgid "Radios on a serial cable ({radios}) need none of this: they use a serial port, which Linux gives to the dialout group. If \"ports\" lists the port but opening it is refused, add yourself to that group with \"sudo usermod -aG dialout $USER\", then log out and back in."
-msgstr ""
+msgstr "シリアルケーブルで接続する無線機（{radios}）には、この設定は不要です。これらはシリアルポートを使い、Linux はシリアルポートを dialout グループに割り当てます。\"ports\" にポートが表示されるのに開くことを拒否される場合は、\"sudo usermod -aG dialout $USER\" で自分をこのグループに追加し、ログアウトしてからログインし直してください。"
 
 #. the part in quotes is a command to type and stays as it is
 #: cli/main.ts
 msgid "\"openrtx-flasher --help\" shows what there is."
-msgstr ""
+msgstr "\"openrtx-flasher --help\" で、使える機能を表示します。"
 
 #: cli/main.ts
 msgid "openrtx-flasher, build {build}"
-msgstr ""
+msgstr "openrtx-flasher、ビルド {build}"
 
 #. {why} is the reason as the USB library gives it
 #: cli/node-env.ts
 msgid "The {radio} is connected, but this user may not open it ({why})."
-msgstr ""
+msgstr "{radio} は接続されていますが、このユーザーには開く権限がありません（{why}）。"
 
 #. {package} is the name of an npm package
 #: cli/node-env.ts
 msgid "This computer cannot reach {kind, select, serial {serial} hid {USB HID} other {USB}} radios from the command line: the \"{package}\" package is not installed here. Use the web page, or the usual tool for this radio."
-msgstr ""
+msgstr "このコンピューターでは、コマンドラインから{kind, select, serial {シリアル接続} hid { USB HID 接続} other { USB 接続}}の無線機にアクセスできません。\"{package}\" パッケージがインストールされていません。ウェブページか、この無線機の通常のツールを使ってください。"
 
 #. {why} is the reason as the USB library gives it
 #: cli/node-env.ts
 msgid "Could not take over the radio's USB drive: {why}"
-msgstr ""
+msgstr "無線機の USB ドライブの制御を取得できませんでした：{why}"
 
 #: cli/node-env.ts
 msgid "macOS keeps USB drives to itself. Run the command again with \"sudo\" in front: that lets it take the radio over for as long as the flash lasts."
-msgstr ""
+msgstr "macOS は USB ドライブを占有します。コマンドの先頭に \"sudo\" を付けて、もう一度実行してください。書き込みの間だけ、無線機の制御を取得できるようになります。"
 
 #: cli/node-env.ts
 msgid "This user may not use the radio's USB device. \"openrtx-flasher setup\" lets the person logged in at this computer use it."
-msgstr ""
+msgstr "このユーザーには、無線機の USB デバイスを使う権限がありません。\"openrtx-flasher setup\" を実行すると、このコンピューターにログインしているユーザーが使えるようになります。"
 
 #: cli/node-env.ts
 msgid "No {radio} was found on USB. Connect it and put it in normal mode."
-msgstr ""
+msgstr "USB に {radio} が見つかりません。接続して、通常モードにしてください。"
 
 #: cli/node-env.ts
 msgid "No {radio} was found on USB. Connect it and put it in flashing mode."
-msgstr ""
+msgstr "USB に {radio} が見つかりません。接続して、書き込みモードにしてください。"
 
 #: cli/node-env.ts
 msgid "Which USB device is the radio?"
-msgstr ""
+msgstr "どの USB デバイスが無線機ですか？"
 
 #: cli/node-env.ts
 msgid "No device was chosen."
-msgstr ""
+msgstr "デバイスが選択されませんでした。"
 
 #. {devices} is a list of the devices' names, as they give them
 #: cli/node-env.ts
 msgid "More than one USB device fits ({devices}). Unplug the others and try again."
-msgstr ""
+msgstr "該当する USB デバイスが複数あります（{devices}）。ほかのデバイスを抜いて、もう一度試してください。"
 
 #. {why} is the reason as the USB library gives it
 #: cli/node-env.ts
 msgid "The {radio} is connected, but could not be opened: {why}"
-msgstr ""
+msgstr "{radio} は接続されていますが、開けませんでした：{why}"
 
 #: cli/node-env.ts
 msgid "Which serial port is the radio on?"
-msgstr ""
+msgstr "無線機はどのシリアルポートにつながっていますか？"
 
 #: cli/node-env.ts
 msgid "No serial port was chosen."
-msgstr ""
+msgstr "シリアルポートが選択されませんでした。"
 
 #. {ports} is a list of port names: /dev/ttyUSB0, /dev/ttyUSB1
 #: cli/node-env.ts
 msgid "Say which serial port the radio is on with --port. This computer has: {ports}."
-msgstr ""
+msgstr "無線機がつながっているシリアルポートを --port で指定してください。このコンピューターにあるポート：{ports}。"
 
 #: site/components/BackupGaps.astro
 msgid "The flasher's own read can be made to reach it; it does not yet."
-msgstr ""
+msgstr "書き込みツール自身の読み出しを拡張すれば届きますが、まだ対応していません。"
 
 #: site/components/BackupGaps.astro
 msgid "Saving it needs a dumper, a small reader loaded onto the radio for the occasion, which is not built yet."
-msgstr ""
+msgstr "保存するにはダンパーが必要です。ダンパーは、そのために無線機へ読み込ませる小さな読み出しプログラムで、まだ作られていません。"
 
 #: site/components/BackupGaps.astro
 msgid "Backed up whole"
-msgstr ""
+msgstr "完全にバックアップできる"
 
 #: site/components/BackupGaps.astro
 msgid "{radios}: a backup holds everything the radio keeps, and the flasher can write it back."
-msgstr ""
+msgstr "{radios}：バックアップには無線機が保持している内容がすべて入り、書き込みツールから書き戻せます。"
 
 #: site/components/BackupGaps.astro
 msgid "Not whole, worst first"
-msgstr ""
+msgstr "完全ではない（影響の大きい順）"
 
 #: site/components/BackupGaps.astro
 msgid "Worst first means what is lost for good, and how soon flashing loses it. Each item is a memory the backup does not hold, what that costs you, and whether it can be saved some other way."
-msgstr ""
+msgstr "「影響の大きい順」は、何が完全に失われるか、書き込みによってどれだけ早く失われるかを基準にしています。各項目は、バックアップに入らないメモリー、それによって失うもの、別の方法で保存できるかどうかを示します。"
 
 #: site/components/BackupGaps.astro
 msgid "Not saved: {memory}."
-msgstr ""
+msgstr "保存されない：{memory}。"
 
 #: site/components/BackupGaps.astro
 msgid "Saved in part: {memory}."
-msgstr ""
+msgstr "一部のみ保存：{memory}。"
 
 #: site/components/BackupGaps.astro
 msgid "<a>{tool}</a> reads it today."
-msgstr ""
+msgstr "現在は <a>{tool}</a> で読み出せます。"
 
 #: site/components/Licences.astro
 msgid "Work"
-msgstr ""
+msgstr "作品"
 
 #: site/components/Licences.astro
 msgid "By, and licence"
-msgstr ""
+msgstr "作者とライセンス"
 
 #: site/components/Licences.astro
 msgid "Used for"
-msgstr ""
+msgstr "用途"
 
 #: site/components/RadioTable.astro
 msgid "USB (WebUSB)"
-msgstr ""
+msgstr "USB（WebUSB）"
 
 #: site/components/RadioTable.astro
 msgid "Programming cable (Web Serial)"
-msgstr ""
+msgstr "プログラミングケーブル（Web Serial）"
 
 #: site/components/RadioTable.astro
 msgid "USB (WebHID)"
-msgstr ""
+msgstr "USB（WebHID）"
 
 #: site/components/RadioTable.astro
 msgid "Copied as a file onto its USB drive"
-msgstr ""
+msgstr "USB ドライブにファイルとしてコピー"
 
 #. What the command line was checked for, and the date (2026-11-25).
 #: site/components/RadioTable.astro
 msgid "Flashing, {date}"
-msgstr ""
+msgstr "書き込み、{date}"
 
 #. What the command line was checked for, and the date (2026-11-25).
 #: site/components/RadioTable.astro
 msgid "Backing up, {date}"
-msgstr ""
+msgstr "バックアップ、{date}"
 
 #: site/components/RadioTable.astro
 msgid "Radio"
-msgstr ""
+msgstr "無線機"
 
 #: site/components/RadioTable.astro
 msgid "From the browser"
-msgstr ""
+msgstr "ブラウザーからの接続"
 
 #: site/components/RadioTable.astro
 msgid "Flashing checked on a real radio"
-msgstr ""
+msgstr "書き込みを実機で確認済み"
 
 #: site/components/RadioTable.astro
 msgid "Checked with the command line"
-msgstr ""
+msgstr "コマンドラインで確認済み"
 
 #: site/components/RadioTable.astro
 msgid "Backup before flashing"
-msgstr ""
+msgstr "書き込み前のバックアップ"
 
 #: site/components/RadioTable.astro
 msgid "Otherwise"
-msgstr ""
+msgstr "ほかの手段"
 
 #: site/components/RadioTable.astro
 msgid "Yes, {date}"
-msgstr ""
+msgstr "はい、{date}"
 
 #: site/components/RadioTable.astro
 msgid "Not yet"
-msgstr ""
+msgstr "まだ"
 
 #: site/components/RadioTable.astro
 msgid "Everything"
-msgstr ""
+msgstr "すべて"
 
 #: site/components/RadioTable.astro
 msgid "{n, plural, one {# critical gap} other {# critical gaps}}"
-msgstr ""
+msgstr "{n, plural, other {重大な欠落 # 件}}"
 
 #: site/layouts/Page.astro
 msgid "Flash"
-msgstr ""
+msgstr "書き込み"
 
 #: site/layouts/Page.astro
 msgid "Radios"
-msgstr ""
+msgstr "無線機"
 
 #: site/layouts/Page.astro
 msgid "Backups"
-msgstr ""
+msgstr "バックアップ"
 
 #: site/layouts/Page.astro
 msgid "Credits"
-msgstr ""
+msgstr "クレジット"
 
 #. The browser tab's title on the flasher itself.
 #: site/layouts/Page.astro
 msgid "Flash your radio · OpenRTX"
-msgstr ""
+msgstr "無線機に書き込む · OpenRTX"
 
 #. The browser tab's title on the other pages; {title} is the page's heading.
 #: site/layouts/Page.astro
 msgid "{title} · OpenRTX flasher"
-msgstr ""
+msgstr "{title} · OpenRTX 書き込みツール"
 
 #: site/layouts/Page.astro
 msgid "© OpenRTX contributors. Firmware: <a>GPL-3.0-or-later</a>. Flasher: GPL-3.0-or-later, see its <a2>licences and credits</a2>."
-msgstr ""
+msgstr "© OpenRTX コントリビューター。ファームウェア：<a>GPL-3.0-or-later</a>。書き込みツール：GPL-3.0-or-later。<a2>ライセンスとクレジット</a2>を参照。"
 
 #. The footer: {commit} is the short commit ID the site was built from.
 #: site/layouts/Page.astro
 msgid "Build {commit}."
-msgstr ""
+msgstr "ビルド {commit}。"
 
 #: site/layouts/Page.astro
 msgid "Flasher"
-msgstr ""
+msgstr "書き込みツール"
 
 #: site/layouts/Page.astro
 msgid "Language"
-msgstr ""
+msgstr "言語"
 
 #: site/layouts/Page.astro
 msgid "The flasher on GitHub"
-msgstr ""
+msgstr "GitHub の書き込みツール"
 
 #: site/pages/[...lang]/backups.astro
 msgid "What a backup keeps"
-msgstr ""
+msgstr "バックアップに含まれるもの"
 
 #: site/pages/[...lang]/backups.astro
 msgid "For each radio, whether the flasher's backup holds everything, and what it cannot save yet."
-msgstr ""
+msgstr "無線機ごとに、書き込みツールのバックアップにすべてが含まれるかどうかと、まだ保存できないものを示します。"
 
 #: site/pages/[...lang]/backups.astro
 msgid "Before it flashes, the flasher offers to back the radio up: a copy of what is on it, to go back to if you need to. For most radios that copy is not whole yet. This page says, radio by radio, what it leaves out and what that would cost you, so you can decide before you flash. It is written from the same record the flasher's backup step reads."
-msgstr ""
+msgstr "書き込みツールは、書き込む前に無線機のバックアップを勧めます。バックアップは無線機の内容のコピーで、必要になったときに元へ戻すためのものです。ほとんどの無線機では、このコピーはまだ完全ではありません。このページでは、何がバックアップから漏れ、それによって何を失うのかを無線機ごとに示します。書き込む前の判断材料にしてください。内容は、書き込みツールのバックアップの手順が参照するのと同じ記録から作成しています。"
 
 #: site/pages/[...lang]/backups.astro
 msgid "The memory map behind this page, with sizes, the ranges read and how each read was checked, is in the flasher's <a>backup coverage notes</a>."
-msgstr ""
+msgstr "このページの元になっているメモリーマップ（サイズ、読み出す範囲、各読み出しの確認方法を含む）は、書き込みツールの<a>バックアップ範囲のメモ</a>にあります。"
 
 #: site/pages/[...lang]/credits.astro
 msgid "Flasher licences and credits"
-msgstr ""
+msgstr "書き込みツールのライセンスとクレジット"
 
 #: site/pages/[...lang]/credits.astro
 msgid "What the flasher is built on, and under which licences."
-msgstr ""
+msgstr "書き込みツールが利用しているものと、そのライセンス。"
 
 #: site/pages/[...lang]/credits.astro
 msgid "The flasher"
-msgstr ""
+msgstr "書き込みツール"
 
 #: site/pages/[...lang]/credits.astro
 msgid "The flasher is free software under the GNU General Public License, version 3 or (at your option) any later version. It comes with no warranty. The source, with the revision of everything it builds on, is at <a>github.com/turnrye/openrtx-web-flasher</a>."
-msgstr ""
+msgstr "この書き込みツールは、GNU General Public License バージョン 3、または（任意で）それ以降のバージョンのもとで提供されるフリーソフトウェアです。保証は一切ありません。ソースコードは、利用しているすべてのもののリビジョンとあわせて、<a>github.com/turnrye/openrtx-web-flasher</a> にあります。"
 
 #: site/pages/[...lang]/credits.astro
 msgid "Ported from"
-msgstr ""
+msgstr "移植元"
 
 #: site/pages/[...lang]/credits.astro
 msgid "The flashers and backup readers are ports of, or follow, these projects."
-msgstr ""
+msgstr "書き込み処理とバックアップの読み出し処理は、次のプロジェクトを移植したもの、またはそれに従ったものです。"
 
 #: site/pages/[...lang]/credits.astro
 msgid "Shipped with the site"
-msgstr ""
+msgstr "サイトに同梱しているもの"
 
 #: site/pages/[...lang]/credits.astro
 msgid "The firmware"
-msgstr ""
+msgstr "ファームウェア"
 
 #: site/pages/[...lang]/credits.astro
 msgid "The firmware the flasher offers is OpenRTX, copied unchanged from the project's releases and builds. OpenRTX is free software under the GNU General Public License, version 3 or later; its source is at <a>github.com/OpenRTX/OpenRTX</a>."
-msgstr ""
+msgstr "書き込みツールが提供するファームウェアは OpenRTX で、プロジェクトのリリースとビルドから無改変でコピーしたものです。OpenRTX は、GNU General Public License バージョン 3 以降のもとで提供されるフリーソフトウェアです。ソースコードは <a>github.com/OpenRTX/OpenRTX</a> にあります。"
 
 #: site/pages/[...lang]/credits.astro
 msgid "Licence texts"
-msgstr ""
+msgstr "ライセンス本文"
 
 #: site/pages/[...lang]/credits.astro
 msgid "The licence texts below are in English."
-msgstr ""
+msgstr "以下のライセンス本文は英語です。"
 
 #: site/pages/[...lang]/index.astro
 msgid "Flash your radio"
-msgstr ""
+msgstr "無線機に書き込む"
 
 #: site/pages/[...lang]/index.astro
 msgid "Put OpenRTX on your radio from the browser, with a backup first."
-msgstr ""
+msgstr "ブラウザーから無線機に OpenRTX を書き込みます。最初にバックアップを取ります。"
 
 #: site/pages/[...lang]/index.astro
 msgid "This page needs JavaScript to list firmware and talk to the radio."
-msgstr ""
+msgstr "このページでファームウェアの一覧を表示し、無線機と通信するには、JavaScript が必要です。"
 
 #: site/pages/[...lang]/radios.astro
 msgid "Radios the flasher supports"
-msgstr ""
+msgstr "書き込みツールが対応する無線機"
 
 #: site/pages/[...lang]/radios.astro
 msgid "Every radio the flasher can put OpenRTX on, how it reaches it, whether that was checked on a real radio, and what it can back up first."
-msgstr ""
+msgstr "書き込みツールが OpenRTX を書き込めるすべての無線機について、接続方法、実機で確認済みかどうか、事前にバックアップできる内容を示します。"
 
 #: site/pages/[...lang]/radios.astro
 msgid "This table is written from the flasher's own list of radios, so it is always what the tool does today. For what OpenRTX itself can do on each radio once it is flashed, see the <a>development status</a>."
-msgstr ""
+msgstr "この表は書き込みツール自身の無線機リストから作成しているため、常にツールの現在の動作を反映しています。書き込んだあと、OpenRTX 自体が各無線機で何をできるかについては、<a>開発状況</a>を参照してください。"
 
 #: site/pages/[...lang]/radios.astro
 msgid "Reading the table"
-msgstr ""
+msgstr "表の見方"
 
 #: site/pages/[...lang]/radios.astro
 msgid "<b>Flashing checked on a real radio</b> means somebody flashed that model from the web page and the radio started OpenRTX. The <a>bench record</a> has each entry. Until a model is checked, the flasher asks before it writes to it."
-msgstr ""
+msgstr "<b>書き込みを実機で確認済み</b>は、誰かがウェブページからそのモデルに書き込み、無線機で OpenRTX が起動したことを意味します。各項目は<a>ベンチ記録</a>にあります。モデルが確認されるまでは、書き込みツールは書き込む前に確認を求めます。"
 
 #: site/pages/[...lang]/radios.astro
 msgid "<b>Backup before flashing</b> says whether the flasher can save everything the radio holds. Most radios have gaps: a part of their memory that cannot be read yet. Each gap is listed on <a>what a backup keeps</a>, with what would be lost and whether it can be saved another way."
-msgstr ""
+msgstr "<b>書き込み前のバックアップ</b>は、無線機が保持している内容を書き込みツールがすべて保存できるかどうかを示します。ほとんどの無線機には欠落、つまりまだ読み出せないメモリーの部分があります。それぞれの欠落は、失われるものと、別の方法で保存できるかどうかとあわせて、<a>バックアップに含まれるもの</a>に記載しています。"
 
 #: site/pages/[...lang]/radios.astro
 msgid "<b>Otherwise</b> is the usual tool for that radio, for browsers that cannot talk to it and for getting a radio back when a flash went wrong."
-msgstr ""
+msgstr "<b>ほかの手段</b>は、その無線機の通常のツールです。無線機と通信できないブラウザーを使っている場合や、書き込みに失敗した無線機を復旧する場合に使います。"
 
 #: site/pages/[...lang]/radios.astro
 msgid "A radio that is not here may still run OpenRTX: the <a>hardware pages</a> cover every port, and the <a2>users' guide</a2> has the manual way to flash."
-msgstr ""
+msgstr "ここにない無線機でも、OpenRTX が動作する場合があります。<a>ハードウェアのページ</a>にはすべての移植先が載っており、<a2>ユーザーガイド</a2>には手動で書き込む方法があります。"

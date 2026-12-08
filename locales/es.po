@@ -11,2917 +11,2917 @@ msgstr ""
 #: src/app.tsx
 msgctxt "step of the page"
 msgid "Radio"
-msgstr ""
+msgstr "Radio"
 
 #: src/app.tsx
 msgctxt "step of the page"
 msgid "Firmware"
-msgstr ""
+msgstr "Firmware"
 
 #: src/app.tsx
 msgctxt "step of the page"
 msgid "Back up"
-msgstr ""
+msgstr "Copia de seguridad"
 
 #: src/app.tsx
 msgctxt "step of the page"
 msgid "Flashing mode"
-msgstr ""
+msgstr "Modo de flasheo"
 
 #: src/app.tsx
 msgctxt "step of the page"
 msgid "Flash"
-msgstr ""
+msgstr "Flashear"
 
 #: src/app.tsx
 msgid "Could not read that file."
-msgstr ""
+msgstr "No se pudo leer ese archivo."
 
 #: src/app.tsx
 msgid "Could not read that backup."
-msgstr ""
+msgstr "No se pudo leer esa copia de seguridad."
 
 #: src/app.tsx
 msgid "No radio chosen."
-msgstr ""
+msgstr "No has elegido ninguna radio."
 
 #: src/app.tsx
 msgctxt "what pressing a folded step does"
 msgid "change"
-msgstr ""
+msgstr "cambiar"
 
 #. state of the backup step on its bar; {id} is the end of the radio's serial number, or "no ID"
 #: src/app.tsx
 msgid "saved · radio {id}"
-msgstr ""
+msgstr "guardada · radio {id}"
 
 #. state of the backup step on its bar; {id} is the end of the radio's serial number, or "no ID"
 #: src/app.tsx
 msgid "already backed up · radio {id}"
-msgstr ""
+msgstr "copia ya hecha · radio {id}"
 
 #. state of the backup step on its bar
 #: src/app.tsx
 msgid "not needed: runs OpenRTX"
-msgstr ""
+msgstr "no hace falta: ya tiene OpenRTX"
 
 #: src/app.tsx
 msgctxt "state of a step"
 msgid "done"
-msgstr ""
+msgstr "hecho"
 
 #: src/app.tsx
 msgctxt "state of a step"
 msgid "skipped"
-msgstr ""
+msgstr "omitido"
 
 #: src/app.tsx
 msgid "Pick the radio, pick a version, and follow the steps: a backup first, then flashing mode, then the flash."
-msgstr ""
+msgstr "Elige la radio, elige una versión y sigue los pasos: primero una copia de seguridad, luego el modo de flasheo y, por último, el flasheo."
 
 #. a badge beside the introduction: the flasher itself is a prototype
 #: src/app.tsx
 msgid "Prototype"
-msgstr ""
+msgstr "Prototipo"
 
 #: src/app.tsx
 msgid "A community project, not an official OpenRTX release."
-msgstr ""
+msgstr "Un proyecto de la comunidad, no una versión oficial de OpenRTX."
 
 #: src/app.tsx
 msgid "Simulator: flashing goes to a simulated radio. Nothing is sent to real hardware."
-msgstr ""
+msgstr "Simulador: el flasheo se hace sobre una radio simulada. No se envía nada a ningún equipo real."
 
 #: src/app.tsx
 msgid "This browser cannot talk to radios. Downloads and instructions work everywhere; to flash from the page, use Chrome or Edge on a computer."
-msgstr ""
+msgstr "Este navegador no puede comunicarse con las radios. Las descargas y las instrucciones funcionan en cualquier navegador; para flashear desde la página, usa Chrome o Edge en un ordenador."
 
 #. {source} is the address the firmware files were copied from; {date} is a date and time
 #: src/app.tsx
 msgid "Firmware copied from {source} on {date}."
-msgstr ""
+msgstr "Firmware copiado de {source} el {date}."
 
 #: src/app.tsx
 msgid "Feedback on the flasher"
-msgstr ""
+msgstr "Comentarios sobre el flasheador"
 
 #: src/backup/bundle.ts
 msgid "This file is not a backup: it could not be opened as a zip."
-msgstr ""
+msgstr "Este archivo no es una copia de seguridad: no se pudo abrir como zip."
 
 #: src/backup/bundle.ts
 msgid "This zip is not a backup: it has no backup.json."
-msgstr ""
+msgstr "Este zip no es una copia de seguridad: no contiene backup.json."
 
 #: src/backup/bundle.ts
 msgid "This backup is damaged: its backup.json cannot be read."
-msgstr ""
+msgstr "Esta copia de seguridad está dañada: no se puede leer su backup.json."
 
 #. {format} is the name of the format as the file gives it, such as openrtx-backup/2.
 #: src/backup/bundle.ts
 msgid "This backup is in a format this page does not know ({format})."
-msgstr ""
+msgstr "Esta copia de seguridad está en un formato que esta página no conoce ({format})."
 
 #. {file} is the name of a file inside the backup.
 #: src/backup/bundle.ts
 msgid "This backup is damaged: {file} is missing."
-msgstr ""
+msgstr "Esta copia de seguridad está dañada: falta {file}."
 
 #. {file} is the name of a file inside the backup.
 #: src/backup/bundle.ts
 msgid "This backup is damaged: {file} does not match its checksum."
-msgstr ""
+msgstr "Esta copia de seguridad está dañada: {file} no coincide con su suma de comprobación."
 
 #. {cause} is the browser's own error message.
 #: src/backup/gd77-stock.ts
 msgid "USB write failed: {cause}"
-msgstr ""
+msgstr "Falló la escritura por USB: {cause}"
 
 #. {bytes} is what the radio sent, in hex.
 #: src/backup/gd77-stock.ts
 msgid "{how, select, silent {The radio did not answer like one in normal mode (no reply). Switch it off, then switch it on without holding the side keys, and try again.} said {The radio did not answer like one in normal mode (it said [{bytes}]). Switch it off, then switch it on without holding the side keys, and try again.} identification {The radio did not answer like one in normal mode (its identification is [{bytes}]). Switch it off, then switch it on without holding the side keys, and try again.} unidentified {The radio did not answer like one in normal mode (no identification). Switch it off, then switch it on without holding the side keys, and try again.} other {The radio did not answer like one in normal mode (the identification was not confirmed). Switch it off, then switch it on without holding the side keys, and try again.}}"
-msgstr ""
+msgstr "{how, select, silent {La radio no respondió como lo hace en modo normal (sin respuesta). Apágala, enciéndela sin mantener pulsadas las teclas laterales y vuelve a intentarlo.} said {La radio no respondió como lo hace en modo normal (respondió [{bytes}]). Apágala, enciéndela sin mantener pulsadas las teclas laterales y vuelve a intentarlo.} identification {La radio no respondió como lo hace en modo normal (su identificación es [{bytes}]). Apágala, enciéndela sin mantener pulsadas las teclas laterales y vuelve a intentarlo.} unidentified {La radio no respondió como lo hace en modo normal (sin identificación). Apágala, enciéndela sin mantener pulsadas las teclas laterales y vuelve a intentarlo.} other {La radio no respondió como lo hace en modo normal (la identificación no se confirmó). Apágala, enciéndela sin mantener pulsadas las teclas laterales y vuelve a intentarlo.}}"
 
 #: src/backup/gd77-stock.ts
 msgid "The radio did not switch to memory bank {bank}."
-msgstr ""
+msgstr "La radio no cambió al banco de memoria {bank}."
 
 #. {address} is a place in the radio's memory and {bytes} what the radio sent, both in hex.
 #: src/backup/gd77-stock.ts
 msgid "Reading the radio failed at 0x{address}: it answered [{bytes}]."
-msgstr ""
+msgstr "Falló la lectura de la radio en 0x{address}: respondió [{bytes}]."
 
 #. {address} is a place in the radio's memory, in hex.
 #: src/backup/gd77-stock.ts
 msgid "Reading the radio failed at 0x{address}: no reply."
-msgstr ""
+msgstr "Falló la lectura de la radio en 0x{address}: sin respuesta."
 
 #: src/backup/gd77-stock.ts
 #: src/flash/gd77.ts
 msgid "Unknown radio model \"{model}\"."
-msgstr ""
+msgstr "Modelo de radio desconocido: «{model}»."
 
 #. goes into a sentence, in brackets: "The radio answered, but not the way the original RT-4D firmware does (no answer)."
 #: src/backup/rt4d-stock.ts
 msgid "no answer"
-msgstr ""
+msgstr "sin respuesta"
 
 #. goes into a sentence, in brackets; FF is a byte in hex.
 #: src/backup/rt4d-stock.ts
 msgid "the radio answered FF"
-msgstr ""
+msgstr "la radio respondió FF"
 
 #. goes into a sentence, in brackets: "The radio answered, but not the way the original RT-4D firmware does (the answer stopped after 12 of 1028 bytes)."
 #: src/backup/rt4d-stock.ts
 msgid "the answer stopped after {got} of {wanted} bytes"
-msgstr ""
+msgstr "la respuesta se cortó tras {got} de {wanted} bytes"
 
 #. goes into a sentence, in brackets.
 #: src/backup/rt4d-stock.ts
 msgid "the checksum of the answer is wrong"
-msgstr ""
+msgstr "la suma de comprobación de la respuesta es incorrecta"
 
 #. goes into a sentence, in brackets; {got} and {wanted} are bytes in hex.
 #: src/backup/rt4d-stock.ts
 msgid "the answer starts with {got}, not {wanted}"
-msgstr ""
+msgstr "la respuesta empieza por {got}, no por {wanted}"
 
 #: src/backup/rt4d-stock.ts
 msgid "The radio did not answer. Check that the programming cable is pushed in all the way and that the radio is switched on."
-msgstr ""
+msgstr "La radio no respondió. Comprueba que el cable de programación esté insertado hasta el fondo y que la radio esté encendida."
 
 #: src/backup/rt4d-stock.ts
 msgid "The radio is in flashing mode, where its memory cannot be read. Switch it off, then switch it on normally, without holding any key, and try again."
-msgstr ""
+msgstr "La radio está en modo de flasheo, en el que no se puede leer su memoria. Apágala, enciéndela normalmente, sin mantener pulsada ninguna tecla, y vuelve a intentarlo."
 
 #. {detail} is what was wrong with the answer, such as "the checksum of the answer is wrong".
 #: src/backup/rt4d-stock.ts
 msgid "The radio answered, but not the way the original RT-4D firmware does ({detail}). Check the cable, and that the radio still has its original firmware."
-msgstr ""
+msgstr "La radio respondió, pero no como lo hace el firmware original de la RT-4D ({detail}). Revisa el cable y comprueba que la radio conserve su firmware original."
 
 #: src/backup/rt4d-stock.ts
 msgid "The serial port closed while reading the radio."
-msgstr ""
+msgstr "El puerto serie se cerró mientras se leía la radio."
 
 #. {cause} is the browser's own error message.
 #: src/backup/rt4d-stock.ts
 msgid "Lost the serial port: {cause}"
-msgstr ""
+msgstr "Se perdió el puerto serie: {cause}"
 
 #: src/backup/rt950-stock.ts
 msgid "The radio stopped answering at the key exchange."
-msgstr ""
+msgstr "La radio dejó de responder durante el intercambio de claves."
 
 #. {answer} is a byte in hex.
 #: src/backup/rt950-stock.ts
 msgid "The radio answered the key exchange with 0x{answer}, which is not what Radtel's firmware sends."
-msgstr ""
+msgstr "La radio respondió al intercambio de claves con 0x{answer}, que no es lo que envía el firmware de Radtel."
 
 #: src/backup/rt950-stock.ts
 msgid "The radio did not answer. Check that the programming cable is pushed in all the way, that the radio is switched on in normal mode, not flashing mode, and that it still runs Radtel's firmware."
-msgstr ""
+msgstr "La radio no respondió. Comprueba que el cable de programación esté insertado hasta el fondo, que la radio esté encendida en modo normal, no en modo de flasheo, y que conserve el firmware de Radtel."
 
 #. {answer} is a byte in hex.
 #: src/backup/rt950-stock.ts
 msgid "The radio answered, but not the way Radtel's firmware does (0x{answer}). Check the cable, and that the radio still runs Radtel's firmware."
-msgstr ""
+msgstr "La radio respondió, pero no como lo hace el firmware de Radtel (0x{answer}). Revisa el cable y comprueba que la radio conserve el firmware de Radtel."
 
 #: src/backup/rt950-stock.ts
 msgid "The radio stopped answering when asked to identify itself."
-msgstr ""
+msgstr "La radio dejó de responder cuando se le pidió que se identificara."
 
 #: src/backup/rt950-stock.ts
 msgid "The radio stopped answering when asked for its model."
-msgstr ""
+msgstr "La radio dejó de responder cuando se le pidió su modelo."
 
 #. {model} is the model name the radio gave.
 #: src/backup/rt950-stock.ts
 msgid "This radio says it is \"{model}\", not an RT-950 Pro. Nothing was read."
-msgstr ""
+msgstr "Esta radio dice ser «{model}», no una RT-950 Pro. No se leyó nada."
 
 #. {address} is a place in the radio's memory, such as 0xF000.
 #: src/backup/rt950-stock.ts
 msgid "The read stopped at {address}: the radio stopped answering. Nothing was saved; try again."
-msgstr ""
+msgstr "La lectura se detuvo en {address}: la radio dejó de responder. No se guardó nada; vuelve a intentarlo."
 
 #. {address} is a place in the radio's memory; {got} and {wanted} are bytes in hex.
 #: src/backup/rt950-stock.ts
 msgid "The read stopped at {address}: the answer starts with {got}, not {wanted}. Nothing was saved; try again."
-msgstr ""
+msgstr "La lectura se detuvo en {address}: la respuesta empieza por {got}, no por {wanted}. No se guardó nada; vuelve a intentarlo."
 
 #. {radio} is the name of a radio, such as GD-77.
 #: src/backup/stock.ts
 msgid "The {radio} is not backed up through its original firmware."
-msgstr ""
+msgstr "La copia de seguridad de la {radio} no se hace a través de su firmware original."
 
 #: src/backup/tyt-stock.ts
 msgid "Nothing could be read from the radio. Switch it off and on again, check the cable and retry."
-msgstr ""
+msgstr "No se pudo leer nada de la radio. Apágala y vuelve a encenderla, revisa el cable y vuelve a intentarlo."
 
 #: src/backup/tyt-stock.ts
 msgid "The radio is in flashing mode. A backup needs it in normal mode: turn it off, turn it on again without holding any key, and retry. Nothing was sent to it."
-msgstr ""
+msgstr "La radio está en modo de flasheo. Para la copia de seguridad debe estar en modo normal: apágala, enciéndela de nuevo sin mantener pulsada ninguna tecla y vuelve a intentarlo. No se le envió nada."
 
 #. {name} is what the radio calls its memory, as the radio sent it.
 #: src/backup/tyt-stock.ts
 msgid "This is not a radio running its original firmware, so nothing was sent to it. (It reported \"{name}\".)"
-msgstr ""
+msgstr "Esta radio no tiene su firmware original, así que no se le envió nada. (Informó de «{name}»)."
 
 #: src/backup/tyt-stock.ts
 #: src/flash/tyt.ts
 msgctxt "what a radio reported, in place of the name of its memory"
 msgid "no layout"
-msgstr ""
+msgstr "sin disposición de memoria"
 
 #: src/coverage.ts
 msgid "A radio that already runs OpenRTX cannot be backed up this way: the read is answered by the manufacturer's firmware, and OpenRTX has replaced it. OpenRTX has no backup command of its own yet."
-msgstr ""
+msgstr "Una radio que ya tiene OpenRTX no se puede copiar de esta forma: a la lectura responde el firmware del fabricante, y OpenRTX lo ha sustituido. OpenRTX todavía no tiene un comando propio de copia de seguridad."
 
 #: src/coverage.ts
 msgid "Run from the first 16 KB of the firmware area (flash sector 3), which the read through the original firmware saves first, and send the rest of the program memory and the three security registers over USB."
-msgstr ""
+msgstr "Ejecutarse desde los primeros 16 KB de la zona de firmware (sector 3 de la flash), que la lectura a través del firmware original guarda primero, y enviar por USB el resto de la memoria de programa y los tres registros de seguridad."
 
 #: src/coverage.ts
 msgid "On Linux the first read saves 4,096 bytes, not the 65,535 that cover sector 3, so the dumper must not be loaded from Linux. The snapshot also ends one byte before the end of sector 3."
-msgstr ""
+msgstr "En Linux la primera lectura guarda 4096 bytes, no los 65 535 que cubren el sector 3, así que el volcador no debe cargarse desde Linux. Además, la instantánea termina un byte antes del final del sector 3."
 
 #: src/coverage.ts
 msgid "program memory (STM32F405)"
-msgstr ""
+msgstr "memoria de programa (STM32F405)"
 
 #: src/coverage.ts
 msgid "TYT's bootloader (the first 48 KB) and the original firmware"
-msgstr ""
+msgstr "el bootloader de TYT (los primeros 48 KB) y el firmware original"
 
 #: src/coverage.ts
 msgid "the first 65,535 bytes: the bootloader and the first 16 KB of the firmware. On Linux 4,096 bytes, because the system caps the request"
-msgstr ""
+msgstr "los primeros 65 535 bytes: el bootloader y los primeros 16 KB del firmware. En Linux, 4096 bytes, porque el sistema limita la petición"
 
 #: src/coverage.ts
 msgid "The original firmware as this radio had it (the other 960 KB). Flashing replaces it, and the only way back is the manufacturer's firmware file for this model and board."
-msgstr ""
+msgstr "El firmware original tal como lo tenía esta radio (los otros 960 KB). El flasheo lo sustituye, y la única vuelta atrás es el archivo de firmware del fabricante para este modelo y esta placa."
 
 #: src/coverage.ts
 msgid "memory chip (W25Q128)"
-msgstr ""
+msgstr "chip de memoria (W25Q128)"
 
 #: src/coverage.ts
 msgid "channels, contacts and settings, and the fonts and other resources of the original firmware"
-msgstr ""
+msgstr "canales, contactos y ajustes, y las fuentes y demás recursos del firmware original"
 
 #: src/coverage.ts
 msgid "all 16 MiB"
-msgstr ""
+msgstr "los 16 MiB completos"
 
 #: src/coverage.ts
 msgid "the memory chip's security registers"
-msgstr ""
+msgstr "los registros de seguridad del chip de memoria"
 
 #: src/coverage.ts
 msgid "the factory calibration as stored (512 bytes in registers 1 and 2) and the hardware option block (64 bytes in register 3)"
-msgstr ""
+msgstr "la calibración de fábrica tal como está almacenada (512 bytes en los registros 1 y 2) y el bloque de opciones de hardware (64 bytes en el registro 3)"
 
 #: src/coverage.ts
 msgid "nothing of the registers themselves. The backup has what the firmware reports in their place: the calibration as loaded in RAM (info block 05) and the option block (info blocks 01 and 03)"
-msgstr ""
+msgstr "nada de los registros en sí. La copia de seguridad contiene lo que el firmware informa en su lugar: la calibración tal como está cargada en la RAM (bloque de información 05) y el bloque de opciones (bloques de información 01 y 03)"
 
 #: src/coverage.ts
 msgid "The factory calibration in the form it is stored, which is not published. OpenRTX reads its calibration from these registers and does not write them."
-msgstr ""
+msgstr "La calibración de fábrica en la forma en que está almacenada, que no está publicada. OpenRTX lee su calibración de estos registros y no los escribe."
 
 #: src/coverage.ts
 msgid "A reader built from OpenRTX's drivers for these radios, loaded like firmware through the bootloader, that sends the whole EEPROM, the whole memory chip and the program memory over USB."
-msgstr ""
+msgstr "Un lector hecho con los controladores de OpenRTX para estas radios, que se carga como un firmware a través del bootloader y envía por USB toda la EEPROM, todo el chip de memoria y la memoria de programa."
 
 #: src/coverage.ts
 msgid "The original firmware: the bootloader puts the dumper in its place. That comes back with the manufacturer’s firmware file."
-msgstr ""
+msgstr "El firmware original: el bootloader pone el volcador en su lugar. Se recupera con el archivo de firmware del fabricante."
 
 #: src/coverage.ts
 msgid "program memory (MK22FN512)"
-msgstr ""
+msgstr "memoria de programa (MK22FN512)"
 
 #: src/coverage.ts
 msgid "the bootloader and the original firmware"
-msgstr ""
+msgstr "el bootloader y el firmware original"
 
 #: src/coverage.ts
 msgid "nothing: neither the bootloader nor the programming protocol reads it"
-msgstr ""
+msgstr "nada: ni el bootloader ni el protocolo de programación la leen"
 
 #: src/coverage.ts
 msgid "The original firmware as this radio had it. Flashing replaces it, and the only way back is the manufacturer's firmware file."
-msgstr ""
+msgstr "El firmware original tal como lo tenía esta radio. El flasheo lo sustituye, y la única vuelta atrás es el archivo de firmware del fabricante."
 
 #: src/coverage.ts
 msgid "EEPROM"
-msgstr ""
+msgstr "EEPROM"
 
 #: src/coverage.ts
 msgid "channels, zones and settings"
-msgstr ""
+msgstr "canales, zonas y ajustes"
 
 #: src/coverage.ts
 msgid "64,384 of 65,536 bytes: programming addresses 0x0080 to 0x7BFF and 0x8000 to 0xFFFF"
-msgstr ""
+msgstr "64 384 de 65 536 bytes: direcciones de programación de 0x0080 a 0x7BFF y de 0x8000 a 0xFFFF"
 
 #: src/coverage.ts
 msgid "The first 128 bytes and 0x7C00 to 0x7FFF. What they hold is not known here."
-msgstr ""
+msgstr "Los primeros 128 bytes y de 0x7C00 a 0x7FFF. Aquí no se sabe qué contienen."
 
 #: src/coverage.ts
 msgid "memory chip"
-msgstr ""
+msgstr "chip de memoria"
 
 #. {addr} is an address in the memory chip, in hexadecimal: "8F000".
 #: src/coverage.ts
 msgid "the upper part of the codeplug, and the factory calibration (OpenRTX reads it at 0x{addr})"
-msgstr ""
+msgstr "la parte alta del codeplug y la calibración de fábrica (OpenRTX la lee en 0x{addr})"
 
 #. {bytes} is a number of bytes, written "61,088"; {end} is an address in hexadecimal: "1EE9F".
 #: src/coverage.ts
 msgid "{bytes} bytes: programming addresses 0x10000 to 0x{end}. Also the 4 KB the firmware returns at 0x7C00, which holds the calibration on the firmware versions that answer there"
-msgstr ""
+msgstr "{bytes} bytes: direcciones de programación de 0x10000 a 0x{end}. También los 4 KB que el firmware devuelve en 0x7C00, que contienen la calibración en las versiones de firmware que responden ahí"
 
 #: src/coverage.ts
 msgid "The rest of the chip, and with it the factory calibration, which is not published, on a radio whose firmware does not give it at 0x7C00. The backup says when it did not."
-msgstr ""
+msgstr "El resto del chip y, con él, la calibración de fábrica, que no está publicada, en una radio cuyo firmware no la entrega en 0x7C00. La copia de seguridad indica cuándo no lo hizo."
 
 #: src/coverage.ts
 msgid "Where the programming addresses land on the chip."
-msgstr ""
+msgstr "En qué parte del chip caen las direcciones de programación."
 
 #: src/coverage.ts
 msgid "What the original firmware answers was measured on an MD-9600 only; this model is assumed to answer the same. Some early VHF MD-380s have a 1 MB memory chip, and what the read does past its end is not known."
-msgstr ""
+msgstr "Lo que responde el firmware original se midió solo en una MD-9600; se supone que este modelo responde igual. Algunas de las primeras MD-380 de VHF tienen un chip de memoria de 1 MB, y no se sabe qué hace la lectura más allá de su final."
 
 #: src/coverage.ts
 msgid "What the original firmware answers was measured on an MD-9600 only; this model is assumed to answer the same."
-msgstr ""
+msgstr "Lo que responde el firmware original se midió solo en una MD-9600; se supone que este modelo responde igual."
 
 #: src/coverage.ts
 msgid "What the original firmware answers was measured on MD-9600s with other tools (RadioFoundry, and the maintainer’s own). This tool’s read has not been run on a radio."
-msgstr ""
+msgstr "Lo que responde el firmware original se midió en varias MD-9600 con otras herramientas (RadioFoundry y la del propio mantenedor). La lectura de esta herramienta no se ha probado en una radio."
 
 #: src/coverage.ts
 msgid "all 1 MiB, in flashing mode; the page can write it back"
-msgstr ""
+msgstr "el MiB completo, en modo de flasheo; la página puede volver a escribirlo"
 
 #: src/coverage.ts
 msgid "the factory calibration (OpenRTX reads it at 0x1000 to 0x10DC), other data from the maker, and the original firmware's channels and settings"
-msgstr ""
+msgstr "la calibración de fábrica (OpenRTX la lee de 0x1000 a 0x10DC), otros datos del fabricante y los canales y ajustes del firmware original"
 
 #: src/coverage.ts
 msgid "nothing: flashing mode reaches the program memory only"
-msgstr ""
+msgstr "nada: el modo de flasheo solo llega a la memoria de programa"
 
 #: src/coverage.ts
 msgid "The factory calibration, which is not published. OpenRTX erases 0x8000 to 0xBFFF of this chip for its own settings the first time it starts."
-msgstr ""
+msgstr "La calibración de fábrica, que no está publicada. OpenRTX borra de 0x8000 a 0xBFFF de este chip para sus propios ajustes la primera vez que arranca."
 
 #: src/coverage.ts
 msgid "A reader loaded over DFU in place of the firmware, once the program memory is saved, that sends the 16 MiB chip over USB. It must run before OpenRTX first starts."
-msgstr ""
+msgstr "Un lector que se carga por DFU en lugar del firmware, una vez guardada la memoria de programa, y envía por USB el chip de 16 MiB. Debe ejecutarse antes de que OpenRTX arranque por primera vez."
 
 #: src/coverage.ts
 msgid "What OpenRTX erased (0x8000 to 0xBFFF) on a radio that has already run it."
-msgstr ""
+msgstr "Lo que OpenRTX borró (de 0x8000 a 0xBFFF) en una radio que ya lo ha ejecutado."
 
 #: src/coverage.ts
 msgid "program memory (STM32H743)"
-msgstr ""
+msgstr "memoria de programa (STM32H743)"
 
 #: src/coverage.ts
 msgid "the Connect Systems bootloader and both firmware slots"
-msgstr ""
+msgstr "el bootloader de Connect Systems y las dos ranuras de firmware"
 
 #: src/coverage.ts
 msgid "all 2 MiB in DFU mode, but only from a radio that lets itself be read. A radio with its Connect Systems firmware read-protects the chip and gives nothing, and robot mode (the command line) cannot read at all"
-msgstr ""
+msgstr "los 2 MiB completos en modo DFU, pero solo de una radio que se deje leer. Una radio con su firmware de Connect Systems protege el chip contra lectura y no entrega nada, y el modo robot (la línea de comandos) no puede leer en absoluto"
 
 #: src/coverage.ts
 msgid "The bootloader and DMR firmware as this radio had them. Flashing OpenRTX leaves both in place, and Connect Systems publishes both."
-msgstr ""
+msgstr "El bootloader y el firmware DMR tal como los tenía esta radio. Flashear OpenRTX deja ambos en su sitio, y Connect Systems publica los dos."
 
 #: src/coverage.ts
 msgid "A reader written to the second firmware slot in robot mode, from the command line only, that sends the memory chip and the program memory over USB."
-msgstr ""
+msgstr "Un lector que se escribe en la segunda ranura de firmware en modo robot, solo desde la línea de comandos, y envía por USB el chip de memoria y la memoria de programa."
 
 #: src/coverage.ts
 msgid "Whatever the second slot held before."
-msgstr ""
+msgstr "Lo que hubiera antes en la segunda ranura."
 
 #: src/coverage.ts
 msgid "Whether code in the second slot can read the protected program memory."
-msgstr ""
+msgstr "Si el código de la segunda ranura puede leer la memoria de programa protegida."
 
 #: src/coverage.ts
 msgid "nothing: neither flashing mode reaches it"
-msgstr ""
+msgstr "nada: ninguno de los dos modos de flasheo llega a él"
 
 #: src/coverage.ts
 msgid "The factory calibration, which is not published. OpenRTX erases 0x1000000 to 0x1003FFF of this chip for its own settings the first time it starts."
-msgstr ""
+msgstr "La calibración de fábrica, que no está publicada. OpenRTX borra de 0x1000000 a 0x1003FFF de este chip para sus propios ajustes la primera vez que arranca."
 
 #: src/coverage.ts
 msgid "The same reader in the second firmware slot: it sends all 32 MiB over USB. It must run before OpenRTX first starts."
-msgstr ""
+msgstr "El mismo lector en la segunda ranura de firmware: envía por USB los 32 MiB completos. Debe ejecutarse antes de que OpenRTX arranque por primera vez."
 
 #: src/coverage.ts
 msgid "What OpenRTX erased (0x1000000 to 0x1003FFF) on a radio that has already run it."
-msgstr ""
+msgstr "Lo que OpenRTX borró (de 0x1000000 a 0x1003FFF) en una radio que ya lo ha ejecutado."
 
 #: src/coverage.ts
 msgid "program memory (AT32F423)"
-msgstr ""
+msgstr "memoria de programa (AT32F423)"
 
 #: src/coverage.ts
 msgid "A reader loaded like firmware through the bootloader that sends the program memory over the programming cable."
-msgstr ""
+msgstr "Un lector que se carga como un firmware a través del bootloader y envía la memoria de programa por el cable de programación."
 
 #: src/coverage.ts
 msgid "The original firmware: the bootloader puts the dumper in its place. Only the bootloader would be gained."
-msgstr ""
+msgstr "El firmware original: el bootloader pone el volcador en su lugar. Solo se ganaría el bootloader."
 
 #: src/coverage.ts
 msgid "calibration, settings, channels, zones, contacts, the boot logo, fonts and voices in the first 4 MiB; the address book above it"
-msgstr ""
+msgstr "calibración, ajustes, canales, zonas, contactos, el logotipo de arranque, fuentes y voces en los primeros 4 MiB; la libreta de direcciones por encima"
 
 #: src/coverage.ts
 msgid "all 16 MiB, one 1,024-byte block at a time"
-msgstr ""
+msgstr "los 16 MiB completos, en bloques de 1024 bytes"
 
 #: src/coverage.ts
 msgid "The tool this read follows stops at 4 MiB. That the original firmware also answers for the blocks above is taken from the block numbering and from open firmware for a sibling radio, not from an RT-4D. A read that stops there keeps the first 4 MiB and is marked incomplete."
-msgstr ""
+msgstr "La herramienta en la que se basa esta lectura se detiene en 4 MiB. Que el firmware original también responda por los bloques superiores se deduce de la numeración de los bloques y del firmware abierto de una radio hermana, no de una RT-4D. Una lectura que se detenga ahí conserva los primeros 4 MiB y se marca como incompleta."
 
 #: src/coverage.ts
 msgid "program memory"
-msgstr ""
+msgstr "memoria de programa"
 
 #: src/coverage.ts
 msgid "Radtel's bootloader (the first 12 KiB, which flashing never writes) and the original firmware"
-msgstr ""
+msgstr "el bootloader de Radtel (los primeros 12 KiB, que el flasheo nunca escribe) y el firmware original"
 
 #: src/coverage.ts
 msgid "nothing: the bootloader cannot be read"
-msgstr ""
+msgstr "nada: el bootloader no se puede leer"
 
 #: src/coverage.ts
 msgid "The original firmware as this radio had it. Flashing replaces it; Radtel publishes firmware files."
-msgstr ""
+msgstr "El firmware original tal como lo tenía esta radio. El flasheo lo sustituye; Radtel publica archivos de firmware."
 
 #: src/coverage.ts
 msgid "A reader firmware for this radio. In progress on a branch (rt950pro-full-backup)."
-msgstr ""
+msgstr "Un firmware lector para esta radio. En desarrollo en una rama (rt950pro-full-backup)."
 
 #: src/coverage.ts
 msgid "The original firmware, where the reader takes its place. That comes back with Radtel’s file."
-msgstr ""
+msgstr "El firmware original, cuyo lugar ocupa el lector. Se recupera con el archivo de Radtel."
 
 #: src/coverage.ts
 msgid "channels, settings and the calibration areas in the first 64 KiB; fonts, the start-up picture and the rest above"
-msgstr ""
+msgstr "canales, ajustes y las zonas de calibración en los primeros 64 KiB; fuentes, la imagen de arranque y el resto por encima"
 
 #: src/coverage.ts
 msgid "the first 64 KiB, which is as far as the programming protocol’s 16-bit address reaches"
-msgstr ""
+msgstr "los primeros 64 KiB, que es hasta donde llega la dirección de 16 bits del protocolo de programación"
 
 #: src/coverage.ts
 msgid "Everything above 64 KiB, which is 63/64 of the chip: fonts, the start-up picture and whatever else Radtel keeps there."
-msgstr ""
+msgstr "Todo lo que hay por encima de 64 KiB, que son 63/64 del chip: fuentes, la imagen de arranque y lo demás que Radtel guarde ahí."
 
 #: src/coverage.ts
 msgid "The same reader firmware sends the whole 4 MiB. In progress on a branch (rt950pro-full-backup)."
-msgstr ""
+msgstr "El mismo firmware lector envía los 4 MiB completos. En desarrollo en una rama (rt950pro-full-backup)."
 
 #: src/coverage.ts
 msgid "the firmware, and settings and calibration in the last sector"
-msgstr ""
+msgstr "el firmware, y los ajustes y la calibración en el último sector"
 
 #: src/coverage.ts
 msgid "flash of the ESP32-S3"
-msgstr ""
+msgstr "flash del ESP32-S3"
 
 #: src/coverage.ts
 msgid "the bootloader, the settings area (NVS), the firmware and an 11.7 MB storage area"
-msgstr ""
+msgstr "el bootloader, la zona de ajustes (NVS), el firmware y una zona de almacenamiento de 11,7 MB"
 
 #: src/coverage.ts
 msgid "the firmware only, and only if you copy CURRENT.UF2 off the drive yourself: the tool reads nothing"
-msgstr ""
+msgstr "solo el firmware, y solo si copias tú mismo CURRENT.UF2 desde la unidad: la herramienta no lee nada"
 
 #: src/coverage.ts
 msgid "The bootloader, the settings area and the storage area as the radio came."
-msgstr ""
+msgstr "El bootloader, la zona de ajustes y la zona de almacenamiento tal como venían en la radio."
 
 #: src/coverage.ts
 msgid "In the ESP32-S3’s ROM download mode, esptool reads all 16 MB: `esptool.py read_flash 0 0x1000000 backup.bin`. The page could do the same with esptool-js; that is not built."
-msgstr ""
+msgstr "En el modo de descarga de la ROM del ESP32-S3, esptool lee los 16 MB completos: `esptool.py read_flash 0 0x1000000 backup.bin`. La página podría hacer lo mismo con esptool-js; eso no está hecho."
 
 #: src/coverage.ts
 msgid "the radio module (SA868S)"
-msgstr ""
+msgstr "el módulo de radio (SA868S)"
 
 #: src/coverage.ts
 msgid "the module's own firmware, which the open sa8x8 firmware replaces before OpenRTX can be used"
-msgstr ""
+msgstr "el firmware propio del módulo, que el firmware abierto sa8x8 sustituye antes de que se pueda usar OpenRTX"
 
 #: src/coverage.ts
 msgid "nothing"
-msgstr ""
+msgstr "nada"
 
 #: src/coverage.ts
 msgid "The module's original firmware."
-msgstr ""
+msgstr "El firmware original del módulo."
 
 #: src/coverage.ts
 msgid "Not worked out: no way to read the module is known here."
-msgstr ""
+msgstr "Sin resolver: aquí no se conoce ninguna forma de leer el módulo."
 
 #: src/coverage.ts
 msgid "How much memory the module has, and whether it can be read at all."
-msgstr ""
+msgstr "Cuánta memoria tiene el módulo y si se puede leer siquiera."
 
 #: src/coverage.ts
 msgid "flash of the CSK6 module"
-msgstr ""
+msgstr "flash del módulo CSK6"
 
 #: src/coverage.ts
 msgid "firmware, DSP image, calibration, channels and settings"
-msgstr ""
+msgstr "firmware, imagen del DSP, calibración, canales y ajustes"
 
 #: src/coverage.ts
 msgid "all 4 MiB, checked against an MD5 the chip computes; the page can write it back"
-msgstr ""
+msgstr "los 4 MiB completos, comprobados con un MD5 que calcula el chip; la página puede volver a escribirlos"
 
 #: src/coverage.ts
 msgid "Writing a backup back from the page has not been tried on a radio."
-msgstr ""
+msgstr "Volver a escribir una copia de seguridad desde la página no se ha probado en una radio."
 
 #. {radio} is a radio's short id, such as "md9600".
 #: src/coverage.ts
 msgid "No backup coverage is recorded for \"{radio}\"."
-msgstr ""
+msgstr "No hay registrada ninguna cobertura de copia de seguridad para «{radio}»."
 
 #: src/coverage.ts
 msgid "size not known"
-msgstr ""
+msgstr "tamaño desconocido"
 
 #: src/coverage.ts
 msgid "{n} MiB"
-msgstr ""
+msgstr "{n} MiB"
 
 #: src/coverage.ts
 msgid "{n} KiB"
-msgstr ""
+msgstr "{n} KiB"
 
 #: src/coverage.ts
 msgid "{n} bytes"
-msgstr ""
+msgstr "{n} bytes"
 
 #. how a gap in a backup can be closed; follows "saved in part;" or stands in a table cell.
 #: src/coverage.ts
 msgid "nothing to close"
-msgstr ""
+msgstr "nada que cerrar"
 
 #. how a gap in a backup can be closed; "it" is the memory that is not saved.
 #: src/coverage.ts
 msgid "the same read can be made to reach it"
-msgstr ""
+msgstr "la misma lectura puede ampliarse para alcanzarlo"
 
 #. {tool} is the name of a program, such as "esptool"; "it" is the memory that is not saved.
 #: src/coverage.ts
 msgid "{tool} reads it"
-msgstr ""
+msgstr "se lee con {tool}"
 
 #. how a gap in a backup can be closed; a dumper is a small reader firmware.
 #: src/coverage.ts
 msgid "needs a dumper"
-msgstr ""
+msgstr "hace falta un volcador"
 
 #. {memory} names a memory ("memory chip"), {size} is its size ("16 MiB"), {closing} says how the gap closes ("needs a dumper").
 #: src/coverage.ts
 msgid "{memory}, {size}: not saved; {closing}"
-msgstr ""
+msgstr "{memory}, {size}: no se guarda; {closing}"
 
 #. {memory} names a memory ("memory chip"), {size} is its size ("16 MiB"), {closing} says how the gap closes ("needs a dumper").
 #: src/coverage.ts
 msgid "{memory}, {size}: saved in part; {closing}"
-msgstr ""
+msgstr "{memory}, {size}: se guarda en parte; {closing}"
 
 #: src/credits.ts
 msgid "Copyright (c) 2020 v0l"
-msgstr ""
+msgstr "Copyright (c) 2020 v0l"
 
 #: src/credits.ts
 msgid "The TYT flasher is a port of it."
-msgstr ""
+msgstr "El flasheador de TYT es una adaptación suya."
 
 #: src/credits.ts
 msgid "Copyright Roger Clark VK3KYY and the OpenGD77 contributors"
-msgstr ""
+msgstr "Copyright Roger Clark VK3KYY y los colaboradores de OpenGD77"
 
 #: src/credits.ts
 msgid "GPL-2.0-or-later, used here under version 3 or later"
-msgstr ""
+msgstr "GPL-2.0-or-later, usado aquí bajo la versión 3 o posterior"
 
 #: src/credits.ts
 msgid "The GD-77 and DM-1801 flasher is a port of it, as carried in OpenRTX."
-msgstr ""
+msgstr "El flasheador de la GD-77 y la DM-1801 es una adaptación suya, tal como se incluye en OpenRTX."
 
 #: src/credits.ts
 msgid "The RT-4D flasher is a port of it."
-msgstr ""
+msgstr "El flasheador de la RT-4D es una adaptación suya."
 
 #: src/credits.ts
 msgid "Marko13 and the OpenRTX contributors"
-msgstr ""
+msgstr "Marko13 y los colaboradores de OpenRTX"
 
 #: src/credits.ts
 msgid "The RT-950 Pro flasher follows the bootloader protocol in its rt950_flash.py."
-msgstr ""
+msgstr "El flasheador de la RT-950 Pro sigue el protocolo del bootloader de su rt950_flash.py."
 
 #: src/credits.ts
 msgid "Hertzz58 and contributors"
-msgstr ""
+msgstr "Hertzz58 y colaboradores"
 
 #: src/credits.ts
 msgid "The RT-950 Pro backup is a port of the read path of its cps_flash.py."
-msgstr ""
+msgstr "La copia de seguridad de la RT-950 Pro es una adaptación de la parte de lectura de su cps_flash.py."
 
 #: src/credits.ts
 msgid "Copyright (c) 2026 The RadioFoundry Authors"
-msgstr ""
+msgstr "Copyright (c) 2026 The RadioFoundry Authors"
 
 #: src/credits.ts
 msgid "The TYT backup through the original firmware is a port of it."
-msgstr ""
+msgstr "La copia de seguridad de TYT a través del firmware original es una adaptación suya."
 
 #: src/credits.ts
 msgid "Copyright (C) 2018-2019 Serge Vakulenko KK6ABQ"
-msgstr ""
+msgstr "Copyright (C) 2018-2019 Serge Vakulenko KK6ABQ"
 
 #: src/credits.ts
 msgid "Codeplug ranges, and the GD-77 and DM-1801 programming protocol."
-msgstr ""
+msgstr "Los rangos del codeplug y el protocolo de programación de la GD-77 y la DM-1801."
 
 #: src/credits.ts
 msgid "The CS7000-M17 Plus robot-mode protocol and its table, for the command line."
-msgstr ""
+msgstr "El protocolo del modo robot de la CS7000-M17 Plus y su tabla, para la línea de comandos."
 
 #: src/credits.ts
 msgid "The read command of the RT-4D backup."
-msgstr ""
+msgstr "El comando de lectura de la copia de seguridad de la RT-4D."
 
 #: src/credits.ts
 msgid "Two ideas in the USB DFU code; no code is taken from it."
-msgstr ""
+msgstr "Dos ideas en el código de USB DFU; no se ha tomado código de él."
 
 #: src/credits.ts
 msgid "Flashes the Retevis C62. Compiled to WebAssembly unchanged, with its burner images."
-msgstr ""
+msgstr "Flashea la Retevis C62. Compilado a WebAssembly sin cambios, con sus imágenes de grabación."
 
 #: src/credits.ts
 msgid "Copyright (c) 2010-2014 Emscripten authors"
-msgstr ""
+msgstr "Copyright (c) 2010-2014 Emscripten authors"
 
 #: src/credits.ts
 msgid "Its runtime is part of the compiled cskburn, with musl libc (MIT, Rich Felker and others)."
-msgstr ""
+msgstr "Su entorno de ejecución forma parte del cskburn compilado, junto con musl libc (MIT, Rich Felker y otros)."
 
 #: src/credits.ts
 msgid "Copyright (c) 2015-present Jason Miller"
-msgstr ""
+msgstr "Copyright (c) 2015-present Jason Miller"
 
 #: src/credits.ts
 msgid "Draws the page."
-msgstr ""
+msgstr "Dibuja la página."
 
 #: src/credits.ts
 msgid "Copyright (c) Arjun Barrett"
-msgstr ""
+msgstr "Copyright (c) Arjun Barrett"
 
 #: src/credits.ts
 msgid "Reads and writes zip files."
-msgstr ""
+msgstr "Lee y escribe archivos zip."
 
 #: src/credits.ts
 msgid "Copyright Canonical Ltd."
-msgstr ""
+msgstr "Copyright Canonical Ltd."
 
 #: src/credits.ts
 msgid "The typefaces Ubuntu and Ubuntu Mono, as packaged by Fontsource."
-msgstr ""
+msgstr "Las tipografías Ubuntu y Ubuntu Mono, tal como las empaqueta Fontsource."
 
 #: src/credits.ts
 msgid "Copyright 2011, The VT323 Project Authors (Peter Hull)"
-msgstr ""
+msgstr "Copyright 2011, The VT323 Project Authors (Peter Hull)"
 
 #: src/credits.ts
 msgid "The figures in the style of a radio display, as packaged by Fontsource."
-msgstr ""
+msgstr "Las cifras con el estilo de la pantalla de una radio, tal como las empaqueta Fontsource."
 
 #: src/credits.ts
 msgid "The CS7000 and MD-380 drawings are his; the other radios are drawn in his style."
-msgstr ""
+msgstr "Los dibujos de la CS7000 y la MD-380 son suyos; las demás radios están dibujadas en su estilo."
 
 #: src/credits.ts
 msgid "The OpenRTX project"
-msgstr ""
+msgstr "El proyecto OpenRTX"
 
 #: src/credits.ts
 msgid "From the OpenRTX website"
-msgstr ""
+msgstr "Del sitio web de OpenRTX"
 
 #: src/credits.ts
 msgid "The page icon and header."
-msgstr ""
+msgstr "El icono y la cabecera de la página."
 
 #: src/drivers/cs7000-robot.ts
 msgid "A radio with its Connect Systems firmware cannot be backed up: that firmware read-protects the chip, and the flashing mode has no way to read. Flashing OpenRTX leaves the bootloader and the DMR firmware in place, and Connect Systems publishes both. The 32 MB memory chip, which holds the factory calibration, cannot be read either, and OpenRTX erases a part of that chip for its own settings the first time it starts."
-msgstr ""
+msgstr "Una radio con su firmware de Connect Systems no se puede copiar: ese firmware protege el chip contra lectura, y el modo de flasheo no tiene forma de leer. Flashear OpenRTX deja en su sitio el bootloader y el firmware DMR, y Connect Systems publica ambos. El chip de memoria de 32 MB, que contiene la calibración de fábrica, tampoco se puede leer, y OpenRTX borra una parte de ese chip para sus propios ajustes la primera vez que arranca."
 
 #: src/drivers/cs7000-robot.ts
 msgid "A backup cannot be written in this flashing mode."
-msgstr ""
+msgstr "En este modo de flasheo no se puede escribir una copia de seguridad."
 
 #: src/drivers/cs7000-robot.ts
 #: src/flash/cs7000-robot.ts
 msgid "This firmware is not built for the radio's second firmware slot, where OpenRTX goes. Nothing was sent to the radio."
-msgstr ""
+msgstr "Este firmware no está compilado para la segunda ranura de firmware de la radio, donde va OpenRTX. No se envió nada a la radio."
 
 #: src/drivers/csk-serial.ts
 msgid "about ten minutes"
-msgstr ""
+msgstr "unos diez minutos"
 
 #: src/drivers/csk-serial.ts
 msgid "the whole flash: firmware, calibration, channels and settings"
-msgstr ""
+msgstr "toda la flash: firmware, calibración, canales y ajustes"
 
 #: src/drivers/gd77-hid.ts
 msgid "about a minute"
-msgstr ""
+msgstr "alrededor de un minuto"
 
 #: src/drivers/gd77-hid.ts
 msgid "your channels and settings (most of the 64 KB EEPROM and about 60 KB of the memory chip) and, where the firmware allows it, the factory calibration"
-msgstr ""
+msgstr "tus canales y ajustes (la mayor parte de la EEPROM de 64 KB y unos 60 KB del chip de memoria) y, cuando el firmware lo permite, la calibración de fábrica"
 
 #: src/drivers/gd77-hid.ts
 msgid "Not every firmware version lets the calibration be read this way. The backup says if it could not. This read has not been run on a real radio from this page yet."
-msgstr ""
+msgstr "No todas las versiones de firmware permiten leer la calibración de esta forma. La copia de seguridad indica si no se pudo. Esta lectura todavía no se ha probado en una radio real desde esta página."
 
 #. ends with "See" because a link follows it, with the text "what each backup holds".
 #: src/drivers/gd77-hid.ts
 msgid "Not in the backup: the radio's firmware (the program memory is not read at all) and the rest of the 1 MB memory chip. See"
-msgstr ""
+msgstr "No está en la copia de seguridad: el firmware de la radio (la memoria de programa no se lee en absoluto) y el resto del chip de memoria de 1 MB. Consulta"
 
 #: src/drivers/rt4d-serial.ts
 msgid "about half an hour"
-msgstr ""
+msgstr "alrededor de media hora"
 
 #: src/drivers/rt4d-serial.ts
 msgid "the whole 16 MB memory chip: calibration, settings, channels, zones, contacts, the logo, fonts, voices and the address book"
-msgstr ""
+msgstr "todo el chip de memoria de 16 MB: calibración, ajustes, canales, zonas, contactos, el logotipo, fuentes, voces y la libreta de direcciones"
 
 #: src/drivers/rt4d-serial.ts
 msgid "This read has not been run on a real RT-4D yet. Other tools read the first 4 MB this way; if your radio does not give the rest, the backup keeps what was read and says so."
-msgstr ""
+msgstr "Esta lectura todavía no se ha probado en una RT-4D real. Otras herramientas leen así los primeros 4 MB; si tu radio no entrega el resto, la copia de seguridad conserva lo leído y lo indica."
 
 #. ends with "See" because a link follows it, with the text "what each backup holds".
 #: src/drivers/rt4d-serial.ts
 msgid "Not in the backup: the radio's firmware. The program memory (256 KB) cannot be read. See"
-msgstr ""
+msgstr "No está en la copia de seguridad: el firmware de la radio. La memoria de programa (256 KB) no se puede leer. Consulta"
 
 #: src/drivers/rt950-serial.ts
 #: src/drivers/stm32-dfu.ts
 msgid "under a minute"
-msgstr ""
+msgstr "menos de un minuto"
 
 #: src/drivers/rt950-serial.ts
 msgid "your channels and settings and the factory calibration: the first 64 KB of the 4 MB memory chip, which is as far as the programming cable reaches"
-msgstr ""
+msgstr "tus canales y ajustes y la calibración de fábrica: los primeros 64 KB del chip de memoria de 4 MB, que es hasta donde llega el cable de programación"
 
 #: src/drivers/rt950-serial.ts
 msgid "This read has not been run on a real RT-950 Pro yet. It follows the programming protocol as others worked it out; if your radio answers differently, the page says so and saves nothing."
-msgstr ""
+msgstr "Esta lectura todavía no se ha probado en una RT-950 Pro real. Sigue el protocolo de programación tal como otros lo han descifrado; si tu radio responde de otra forma, la página lo indica y no guarda nada."
 
 #. ends with a colon because a link follows it, with the text "Radtel's downloads".
 #: src/drivers/rt950-serial.ts
 msgid "Not in the backup: the rest of the memory chip (fonts, the start-up picture) and the original firmware, because the radio's bootloader cannot be read. Download the firmware version your radio runs before you flash:"
-msgstr ""
+msgstr "No está en la copia de seguridad: el resto del chip de memoria (fuentes, la imagen de arranque) ni el firmware original, porque el bootloader de la radio no se puede leer. Antes de flashear, descarga la versión de firmware que tiene tu radio:"
 
 #. the text of a link to Radtel's download page.
 #: src/drivers/rt950-serial.ts
 msgid "Radtel's downloads"
-msgstr ""
+msgstr "descargas de Radtel"
 
 #. the text of a link, after a sentence that ends with "See".
 #: src/drivers/shared.ts
 msgid "what each backup holds"
-msgstr ""
+msgstr "qué contiene cada copia de seguridad"
 
 #: src/drivers/stm32-dfu.ts
 msgid "the whole program memory: firmware, settings and calibration"
-msgstr ""
+msgstr "toda la memoria de programa: firmware, ajustes y calibración"
 
 #: src/drivers/stm32-dfu.ts
 msgid "the whole program memory, bootloader included"
-msgstr ""
+msgstr "toda la memoria de programa, incluido el bootloader"
 
 #. {radio} is the radio's name, such as "Module 17".
 #: src/drivers/stm32-dfu.ts
 msgid "This read has not been run on a real {radio} from this page yet. A chip that is read-protected refuses it, and the page says so; nothing is changed by trying."
-msgstr ""
+msgstr "Esta lectura todavía no se ha probado en una {radio} real desde esta página. Un chip protegido contra lectura la rechaza, y la página lo indica; intentarlo no cambia nada."
 
 #. {size} is a number of megabytes. Ends with "See" because a link follows it, with the text "what each backup holds".
 #: src/drivers/stm32-dfu.ts
 msgid "Not in the backup: the {size} MB memory chip beside the processor, which holds the factory calibration. This page cannot read it, and OpenRTX erases a part of that chip for its own settings the first time it starts. See"
-msgstr ""
+msgstr "No está en la copia de seguridad: el chip de memoria de {size} MB que hay junto al procesador, que contiene la calibración de fábrica. Esta página no puede leerlo, y OpenRTX borra una parte de ese chip para sus propios ajustes la primera vez que arranca. Consulta"
 
 #: src/drivers/tyt-dfu.ts
 msgid "up to six minutes"
-msgstr ""
+msgstr "hasta seis minutos"
 
 #: src/drivers/tyt-dfu.ts
 msgid "the factory info blocks, the first 64 KB of the program memory (the bootloader; 4 KB on Linux) and the whole 16 MB memory chip with your channels and settings"
-msgstr ""
+msgstr "los bloques de información de fábrica, los primeros 64 KB de la memoria de programa (el bootloader; 4 KB en Linux) y todo el chip de memoria de 16 MB con tus canales y ajustes"
 
 #: src/drivers/tyt-dfu.ts
 msgid "The radio restarts by itself when the read is done."
-msgstr ""
+msgstr "La radio se reinicia sola cuando termina la lectura."
 
 #: src/drivers/tyt-dfu.ts
 msgid "What an MD-9600 answers to this read was measured with other tools. The read from this page has not been run on a real radio yet. Keep a codeplug read with the programming software as well."
-msgstr ""
+msgstr "Lo que una MD-9600 responde a esta lectura se midió con otras herramientas. La lectura desde esta página todavía no se ha probado en una radio real. Guarda también un codeplug leído con el software de programación."
 
 #: src/drivers/tyt-dfu.ts
 msgid "This read has been measured on the MD-9600 only, and with other tools. This model may give less; whatever it gives is kept, and the backup says what is missing. Keep a codeplug read with the programming software as well."
-msgstr ""
+msgstr "Esta lectura se ha medido solo en la MD-9600, y con otras herramientas. Este modelo puede entregar menos; lo que entregue se conserva, y la copia de seguridad indica lo que falta. Guarda también un codeplug leído con el software de programación."
 
 #. ends with "See" because a link follows it, with the text "what each backup holds".
 #: src/drivers/tyt-dfu.ts
 msgid "Not in the backup: the radio's firmware (the other 960 KB of the program memory) and the factory calibration as it is stored, in the memory chip's security registers. The backup has the firmware's own copy of the calibration. See"
-msgstr ""
+msgstr "No está en la copia de seguridad: el firmware de la radio (los otros 960 KB de la memoria de programa) ni la calibración de fábrica tal como está almacenada, en los registros de seguridad del chip de memoria. La copia de seguridad contiene la copia de la calibración que tiene el propio firmware. Consulta"
 
 #: src/drivers/uf2-copy.ts
 msgid "This radio is flashed by copying the file onto its USB drive."
-msgstr ""
+msgstr "Esta radio se flashea copiando el archivo a su unidad USB."
 
 #: src/drivers/uf2-copy.ts
 msgid "The drive holds the firmware the radio runs now as CURRENT.UF2. Copy that file to your computer before you copy the new one over. It is the firmware only: the bootloader, the settings area and the rest of the 16 MB flash are not in it, and neither is the firmware of the radio module (SA868S)."
-msgstr ""
+msgstr "La unidad contiene el firmware que la radio tiene ahora, como CURRENT.UF2. Copia ese archivo a tu ordenador antes de copiar encima el nuevo. Es solo el firmware: no incluye el bootloader, la zona de ajustes ni el resto de la flash de 16 MB, y tampoco el firmware del módulo de radio (SA868S)."
 
 #. {file} is the name of a firmware file.
 #: src/firmware/builds.ts
 #: cli/firmware.ts
 msgid "{file} has no data"
-msgstr ""
+msgstr "{file} no contiene datos"
 
 #. {file} is the name of a firmware file; {status} is a number, such as 404.
 #: src/firmware/builds.ts
 msgid "Could not download {file} (HTTP {status})"
-msgstr ""
+msgstr "No se pudo descargar {file} (HTTP {status})"
 
 #. {file} is the name of a firmware file.
 #: src/firmware/builds.ts
 msgid "{file} does not match its checksum; reload the page and try again"
-msgstr ""
+msgstr "{file} no coincide con su suma de comprobación; recarga la página y vuelve a intentarlo"
 
 #. the name of a backup in the list of firmware to choose from; {date} is the day it was made.
 #: src/firmware/builds.ts
 msgid "Backup of {date}"
-msgstr ""
+msgstr "Copia de seguridad del {date}"
 
 #: src/firmware/github.ts
 msgid "Could not reach GitHub. Check your connection and try again."
-msgstr ""
+msgstr "No se pudo conectar con GitHub. Comprueba tu conexión y vuelve a intentarlo."
 
 #: src/firmware/github.ts
 msgid "GitHub does not know that repository, branch or pull request."
-msgstr ""
+msgstr "GitHub no conoce ese repositorio, rama o pull request."
 
 #: src/firmware/github.ts
 msgid "GitHub refused the lookup (HTTP {status})."
-msgstr ""
+msgstr "GitHub rechazó la consulta (HTTP {status})."
 
 #: src/firmware/github.ts
 msgid "GitHub answered with an error (HTTP {status})."
-msgstr ""
+msgstr "GitHub respondió con un error (HTTP {status})."
 
 #: src/firmware/github.ts
 msgid "GitHub allows 60 lookups an hour from one address and they are used up. Try again later."
-msgstr ""
+msgstr "GitHub permite 60 consultas por hora desde una misma dirección y ya se han agotado. Vuelve a intentarlo más tarde."
 
 #. {time} is a time of day, such as 14:05.
 #: src/firmware/github.ts
 msgid "GitHub allows 60 lookups an hour from one address and they are used up. They come back at {time}."
-msgstr ""
+msgstr "GitHub permite 60 consultas por hora desde una misma dirección y ya se han agotado. Vuelven a estar disponibles a las {time}."
 
 #. {repo} is a GitHub repository, such as OpenRTX/OpenRTX.
 #: src/firmware/github.ts
 msgid "GitHub does not know the repository {repo}."
-msgstr ""
+msgstr "GitHub no conoce el repositorio {repo}."
 
 #. {number} is a pull request's number; {repo} is a GitHub repository, such as OpenRTX/OpenRTX.
 #: src/firmware/github.ts
 msgid "GitHub does not know pull request #{number} in {repo}."
-msgstr ""
+msgstr "GitHub no conoce el pull request #{number} en {repo}."
 
 #. {label} is a branch or a pull request ("PR #588"), {repo} a GitHub repository; {url} is a web address.
 #: src/firmware/github.ts
 msgid "The build for {label} in {repo} is still running. Try again when it has finished: {url}"
-msgstr ""
+msgstr "La compilación de {label} en {repo} todavía está en curso. Vuelve a intentarlo cuando haya terminado: {url}"
 
 #. {label} is a branch or a pull request ("PR #588"), {repo} a GitHub repository.
 #: src/firmware/github.ts
 msgid "No finished builds found for {label}. Looked in {repo}: check the name; a branch has builds once it was pushed with the project’s GitHub workflow."
-msgstr ""
+msgstr "No se encontraron compilaciones terminadas de {label}. Se buscó en {repo}: comprueba el nombre; una rama tiene compilaciones una vez que se ha subido con el flujo de trabajo de GitHub del proyecto."
 
 #. {label} is a branch or a pull request ("PR #588"), {repo} a GitHub repository.
 #: src/firmware/github.ts
 msgid "The finished builds for {label} in {repo} have no firmware files."
-msgstr ""
+msgstr "Las compilaciones terminadas de {label} en {repo} no tienen archivos de firmware."
 
 #. {label} is a branch or a pull request ("PR #588"), {repo} a GitHub repository; {url} is a web address.
 #: src/firmware/github.ts
 msgid "The newest build for {label} in {repo} did not succeed (no result), so it has no firmware files: {url}"
-msgstr ""
+msgstr "La compilación más reciente de {label} en {repo} no terminó bien (sin resultado), así que no tiene archivos de firmware: {url}"
 
 #. {label} is a branch or a pull request ("PR #588"), {repo} a GitHub repository; {result} is GitHub's word for how the build ended, such as failure or cancelled; {url} is a web address.
 #: src/firmware/github.ts
 msgid "The newest build for {label} in {repo} did not succeed ({result}), so it has no firmware files: {url}"
-msgstr ""
+msgstr "La compilación más reciente de {label} en {repo} no terminó bien ({result}), así que no tiene archivos de firmware: {url}"
 
 #: src/flash/cs7000-robot.ts
 #: src/flash/stm32dfu.ts
 msgid "There is no firmware to write."
-msgstr ""
+msgstr "No hay firmware que escribir."
 
 #: src/flash/cs7000-robot.ts
 msgid "This firmware is larger than the radio's second firmware slot."
-msgstr ""
+msgstr "Este firmware es más grande que la segunda ranura de firmware de la radio."
 
 #: src/flash/cs7000-robot.ts
 msgid "{step, select, connect {The radio did not take the connect request.} commit {The radio did not take the commit.} other {The radio did not take block {block} of {blocks}.}}"
-msgstr ""
+msgstr "{step, select, connect {La radio no aceptó la solicitud de conexión.} commit {La radio no aceptó la confirmación.} other {La radio no aceptó el bloque {block} de {blocks}.}}"
 
 #: src/flash/cs7000-robot.ts
 msgid "{step, select, connect {The radio did not answer the connect request.} commit {The radio did not answer the commit.} other {The radio did not answer block {block} of {blocks}.}}"
-msgstr ""
+msgstr "{step, select, connect {La radio no respondió a la solicitud de conexión.} commit {La radio no respondió a la confirmación.} other {La radio no respondió al bloque {block} de {blocks}.}}"
 
 #. {bytes} is the start of what the radio sent, in hex.
 #: src/flash/cs7000-robot.ts
 msgid "{step, select, connect {The radio answered the connect request with something else ({bytes}).} commit {The radio answered the commit with something else ({bytes}).} other {The radio answered block {block} of {blocks} with something else ({bytes}).}}"
-msgstr ""
+msgstr "{step, select, connect {La radio respondió a la solicitud de conexión con otra cosa ({bytes}).} commit {La radio respondió a la confirmación con otra cosa ({bytes}).} other {La radio respondió al bloque {block} de {blocks} con otra cosa ({bytes}).}}"
 
 #. {cause} is the browser's own error message.
 #: src/flash/csk.ts
 msgid "The serial port could not be opened: {cause}"
-msgstr ""
+msgstr "No se pudo abrir el puerto serie: {cause}"
 
 #. {cause} is the browser's own error message.
 #: src/flash/csk.ts
 msgid "The connection to the radio was lost: {cause}"
-msgstr ""
+msgstr "Se perdió la conexión con la radio: {cause}"
 
 #: src/flash/csk.ts
 msgid "What was read does not match the checksum the radio computed itself, so the data cannot be trusted. Check the cable and try again."
-msgstr ""
+msgstr "Lo leído no coincide con la suma de comprobación que calculó la propia radio, así que los datos no son fiables. Revisa el cable y vuelve a intentarlo."
 
 #: src/flash/csk.ts
 msgid "The radio did not answer. Put it in flashing mode (off, hold the secondary PTT, power on, release) and try again."
-msgstr ""
+msgstr "La radio no respondió. Ponla en modo de flasheo (apagada, mantén pulsado el PTT secundario, enciéndela, suelta) y vuelve a intentarlo."
 
 #. cskburn is the name of the program that talks to the radio; {code} is a number.
 #: src/flash/csk.ts
 msgid "cskburn exited with code {code}"
-msgstr ""
+msgstr "cskburn terminó con el código {code}"
 
 #. {first} and {second} are places in the radio's memory, in hex.
 #: src/flash/csk.ts
 msgid "The image written at 0x{first} ({size} bytes) runs into the one written at 0x{second}. Nothing was sent to the radio."
-msgstr ""
+msgstr "La imagen escrita en 0x{first} ({size} bytes) se solapa con la escrita en 0x{second}. No se envió nada a la radio."
 
 #. {theirs} and {ours} are the last eight characters of two radios' chip IDs.
 #: src/flash/csk.ts
 msgid "This backup is of another radio (ID ending {theirs}); the one connected ends {ours}. Nothing was written to it."
-msgstr ""
+msgstr "Esta copia de seguridad es de otra radio (ID terminado en {theirs}); el de la radio conectada termina en {ours}. No se escribió nada en ella."
 
 #: src/flash/csk.ts
 msgid "The radio did not give its chip ID, so it cannot be told whether this backup is its own. Nothing was written to it."
-msgstr ""
+msgstr "La radio no dio el ID de su chip, así que no se puede saber si esta copia de seguridad es suya. No se escribió nada en ella."
 
 #: src/flash/csk.ts
 msgid "Read {got} of {size} bytes from the radio."
-msgstr ""
+msgstr "Se leyeron {got} de {size} bytes de la radio."
 
 #: src/flash/dfu.ts
 msgid "errTARGET: the file is not for this device, or the address is not valid"
-msgstr ""
+msgstr "errTARGET: el archivo no es para este dispositivo, o la dirección no es válida"
 
 #: src/flash/dfu.ts
 msgid "errFILE: the device rejected the file"
-msgstr ""
+msgstr "errFILE: el dispositivo rechazó el archivo"
 
 #: src/flash/dfu.ts
 msgid "errWRITE: the device could not write its memory"
-msgstr ""
+msgstr "errWRITE: el dispositivo no pudo escribir en su memoria"
 
 #: src/flash/dfu.ts
 msgid "errERASE: the erase failed"
-msgstr ""
+msgstr "errERASE: falló el borrado"
 
 #: src/flash/dfu.ts
 msgid "errCHECK_ERASE: the memory was not blank after the erase"
-msgstr ""
+msgstr "errCHECK_ERASE: la memoria no quedó en blanco tras el borrado"
 
 #: src/flash/dfu.ts
 msgid "errPROG: programming failed"
-msgstr ""
+msgstr "errPROG: falló la programación"
 
 #: src/flash/dfu.ts
 msgid "errVERIFY: the device failed its own verify"
-msgstr ""
+msgstr "errVERIFY: falló la verificación del propio dispositivo"
 
 #: src/flash/dfu.ts
 msgid "errADDRESS: the address is out of range"
-msgstr ""
+msgstr "errADDRESS: la dirección está fuera de rango"
 
 #: src/flash/dfu.ts
 msgid "errNOTDONE: the device expected more data"
-msgstr ""
+msgstr "errNOTDONE: el dispositivo esperaba más datos"
 
 #: src/flash/dfu.ts
 msgid "errFIRMWARE: the firmware on the device is corrupt"
-msgstr ""
+msgstr "errFIRMWARE: el firmware del dispositivo está corrupto"
 
 #: src/flash/dfu.ts
 msgid "errVENDOR: vendor error (on STM32 usually read or write protection)"
-msgstr ""
+msgstr "errVENDOR: error del fabricante (en STM32 suele ser la protección contra lectura o escritura)"
 
 #: src/flash/dfu.ts
 msgid "errUSBR: unexpected USB reset"
-msgstr ""
+msgstr "errUSBR: reinicio de USB inesperado"
 
 #: src/flash/dfu.ts
 msgid "errPOR: unexpected power-on reset"
-msgstr ""
+msgstr "errPOR: reinicio por encendido inesperado"
 
 #: src/flash/dfu.ts
 msgid "errUNKNOWN: unknown error"
-msgstr ""
+msgstr "errUNKNOWN: error desconocido"
 
 #: src/flash/dfu.ts
 msgid "errSTALLEDPKT: the device stalled a request it did not expect"
-msgstr ""
+msgstr "errSTALLEDPKT: el dispositivo bloqueó una petición que no esperaba"
 
 #. {address} is a place in the device's memory, such as 0x08100000.
 #: src/flash/dfu.ts
 msgid "The firmware does not fit this device: {address} is outside its flash memory."
-msgstr ""
+msgstr "El firmware no cabe en este dispositivo: {address} está fuera de su memoria flash."
 
 #. {cause} is the browser's own error message.
 #. {cause} is the browser's or the USB library's own error message.
 #: src/flash/dfu.ts
 #: src/flash/usb-storage.ts
 msgid "Could not open the USB device: {cause}"
-msgstr ""
+msgstr "No se pudo abrir el dispositivo USB: {cause}"
 
 #: src/flash/dfu.ts
 msgid "This USB device has no DFU interface. Is it in bootloader mode?"
-msgstr ""
+msgstr "Este dispositivo USB no tiene interfaz DFU. ¿Está en modo bootloader?"
 
 #. {cause} is the browser's own error message.
 #: src/flash/dfu.ts
 msgid "Could not claim the DFU interface: {cause}"
-msgstr ""
+msgstr "No se pudo reclamar la interfaz DFU: {cause}"
 
 #. {setting} is a number; {cause} is the browser's own error message.
 #: src/flash/dfu.ts
 msgid "Could not select DFU alternate setting {setting}: {cause}"
-msgstr ""
+msgstr "No se pudo seleccionar la configuración alternativa {setting} de DFU: {cause}"
 
 #: src/flash/dfu.ts
 msgid "The device sent a short DFU status reply."
-msgstr ""
+msgstr "El dispositivo envió una respuesta de estado DFU incompleta."
 
 #: src/flash/dfu.ts
 msgid "The device sent an empty DFU state reply."
-msgstr ""
+msgstr "El dispositivo envió una respuesta de estado DFU vacía."
 
 #. {what} is what was being done, such as "erase of sector 0x08000000" or "write at 0x08000000".
 #: src/flash/dfu.ts
 msgid "The device stayed busy during {what}."
-msgstr ""
+msgstr "El dispositivo siguió ocupado durante {what}."
 
 #. {what} is what was being done, such as "write at 0x08000000"; {status} is what the device said went wrong, which starts with a DFU name such as errWRITE.
 #: src/flash/dfu.ts
 msgid "The device reported an error during {what}: {status}."
-msgstr ""
+msgstr "El dispositivo informó de un error durante {what}: {status}."
 
 #. {state} is the name of a DFU state, such as dfuIDLE; {what} is what was being done, such as "write at 0x08000000".
 #: src/flash/dfu.ts
 msgid "Unexpected DFU state {state} after {what}."
-msgstr ""
+msgstr "Estado DFU inesperado {state} tras {what}."
 
 #. dfuIDLE and {state} are names of DFU states; they are not translated.
 #: src/flash/dfu.ts
 msgid "The device did not return to dfuIDLE (it is in {state})."
-msgstr ""
+msgstr "El dispositivo no volvió a dfuIDLE (está en {state})."
 
 #. goes into a sentence: "The device reported an error during set address 0x08000000: …"
 #: src/flash/dfu.ts
 msgid "set address {address}"
-msgstr ""
+msgstr "el establecimiento de la dirección {address}"
 
 #. goes into a sentence: "The device reported an error during erase of sector 0x08000000: …"
 #: src/flash/dfu.ts
 msgid "erase of sector {address}"
-msgstr ""
+msgstr "el borrado del sector {address}"
 
 #. {name} is a DFU request, such as DNLOAD; {cause} is the browser's own error message.
 #: src/flash/dfu.ts
 msgid "USB {name} failed: {cause}"
-msgstr ""
+msgstr "Falló {name} por USB: {cause}"
 
 #. {name} is a DFU request, such as DNLOAD; {status} is the USB transfer status, a word such as stall.
 #: src/flash/dfu.ts
 msgid "The device refused DFU {name} ({status})."
-msgstr ""
+msgstr "El dispositivo rechazó {name} de DFU ({status})."
 
 #: src/flash/gd77.ts
 msgid "This is not an SGL firmware file: the \"SGL!\" header is missing."
-msgstr ""
+msgstr "Este no es un archivo de firmware SGL: falta la cabecera «SGL!»."
 
 #: src/flash/gd77.ts
 msgid "The SGL firmware file is truncated."
-msgstr ""
+msgstr "El archivo de firmware SGL está truncado."
 
 #: src/flash/gd77.ts
 msgid "The SGL firmware file is damaged: its length field does not fit the file."
-msgstr ""
+msgstr "El archivo de firmware SGL está dañado: su campo de longitud no se corresponde con el archivo."
 
 #. {what} is what was being done, such as "sending the erase command" or "writing at 0x1c00".
 #: src/flash/gd77.ts
 msgid "No response from the radio while {what}. Is it in firmware update mode and still connected?"
-msgstr ""
+msgstr "La radio no respondió durante {what}. ¿Está en modo de actualización de firmware y sigue conectada?"
 
 #. {what} is what was being done, such as "sending the erase command" or "writing at 0x1c00"; {cause} is the browser's own error message.
 #: src/flash/gd77.ts
 msgid "USB write failed while {what}: {cause}"
-msgstr ""
+msgstr "Falló la escritura por USB durante {what}: {cause}"
 
 #. {what} is what was being done, such as "sending the erase command" or "writing at 0x1c00"; {got} and {expected} are bytes in hex.
 #: src/flash/gd77.ts
 msgid "Unexpected response from the radio while {what}: got [{got}], expected [{expected}]."
-msgstr ""
+msgstr "Respuesta inesperada de la radio durante {what}: se recibió [{got}], se esperaba [{expected}]."
 
 #. goes into a sentence, after "while": "No response from the radio while sending the download command."
 #: src/flash/gd77.ts
 msgid "sending the download command"
-msgstr ""
+msgstr "el envío del comando de descarga"
 
 #. goes into a sentence, after "while".
 #: src/flash/gd77.ts
 msgid "sending the ACK"
-msgstr ""
+msgstr "el envío del ACK"
 
 #. goes into a sentence, after "while".
 #: src/flash/gd77.ts
 msgid "sending the encryption key"
-msgstr ""
+msgstr "el envío de la clave de cifrado"
 
 #. goes into a sentence, after "while".
 #: src/flash/gd77.ts
 msgid "sending the F-PROG command"
-msgstr ""
+msgstr "el envío del comando F-PROG"
 
 #. goes into a sentence, after "while".
 #: src/flash/gd77.ts
 msgid "sending the radio model number"
-msgstr ""
+msgstr "el envío del número de modelo de la radio"
 
 #. goes into a sentence, after "while".
 #: src/flash/gd77.ts
 msgid "sending the radio model number 2"
-msgstr ""
+msgstr "el envío del número de modelo 2 de la radio"
 
 #. goes into a sentence, after "while".
 #: src/flash/gd77.ts
 msgid "sending the version"
-msgstr ""
+msgstr "el envío de la versión"
 
 #. goes into a sentence, after "while".
 #: src/flash/gd77.ts
 msgid "sending the erase command"
-msgstr ""
+msgstr "el envío del comando de borrado"
 
 #. goes into a sentence, after "while".
 #: src/flash/gd77.ts
 msgid "sending the post-erase command"
-msgstr ""
+msgstr "el envío del comando posterior al borrado"
 
 #. goes into a sentence, after "while".
 #: src/flash/gd77.ts
 msgid "sending the program command"
-msgstr ""
+msgstr "el envío del comando de programación"
 
 #. goes into a sentence, after "while"; {address} is a place in the radio's memory, in hex.
 #: src/flash/gd77.ts
 msgid "writing at 0x{address}"
-msgstr ""
+msgstr "la escritura en 0x{address}"
 
 #. goes into a sentence, after "while"; {address} is a place in the radio's memory, in hex.
 #: src/flash/gd77.ts
 msgid "writing at 0x{address} (checksum)"
-msgstr ""
+msgstr "la escritura en 0x{address} (suma de comprobación)"
 
 #. {other} and {model} are names of radios, such as GD-77.
 #: src/flash/gd77.ts
 msgid "The firmware doesn't match the transceiver model: this file is for the {other}, not the {model}."
-msgstr ""
+msgstr "El firmware no corresponde al modelo del transceptor: este archivo es para la {other}, no para la {model}."
 
 #. {model} is the name of a radio, such as GD-77.
 #: src/flash/gd77.ts
 msgid "The firmware doesn't match the transceiver model: this file is for another radio, not the {model}."
-msgstr ""
+msgstr "El firmware no corresponde al modelo del transceptor: este archivo es para otra radio, no para la {model}."
 
 #: src/flash/gd77.ts
 msgid "The firmware file is too large."
-msgstr ""
+msgstr "El archivo de firmware es demasiado grande."
 
 #: src/flash/rt4d.ts
 msgid "The firmware file is empty."
-msgstr ""
+msgstr "El archivo de firmware está vacío."
 
 #: src/flash/rt4d.ts
 msgid "The firmware is too large for the RT-4D: {size} bytes, and the bootloader has room for {room}."
-msgstr ""
+msgstr "El firmware es demasiado grande para la RT-4D: ocupa {size} bytes, y el bootloader tiene sitio para {room}."
 
 #: src/flash/rt4d.ts
 msgid "Could not erase the radio memory: the radio did not answer."
-msgstr ""
+msgstr "No se pudo borrar la memoria de la radio: la radio no respondió."
 
 #. {answer} is a byte in hex, such as 0x15.
 #: src/flash/rt4d.ts
 msgid "Could not erase the radio memory: the radio answered {answer}."
-msgstr ""
+msgstr "No se pudo borrar la memoria de la radio: la radio respondió {answer}."
 
 #: src/flash/rt4d.ts
 msgid "The radio did not answer. Is it connected and in flashing mode?"
-msgstr ""
+msgstr "La radio no respondió. ¿Está conectada y en modo de flasheo?"
 
 #. {answer} is a byte in hex, such as 0x15.
 #: src/flash/rt4d.ts
 msgid "The radio is not in flashing mode (it answered {answer})."
-msgstr ""
+msgstr "La radio no está en modo de flasheo (respondió {answer})."
 
 #. {address} is a place in the radio's memory, in hex.
 #: src/flash/rt4d.ts
 msgid "Writing failed at 0x{address}: the radio did not answer."
-msgstr ""
+msgstr "Falló la escritura en 0x{address}: la radio no respondió."
 
 #. {address} is a place in the radio's memory and {answer} a byte, both in hex.
 #: src/flash/rt4d.ts
 msgid "Writing failed at 0x{address}: the radio answered {answer}."
-msgstr ""
+msgstr "Falló la escritura en 0x{address}: la radio respondió {answer}."
 
 #: src/flash/rt950.ts
 msgctxt "answer of a radio’s bootloader"
 msgid "wrong data length"
-msgstr ""
+msgstr "longitud de datos incorrecta"
 
 #: src/flash/rt950.ts
 msgctxt "answer of a radio’s bootloader"
 msgid "data verification error"
-msgstr ""
+msgstr "error de verificación de datos"
 
 #: src/flash/rt950.ts
 msgctxt "answer of a radio’s bootloader"
 msgid "flash write error"
-msgstr ""
+msgstr "error de escritura en la flash"
 
 #: src/flash/rt950.ts
 msgctxt "answer of a radio’s bootloader"
 msgid "ready"
-msgstr ""
+msgstr "lista"
 
 #: src/flash/rt950.ts
 msgctxt "answer of a radio’s bootloader"
 msgid "model mismatch"
-msgstr ""
+msgstr "el modelo no coincide"
 
 #: src/flash/rt950.ts
 msgid "This is not an RT-950 Pro .BTF file: it is only {size} bytes."
-msgstr ""
+msgstr "Este no es un archivo .BTF de la RT-950 Pro: solo tiene {size} bytes."
 
 #: src/flash/rt950.ts
 msgid "This is not an RT-950 Pro .BTF file: it does not carry the model name the bootloader looks for. Nothing was sent to the radio."
-msgstr ""
+msgstr "Este no es un archivo .BTF de la RT-950 Pro: no lleva el nombre de modelo que busca el bootloader. No se envió nada a la radio."
 
 #: src/flash/rt950.ts
 msgid "Version check failed: the radio did not answer. Is it connected and in flashing mode?"
-msgstr ""
+msgstr "Falló la comprobación de versión: la radio no respondió. ¿Está conectada y en modo de flasheo?"
 
 #. {answer} is what the radio's bootloader said, such as "model mismatch", or a byte in hex.
 #: src/flash/rt950.ts
 msgid "Version check failed: the radio answered \"{answer}\"."
-msgstr ""
+msgstr "Falló la comprobación de versión: la radio respondió «{answer}»."
 
 #: src/flash/rt950.ts
 msgid "The radio refused the firmware: the radio did not answer. Is it connected and in flashing mode?"
-msgstr ""
+msgstr "La radio rechazó el firmware: la radio no respondió. ¿Está conectada y en modo de flasheo?"
 
 #. {answer} is what the radio's bootloader said, such as "model mismatch", or a byte in hex.
 #: src/flash/rt950.ts
 msgid "The radio refused the firmware: the radio answered \"{answer}\"."
-msgstr ""
+msgstr "La radio rechazó el firmware: la radio respondió «{answer}»."
 
 #: src/flash/rt950.ts
 msgid "The radio refused the size of the firmware: the radio did not answer. Is it connected and in flashing mode?"
-msgstr ""
+msgstr "La radio rechazó el tamaño del firmware: la radio no respondió. ¿Está conectada y en modo de flasheo?"
 
 #. {answer} is what the radio's bootloader said, such as "model mismatch", or a byte in hex.
 #: src/flash/rt950.ts
 msgid "The radio refused the size of the firmware: the radio answered \"{answer}\"."
-msgstr ""
+msgstr "La radio rechazó el tamaño del firmware: la radio respondió «{answer}»."
 
 #: src/flash/rt950.ts
 msgid "Writing stopped at block {block} of {blocks}: the radio no longer answers."
-msgstr ""
+msgstr "La escritura se detuvo en el bloque {block} de {blocks}: la radio ya no responde."
 
 #. {answer} is what the radio's bootloader said, such as "flash write error", or a byte in hex.
 #: src/flash/rt950.ts
 msgid "Writing failed at block {block} of {blocks}: the radio answered \"{answer}\"."
-msgstr ""
+msgstr "Falló la escritura en el bloque {block} de {blocks}: la radio respondió «{answer}»."
 
 #: src/flash/rt950.ts
 msgid "The radio did not confirm the end of the update."
-msgstr ""
+msgstr "La radio no confirmó el final de la actualización."
 
 #: src/flash/run.ts
 msgid "This radio cannot be read out."
-msgstr ""
+msgstr "Esta radio no se puede leer."
 
 #: src/flash/run.ts
 msgid "This backup was read from a simulated radio, not a real one, so it cannot be written to a real radio. Nothing was sent to the radio."
-msgstr ""
+msgstr "Esta copia de seguridad se leyó de una radio simulada, no de una real, así que no se puede escribir en una radio real. No se envió nada a la radio."
 
 #. {theirs} and {ours} are the last eight characters of two radios' serial numbers.
 #: src/flash/run.ts
 msgid "This backup is of another radio (ID ending {theirs}); the one connected ends {ours}. Nothing was sent to it."
-msgstr ""
+msgstr "Esta copia de seguridad es de otra radio (ID terminado en {theirs}); el de la radio conectada termina en {ours}. No se le envió nada."
 
 #: src/flash/serial.ts
 msgid "The serial port closed while talking to the radio."
-msgstr ""
+msgstr "El puerto serie se cerró durante la comunicación con la radio."
 
 #. {cause} is the browser's own error message.
 #: src/flash/serial.ts
 msgid "Could not open the serial port: {cause}"
-msgstr ""
+msgstr "No se pudo abrir el puerto serie: {cause}"
 
 #: src/flash/serial.ts
 msgid "The serial port has no data streams."
-msgstr ""
+msgstr "El puerto serie no tiene flujos de datos."
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: it is too short."
-msgstr ""
+msgstr "No es un archivo .dfu DfuSe válido: es demasiado corto."
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: the \"DfuSe\" signature is missing."
-msgstr ""
+msgstr "No es un archivo .dfu DfuSe válido: falta la firma «DfuSe»."
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: unsupported format version {version}."
-msgstr ""
+msgstr "No es un archivo .dfu DfuSe válido: la versión de formato {version} no es compatible."
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: the DFU suffix is missing."
-msgstr ""
+msgstr "No es un archivo .dfu DfuSe válido: falta el sufijo DFU."
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: the image size does not match the file."
-msgstr ""
+msgstr "No es un archivo .dfu DfuSe válido: el tamaño de la imagen no coincide con el archivo."
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: the checksum does not match (corrupt download?)."
-msgstr ""
+msgstr "No es un archivo .dfu DfuSe válido: la suma de comprobación no coincide (¿descarga corrupta?)."
 
 #. a .dfu file holds numbered "targets", each with numbered "elements"; {target} is a number.
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: target {target} is truncated."
-msgstr ""
+msgstr "No es un archivo .dfu DfuSe válido: el destino {target} está truncado."
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: target {target} has a bad signature."
-msgstr ""
+msgstr "No es un archivo .dfu DfuSe válido: el destino {target} tiene una firma incorrecta."
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: target {target} is for alternate setting {setting}, only internal flash is supported."
-msgstr ""
+msgstr "No es un archivo .dfu DfuSe válido: el destino {target} es para la configuración alternativa {setting}, y solo se admite la flash interna."
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: target {target} is larger than the file."
-msgstr ""
+msgstr "No es un archivo .dfu DfuSe válido: el destino {target} es más grande que el archivo."
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: element {element} of target {target} is truncated."
-msgstr ""
+msgstr "No es un archivo .dfu DfuSe válido: el elemento {element} del destino {target} está truncado."
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: element {element} of target {target} is larger than its target."
-msgstr ""
+msgstr "No es un archivo .dfu DfuSe válido: el elemento {element} del destino {target} es más grande que su destino."
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: target {target} has data after its last element."
-msgstr ""
+msgstr "No es un archivo .dfu DfuSe válido: el destino {target} tiene datos después de su último elemento."
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: there is data after the last target."
-msgstr ""
+msgstr "No es un archivo .dfu DfuSe válido: hay datos después del último destino."
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: it holds no firmware."
-msgstr ""
+msgstr "No es un archivo .dfu DfuSe válido: no contiene firmware."
 
 #. {address} is where the sector starts in the device's memory, such as 0x08000000.
 #: src/flash/stm32dfu.ts
 msgid "Flash sector {address} is not writable on this device."
-msgstr ""
+msgstr "El sector de flash {address} no se puede escribir en este dispositivo."
 
 #. {address} is a place in the device's memory, such as 0x08000000.
 #: src/flash/stm32dfu.ts
 msgid "The segment at {address} is too large for one DFU transfer."
-msgstr ""
+msgstr "El segmento de {address} es demasiado grande para una sola transferencia DFU."
 
 #. goes into a sentence: "The device reported an error during write at 0x08000000: …"
 #: src/flash/stm32dfu.ts
 msgid "write at {address}"
-msgstr ""
+msgstr "la escritura en {address}"
 
 #. {address} is a place in the device's memory; {why} is the error that stopped the read, a sentence of its own.
 #: src/flash/stm32dfu.ts
 msgid "Could not read the flash back at {address} to verify it (is the chip read-protected?): {why}"
-msgstr ""
+msgstr "No se pudo releer la flash en {address} para verificarla (¿está el chip protegido contra lectura?): {why}"
 
 #. {address} is a place in the device's memory, such as 0x08000000.
 #: src/flash/stm32dfu.ts
 msgid "Verify failed at {address}: the device returned {got} of {wanted} bytes."
-msgstr ""
+msgstr "Falló la verificación en {address}: el dispositivo devolvió {got} de {wanted} bytes."
 
 #. {address} is a place in the device's memory; {wrote} and {read} are a byte each, in hex.
 #: src/flash/stm32dfu.ts
 msgid "Verify failed at {address}: wrote 0x{wrote}, read back 0x{read}."
-msgstr ""
+msgstr "Falló la verificación en {address}: se escribió 0x{wrote}, se leyó 0x{read}."
 
 #. {address} is a place in the radio's memory; {why} is the error that stopped the read, a sentence of its own.
 #: src/flash/stm32dfu.ts
 msgid "The radio would not let its flash be read at {address}. Its chip is probably read-protected, so it cannot be backed up this way. ({why})"
-msgstr ""
+msgstr "La radio no dejó leer su flash en {address}. Probablemente su chip está protegido contra lectura, así que no se puede hacer la copia de seguridad de esta forma. ({why})"
 
 #. {address} is a place in the radio's memory, such as 0x08000000.
 #: src/flash/stm32dfu.ts
 msgid "Reading stopped at {address}: the device returned {got} of {wanted} bytes."
-msgstr ""
+msgstr "La lectura se detuvo en {address}: el dispositivo devolvió {got} de {wanted} bytes."
 
 #: src/flash/tyt.ts
 msgid "Not a valid TYT firmware file: it is too short."
-msgstr ""
+msgstr "No es un archivo de firmware TYT válido: es demasiado corto."
 
 #: src/flash/tyt.ts
 msgid "Not a valid TYT firmware file: the \"OutSecurityBin\" magic is missing."
-msgstr ""
+msgstr "No es un archivo de firmware TYT válido: falta la marca «OutSecurityBin»."
 
 #: src/flash/tyt.ts
 msgid "Not a valid TYT firmware file: the counter magic length is wrong."
-msgstr ""
+msgstr "No es un archivo de firmware TYT válido: la longitud de la marca del contador es incorrecta."
 
 #: src/flash/tyt.ts
 msgid "Not a valid TYT firmware file: it is for a radio model that is not supported."
-msgstr ""
+msgstr "No es un archivo de firmware TYT válido: es para un modelo de radio no compatible."
 
 #: src/flash/tyt.ts
 msgid "Not a valid TYT firmware file: the region count is out of bounds."
-msgstr ""
+msgstr "No es un archivo de firmware TYT válido: el número de regiones está fuera de los límites."
 
 #: src/flash/tyt.ts
 msgid "Not a valid TYT firmware file: it is truncated."
-msgstr ""
+msgstr "No es un archivo de firmware TYT válido: está truncado."
 
 #: src/flash/tyt.ts
 msgid "Not a valid TYT firmware file: it holds no firmware."
-msgstr ""
+msgstr "No es un archivo de firmware TYT válido: no contiene firmware."
 
 #. {address} is a place in the radio's memory, such as 0x08100000.
 #: src/flash/tyt.ts
 msgid "The firmware does not fit the radio: {address} is outside its flash memory."
-msgstr ""
+msgstr "El firmware no cabe en la radio: {address} está fuera de su memoria flash."
 
 #. {state} is the name of a DFU state, such as dfuDNBUSY; it is not translated.
 #: src/flash/tyt.ts
 msgid "The radio is stuck in DFU state {state}. Restart it in bootloader mode."
-msgstr ""
+msgstr "La radio se ha quedado en el estado DFU {state}. Reiníciala en modo bootloader."
 
 #. {state} is the name of a DFU state, such as dfuERROR; {address} is a place in the radio's memory.
 #: src/flash/tyt.ts
 msgid "{step, select, upgrade {The radio rejected the firmware upgrade command (is this a TYT radio in bootloader mode?) (DFU state {state}).} erase {The radio rejected the erase at {address} (DFU state {state}).} address {The radio rejected the set address {address} (DFU state {state}).} other {The radio rejected the write at {address} (DFU state {state}).}}"
-msgstr ""
+msgstr "{step, select, upgrade {La radio rechazó el comando de actualización de firmware (¿es una radio TYT en modo bootloader?) (estado DFU {state}).} erase {La radio rechazó el borrado en {address} (estado DFU {state}).} address {La radio rechazó el establecimiento de la dirección {address} (estado DFU {state}).} other {La radio rechazó la escritura en {address} (estado DFU {state}).}}"
 
 #. {state} is the name of a DFU state, such as dfuERROR; {address} is a place in the radio's memory.
 #: src/flash/tyt.ts
 msgid "{step, select, upgrade {The radio failed the firmware upgrade command (is this a TYT radio in bootloader mode?) (DFU state {state}).} erase {The radio failed the erase at {address} (DFU state {state}).} address {The radio failed the set address {address} (DFU state {state}).} other {The radio failed the write at {address} (DFU state {state}).}}"
-msgstr ""
+msgstr "{step, select, upgrade {La radio falló en el comando de actualización de firmware (¿es una radio TYT en modo bootloader?) (estado DFU {state}).} erase {La radio falló en el borrado en {address} (estado DFU {state}).} address {La radio falló en el establecimiento de la dirección {address} (estado DFU {state}).} other {La radio falló en la escritura en {address} (estado DFU {state}).}}"
 
 #: src/flash/tyt.ts
 msgid "Two regions of this firmware file share a flash sector; it cannot be flashed safely."
-msgstr ""
+msgstr "Dos regiones de este archivo de firmware comparten un sector de la flash; no se puede flashear con seguridad."
 
 #: src/flash/tyt.ts
 msgid "The radio is not in flashing mode: it is in normal mode. Nothing was sent to it. Turn it off, hold the keys shown in the flashing mode step, turn it on and try again."
-msgstr ""
+msgstr "La radio no está en modo de flasheo: está en modo normal. No se le envió nada. Apágala, mantén pulsadas las teclas que se indican en el paso del modo de flasheo, enciéndela y vuelve a intentarlo."
 
 #. {name} is what the radio calls its memory, as the radio sent it.
 #: src/flash/tyt.ts
 msgid "Could not tell whether the radio is in flashing mode, so nothing was sent to it. (It reported \"{name}\".)"
-msgstr ""
+msgstr "No se pudo saber si la radio está en modo de flasheo, así que no se le envió nada. (Informó de «{name}»)."
 
 #: src/flash/usb-storage.ts
 msgid "This USB device is not a USB drive. Is the radio in flashing mode?"
-msgstr ""
+msgstr "Este dispositivo USB no es una unidad USB. ¿Está la radio en modo de flasheo?"
 
 #. {cause} is the USB library's own error message.
 #: src/flash/usb-storage.ts
 msgid "Could not take over the radio's USB drive: {cause}"
-msgstr ""
+msgstr "No se pudo tomar el control de la unidad USB de la radio: {cause}"
 
 #. {status} is the USB transfer status, a word such as stall.
 #: src/flash/usb-storage.ts
 msgid "The radio's USB drive stopped answering: the command was refused ({status})"
-msgstr ""
+msgstr "La unidad USB de la radio dejó de responder: se rechazó el comando ({status})"
 
 #: src/flash/usb-storage.ts
 msgid "The radio's USB drive stopped answering: its status reply was not valid"
-msgstr ""
+msgstr "La unidad USB de la radio dejó de responder: su respuesta de estado no era válida"
 
 #. {cause} is the browser's or the USB library's own error message.
 #: src/flash/usb-storage.ts
 msgid "The radio's USB drive stopped answering: {cause}"
-msgstr ""
+msgstr "La unidad USB de la radio dejó de responder: {cause}"
 
 #: src/radios.ts
 msgid "M17 built in"
-msgstr ""
+msgstr "M17 de serie"
 
 #: src/radios.ts
 msgid "M17 after a hardware mod"
-msgstr ""
+msgstr "M17 tras una modificación de hardware"
 
 #: src/radios.ts
 msgid "No M17: the hardware cannot"
-msgstr ""
+msgstr "Sin M17: el hardware no lo permite"
 
 #: src/radios.ts
 msgid "M17 not working yet"
-msgstr ""
+msgstr "M17 todavía no funciona"
 
 #: src/radios.ts
 msgid "M17 not known yet"
-msgstr ""
+msgstr "M17: todavía no se sabe"
 
 #. {note} is a qualification, such as "UHF; VHF models receive only".
 #: src/radios.ts
 msgid "M17 built in ({note})"
-msgstr ""
+msgstr "M17 de serie ({note})"
 
 #. {note} is a qualification, such as "UHF; VHF models receive only".
 #: src/radios.ts
 msgid "M17 after a hardware mod ({note})"
-msgstr ""
+msgstr "M17 tras una modificación de hardware ({note})"
 
 #. {note} is a qualification, such as "UHF; VHF models receive only".
 #: src/radios.ts
 msgid "No M17: the hardware cannot ({note})"
-msgstr ""
+msgstr "Sin M17: el hardware no lo permite ({note})"
 
 #. {note} is a qualification, such as "UHF; VHF models receive only".
 #: src/radios.ts
 msgid "M17 not working yet ({note})"
-msgstr ""
+msgstr "M17 todavía no funciona ({note})"
 
 #. {note} is a qualification, such as "UHF; VHF models receive only".
 #: src/radios.ts
 msgid "M17 not known yet ({note})"
-msgstr ""
+msgstr "M17: todavía no se sabe ({note})"
 
 #: src/radios.ts
 msgid "On Windows you can also use the manufacturer’s firmware upgrade tool with this file."
-msgstr ""
+msgstr "En Windows también puedes usar con este archivo la herramienta de actualización de firmware del fabricante."
 
 #: src/radios.ts
 msgid "UHF; VHF models receive only"
-msgstr ""
+msgstr "UHF; los modelos de VHF solo reciben"
 
 #: src/radios.ts
 msgid "Turn the radio off and connect the programming cable."
-msgstr ""
+msgstr "Apaga la radio y conecta el cable de programación."
 
 #: src/radios.ts
 msgid "Hold PTT and the side button above it, then turn the radio on."
-msgstr ""
+msgstr "Mantén pulsados el PTT y el botón lateral que hay encima y enciende la radio."
 
 #: src/radios.ts
 msgid "The screen stays dark and the LED blinks: the radio is in flashing mode (TYT calls it firmware upgrade mode)."
-msgstr ""
+msgstr "La pantalla sigue apagada y el LED parpadea: la radio está en modo de flasheo (TYT lo llama modo de actualización de firmware)."
 
 #: src/radios.ts
 msgid "Turn the radio off and on again."
-msgstr ""
+msgstr "Apaga la radio y vuelve a encenderla."
 
 #: src/radios.ts
 msgid "Remove power and connect the programming cable."
-msgstr ""
+msgstr "Desconecta la alimentación y conecta el cable de programación."
 
 #: src/radios.ts
 msgid "Hold the orange button and P1 (the two keys at the lower left of the front panel), then apply power."
-msgstr ""
+msgstr "Mantén pulsados el botón naranja y P1 (las dos teclas de la parte inferior izquierda del panel frontal) y conecta la alimentación."
 
 #: src/radios.ts
 msgid "The screen blinks on and off with nothing on it: the radio is in flashing mode (TYT calls it firmware upgrade mode)."
-msgstr ""
+msgstr "La pantalla parpadea sin mostrar nada: la radio está en modo de flasheo (TYT lo llama modo de actualización de firmware)."
 
 #: src/radios.ts
 msgid "Remove power and apply it again."
-msgstr ""
+msgstr "Desconecta la alimentación y vuelve a conectarla."
 
 #: src/radios.ts
 msgid "Hold PTT and the side button above it (SK1), then turn the radio on."
-msgstr ""
+msgstr "Mantén pulsados el PTT y el botón lateral que hay encima (SK1) y enciende la radio."
 
 #: src/radios.ts
 msgid "The screen stays dark: the radio is in flashing mode."
-msgstr ""
+msgstr "La pantalla sigue apagada: la radio está en modo de flasheo."
 
 #: src/radios.ts
 msgid "Hold the two side buttons below PTT, then turn the radio on."
-msgstr ""
+msgstr "Mantén pulsados los dos botones laterales que hay debajo del PTT y enciende la radio."
 
 #: src/radios.ts
 msgid "The screen stays dark and the LED lights: the radio is in flashing mode."
-msgstr ""
+msgstr "La pantalla sigue apagada y el LED se enciende: la radio está en modo de flasheo."
 
 #: src/radios.ts
 msgid "Turn the radio off and connect the USB cable."
-msgstr ""
+msgstr "Apaga la radio y conecta el cable USB."
 
 #: src/radios.ts
 msgid "Hold the top side key (SK1), then turn the radio on."
-msgstr ""
+msgstr "Mantén pulsada la tecla lateral superior (SK1) y enciende la radio."
 
 #: src/radios.ts
 msgid "The computer sees an “STM32 BOOTLOADER” device."
-msgstr ""
+msgstr "El ordenador detecta un dispositivo «STM32 BOOTLOADER»."
 
 #: src/radios.ts
 msgid "On Windows, STM32CubeProgrammer or DfuSe Demo can write the same .dfu file."
-msgstr ""
+msgstr "En Windows, STM32CubeProgrammer o DfuSe Demo pueden escribir el mismo archivo .dfu."
 
 #: src/radios.ts
 msgid "Hold the top side key (SK1), then turn the radio on. The screen turns grey."
-msgstr ""
+msgstr "Mantén pulsada la tecla lateral superior (SK1) y enciende la radio. La pantalla se pone gris."
 
 #: src/radios.ts
 msgid "Wait ten seconds, then turn the radio off. Hold SK3 while turning it on to start OpenRTX; without a key it starts the DMR firmware."
-msgstr ""
+msgstr "Espera diez segundos y apaga la radio. Mantén pulsada SK3 al encenderla para arrancar OpenRTX; sin ninguna tecla arranca el firmware DMR."
 
 #: src/radios.ts
 msgid "OpenRTX goes in the second firmware slot; the Connect Systems bootloader and DMR firmware stay."
-msgstr ""
+msgstr "OpenRTX va en la segunda ranura de firmware; el bootloader y el firmware DMR de Connect Systems se quedan."
 
 #: src/radios.ts
 msgid "Writing takes a while and the radio shows nothing while it happens."
-msgstr ""
+msgstr "La escritura tarda un rato y la radio no muestra nada mientras tanto."
 
 #: src/radios.ts
 msgid "A radio that still has its Connect Systems firmware refuses this flashing mode. Use one of the other tools below."
-msgstr ""
+msgstr "Una radio que conserva su firmware de Connect Systems rechaza este modo de flasheo. Usa una de las otras herramientas de abajo."
 
 #: src/radios.ts
 msgid "Use the .bin file with the Factory Tool (hold PTT and the orange button while turning on). The .dfu file works with dfu-util or DfuSe Demo in DFU mode."
-msgstr ""
+msgstr "Usa el archivo .bin con Factory Tool (mantén pulsados el PTT y el botón naranja al encender). El archivo .dfu sirve con dfu-util o DfuSe Demo en modo DFU."
 
 #: src/radios.ts
 msgid "A radio with its Connect Systems firmware on it, as it comes from the factory, cannot be flashed from a browser: that firmware locks the flashing mode a browser can use. Flash it with one of these tools and the .bin file of the build instead. They write OpenRTX into the second firmware slot and leave the Connect Systems bootloader and DMR firmware in place. The steps on this page are for a radio without that firmware."
-msgstr ""
+msgstr "Una radio con su firmware de Connect Systems, tal como viene de fábrica, no se puede flashear desde un navegador: ese firmware bloquea el modo de flasheo que puede usar un navegador. Flashéala en su lugar con una de estas herramientas y el archivo .bin de la compilación. Escriben OpenRTX en la segunda ranura de firmware y dejan en su sitio el bootloader y el firmware DMR de Connect Systems. Los pasos de esta página son para una radio sin ese firmware."
 
 #: src/radios.ts
 msgid "Windows. Hold PTT and the orange button on top while turning the radio on, then load the .bin file."
-msgstr ""
+msgstr "Windows. Mantén pulsados el PTT y el botón naranja de la parte superior al encender la radio y luego carga el archivo .bin."
 
 #: src/radios.ts
 msgid "Linux. The same flashing mode; give it the .bin file."
-msgstr ""
+msgstr "Linux. El mismo modo de flasheo; pásale el archivo .bin."
 
 #: src/radios.ts
 msgid "Hold PTT and the orange button on top, then turn the radio on."
-msgstr ""
+msgstr "Mantén pulsados el PTT y el botón naranja de la parte superior y enciende la radio."
 
 #: src/radios.ts
 msgid "The LED changes colour in a loop: the radio is in flashing mode (Connect Systems calls it robot mode)."
-msgstr ""
+msgstr "El LED cambia de color cíclicamente: la radio está en modo de flasheo (Connect Systems lo llama modo robot)."
 
 #: src/radios.ts
 msgid "Leave the radio on. Its screen stays grey for about a minute while the bootloader loads the new firmware, then the radio starts it by itself. Do not turn it off while it does."
-msgstr ""
+msgstr "Deja la radio encendida. La pantalla sigue gris durante cerca de un minuto mientras el bootloader carga el nuevo firmware, y después la radio lo arranca sola. No la apagues mientras tanto."
 
 #: src/radios.ts
 msgid "The radio cannot be read in this mode, so what was written is not compared afterwards."
-msgstr ""
+msgstr "En este modo la radio no se puede leer, así que lo escrito no se compara después."
 
 #: src/radios.ts
 msgid "Use the .bin file with the Factory Tool, with the radio in the same flashing mode."
-msgstr ""
+msgstr "Usa el archivo .bin con Factory Tool, con la radio en el mismo modo de flasheo."
 
 #: src/radios.ts
 msgid "Turn the radio off and plug the two-pin programming cable into the side of the radio."
-msgstr ""
+msgstr "Apaga la radio y enchufa el cable de programación de dos clavijas en el lateral de la radio."
 
 #: src/radios.ts
 msgid "Hold PTT, then turn the radio on."
-msgstr ""
+msgstr "Mantén pulsado el PTT y enciende la radio."
 
 #: src/radios.ts
 msgid "Turn the radio off and plug the programming cable into the side of the radio."
-msgstr ""
+msgstr "Apaga la radio y enchufa el cable de programación en el lateral de la radio."
 
 #: src/radios.ts
 msgid "Hold both side keys below the PTT, then turn the radio on."
-msgstr ""
+msgstr "Mantén pulsadas las dos teclas laterales que hay debajo del PTT y enciende la radio."
 
 #: src/radios.ts
 msgid "It does not start as usual: the radio is in flashing mode (Radtel calls it update mode)."
-msgstr ""
+msgstr "No arranca como de costumbre: la radio está en modo de flasheo (Radtel lo llama modo de actualización)."
 
 #: src/radios.ts
 msgid "The radio restarts by itself with the new firmware."
-msgstr ""
+msgstr "La radio se reinicia sola con el nuevo firmware."
 
 #: src/radios.ts
 msgid "The radio's own bootloader is kept, so Radtel's update tool can put the original firmware back."
-msgstr ""
+msgstr "El bootloader propio de la radio se conserva, así que la herramienta de actualización de Radtel puede volver a poner el firmware original."
 
 #: src/radios.ts
 msgid "Connect the USB cable."
-msgstr ""
+msgstr "Conecta el cable USB."
 
 #: src/radios.ts
 msgid "Hold Esc (upper left) and press the reset switch. With the rev 1.0 enclosure, set the rear switch to “FW Update” and press reset."
-msgstr ""
+msgstr "Mantén pulsada Esc (arriba a la izquierda) y pulsa el interruptor de reset. Con la carcasa rev 1.0, pon el interruptor trasero en «FW Update» y pulsa reset."
 
 #: src/radios.ts
 msgid "Press reset (and set the rear switch back, if you used it)."
-msgstr ""
+msgstr "Pulsa reset (y vuelve a poner el interruptor trasero como estaba, si lo usaste)."
 
 #: src/radios.ts
 msgid "Connect the USB-C cable."
-msgstr ""
+msgstr "Conecta el cable USB-C."
 
 #: src/radios.ts
 msgid "Turn the radio on and press BOOT (Volume −) right after."
-msgstr ""
+msgstr "Enciende la radio y pulsa BOOT (Volumen −) justo después."
 
 #: src/radios.ts
 msgid "A USB drive appears on the computer."
-msgstr ""
+msgstr "En el ordenador aparece una unidad USB."
 
 #: src/radios.ts
 msgid "The radio restarts by itself. If it does not, hold the power button for ten seconds and press it again."
-msgstr ""
+msgstr "La radio se reinicia sola. Si no lo hace, mantén pulsado el botón de encendido durante diez segundos y vuelve a pulsarlo."
 
 #: src/radios.ts
 msgid "The radio module (SA868S) needs the open sa8x8 firmware first; see the OpenRTX T-TWR Plus page."
-msgstr ""
+msgstr "El módulo de radio (SA868S) necesita antes el firmware abierto sa8x8; consulta la página de OpenRTX sobre la T-TWR Plus."
 
 #: src/radios.ts
 msgid "The original firmware cannot be flashed back."
-msgstr ""
+msgstr "El firmware original no se puede volver a flashear."
 
 #: src/radios.ts
 msgid "your file manager"
-msgstr ""
+msgstr "tu gestor de archivos"
 
 #: src/radios.ts
 msgid "DSP image"
-msgstr ""
+msgstr "imagen del DSP"
 
 #: src/radios.ts
 msgid "Turn the radio off and plug a K-plug serial programming cable into the side of the radio."
-msgstr ""
+msgstr "Apaga la radio y enchufa un cable de programación serie con conector tipo K en el lateral de la radio."
 
 #: src/radios.ts
 msgid "Hold the secondary PTT (the lower side button), turn the radio on, then release."
-msgstr ""
+msgstr "Mantén pulsado el PTT secundario (el botón lateral inferior), enciende la radio y suelta."
 
 #: src/radios.ts
 msgid "The screen stays dark: the radio is in flashing mode (LISTENAI calls it burn mode). Do not press the main PTT while flashing."
-msgstr ""
+msgstr "La pantalla sigue apagada: la radio está en modo de flasheo (LISTENAI lo llama modo de grabación). No pulses el PTT principal durante el flasheo."
 
 #: src/ui/Activity.tsx
 #: cli/io.ts
 msgid "Connecting to the radio"
-msgstr ""
+msgstr "Conectando con la radio"
 
 #. start of the status line while a radio's memory is read, e.g. "Reading · 128 KB of 4.0 MB · 0:25 elapsed"
 #: src/ui/Activity.tsx
 msgid "Reading"
-msgstr ""
+msgstr "Leyendo"
 
 #. start of the status line while a radio's memory is erased
 #: src/ui/Activity.tsx
 msgid "Erasing"
-msgstr ""
+msgstr "Borrando"
 
 #. start of the status line while firmware is written to a radio
 #: src/ui/Activity.tsx
 msgid "Writing"
-msgstr ""
+msgstr "Escribiendo"
 
 #: src/ui/Activity.tsx
 msgid "Checking what was written"
-msgstr ""
+msgstr "Comprobando lo escrito"
 
 #. start of the status line when a read or a write has finished
 #: src/ui/Activity.tsx
 #: cli/io.ts
 msgid "Done"
-msgstr ""
+msgstr "Hecho"
 
 #. time left in a read or a write; one item of the status line
 #: src/ui/Activity.tsx
 msgid "under a minute left"
-msgstr ""
+msgstr "queda menos de un minuto"
 
 #. time left in a read or a write; one item of the status line
 #: src/ui/Activity.tsx
 msgid "about a minute left"
-msgstr ""
+msgstr "queda alrededor de un minuto"
 
 #. time left in a read or a write; {n} is a number of minutes, 2 or more
 #: src/ui/Activity.tsx
 msgid "about {n} min left"
-msgstr ""
+msgstr "quedan unos {n} min"
 
 #. how much of a read or a write is done; both are sizes, e.g. "128 KB of 4.0 MB"
 #: src/ui/Activity.tsx
 msgid "{done} of {total}"
-msgstr ""
+msgstr "{done} de {total}"
 
 #. {time} is minutes and seconds since the read or write began, e.g. "0:25"
 #: src/ui/Activity.tsx
 msgid "{time} elapsed"
-msgstr ""
+msgstr "{time} transcurridos"
 
 #. heading of the folded box with the log; {n} is how many lines it holds
 #: src/ui/Activity.tsx
 msgid "Console ({n, plural, one {# line} other {# lines}})"
-msgstr ""
+msgstr "Consola ({n, plural, one {# línea} other {# líneas}})"
 
 #. heading of the folded box with the log, while it is empty
 #: src/ui/Activity.tsx
 msgid "Console"
-msgstr ""
+msgstr "Consola"
 
 #: src/ui/Activity.tsx
 msgid "Nothing yet."
-msgstr ""
+msgstr "Nada todavía."
 
 #. stands where a radio's ID would, for a radio that reports none: "radio no ID".
 #: src/ui/BackupStep.tsx
 msgid "no ID"
-msgstr ""
+msgstr "sin ID"
 
 #: src/ui/BackupStep.tsx
 msgid "Continue"
-msgstr ""
+msgstr "Continuar"
 
 #: src/ui/BackupStep.tsx
 msgid "{n, plural, one {# backup} other {# backups}} of this model in this browser."
-msgstr ""
+msgstr "{n, plural, one {# copia de seguridad} other {# copias de seguridad}} de este modelo en este navegador."
 
 #. a link after "{n} backups of this model in this browser."; {n} is how many there are.
 #: src/ui/BackupStep.tsx
 msgid "{n, plural, one {See it} other {See them}}"
-msgstr ""
+msgstr "{n, plural, one {Ver la copia} other {Ver las copias}}"
 
 #: src/ui/BackupStep.tsx
 msgid "What does the radio run now?"
-msgstr ""
+msgstr "¿Qué firmware tiene ahora la radio?"
 
 #: src/ui/BackupStep.tsx
 msgctxt "answer to: what does the radio run now?"
 msgid "The original firmware"
-msgstr ""
+msgstr "El firmware original"
 
 #: src/ui/BackupStep.tsx
 msgctxt "answer to: what does the radio run now?"
 msgid "OpenRTX already"
-msgstr ""
+msgstr "Ya tiene OpenRTX"
 
 #: src/ui/BackupStep.tsx
 msgid "The page reads this radio through the firmware its maker put on it. It remembers your answer for the {radio}."
-msgstr ""
+msgstr "La página lee esta radio a través del firmware que le puso su fabricante. Recuerda tu respuesta para la {radio}."
 
 #: src/ui/BackupStep.tsx
 msgid "Nothing can be read through OpenRTX: the page reads the {radio} through its original firmware only. There is no backup to take now."
-msgstr ""
+msgstr "No se puede leer nada a través de OpenRTX: la página lee la {radio} solo a través de su firmware original. Ahora no hay ninguna copia de seguridad que hacer."
 
 #: src/ui/BackupStep.tsx
 msgid "This browser holds no backup of this model from before."
-msgstr ""
+msgstr "Este navegador no guarda ninguna copia de seguridad anterior de este modelo."
 
 #: src/ui/BackupStep.tsx
 msgid "Continue without a backup"
-msgstr ""
+msgstr "Continuar sin copia de seguridad"
 
 #: src/ui/BackupStep.tsx
 msgid "Save what the radio holds before you flash it."
-msgstr ""
+msgstr "Guarda lo que contiene la radio antes de flashearla."
 
 #: src/ui/BackupStep.tsx
 msgid "Put the radio in normal mode: switch it on without holding any keys, and connect the programming cable."
-msgstr ""
+msgstr "Pon la radio en modo normal: enciéndela sin mantener pulsada ninguna tecla y conecta el cable de programación."
 
 #. {text} is a whole sentence on what the backup leaves out, {label} the words of a link to more.
 #: src/ui/BackupStep.tsx
 msgid "{text} <a>{label}</a>."
-msgstr ""
+msgstr "{text} <a>{label}</a>."
 
 #: src/ui/BackupStep.tsx
 msgid "This backup will not hold everything in the {radio}. Not saved, or saved only in part:"
-msgstr ""
+msgstr "Esta copia de seguridad no contendrá todo lo que hay en la {radio}. No se guarda, o se guarda solo en parte:"
 
 #: src/ui/BackupStep.tsx
 msgid "What would be lost, and how each gap can be closed"
-msgstr ""
+msgstr "Qué se perdería y cómo se puede cerrar cada laguna"
 
 #: src/ui/BackupStep.tsx
 msgid "This browser cannot read this radio."
-msgstr ""
+msgstr "Este navegador no puede leer esta radio."
 
 #: src/ui/BackupStep.tsx
 msgid "With the usual tool:"
-msgstr ""
+msgstr "Con la herramienta habitual:"
 
 #: src/ui/BackupStep.tsx
 msgid "Your programming software can save the channels and settings."
-msgstr ""
+msgstr "Tu software de programación puede guardar los canales y los ajustes."
 
 #. {id} is the end of the radio's ID ("…1A2B3C4D"), or the words for a radio without one.
 #: src/ui/BackupStep.tsx
 msgid "This radio ({id}) was already backed up in this browser on {date}, so the page did not read it again. <a>Save a copy of that backup</a>"
-msgstr ""
+msgstr "De esta radio ({id}) ya se hizo una copia de seguridad en este navegador el {date}, así que la página no volvió a leerla. <a>Guardar otra vez esa copia de seguridad</a>"
 
 #. {file} is the backup's file name, {size} its size ("1.2 MB").
 #: src/ui/BackupStep.tsx
 msgid "Saved <b>{file}</b> ({size}) to your downloads, and kept a copy in this browser. <a>Save it again</a>"
-msgstr ""
+msgstr "Se guardó <b>{file}</b> ({size}) en tu carpeta de descargas y se conservó una copia en este navegador. <a>Guardarlo de nuevo</a>"
 
 #. {file} is the backup's file name, {size} its size ("1.2 MB").
 #: src/ui/BackupStep.tsx
 msgid "Saved <b>{file}</b> ({size}) to your downloads. <a>Save it again</a>"
-msgstr ""
+msgstr "Se guardó <b>{file}</b> ({size}) en tu carpeta de descargas. <a>Guardarlo de nuevo</a>"
 
 #: src/ui/BackupStep.tsx
 #: cli/main.ts
 msgid "Radio ID: {id}"
-msgstr ""
+msgstr "ID de la radio: {id}"
 
 #: src/ui/BackupStep.tsx
 #: cli/main.ts
 msgid "Radio ID: this radio does not report one"
-msgstr ""
+msgstr "ID de la radio: esta radio no informa de ninguno"
 
 #. {firmware} is the firmware's name and version, as the radio reports it
 #: src/ui/BackupStep.tsx
 #: cli/main.ts
 msgid "Firmware on the radio: {firmware}"
-msgstr ""
+msgstr "Firmware en la radio: {firmware}"
 
 #. {file} is a file inside the backup, {note} what the reader said about it.
 #. {file} is the name of a file in the backup; {note} is the reader's own note on what is missing
 #: src/ui/BackupStep.tsx
 #: cli/main.ts
 msgid "{file} is incomplete: {note}"
-msgstr ""
+msgstr "{file} está incompleto: {note}"
 
 #. {file} is a file inside the backup.
 #: src/ui/BackupStep.tsx
 #: cli/main.ts
 msgid "{file} is incomplete."
-msgstr ""
+msgstr "{file} está incompleto."
 
 #: src/ui/BackupStep.tsx
 msgid "Reading changes nothing on the radio."
-msgstr ""
+msgstr "La lectura no cambia nada en la radio."
 
 #: src/ui/BackupStep.tsx
 msgid "Reading the radio…"
-msgstr ""
+msgstr "Leyendo la radio…"
 
 #: src/ui/BackupStep.tsx
 msgid "Back up again"
-msgstr ""
+msgstr "Hacer otra copia de seguridad"
 
 #: src/ui/BackupStep.tsx
 msgid "Back up again anyway"
-msgstr ""
+msgstr "Hacer otra copia de seguridad de todos modos"
 
 #: src/ui/BackupStep.tsx
 #: src/ui/FlashStep.tsx
 msgid "Try again"
-msgstr ""
+msgstr "Volver a intentarlo"
 
 #: src/ui/BackupStep.tsx
 msgid "Back up now"
-msgstr ""
+msgstr "Hacer la copia de seguridad ahora"
 
 #. {time} is how long the read takes: "about a minute".
 #: src/ui/BackupStep.tsx
 msgid "Takes {time}."
-msgstr ""
+msgstr "Tarda {time}."
 
 #: src/ui/BackupStep.tsx
 msgid "Put the radio in flashing mode again first."
-msgstr ""
+msgstr "Antes, vuelve a poner la radio en modo de flasheo."
 
 #: src/ui/BackupStep.tsx
 msgid "Unchecked on this model"
-msgstr ""
+msgstr "Sin verificar en este modelo"
 
 #: src/ui/BackupStep.tsx
 #: cli/main.ts
 msgid "Do not unplug or switch off the radio."
-msgstr ""
+msgstr "No desenchufes ni apagues la radio."
 
 #: src/ui/BackupStep.tsx
 msgid "Skip the backup"
-msgstr ""
+msgstr "Omitir la copia de seguridad"
 
 #: src/ui/BackupStep.tsx
 msgid "The page first checks which radio this is, and does not read one it already has again."
-msgstr ""
+msgstr "La página comprueba primero qué radio es y no vuelve a leer una de la que ya tiene copia."
 
 #: src/ui/BackupStep.tsx
 msgid "What is in the backup?"
-msgstr ""
+msgstr "¿Qué hay en la copia de seguridad?"
 
 #. {holds} says what the backup holds: "the radio’s whole flash memory".
 #: src/ui/BackupStep.tsx
 msgid "The page reads {holds} and saves it as one zip file."
-msgstr ""
+msgstr "La página lee {holds} y lo guarda en un único archivo zip."
 
 #: src/ui/BackupStep.tsx
 msgid "That file is the way back to what the radio runs now: the page can flash it back."
-msgstr ""
+msgstr "Ese archivo es la vuelta atrás a lo que la radio tiene ahora: la página puede volver a flashearlo."
 
 #: src/ui/BackupStep.tsx
 msgid "The page cannot write it back. It is a record of what the page could read from your radio, not of everything in it."
-msgstr ""
+msgstr "La página no puede volver a escribirlo. Es un registro de lo que la página pudo leer de tu radio, no de todo lo que hay en ella."
 
 #: src/ui/BackupStep.tsx
 #: cli/main.ts
 msgid "Keep it, and keep it private: it is specific to your radio."
-msgstr ""
+msgstr "Consérvalo, y no lo compartas: es específico de tu radio."
 
 #: src/ui/BackupStep.tsx
 msgid "The copy kept in this browser is a convenience. It goes when the browser’s site data is cleared and does not follow you to another computer: the downloaded file is the backup."
-msgstr ""
+msgstr "La copia que se conserva en este navegador es una comodidad. Desaparece cuando se borran los datos del sitio en el navegador y no te acompaña a otro ordenador: la copia de seguridad es el archivo descargado."
 
 #: src/ui/BackupStep.tsx
 msgid "From this read:"
-msgstr ""
+msgstr "De esta lectura:"
 
 #: src/ui/BackupsSection.tsx
 msgid "Backups in this browser"
-msgstr ""
+msgstr "Copias de seguridad en este navegador"
 
 #. one stored backup: {date} it was taken, {id} the end of the radio's serial number or "no ID", {size} of the file
 #: src/ui/BackupsSection.tsx
 msgid "{date} · radio {id} · {size}"
-msgstr ""
+msgstr "{date} · radio {id} · {size}"
 
 #. {build} is a firmware version's label, {commit} its commit, {date} when it was flashed
 #: src/ui/BackupsSection.tsx
 msgid "Last flashed here: {build} ({commit}), {date}"
-msgstr ""
+msgstr "Último flasheo aquí: {build} ({commit}), {date}"
 
 #. {build} is a firmware version's label, {date} when it was flashed
 #: src/ui/BackupsSection.tsx
 msgid "Last flashed here: {build}, {date}"
-msgstr ""
+msgstr "Último flasheo aquí: {build}, {date}"
 
 #: src/ui/BackupsSection.tsx
 msgid "Save a copy"
-msgstr ""
+msgstr "Guardar una copia"
 
 #: src/ui/BackupsSection.tsx
 msgctxt "button: flash this backup onto its radio"
 msgid "Restore"
-msgstr ""
+msgstr "Restaurar"
 
 #: src/ui/BackupsSection.tsx
 msgid "Really forget it?"
-msgstr ""
+msgstr "¿Olvidarla de verdad?"
 
 #: src/ui/BackupsSection.tsx
 msgctxt "button: delete this stored backup"
 msgid "Forget"
-msgstr ""
+msgstr "Olvidar"
 
 #: src/ui/BackupsSection.tsx
 msgid "Copies kept by this browser. They go when its site data is cleared and do not follow you to another computer: the downloaded file is the backup. Only restore a backup onto the radio it came from."
-msgstr ""
+msgstr "Copias que conserva este navegador. Desaparecen cuando se borran sus datos del sitio y no te acompañan a otro ordenador: la copia de seguridad es el archivo descargado. Restaura una copia de seguridad solo en la radio de la que procede."
 
 #: src/ui/BeforeYouStart.tsx
 msgid "Before you start"
-msgstr ""
+msgstr "Antes de empezar"
 
 #: src/ui/BeforeYouStart.tsx
 msgid "What you need"
-msgstr ""
+msgstr "Qué necesitas"
 
 #: src/ui/BeforeYouStart.tsx
 msgid "Chrome or Edge on a computer, not a phone or a tablet. The radio’s programming cable. About ten minutes."
-msgstr ""
+msgstr "Chrome o Edge en un ordenador, no en un teléfono ni en una tableta. El cable de programación de la radio. Unos diez minutos."
 
 #: src/ui/BeforeYouStart.tsx
 msgid "What flashing changes"
-msgstr ""
+msgstr "Qué cambia el flasheo"
 
 #. the words in “…” quote OpenRTX's English users' guide, which <a> links to
 #: src/ui/BeforeYouStart.tsx
 msgid "The firmware. The OpenRTX <a>users’ guide</a> says it “will just replace your firmware without erasing your codeplug or other settings”. The backup step saves what the page can read first."
-msgstr ""
+msgstr "El firmware. La <a>guía del usuario</a> de OpenRTX dice que «solo sustituirá tu firmware, sin borrar tu codeplug ni otros ajustes». El paso de la copia de seguridad guarda antes lo que la página puede leer."
 
 #: src/ui/BeforeYouStart.tsx
 msgid "What does not work yet"
-msgstr ""
+msgstr "Qué no funciona todavía"
 
 #: src/ui/BeforeYouStart.tsx
 msgid "OpenRTX does not do everything the original firmware does, and it differs per radio. Look your radio up on the <a>development status</a> page before you flash."
-msgstr ""
+msgstr "OpenRTX no hace todo lo que hace el firmware original, y depende de cada radio. Busca tu radio en la página del <a>estado del desarrollo</a> antes de flashear."
 
 #: src/ui/BeforeYouStart.tsx
 msgid "How to go back"
-msgstr ""
+msgstr "Cómo volver atrás"
 
 #: src/ui/BeforeYouStart.tsx
 msgid "For most radios: flash the manufacturer’s firmware with the manufacturer’s tool, as for one of its own updates. The flash step says where a radio differs. Where the page can read a radio’s whole memory, the backup step keeps a copy it can flash back."
-msgstr ""
+msgstr "En la mayoría de las radios: flashea el firmware del fabricante con la herramienta del fabricante, como si fuera una de sus actualizaciones. El paso de flasheo indica en qué se diferencia cada radio. Cuando la página puede leer toda la memoria de una radio, el paso de la copia de seguridad conserva una copia que puede volver a flashear."
 
 #. {sha} is the short form of a commit, e.g. "commit fa09ad4"
 #: src/ui/BuildFacts.tsx
 msgid "commit {sha}"
-msgstr ""
+msgstr "commit {sha}"
 
 #. when a backup was taken; {date} is a date and time, e.g. "taken 25 Nov 2026, 11:20"
 #: src/ui/BuildFacts.tsx
 msgid "taken {date}"
-msgstr ""
+msgstr "hecha el {date}"
 
 #. when an OpenRTX release was published; {date} is a date and time
 #: src/ui/BuildFacts.tsx
 msgid "released {date}"
-msgstr ""
+msgstr "publicada el {date}"
 
 #. when a firmware build was made; {date} is a date and time
 #: src/ui/BuildFacts.tsx
 msgid "built {date}"
-msgstr ""
+msgstr "compilada el {date}"
 
 #: src/ui/BuildFacts.tsx
 #: src/ui/FirmwareStep.tsx
 msgid "Release notes"
-msgstr ""
+msgstr "Notas de la versión"
 
 #: src/ui/BuildFacts.tsx
 #: src/ui/FirmwareStep.tsx
 msgid "CI run"
-msgstr ""
+msgstr "Ejecución de CI"
 
 #: src/ui/Chooser.tsx
 msgid "Pick the serial port of the programming cable: the entry that goes away when you unplug the cable."
-msgstr ""
+msgstr "Elige el puerto serie del cable de programación: la entrada que desaparece al desenchufar el cable."
 
 #: src/ui/Chooser.tsx
 msgid "Pick the radio: it is usually the only entry, and may be listed without a name."
-msgstr ""
+msgstr "Elige la radio: suele ser la única entrada, y puede aparecer sin nombre."
 
 #. “Digital Radio in USB mode” is the name the radio gives itself; do not translate it
 #: src/ui/Chooser.tsx
 msgid "Pick the radio: it is usually the only entry, listed as “Digital Radio in USB mode”."
-msgstr ""
+msgstr "Elige la radio: suele ser la única entrada, y aparece como «Digital Radio in USB mode»."
 
 #. “STM32 BOOTLOADER” is the name the radio gives itself; do not translate it
 #: src/ui/Chooser.tsx
 msgid "Pick the radio: it is usually the only entry, listed as “STM32 BOOTLOADER”."
-msgstr ""
+msgstr "Elige la radio: suele ser la única entrada, y aparece como «STM32 BOOTLOADER»."
 
 #: src/ui/Chooser.tsx
 msgid "Your browser will show a list of devices."
-msgstr ""
+msgstr "Tu navegador mostrará una lista de dispositivos."
 
 #: src/ui/Chooser.tsx
 msgid "The cable carries data and is pushed in all the way. Some USB cables only charge."
-msgstr ""
+msgstr "El cable transmite datos y está insertado hasta el fondo. Algunos cables USB solo cargan."
 
 #: src/ui/Chooser.tsx
 msgid "The radio is switched on in normal mode, without any key held."
-msgstr ""
+msgstr "La radio está encendida en modo normal, sin ninguna tecla pulsada."
 
 #: src/ui/Chooser.tsx
 msgid "The radio is in flashing mode. If you are not sure, switch it off and do the flashing mode step again."
-msgstr ""
+msgstr "La radio está en modo de flasheo. Si no estás seguro, apágala y repite el paso del modo de flasheo."
 
 #. “OpenRTX already” is the label of a choice in the backup step; translate it the same way there
 #: src/ui/Chooser.tsx
 msgid "The radio still runs its original firmware. One that already runs OpenRTX cannot be read: answer “OpenRTX already” above."
-msgstr ""
+msgstr "La radio conserva su firmware original. Una que ya tiene OpenRTX no se puede leer: responde «Ya tiene OpenRTX» más arriba."
 
 #. Zadig is a program's name
 #: src/ui/Chooser.tsx
 msgid "On Windows, the radio needs the WinUSB driver before the browser can see it. Install it once with <a>Zadig</a> while the radio is connected in this mode."
-msgstr ""
+msgstr "En Windows, la radio necesita el controlador WinUSB para que el navegador pueda verla. Instálalo una sola vez con <a>Zadig</a> mientras la radio está conectada en este modo."
 
 #. "dialout" is the name of a group on Linux; do not translate it
 #: src/ui/Chooser.tsx
 msgid "On Linux, your user needs permission for serial ports: usually membership of the dialout group."
-msgstr ""
+msgstr "En Linux, tu usuario necesita permiso para usar los puertos serie: normalmente, pertenecer al grupo dialout."
 
 #: src/ui/Chooser.tsx
 msgid "On Linux, your user needs permission for the device: a udev rule that lets you open it."
-msgstr ""
+msgstr "En Linux, tu usuario necesita permiso para usar el dispositivo: una regla de udev que te permita abrirlo."
 
 #: src/ui/Chooser.tsx
 msgid "No other program has the radio open: programming software, or another tab of this page."
-msgstr ""
+msgstr "Ningún otro programa tiene abierta la radio: ni el software de programación ni otra pestaña de esta página."
 
 #: src/ui/Chooser.tsx
 msgid "Radio not in the list?"
-msgstr ""
+msgstr "¿La radio no aparece en la lista?"
 
 #: src/ui/Chooser.tsx
 msgid "Then press the button again."
-msgstr ""
+msgstr "Después, pulsa de nuevo el botón."
 
 #: src/ui/EnterStep.tsx
 msgid "Reading the radio ended flashing mode. Put the radio in it again."
-msgstr ""
+msgstr "La lectura de la radio hizo que saliera del modo de flasheo. Vuelve a ponerla en ese modo."
 
 #: src/ui/EnterStep.tsx
 msgid "The keys to hold are shown in gold."
-msgstr ""
+msgstr "Las teclas que hay que mantener pulsadas se muestran en dorado."
 
 #: src/ui/EnterStep.tsx
 msgid "OpenRTX’s documentation does not give the key combination for this radio yet; this is the usual one. If the radio starts in normal mode, check its manual."
-msgstr ""
+msgstr "La documentación de OpenRTX todavía no indica la combinación de teclas de esta radio; esta es la habitual. Si la radio arranca en modo normal, consulta su manual."
 
 #: src/ui/EnterStep.tsx
 msgid "It is in flashing mode"
-msgstr ""
+msgstr "Está en modo de flasheo"
 
 #. {radio} is a radio model, e.g. "TYT MD-UV380"
 #: src/ui/Experimental.tsx
 msgid "Flashing the {radio} from this page is not checked yet."
-msgstr ""
+msgstr "El flasheo de la {radio} desde esta página todavía no está verificado."
 
 #. {radio} is a radio model, {tool} the name of a program
 #: src/ui/Experimental.tsx
 msgid "Nobody has confirmed a flash from this page on a real {radio}. If a flash goes wrong, the radio can be left without working firmware until it is flashed again, from this page or with <a>{tool}</a>, the tool that recovers it."
-msgstr ""
+msgstr "Nadie ha confirmado un flasheo desde esta página en una {radio} real. Si un flasheo sale mal, la radio puede quedarse sin un firmware que funcione hasta que se flashee de nuevo, desde esta página o con <a>{tool}</a>, la herramienta que la recupera."
 
 #: src/ui/Experimental.tsx
 msgid "If this is the first radio you flash, you may prefer to wait until this model is checked."
-msgstr ""
+msgstr "Si esta es la primera radio que flasheas, quizá prefieras esperar a que este modelo esté verificado."
 
 #: src/ui/Experimental.tsx
 msgid "I can recover my radio: turn on experimental flashing"
-msgstr ""
+msgstr "Puedo recuperar mi radio: activar el flasheo experimental"
 
 #. {build} is a build's name ("v0.4.2", a file name), {names} a list of file names.
 #: src/ui/FirmwareStep.tsx
 msgid "{build} has no file for the {radio}. It contains: {names}."
-msgstr ""
+msgstr "{build} no tiene ningún archivo para la {radio}. Contiene: {names}."
 
 #: src/ui/FirmwareStep.tsx
 msgid "{build} has no file for the {radio}. It contains: nothing."
-msgstr ""
+msgstr "{build} no tiene ningún archivo para la {radio}. Contiene: nada."
 
 #. {model} and {radio} are radio models.
 #: src/ui/FirmwareStep.tsx
 msgid "This is a backup of a {model}, not of the {radio}."
-msgstr ""
+msgstr "Esta es una copia de seguridad de una {model}, no de la {radio}."
 
 #: src/ui/FirmwareStep.tsx
 msgid "This backup was read through the radio’s original firmware. It is a record of what the page could read from the radio; this page cannot write it back."
-msgstr ""
+msgstr "Esta copia de seguridad se leyó a través del firmware original de la radio. Es un registro de lo que la página pudo leer de la radio; esta página no puede volver a escribirla."
 
 #: src/ui/FirmwareStep.tsx
 msgid "This backup is incomplete, so the page will not write it back."
-msgstr ""
+msgstr "Esta copia de seguridad está incompleta, así que la página no volverá a escribirla."
 
 #: src/ui/FirmwareStep.tsx
 msgctxt "badge on a file that was loaded"
 msgid "Not usable"
-msgstr ""
+msgstr "No utilizable"
 
 #: src/ui/FirmwareStep.tsx
 msgctxt "badge on a file that was loaded"
 msgid "Loaded"
-msgstr ""
+msgstr "Cargado"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Choose another"
-msgstr ""
+msgstr "Elegir otro"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Write the repository as owner/name, for example OpenRTX/OpenRTX."
-msgstr ""
+msgstr "Escribe el repositorio como propietario/nombre, por ejemplo OpenRTX/OpenRTX."
 
 #: src/ui/FirmwareStep.tsx
 msgid "{file} is not the build zip. Download it with the link above first."
-msgstr ""
+msgstr "{file} no es el zip de la compilación. Descárgalo antes con el enlace de arriba."
 
 #. {file} is the file that was dropped, {build} the build's name ("PR #588"), {artifact}.zip the file GitHub offers.
 #: src/ui/FirmwareStep.tsx
 msgid "{file} is not the zip of {build}: its SHA-256 is not the one GitHub lists for {artifact}.zip of that build. It was not loaded. Download the zip again with the link above, and drop that one."
-msgstr ""
+msgstr "{file} no es el zip de {build}: su SHA-256 no es el que GitHub indica para {artifact}.zip de esa compilación. No se cargó. Vuelve a descargar el zip con el enlace de arriba y suelta ese."
 
 #: src/ui/FirmwareStep.tsx
 msgid "Repository"
-msgstr ""
+msgstr "Repositorio"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Branch or pull request"
-msgstr ""
+msgstr "Rama o pull request"
 
 #: src/ui/FirmwareStep.tsx
 msgid "my-branch, #588 or a GitHub link"
-msgstr ""
+msgstr "mi-rama, #588 o un enlace de GitHub"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Looking…"
-msgstr ""
+msgstr "Buscando…"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Find build"
-msgstr ""
+msgstr "Buscar compilación"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Leave the repository empty for OpenRTX itself, or name a fork that builds with the project’s GitHub workflow."
-msgstr ""
+msgstr "Deja el repositorio vacío para el propio OpenRTX, o indica un fork que se compile con el flujo de trabajo de GitHub del proyecto."
 
 #. {build} is the build's name ("PR #588"), {commit} a short commit hash, {date} a date and time.
 #: src/ui/FirmwareStep.tsx
 msgid "Found <a>{build}</a> <s>· commit <code>{commit}</code> · built {date}</s>"
-msgstr ""
+msgstr "Se encontró <a>{build}</a> <s>· commit <code>{commit}</code> · compilada el {date}</s>"
 
 #: src/ui/FirmwareStep.tsx
 msgid "This build has no file for the {radio}."
-msgstr ""
+msgstr "Esta compilación no tiene ningún archivo para la {radio}."
 
 #: src/ui/FirmwareStep.tsx
 msgid "GitHub keeps a build’s files for a limited time and has deleted these. Push to the branch again or re-run the workflow to get new ones."
-msgstr ""
+msgstr "GitHub conserva los archivos de una compilación durante un tiempo limitado y ya ha eliminado estos. Vuelve a subir cambios a la rama o vuelve a ejecutar el flujo de trabajo para obtener otros nuevos."
 
 #: src/ui/FirmwareStep.tsx
 msgid "Browsers cannot fetch GitHub build files for a page, so there are two steps:"
-msgstr ""
+msgstr "Los navegadores no pueden obtener los archivos de compilación de GitHub para una página, así que hay dos pasos:"
 
 #. {name}.zip is a file name, {size} its size ("1.2 MB").
 #: src/ui/FirmwareStep.tsx
 msgid "<a>Download {name}.zip</a> <s>({size}, opens in a new tab)</s>"
-msgstr ""
+msgstr "<a>Descargar {name}.zip</a> <s>({size}, se abre en una pestaña nueva)</s>"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Drop it here. The page checks that it is the zip of this build."
-msgstr ""
+msgstr "Suéltalo aquí. La página comprueba que sea el zip de esta compilación."
 
 #: src/ui/FirmwareStep.tsx
 msgid "Drop {name}.zip here"
-msgstr ""
+msgstr "Suelta {name}.zip aquí"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Checked: this is the zip GitHub lists for the build (SHA-256)."
-msgstr ""
+msgstr "Verificado: este es el zip que GitHub indica para la compilación (SHA-256)."
 
 #: src/ui/FirmwareStep.tsx
 msgid "Could not be checked: GitHub lists no SHA-256 for this build’s zip, so the page cannot tell whether this is it."
-msgstr ""
+msgstr "No se pudo verificar: GitHub no indica ningún SHA-256 para el zip de esta compilación, así que la página no puede saber si es este."
 
 #: src/ui/FirmwareStep.tsx
 msgid "Could not read {file}."
-msgstr ""
+msgstr "No se pudo leer {file}."
 
 #: src/ui/FirmwareStep.tsx
 msgid "Drop a firmware file, a build zip or a backup here"
-msgstr ""
+msgstr "Suelta aquí un archivo de firmware, un zip de compilación o una copia de seguridad"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Loading…"
-msgstr ""
+msgstr "Cargando…"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Not bundled with this copy of the site"
-msgstr ""
+msgstr "No se incluye en esta copia del sitio"
 
 #. {radio} is a radio model, {build} a build's name ("v0.4.2"), {commit} a short commit hash.
 #: src/ui/FirmwareStep.tsx
 msgid "Last flashed here onto a {radio}: {build} ({commit}), {date}."
-msgstr ""
+msgstr "Último flasheo aquí en una {radio}: {build} ({commit}), {date}."
 
 #. {radio} is a radio model, {build} a build's name ("v0.4.2").
 #: src/ui/FirmwareStep.tsx
 msgid "Last flashed here onto a {radio}: {build}, {date}."
-msgstr ""
+msgstr "Último flasheo aquí en una {radio}: {build}, {date}."
 
 #: src/ui/FirmwareStep.tsx
 msgid "Current release"
-msgstr ""
+msgstr "Versión publicada actual"
 
 #: src/ui/FirmwareStep.tsx
 msgctxt "badge on the current release"
 msgid "Recommended"
-msgstr ""
+msgstr "Recomendada"
 
 #: src/ui/FirmwareStep.tsx
 msgid "None for this radio yet"
-msgstr ""
+msgstr "Todavía no hay ninguna para esta radio"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Use the development build"
-msgstr ""
+msgstr "Usar la compilación de desarrollo"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Development build"
-msgstr ""
+msgstr "Compilación de desarrollo"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Not built for this radio"
-msgstr ""
+msgstr "No compilada para esta radio"
 
 #. {date} is when the development build was made.
 #: src/ui/FirmwareStep.tsx
 msgid "{date} · newest changes, less tested"
-msgstr ""
+msgstr "{date} · los cambios más recientes, menos probada"
 
 #: src/ui/FirmwareStep.tsx
 msgctxt "firmware from somewhere else"
 msgid "Other"
-msgstr ""
+msgstr "Otro"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Choose…"
-msgstr ""
+msgstr "Elegir…"
 
 #: src/ui/FirmwareStep.tsx
 msgid "A past release, a branch, a pull request, a fork, or a file"
-msgstr ""
+msgstr "Una versión publicada anterior, una rama, un pull request, un fork o un archivo"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Where the firmware comes from"
-msgstr ""
+msgstr "De dónde procede el firmware"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Past release"
-msgstr ""
+msgstr "Versión publicada anterior"
 
 #: src/ui/FirmwareStep.tsx
 msgctxt "where the firmware comes from"
 msgid "File"
-msgstr ""
+msgstr "Archivo"
 
 #: src/ui/FirmwareStep.tsx
 msgctxt "label of the list of past releases"
 msgid "Release"
-msgstr ""
+msgstr "Versión publicada"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Choose a release…"
-msgstr ""
+msgstr "Elige una versión publicada…"
 
 #. {release} is a release's name ("v0.4.1"), {date} its date.
 #: src/ui/FirmwareStep.tsx
 msgid "{release} · {date} · not built for this radio"
-msgstr ""
+msgstr "{release} · {date} · no compilada para esta radio"
 
 #: src/ui/FirmwareStep.tsx
 msgid "No earlier release has a build for the {radio}."
-msgstr ""
+msgstr "Ninguna versión publicada anterior tiene una compilación para la {radio}."
 
 #: src/ui/FlashStep.tsx
 msgid "Download {file}"
-msgstr ""
+msgstr "Descargar {file}"
 
 #. {build} is a build's name ("v0.4.2", "PR #588"), {radio} a radio model.
 #. heads what is about to be written: {build} names a release or a build ("v0.4.5"), {radio} is the radio's name
 #: src/ui/FlashStep.tsx
 #: cli/main.ts
 msgid "{build} for the {radio}"
-msgstr ""
+msgstr "{build} para la {radio}"
 
 #: src/ui/FlashStep.tsx
 #: cli/main.ts
 msgid "This is a backup. Only restore it onto the radio it came from."
-msgstr ""
+msgstr "Esto es una copia de seguridad. Restáurala solo en la radio de la que procede."
 
 #. {file} is a file name, {what} what the file is ("DSP image"), {address} a flash address in hex.
 #: src/ui/FlashStep.tsx
 msgid "<code>{file}</code> · {size} · the {what}, written at 0x{address} in the same run"
-msgstr ""
+msgstr "<code>{file}</code> · {size} · la {what}, que se escribe en 0x{address} en la misma operación"
 
 #. {companion} and {file} are file names, {what} what the missing file is ("DSP image").
 #: src/ui/FlashStep.tsx
 msgid "This build has no {companion}. OpenRTX on the {radio} needs its {what} as well as {file}: without it the radio starts with a black screen. Use the build zip, which has both, unless this radio already runs OpenRTX."
-msgstr ""
+msgstr "Esta compilación no tiene {companion}. OpenRTX en la {radio} necesita su {what} además de {file}: sin ella la radio arranca con la pantalla en negro. Usa el zip de la compilación, que tiene ambos, salvo que esta radio ya tenga OpenRTX."
 
 #. {build} is a build's name ("v0.4.2").
 #: src/ui/FlashStep.tsx
 msgid "{build} is what this browser last flashed onto this radio, on {date}. Flashing it again changes nothing unless that flash went wrong."
-msgstr ""
+msgstr "{build} es lo último que este navegador flasheó en esta radio, el {date}. Flashearlo de nuevo no cambia nada, salvo que aquel flasheo saliera mal."
 
 #. {build} is a build's name ("v0.4.2"), {radio} a radio model.
 #: src/ui/FlashStep.tsx
 msgid "{build} is what this browser last flashed onto a {radio}, on {date}. Flashing it again changes nothing unless that flash went wrong."
-msgstr ""
+msgstr "{build} es lo último que este navegador flasheó en una {radio}, el {date}. Flashearlo de nuevo no cambia nada, salvo que aquel flasheo saliera mal."
 
 #: src/ui/FlashStep.tsx
 msgid "Download the file and copy it onto the USB drive that appeared."
-msgstr ""
+msgstr "Descarga el archivo y cópialo en la unidad USB que ha aparecido."
 
 #. {api} is the name of a browser feature: WebUSB, Web Serial or WebHID.
 #: src/ui/FlashStep.tsx
 msgid "This browser has no {api}, which the page needs to talk to this radio. Use Chrome or Edge on a computer, or flash it yourself with the file below."
-msgstr ""
+msgstr "Este navegador no tiene {api}, que la página necesita para comunicarse con esta radio. Usa Chrome o Edge en un ordenador, o flashéala tú mismo con el archivo de abajo."
 
 #: src/ui/FlashStep.tsx
 msgctxt "badge: flashing this radio was checked on hardware"
 msgid "Checked"
-msgstr ""
+msgstr "Verificado"
 
 #. {details} lists the firmware version, the computer and the date of the check.
 #: src/ui/FlashStep.tsx
 msgid "Checked on a real radio: {details}."
-msgstr ""
+msgstr "Verificado en una radio real: {details}."
 
 #: src/ui/FlashStep.tsx
 msgctxt "badge: flashing this radio was not checked on hardware"
 msgid "Not checked yet"
-msgstr ""
+msgstr "Sin verificar todavía"
 
 #: src/ui/FlashStep.tsx
 msgid "Experimental flashing is on."
-msgstr ""
+msgstr "El flasheo experimental está activado."
 
 #: src/ui/FlashStep.tsx
 msgctxt "button: turn experimental flashing off"
 msgid "Turn off"
-msgstr ""
+msgstr "Desactivar"
 
 #: src/ui/FlashStep.tsx
 msgid "The radio was partly written. It may not start until a flash completes: put it in flashing mode again and try again."
-msgstr ""
+msgstr "La radio quedó escrita solo en parte. Puede que no arranque hasta que se complete un flasheo: vuelve a ponerla en modo de flasheo e inténtalo de nuevo."
 
 #: src/ui/FlashStep.tsx
 msgid "Nothing was written to the radio."
-msgstr ""
+msgstr "No se escribió nada en la radio."
 
 #. {build} describes the build: "v0.4.2, commit feedc0d, built 20 Nov 2026".
 #: src/ui/FlashStep.tsx
 msgid "Done. The {radio} now holds <b>{build}</b>."
-msgstr ""
+msgstr "Hecho. La {radio} tiene ahora <b>{build}</b>."
 
 #. {after} is a whole sentence: what to do with this radio after a flash.
 #: src/ui/FlashStep.tsx
 msgid "Next: {after}"
-msgstr ""
+msgstr "A continuación: {after}"
 
 #. {after} is a whole sentence: what to do with this radio after a flash.
 #: src/ui/FlashStep.tsx
 msgid "Next: {after} It should start OpenRTX."
-msgstr ""
+msgstr "A continuación: {after} Debería arrancar OpenRTX."
 
 #: src/ui/FlashStep.tsx
 msgid "The <a>users’ guide</a> covers the screens, the menus and M17."
-msgstr ""
+msgstr "La <a>guía del usuario</a> explica las pantallas, los menús y M17."
 
 #. {tool} is the name of a program, such as radio_tool. “Flash again” is the button below.
 #: src/ui/FlashStep.tsx
 msgid "If the radio does not start: put it in flashing mode again and press “Flash again”. The way back is the manufacturer’s firmware, written with <a>{tool}</a>, or a backup this page took: restore it from the Backups list below."
-msgstr ""
+msgstr "Si la radio no arranca: vuelve a ponerla en modo de flasheo y pulsa «Flashear de nuevo». La vuelta atrás es el firmware del fabricante, escrito con <a>{tool}</a>, o una copia de seguridad hecha por esta página: restáurala desde la lista de copias de seguridad de abajo."
 
 #. {tool} is the name of a program, such as radio_tool. “Flash again” is the button below.
 #: src/ui/FlashStep.tsx
 msgid "If the radio does not start: put it in flashing mode again and press “Flash again”. The way back is the manufacturer’s firmware, written with <a>{tool}</a>."
-msgstr ""
+msgstr "Si la radio no arranca: vuelve a ponerla en modo de flasheo y pulsa «Flashear de nuevo». La vuelta atrás es el firmware del fabricante, escrito con <a>{tool}</a>."
 
 #: src/ui/FlashStep.tsx
 msgid "On Windows the radio needs the WinUSB driver before the browser can see it. Install it once with <a>Zadig</a> while the radio is in flashing mode."
-msgstr ""
+msgstr "En Windows, la radio necesita el controlador WinUSB para que el navegador pueda verla. Instálalo una sola vez con <a>Zadig</a> mientras la radio está en modo de flasheo."
 
 #: src/ui/FlashStep.tsx
 msgid "Flash another {radio}"
-msgstr ""
+msgstr "Flashear otra {radio}"
 
 #: src/ui/FlashStep.tsx
 msgid "Flashing…"
-msgstr ""
+msgstr "Flasheando…"
 
 #: src/ui/FlashStep.tsx
 msgid "Connect and flash"
-msgstr ""
+msgstr "Conectar y flashear"
 
 #: src/ui/FlashStep.tsx
 msgid "Flash again"
-msgstr ""
+msgstr "Flashear de nuevo"
 
 #: src/ui/FlashStep.tsx
 msgid "Do not unplug or switch off the radio, and keep this tab open."
-msgstr ""
+msgstr "No desenchufes ni apagues la radio, y mantén abierta esta pestaña."
 
 #: src/ui/FlashStep.tsx
 msgid "Did the radio start OpenRTX? Your answer helps get the {radio} checked."
-msgstr ""
+msgstr "¿Arrancó la radio con OpenRTX? Tu respuesta ayuda a que la {radio} quede verificada."
 
 #: src/ui/FlashStep.tsx
 msgid "Yes, report that it worked"
-msgstr ""
+msgstr "Sí, informar de que funcionó"
 
 #: src/ui/FlashStep.tsx
 msgid "No, report a problem"
-msgstr ""
+msgstr "No, informar de un problema"
 
 #: src/ui/FlashStep.tsx
 msgid "Not working?"
-msgstr ""
+msgstr "¿No funciona?"
 
 #: src/ui/FlashStep.tsx
 msgid "Report a problem"
-msgstr ""
+msgstr "Informar de un problema"
 
 #: src/ui/FlashStep.tsx
 msgid "Use another tool instead"
-msgstr ""
+msgstr "Usar otra herramienta"
 
 #: src/ui/FlashStep.tsx
 msgid "Download the .bin file and write it with one of these:"
-msgstr ""
+msgstr "Descarga el archivo .bin y escríbelo con una de estas:"
 
 #. {tool} is the name of a program, such as radio_tool.
 #: src/ui/FlashStep.tsx
 msgid "Download the file and write it with <a>{tool}</a>."
-msgstr ""
+msgstr "Descarga el archivo y escríbelo con <a>{tool}</a>."
 
 #. where the reader is, on a narrow screen: "Step 2 of 5 · Firmware"; {title} is the step's name
 #: src/ui/ProgressRail.tsx
 msgid "Step {n} of {total} · {title}"
-msgstr ""
+msgstr "Paso {n} de {total} · {title}"
 
 #. what a screen reader calls the list of the page's steps
 #. what a screen reader calls the progress bar of a read or a write
 #: src/ui/ProgressRail.tsx
 #: src/ui/common.tsx
 msgid "Progress"
-msgstr ""
+msgstr "Progreso"
 
 #: src/ui/RadioPicker.tsx
 msgctxt "filter: radios of every maker"
 msgid "All"
-msgstr ""
+msgstr "Todos"
 
 #: src/ui/RadioPicker.tsx
 msgid "Maker"
-msgstr ""
+msgstr "Fabricante"
 
 #: src/ui/RadioPicker.tsx
 msgid "M17 without a hardware mod"
-msgstr ""
+msgstr "M17 sin modificar el hardware"
 
 #: src/ui/RadioPicker.tsx
 msgid "Every radio here runs OpenRTX. Some need a small hardware modification before they can use M17 digital voice; each card says which, from the <a>M17 page</a>."
-msgstr ""
+msgstr "Todas las radios que aparecen aquí funcionan con OpenRTX. Algunas necesitan una pequeña modificación de hardware para poder usar la voz digital M17; cada tarjeta indica cuáles, según la <a>página de M17</a>."
 
 #: src/ui/RadioPicker.tsx
 msgid "No radio matches."
-msgstr ""
+msgstr "Ninguna radio coincide."
 
 #: src/ui/RadioPicker.tsx
 msgid "Show all radios"
-msgstr ""
+msgstr "Mostrar todas las radios"
 
 #. heading of the folded group of radios OpenRTX has not released firmware for; {n} is how many it holds
 #: src/ui/RadioPicker.tsx
 msgid "No release yet ({n})"
-msgstr ""
+msgstr "Sin versión publicada todavía ({n})"
 
 #: src/ui/RadioPicker.tsx
 msgid "OpenRTX has not released firmware for these radios yet. They take a development build, or a file you bring."
-msgstr ""
+msgstr "OpenRTX todavía no ha publicado firmware para estas radios. Admiten una compilación de desarrollo o un archivo que aportes tú."
 
 #. on the button that copied the report, once it has
 #: src/ui/Report.tsx
 msgid "Copied"
-msgstr ""
+msgstr "Copiado"
 
 #: src/ui/Report.tsx
 msgid "This browser would not copy it"
-msgstr ""
+msgstr "Este navegador no permitió copiarlo"
 
 #: src/ui/Report.tsx
 msgid "Copy report"
-msgstr ""
+msgstr "Copiar el informe"
 
 #: src/ui/Report.tsx
 msgid "The report opens on the project’s issue tracker, where you can read and change it before you send it. It is public once sent. The page sends nothing by itself."
-msgstr ""
+msgstr "El informe se abre en el gestor de incidencias del proyecto, donde puedes leerlo y modificarlo antes de enviarlo. Una vez enviado, es público. La página no envía nada por sí sola."
 
 #: src/ui/Report.tsx
 msgid "Still failing? What to check, and how to report it"
-msgstr ""
+msgstr "¿Sigue fallando? Qué comprobar y cómo informar de ello"
 
 #: src/ui/Report.tsx
 msgid "Report this"
-msgstr ""
+msgstr "Informar de esto"
 
 #: src/ui/common.tsx
 msgctxt "what pressing a folded step does"
 msgid "open"
-msgstr ""
+msgstr "abrir"
 
 #: src/ui/common.tsx
 msgid "Choose a file"
-msgstr ""
+msgstr "Elegir un archivo"
 
 #: cli/args.ts
 msgid "the radios, or what one of them needs"
-msgstr ""
+msgstr "las radios, o lo que necesita una de ellas"
 
 #: cli/args.ts
 msgid "the releases and the development build"
-msgstr ""
+msgstr "las versiones publicadas y la compilación de desarrollo"
 
 #: cli/args.ts
 msgid "save a radio's firmware files"
-msgstr ""
+msgstr "guardar los archivos de firmware de una radio"
 
 #: cli/args.ts
 msgid "read the radio into a backup zip"
-msgstr ""
+msgstr "leer la radio y guardarla en un zip de copia de seguridad"
 
 #: cli/args.ts
 msgid "write firmware, or a backup zip, to the radio"
-msgstr ""
+msgstr "escribir en la radio un firmware o un zip de copia de seguridad"
 
 #: cli/args.ts
 msgid "the serial ports on this computer"
-msgstr ""
+msgstr "los puertos serie de este ordenador"
 
 #: cli/args.ts
 msgid "let this computer reach radios without sudo (Linux)"
-msgstr ""
+msgstr "permitir que este ordenador acceda a las radios sin sudo (Linux)"
 
 #: cli/args.ts
 msgid "openrtx-flasher: back up and flash radios with OpenRTX from a terminal."
-msgstr ""
+msgstr "openrtx-flasher: haz copias de seguridad y flashea radios con OpenRTX desde un terminal."
 
 #. <radio> and "radios" are words of the command line and stay as they are
 #: cli/args.ts
 msgid "<radio> is a name from \"radios\", such as c62 or mduv3x0."
-msgstr ""
+msgstr "<radio> es un nombre de «radios», como c62 o mduv3x0."
 
 #. <firmware> is a word of the command line and stays as it is
 #: cli/args.ts
 msgid "<firmware> is one of:"
-msgstr ""
+msgstr "<firmware> es una de estas opciones:"
 
 #: cli/args.ts
 msgid "the current release"
-msgstr ""
+msgstr "la versión publicada actual"
 
 #: cli/args.ts
 msgid "a past release"
-msgstr ""
+msgstr "una versión publicada anterior"
 
 #: cli/args.ts
 msgid "the development build (the latest CI build of master)"
-msgstr ""
+msgstr "la compilación de desarrollo (la última compilación de CI de master)"
 
 #. a list of examples of what can be typed; 588 is a pull request's number
 #: cli/args.ts
 msgid "588, my-branch, owner:branch, or a github.com pull request or branch address"
-msgstr ""
+msgstr "588, my-branch, owner:branch, o la dirección en github.com de un pull request o una rama"
 
 #: cli/args.ts
 msgid "the CI build of a pull request, branch or fork"
-msgstr ""
+msgstr "la compilación de CI de un pull request, una rama o un fork"
 
 #. one of the things <firmware> can be, in a list: "a file" on this computer
 #: cli/args.ts
 msgid "a file"
-msgstr ""
+msgstr "un archivo"
 
 #. one of the things <firmware> can be, in a list: "a file" on this computer
 #: cli/args.ts
 msgid "firmware, a CI zip, or a backup zip made by \"backup\" or the web page"
-msgstr ""
+msgstr "un firmware, un zip de CI o un zip de copia de seguridad hecho con «backup» o con la página web"
 
 #: cli/args.ts
 msgid "Options:"
-msgstr ""
+msgstr "Opciones:"
 
 #: cli/args.ts
 msgid "the serial port the radio is on (RT-4D, C62); see \"ports\""
-msgstr ""
+msgstr "el puerto serie en el que está la radio (RT-4D, C62); consulta «ports»"
 
 #: cli/args.ts
 msgid "where \"backup\" and \"fetch\" save (default: this folder)"
-msgstr ""
+msgstr "dónde guardan «backup» y «fetch» (por defecto: esta carpeta)"
 
 #: cli/args.ts
 msgid "back up a radio that already has a backup in --out"
-msgstr ""
+msgstr "copiar una radio que ya tiene una copia de seguridad en --out"
 
 #: cli/args.ts
 msgid "do not ask before writing"
-msgstr ""
+msgstr "no preguntar antes de escribir"
 
 #: cli/args.ts
 msgid "go on with a radio nobody has checked this tool on"
-msgstr ""
+msgstr "continuar con una radio en la que nadie ha verificado esta herramienta"
 
 #: cli/args.ts
 msgid "where firmware comes from (default OpenRTX/OpenRTX)"
-msgstr ""
+msgstr "de dónde procede el firmware (por defecto: OpenRTX/OpenRTX)"
 
 #: cli/args.ts
 msgid "use this cskburn for the C62 instead of the pinned download"
-msgstr ""
+msgstr "usar este cskburn para la C62 en lugar de la descarga fijada"
 
 #. fail, protected, wrongmode and slow are values to type and stay as they are
 #: cli/args.ts
 msgid "simulated radio, no hardware: fail, protected, wrongmode or slow"
-msgstr ""
+msgstr "radio simulada, sin hardware: fail, protected, wrongmode o slow"
 
 #: cli/args.ts
 msgid "\"setup\": print the udev rule file and change nothing"
-msgstr ""
+msgstr "«setup»: mostrar el archivo de reglas de udev y no cambiar nada"
 
 #. {languages} is a list of language codes: en, es, fr
 #: cli/args.ts
 msgid "the language to speak ({languages}); default: this computer's"
-msgstr ""
+msgstr "el idioma que se usa ({languages}); por defecto: el de este ordenador"
 
 #. two lines of at most 80 characters; break the translation where it fits
 #: cli/args.ts
@@ -2929,155 +2929,158 @@ msgid ""
 "Listing and release files need no login. GitHub only gives CI builds to logged-in\n"
 "users: without GITHUB_TOKEN they are downloaded through nightly.link instead."
 msgstr ""
+"Las listas y los archivos de versiones publicadas no requieren iniciar sesión.\n"
+"GitHub solo entrega las compilaciones de CI a usuarios con sesión iniciada: sin\n"
+"GITHUB_TOKEN se descargan a través de nightly.link."
 
 #: cli/args.ts
 msgid "There is no \"{name}\" command."
-msgstr ""
+msgstr "No existe el comando «{name}»."
 
 #: cli/args.ts
 msgid "\"backup\" needs a radio."
-msgstr ""
+msgstr "«backup» necesita una radio."
 
 #. {name} is the command that was typed: fetch or flash
 #: cli/args.ts
 msgid "\"{name}\" needs a radio and a firmware."
-msgstr ""
+msgstr "«{name}» necesita una radio y un firmware."
 
 #. {name} is a command and {word} is the first word typed after everything the command takes
 #: cli/args.ts
 msgid "\"{name}\" does not take \"{word}\"."
-msgstr ""
+msgstr "«{name}» no admite «{word}»."
 
 #. {folder} is a folder's path and {why} is the operating system's reason, in its own words
 #: cli/backups.ts
 msgid "Backups cannot be saved in {folder}: {why}. Nothing was read. Name another folder with --out."
-msgstr ""
+msgstr "No se pueden guardar copias de seguridad en {folder}: {why}. No se leyó nada. Indica otra carpeta con --out."
 
 #: cli/bin.ts
 msgid "Downloading cskburn {version} from LISTENAI (once)"
-msgstr ""
+msgstr "Descargando cskburn {version} de LISTENAI (solo una vez)"
 
 #. {why} is the reason as the network library gives it
 #: cli/cskburn.ts
 msgid "Could not download cskburn ({why}). Check your connection, or name a cskburn you already have with --cskburn."
-msgstr ""
+msgstr "No se pudo descargar cskburn ({why}). Comprueba tu conexión, o indica con --cskburn un cskburn que ya tengas."
 
 #. {actual} is a checksum, 64 hex digits
 #: cli/cskburn.ts
 msgid "The cskburn download does not match its checksum (got {actual}), so it was not used."
-msgstr ""
+msgstr "La descarga de cskburn no coincide con su suma de comprobación (se obtuvo {actual}), así que no se usó."
 
 #: cli/cskburn.ts
 msgid "Could not unpack the cskburn download. Install cskburn yourself and name it with --cskburn."
-msgstr ""
+msgstr "No se pudo descomprimir la descarga de cskburn. Instala cskburn tú mismo e indícalo con --cskburn."
 
 #: cli/cskburn.ts
 msgid "The simulated C62 runs the WebAssembly build of cskburn, and this computer has none. In a checkout of the project, \"npm run vendor\" builds it."
-msgstr ""
+msgstr "La C62 simulada usa la compilación WebAssembly de cskburn, y este ordenador no la tiene. En una copia de trabajo del proyecto, «npm run vendor» la compila."
 
 #. {what} names a file and the build it is from: "openrtx_c62.bin of v0.4.5"
 #: cli/firmware.ts
 msgid "Downloading {what}"
-msgstr ""
+msgstr "Descargando {what}"
 
 #. {what} names a file and the build it is from: "openrtx_c62.bin of v0.4.5"
 #: cli/firmware.ts
 msgid "Could not download {what}. Check your connection and try again."
-msgstr ""
+msgstr "No se pudo descargar {what}. Comprueba tu conexión y vuelve a intentarlo."
 
 #. {what} names a file and the build it is from: "openrtx_c62.bin of v0.4.5"
 #: cli/firmware.ts
 msgid "Could not download {what} (HTTP {status})."
-msgstr ""
+msgstr "No se pudo descargar {what} (HTTP {status})."
 
 #. {what} names a file and the build it is from: "openrtx_c62.bin of v0.4.5"
 #: cli/firmware.ts
 msgid "{what} is not the file GitHub described, so it was not used."
-msgstr ""
+msgstr "{what} no es el archivo que describió GitHub, así que no se usó."
 
 #. {why} is the operating system's reason, in its own words
 #: cli/firmware.ts
 msgid "The download could not be kept in the cache ({why}); it is used all the same."
-msgstr ""
+msgstr "La descarga no se pudo conservar en la caché ({why}); se usa igualmente."
 
 #: cli/firmware.ts
 msgid "\"{text}\" is not a repository. Write it as owner/name."
-msgstr ""
+msgstr "«{text}» no es un repositorio. Escríbelo como owner/name."
 
 #. {build} names a CI build, such as "pull request #588"; {radio} is a radio's name
 #: cli/firmware.ts
 msgid "The build of {build} has no firmware for the {radio}."
-msgstr ""
+msgstr "La compilación de {build} no tiene firmware para la {radio}."
 
 #: cli/firmware.ts
 msgid "GitHub no longer keeps the build of {build}. Run it again, or pick another."
-msgstr ""
+msgstr "GitHub ya no conserva la compilación de {build}. Vuelve a ejecutarla o elige otra."
 
 #. names a download, as in "Downloading {file} of {build} from GitHub"; {build} is such as "pull request #588"
 #: cli/firmware.ts
 msgid "{file} of {build} from GitHub"
-msgstr ""
+msgstr "{file} de {build} desde GitHub"
 
 #. names a download, as in "Downloading {file} of {build} through …"; {build} is such as "pull request #588"
 #: cli/firmware.ts
 msgid "{file} of {build} through nightly.link (GitHub wants a login for CI builds; set GITHUB_TOKEN to use yours)"
-msgstr ""
+msgstr "{file} de {build} a través de nightly.link (GitHub exige iniciar sesión para las compilaciones de CI; define GITHUB_TOKEN para usar tu cuenta)"
 
 #: cli/firmware.ts
 msgid "{repo} has no release with firmware."
-msgstr ""
+msgstr "{repo} no tiene ninguna versión publicada con firmware."
 
 #: cli/firmware.ts
 msgid "There is no file {file}."
-msgstr ""
+msgstr "No existe el archivo {file}."
 
 #: cli/firmware.ts
 msgid "{repo} has no release {release}."
-msgstr ""
+msgstr "{repo} no tiene la versión publicada {release}."
 
 #. names a download, as in "Downloading {file} of {build}"; {build} is a release or a build, such as "v0.4.5"
 #: cli/firmware.ts
 msgid "{file} of {build}"
-msgstr ""
+msgstr "{file} de {build}"
 
 #. {done} and {total} are sizes such as "120 KB"
 #: cli/io.ts
 msgid "Reading {done} of {total} ({percent}%)"
-msgstr ""
+msgstr "Leyendo {done} de {total} ({percent} %)"
 
 #: cli/io.ts
 msgid "Erasing ({percent}%)"
-msgstr ""
+msgstr "Borrando ({percent} %)"
 
 #. {done} and {total} are sizes such as "120 KB"
 #: cli/io.ts
 msgid "Writing {done} of {total} ({percent}%)"
-msgstr ""
+msgstr "Escribiendo {done} de {total} ({percent} %)"
 
 #. {done} and {total} are sizes such as "120 KB"
 #: cli/io.ts
 msgid "Checking what was written {done} of {total} ({percent}%)"
-msgstr ""
+msgstr "Comprobando lo escrito {done} de {total} ({percent} %)"
 
 #. {asked} is what was typed after --lang; {languages} is a list of language codes: en, es, fr
 #: cli/locale.ts
 msgid "There is no language \"{asked}\". --lang takes one of: {languages}."
-msgstr ""
+msgstr "No existe el idioma «{asked}». --lang admite uno de estos: {languages}."
 
 #. {platform} is the computer's kind as Node names it: linux-arm64
 #: cli/main.ts
 msgid "There is no ready-made cskburn for this computer ({platform}). Build it from https://github.com/LISTENAI/cskburn and name it with --cskburn."
-msgstr ""
+msgstr "No hay un cskburn ya compilado para este ordenador ({platform}). Compílalo a partir de https://github.com/LISTENAI/cskburn e indícalo con --cskburn."
 
 #. {file} is the path of the udev rule file
 #: cli/main.ts
 msgid "{file} is from another version of this tool; this one replaces it."
-msgstr ""
+msgstr "{file} es de otra versión de esta herramienta; esta lo sustituye."
 
 #. {file} is the path of the udev rule file, which is printed below this
 #: cli/main.ts
 msgid "Linux gives a new USB device to root. A udev rule hands radios in flashing mode to whoever is logged in at this computer, so this tool can reach them as you. It is one file, {file}:"
-msgstr ""
+msgstr "Linux asigna a root cada dispositivo USB nuevo. Una regla de udev entrega las radios en modo de flasheo a quien tenga la sesión iniciada en este ordenador, para que esta herramienta pueda acceder a ellas con tu usuario. Es un solo archivo, {file}:"
 
 #. two lines of at most 100 characters; break the translation where it fits
 #: cli/main.ts
@@ -3085,23 +3088,25 @@ msgid ""
 "Installing it takes three commands: copy the file into place, reload the rules, apply them to\n"
 "devices already connected."
 msgstr ""
+"Instalarlo requiere tres comandos: copiar el archivo a su sitio, recargar las reglas y aplicarlas\n"
+"a los dispositivos ya conectados."
 
 #: cli/main.ts
 msgid "Run them now? sudo asks for your password."
-msgstr ""
+msgstr "¿Ejecutarlos ahora? sudo te pedirá la contraseña."
 
 #. {file} is the path of a copy of the udev rule file
 #: cli/main.ts
 msgid "Nothing was changed. Run the commands above yourself, then try again. {file} holds the file."
-msgstr ""
+msgstr "No se cambió nada. Ejecuta tú mismo los comandos de arriba y vuelve a intentarlo. El archivo está en {file}."
 
 #: cli/main.ts
 msgid "That failed (exit code {code}), and the rest was not run."
-msgstr ""
+msgstr "Eso falló (código de salida {code}), y el resto no se ejecutó."
 
 #: cli/main.ts
 msgid "Installed {file}. Delete it to undo this."
-msgstr ""
+msgstr "Se instaló {file}. Bórralo para deshacer este cambio."
 
 #. {file} is the path of the udev rule file; {command} is a command to type, on a line of its own
 #: cli/main.ts
@@ -3109,772 +3114,774 @@ msgid ""
 "{file} is installed, and the radio is still refused. The rule gives devices to someone logged in at this computer: not over SSH, and not where systemd-logind does not run. Unplug the radio, put it in flashing mode again and try once more. If it is still refused, run this once as root:\n"
 "  {command}"
 msgstr ""
+"{file} está instalado, y la radio sigue siendo rechazada. La regla entrega los dispositivos a quien tenga la sesión iniciada en este ordenador: no por SSH, ni donde no se ejecuta systemd-logind. Desenchufa la radio, vuelve a ponerla en modo de flasheo e inténtalo una vez más. Si sigue siendo rechazada, ejecuta esto una vez como root:\n"
+"  {command}"
 
 #: cli/main.ts
 msgid "Looking for the {radio} again."
-msgstr ""
+msgstr "Buscando de nuevo la {radio}."
 
 #: cli/main.ts
 msgid "There is no radio \"{id}\". \"openrtx-flasher radios\" lists them."
-msgstr ""
+msgstr "No existe la radio «{id}». «openrtx-flasher radios» las enumera."
 
 #: cli/main.ts
 #: cli/node-env.ts
 msgid "Windows keeps this kind of USB device to itself. Use the Connect Systems Factory Tool with the .bin file instead."
-msgstr ""
+msgstr "Windows se reserva este tipo de dispositivo USB. Usa en su lugar Factory Tool de Connect Systems con el archivo .bin."
 
 #: cli/main.ts
 msgid "macOS keeps USB drives to itself, and only an administrator can take one over. Run this command with \"sudo\" in front."
-msgstr ""
+msgstr "macOS se reserva las unidades USB, y solo un administrador puede tomar el control de una. Ejecuta este comando con «sudo» delante."
 
 #: cli/main.ts
 msgid "On Windows the radio needs the WinUSB driver. Install it once with Zadig while the radio is in flashing mode."
-msgstr ""
+msgstr "En Windows, la radio necesita el controlador WinUSB. Instálalo una sola vez con Zadig mientras la radio está en modo de flasheo."
 
 #: cli/main.ts
 msgctxt "how a radio is connected"
 msgid "serial programming cable"
-msgstr ""
+msgstr "cable de programación serie"
 
 #: cli/main.ts
 msgctxt "how a radio is connected"
 msgid "USB drive"
-msgstr ""
+msgstr "unidad USB"
 
 #: cli/main.ts
 msgctxt "how a radio is connected"
 msgid "USB"
-msgstr ""
+msgstr "USB"
 
 #: cli/main.ts
 msgctxt "what a backup of a radio is"
 msgid "not possible"
-msgstr ""
+msgstr "no es posible"
 
 #: cli/main.ts
 msgctxt "what a backup of a radio is"
 msgid "copy a file off its drive"
-msgstr ""
+msgstr "copiar un archivo desde su unidad"
 
 #. what a backup of a radio is, after "backup:"; {time} is how long it takes, such as "about 2 minutes"
 #: cli/main.ts
 msgid "read in {mode, select, normal {normal} other {flashing}} mode, {time}; {restorable, select, yes {can be flashed back} other {a record, cannot be written back}}"
-msgstr ""
+msgstr "se lee en modo {mode, select, normal {normal} other {de flasheo}}, {time}; {restorable, select, yes {se puede volver a flashear} other {es un registro, no se puede volver a escribir}}"
 
 #: cli/main.ts
 msgid "That is every memory the radio has."
-msgstr ""
+msgstr "Eso es toda la memoria que tiene la radio."
 
 #. heads a list of the memories of the radio that a backup does not hold completely
 #: cli/main.ts
 msgid "Not saved whole, each a critical gap:"
-msgstr ""
+msgstr "No se guardan completas, y cada una es una laguna crítica:"
 
 #: cli/main.ts
 msgid "What is lost, and how each gap can be closed: {url}"
-msgstr ""
+msgstr "Qué se pierde y cómo se puede cerrar cada laguna: {url}"
 
 #. {flashed}, {backedUp} and {pageDate} are dates: 2026-11-26; "one" is the radio
 #: cli/main.ts
 msgid "On real hardware: {tool, select, both {this tool was checked on a real one for flashing ({flashed}) and backing up ({backedUp})} flash {this tool was checked on a real one for flashing ({flashed})} backup {this tool was checked on a real one for backing up ({backedUp})} other {this tool has not been checked on a real one}}; {page, select, yes {the web page was ({pageDate})} other {nor has the web page}}"
-msgstr ""
+msgstr "En hardware real: {tool, select, both {esta herramienta se verificó en una radio real para flashear ({flashed}) y para hacer copias de seguridad ({backedUp})} flash {esta herramienta se verificó en una radio real para flashear ({flashed})} backup {esta herramienta se verificó en una radio real para hacer copias de seguridad ({backedUp})} other {esta herramienta no se ha verificado en una radio real}}; {page, select, yes {la página web se verificó ({pageDate})} other {la página web no se ha verificado}}"
 
 #. <radio> is a word of the command line and stays as it is
 #: cli/main.ts
 msgid "Radios, by the name to use for <radio>:"
-msgstr ""
+msgstr "Radios, por el nombre que se usa en <radio>:"
 
 #. one line about a radio: {connection} is how it is connected ("USB"), {backup} what a backup of it is ("not possible")
 #: cli/main.ts
 msgid "{connection}; backup: {backup}"
-msgstr ""
+msgstr "{connection}; copia de seguridad: {backup}"
 
 #. {radios} is a list of radios' names for the command line: c62, mduv3x0
 #: cli/main.ts
 msgid "Flashing was checked with this tool on real hardware for: {radios}."
-msgstr ""
+msgstr "El flasheo con esta herramienta se verificó en hardware real para: {radios}."
 
 #: cli/main.ts
 msgid "Flashing was checked with this tool on real hardware for: none of them yet."
-msgstr ""
+msgstr "El flasheo con esta herramienta se verificó en hardware real para: ninguna todavía."
 
 #. {radios} is a list of radios' names for the command line: c62, mduv3x0
 #: cli/main.ts
 msgid "Backing up was checked with this tool on real hardware for: {radios}."
-msgstr ""
+msgstr "La copia de seguridad con esta herramienta se verificó en hardware real para: {radios}."
 
 #: cli/main.ts
 msgid "Backing up was checked with this tool on real hardware for: none of them yet."
-msgstr ""
+msgstr "La copia de seguridad con esta herramienta se verificó en hardware real para: ninguna todavía."
 
 #. the part in quotes is a command to type and stays as it is
 #: cli/main.ts
 msgid "\"openrtx-flasher radios <radio>\" says what one of them needs."
-msgstr ""
+msgstr "«openrtx-flasher radios <radio>» indica lo que necesita una de ellas."
 
 #. {connection} is how the radio is connected: "USB", "USB drive", "serial programming cable"
 #: cli/main.ts
 msgid "Connection: {connection}"
-msgstr ""
+msgstr "Conexión: {connection}"
 
 #. {ext} is the ending of a file's name: bin
 #: cli/main.ts
 msgid "Firmware: a .{ext} file"
-msgstr ""
+msgstr "Firmware: un archivo .{ext}"
 
 #. {file} is a file's name, {what} says what the file is ("DSP image") and {address} is a hex number
 #: cli/main.ts
 msgid "Also needs {file} from the same build: the {what}, written at 0x{address}"
-msgstr ""
+msgstr "También necesita {file} de la misma compilación: la {what}, que se escribe en 0x{address}"
 
 #. heads the steps that put the radio in flashing mode
 #: cli/main.ts
 msgid "Flashing mode:"
-msgstr ""
+msgstr "Modo de flasheo:"
 
 #: cli/main.ts
 msgid "Flashing mode (a best guess: the OpenRTX documentation does not say):"
-msgstr ""
+msgstr "Modo de flasheo (una suposición razonable: la documentación de OpenRTX no lo indica):"
 
 #. {after} is a sentence or more about what the radio does once it is flashed
 #: cli/main.ts
 msgid "After flashing: {after}"
-msgstr ""
+msgstr "Después del flasheo: {after}"
 
 #. {summary} is what a backup of the radio is: "read in flashing mode, about 2 minutes; can be flashed back"
 #: cli/main.ts
 msgid "Backup: {summary}."
-msgstr ""
+msgstr "Copia de seguridad: {summary}."
 
 #. {holds} is what the backup holds, as the page words it: "the whole internal flash (1 MB)"
 #: cli/main.ts
 msgid "It holds {holds}."
-msgstr ""
+msgstr "Contiene {holds}."
 
 #. {text} is a sentence or more about how this radio is backed up, or why it cannot be
 #: cli/main.ts
 msgid "Backup: {text}"
-msgstr ""
+msgstr "Copia de seguridad: {text}"
 
 #. {tool} is the name of the program people usually flash this radio with, {url} its address
 #: cli/main.ts
 msgid "The usual tool: {tool}, {url}"
-msgstr ""
+msgstr "La herramienta habitual: {tool}, {url}"
 
 #. {repo} is a GitHub repository: OpenRTX/OpenRTX; <firmware> is a word of the command line and stays as it is
 #: cli/main.ts
 msgid "Firmware from {repo}, by the word to use for <firmware>:"
-msgstr ""
+msgstr "Firmware de {repo}, por la palabra que se usa en <firmware>:"
 
 #: cli/main.ts
 msgid "No release has firmware attached."
-msgstr ""
+msgstr "Ninguna versión publicada tiene firmware adjunto."
 
 #. follows the name of a branch; {date} is a date (2026-10-04) and {commit} seven hex digits
 #: cli/main.ts
 msgid "the development build of {date}, commit {commit}"
-msgstr ""
+msgstr "la compilación de desarrollo del {date}, commit {commit}"
 
 #. {problem} is a sentence saying why the development build could not be looked up
 #: cli/main.ts
 msgid "The development build: {problem}"
-msgstr ""
+msgstr "La compilación de desarrollo: {problem}"
 
 #. ends the list of what can be typed for <firmware>
 #: cli/main.ts
 msgid "Also: a pull request number, a branch, owner:branch for a fork, or a file."
-msgstr ""
+msgstr "También: el número de un pull request, una rama, owner:branch para un fork, o un archivo."
 
 #: cli/main.ts
 msgid "A simulated radio needs no port."
-msgstr ""
+msgstr "Una radio simulada no necesita puerto."
 
 #: cli/main.ts
 #: cli/node-env.ts
 msgid "This computer has no serial port. Plug in the programming cable."
-msgstr ""
+msgstr "Este ordenador no tiene ningún puerto serie. Enchufa el cable de programación."
 
 #. {model} and {radio} are radios' names
 #: cli/main.ts
 msgid "This backup is of a {model}, not a {radio}."
-msgstr ""
+msgstr "Esta copia de seguridad es de una {model}, no de una {radio}."
 
 #: cli/main.ts
 msgid "This backup was read through the radio’s original firmware. It is a record of what could be read from the radio and cannot be written back."
-msgstr ""
+msgstr "Esta copia de seguridad se leyó a través del firmware original de la radio. Es un registro de lo que se pudo leer de la radio y no se puede volver a escribir."
 
 #. {build} names a release or a build ("v0.4.5"); the file's name stays as it is
 #: cli/main.ts
 msgid "{build} has no firmware for the {radio}. Its file is called openrtx_{id}_<version>.{ext} (or zephyr.bin)."
-msgstr ""
+msgstr "{build} no tiene firmware para la {radio}. Su archivo se llama openrtx_{id}_<version>.{ext} (o zephyr.bin)."
 
 #. {build} names a release or a build ("v0.4.5"); the file's name stays as it is
 #: cli/main.ts
 msgid "{build} has no firmware for the {radio}. Its file is called openrtx_{id}_<version>.{ext}."
-msgstr ""
+msgstr "{build} no tiene firmware para la {radio}. Su archivo se llama openrtx_{id}_<version>.{ext}."
 
 #: cli/main.ts
 msgid "That is a backup, not firmware."
-msgstr ""
+msgstr "Eso es una copia de seguridad, no un firmware."
 
 #. {path} is a file's path, {size} is such as "237 KB" and {hash} is 64 hex digits
 #: cli/main.ts
 msgid "Saved {path} ({size}, SHA-256 {hash})"
-msgstr ""
+msgstr "Se guardó {path} ({size}, SHA-256 {hash})"
 
 #. {tool} is the name of the program people usually flash this radio with, {url} its address
 #: cli/main.ts
 msgid "To write it yourself: {tool}, {url}"
-msgstr ""
+msgstr "Para escribirlo tú mismo: {tool}, {url}"
 
 #: cli/main.ts
 msgid "Simulator: this goes to a simulated radio. Nothing is sent to real hardware."
-msgstr ""
+msgstr "Simulador: esto va a una radio simulada. No se envía nada a ningún equipo real."
 
 #. {details} is the version, the computer and the date of the check, as they were noted
 #: cli/main.ts
 msgid "Flashing was checked on a real radio: {details}."
-msgstr ""
+msgstr "El flasheo se verificó en una radio real: {details}."
 
 #. {details} is the version, the computer and the date of the check, as they were noted
 #: cli/main.ts
 msgid "Backing up was checked on a real radio: {details}."
-msgstr ""
+msgstr "La copia de seguridad se verificó en una radio real: {details}."
 
 #: cli/main.ts
 msgid "Nobody has checked flashing a real {radio} with this command-line tool yet. A failed flash can leave the radio without working firmware until you flash it again with the usual tool."
-msgstr ""
+msgstr "Nadie ha verificado todavía el flasheo de una {radio} real con esta herramienta de línea de comandos. Un flasheo fallido puede dejar la radio sin un firmware que funcione hasta que la flashees de nuevo con la herramienta habitual."
 
 #: cli/main.ts
 msgid "Nobody has checked backing up a real {radio} with this command-line tool yet. Reading does not change the radio, but what an unchecked reader saves may be wrong or incomplete."
-msgstr ""
+msgstr "Nadie ha verificado todavía la copia de seguridad de una {radio} real con esta herramienta de línea de comandos. La lectura no cambia la radio, pero lo que guarda un lector sin verificar puede ser incorrecto o estar incompleto."
 
 #. "one" is a radio of this kind; {date} is a date: 2026-11-26
 #: cli/main.ts
 msgid "Backing up one was checked ({date}); flashing is another path through this tool."
-msgstr ""
+msgstr "La copia de seguridad de una se verificó ({date}); el flasheo es otro camino dentro de esta herramienta."
 
 #. "one" is a radio of this kind; {date} is a date: 2026-11-26
 #: cli/main.ts
 msgid "Flashing one was checked ({date}); backing up is another path through this tool."
-msgstr ""
+msgstr "El flasheo de una se verificó ({date}); la copia de seguridad es otro camino dentro de esta herramienta."
 
 #: cli/main.ts
 msgid "The web page was checked on one; this tool reaches the radio another way."
-msgstr ""
+msgstr "La página web se verificó en una; esta herramienta accede a la radio de otra forma."
 
 #: cli/main.ts
 msgid "I can recover my radio: go on?"
-msgstr ""
+msgstr "Puedo recuperar mi radio: ¿continuar?"
 
 #: cli/main.ts
 msgid "Read the radio all the same?"
-msgstr ""
+msgstr "¿Leer la radio de todos modos?"
 
 #: cli/main.ts
 msgid "Stopped. Nothing was sent to the radio."
-msgstr ""
+msgstr "Detenido. No se envió nada a la radio."
 
 #: cli/main.ts
 msgid "Stopped: add --experimental to go on. Nothing was sent to the radio."
-msgstr ""
+msgstr "Detenido: añade --experimental para continuar. No se envió nada a la radio."
 
 #: cli/main.ts
 msgid "The {radio} is flashed by copying a file onto its USB drive:"
-msgstr ""
+msgstr "La {radio} se flashea copiando un archivo a su unidad USB:"
 
 #. the part in quotes is a command to type; {id} and {firmware} are the words that were typed
 #: cli/main.ts
 msgid "Get the file with \"openrtx-flasher fetch {id} {firmware}\" and copy it onto the drive."
-msgstr ""
+msgstr "Obtén el archivo con «openrtx-flasher fetch {id} {firmware}» y cópialo en la unidad."
 
 #: cli/main.ts
 msgid "This is a backup of the whole flash. The flashing mode this tool uses for the {radio} cannot write one. Nothing was sent to the radio."
-msgstr ""
+msgstr "Esto es una copia de seguridad de toda la flash. El modo de flasheo que esta herramienta usa para la {radio} no puede escribirla. No se envió nada a la radio."
 
 #. {file} is a file's name, {size} is such as "237 KB", {what} says what the file is ("DSP image"), {address} is a hex number
 #: cli/main.ts
 msgid "{file}, {size}: the {what}, written at 0x{address} in the same run"
-msgstr ""
+msgstr "{file}, {size}: la {what}, que se escribe en 0x{address} en la misma operación"
 
 #. {missing} and {file} are files' names; {what} says what the missing file is ("DSP image")
 #: cli/main.ts
 msgid "This build has no {missing}. OpenRTX on the {radio} needs its {what} as well as {file}: without it the radio starts with a black screen. Use the build zip, which has both, unless this radio already runs OpenRTX."
-msgstr ""
+msgstr "Esta compilación no tiene {missing}. OpenRTX en la {radio} necesita su {what} además de {file}: sin ella la radio arranca con la pantalla en negro. Usa el zip de la compilación, que tiene ambos, salvo que esta radio ya tenga OpenRTX."
 
 #: cli/main.ts
 msgid "Put the radio in flashing mode (a best guess: the OpenRTX documentation does not say):"
-msgstr ""
+msgstr "Pon la radio en modo de flasheo (una suposición razonable: la documentación de OpenRTX no lo indica):"
 
 #: cli/main.ts
 msgid "Put the radio in flashing mode:"
-msgstr ""
+msgstr "Pon la radio en modo de flasheo:"
 
 #. {file} is the firmware file's name and {radio} is the radio's name
 #: cli/main.ts
 msgid "Write {file} to the {radio} now?"
-msgstr ""
+msgstr "¿Escribir {file} en la {radio} ahora?"
 
 #: cli/main.ts
 msgid "Stopped: add --yes to write without being asked. Nothing was sent to the radio."
-msgstr ""
+msgstr "Detenido: añade --yes para escribir sin que se te pregunte. No se envió nada a la radio."
 
 #. {message} is a sentence or more saying what went wrong
 #: cli/main.ts
 msgid "Failed: {message} Put the radio back in flashing mode and try again."
-msgstr ""
+msgstr "Falló: {message} Vuelve a poner la radio en modo de flasheo e inténtalo de nuevo."
 
 #. {url} is the address of the issue tracker, with the report filled in
 #: cli/main.ts
 msgid "To report this: {url}"
-msgstr ""
+msgstr "Para informar de esto: {url}"
 
 #. {after} is a sentence or more about what the radio does once it is flashed
 #: cli/main.ts
 msgid "Done. {after}"
-msgstr ""
+msgstr "Hecho. {after}"
 
 #: cli/main.ts
 msgid "Simulator: the simulated radio holds exactly what was written."
-msgstr ""
+msgstr "Simulador: la radio simulada contiene exactamente lo que se escribió."
 
 #: cli/main.ts
 msgid "Did the radio start OpenRTX? Your answer helps get the {radio} checked with this tool."
-msgstr ""
+msgstr "¿Arrancó la radio con OpenRTX? Tu respuesta ayuda a que la {radio} quede verificada con esta herramienta."
 
 #. an answer to "Did the radio start OpenRTX?", before a link
 #: cli/main.ts
 msgctxt "answer to a question"
 msgid "Yes:"
-msgstr ""
+msgstr "Sí:"
 
 #. an answer to "Did the radio start OpenRTX?", before a link
 #: cli/main.ts
 msgctxt "answer to a question"
 msgid "No:"
-msgstr ""
+msgstr "No:"
 
 #: cli/main.ts
 msgid "A link opens the issue tracker with the report filled in, for you to read and send. Nothing is sent by itself."
-msgstr ""
+msgstr "Un enlace abre el gestor de incidencias con el informe ya rellenado, para que lo leas y lo envíes. No se envía nada por sí solo."
 
 #. {holds} is what the backup holds ("the whole internal flash (1 MB)"), {time} how long it takes ("about 2 minutes")
 #: cli/main.ts
 msgid "Backing up the {radio}: {holds}. It takes {time}."
-msgstr ""
+msgstr "Copia de seguridad de la {radio}: {holds}. Tarda {time}."
 
 #: cli/main.ts
 msgid "The backup is the way back to what the radio runs now: \"flash\" can write it back."
-msgstr ""
+msgstr "La copia de seguridad es la vuelta atrás a lo que la radio tiene ahora: «flash» puede volver a escribirla."
 
 #: cli/main.ts
 msgid "The backup cannot be written back. It is a record of what could be read from the radio, not of everything in it."
-msgstr ""
+msgstr "La copia de seguridad no se puede volver a escribir. Es un registro de lo que se pudo leer de la radio, no de todo lo que hay en ella."
 
 #: cli/main.ts
 msgid "The radio must be in normal mode: switched on without holding any keys, with the programming cable connected."
-msgstr ""
+msgstr "La radio debe estar en modo normal: encendida sin mantener pulsada ninguna tecla y con el cable de programación conectado."
 
 #: cli/main.ts
 msgid "The radio must be in flashing mode:"
-msgstr ""
+msgstr "La radio debe estar en modo de flasheo:"
 
 #. {id} is the end of the radio's ID, {folder} a folder's path and {file} the backup's file name
 #: cli/main.ts
 msgid "This radio (ID ending {id}) already has a backup in {folder}: {file}. Nothing more was read. Add --again to read it anyway."
-msgstr ""
+msgstr "Esta radio (ID terminado en {id}) ya tiene una copia de seguridad en {folder}: {file}. No se leyó nada más. Añade --again para leerla de todos modos."
 
 #. {id} is the end of the radio's ID and {folder} a folder's path
 #: cli/main.ts
 msgid "This radio (ID ending {id}) already has a backup in {folder}: see there. Nothing more was read. Add --again to read it anyway."
-msgstr ""
+msgstr "Esta radio (ID terminado en {id}) ya tiene una copia de seguridad en {folder}: mira ahí. No se leyó nada más. Añade --again para leerla de todos modos."
 
 #. {folder} is a folder's path and {why} is the operating system's reason, in its own words
 #: cli/main.ts
 msgid "The radio was read, but the backup could not be saved in {folder}: {why}"
-msgstr ""
+msgstr "La radio se leyó, pero la copia de seguridad no se pudo guardar en {folder}: {why}"
 
 #: cli/main.ts
 msgid "Name a folder you can write to with --out and read the radio again."
-msgstr ""
+msgstr "Indica con --out una carpeta en la que puedas escribir y vuelve a leer la radio."
 
 #. {path} is the backup file's path and {size} is such as "1.2 MB"
 #: cli/main.ts
 msgid "Saved {path} ({size})."
-msgstr ""
+msgstr "Se guardó {path} ({size})."
 
 #. {file} is the name of an earlier backup's file
 #: cli/main.ts
 msgid "That is the ID of {file} as well. It is not yet known whether two of these radios can have the same ID, so the radio was read again."
-msgstr ""
+msgstr "Ese es también el ID de {file}. Todavía no se sabe si dos de estas radios pueden tener el mismo ID, así que la radio se leyó de nuevo."
 
 #: cli/main.ts
 msgid "Reading ended flashing mode. Put the radio in flashing mode again before you flash it."
-msgstr ""
+msgstr "La lectura hizo que la radio saliera del modo de flasheo. Vuelve a ponerla en modo de flasheo antes de flashearla."
 
 #: cli/main.ts
 msgid "Simulator: the backup holds exactly what the simulated radio held, and nothing was written to it."
-msgstr ""
+msgstr "Simulador: la copia de seguridad contiene exactamente lo que contenía la radio simulada, y no se escribió nada en ella."
 
 #. {message} is a sentence or more saying what went wrong
 #: cli/main.ts
 msgid "Failed: {message} Check that the radio is in normal mode and try again."
-msgstr ""
+msgstr "Falló: {message} Comprueba que la radio esté en modo normal y vuelve a intentarlo."
 
 #: cli/main.ts
 msgid "macOS needs no setup. The one exception is the CS7000-M17 Plus in robot mode: it is a USB drive, which macOS keeps to itself, so flash it with \"sudo\" in front of the command."
-msgstr ""
+msgstr "macOS no necesita configuración. La única excepción es la CS7000-M17 Plus en modo robot: es una unidad USB, que macOS se reserva, así que flashéala con «sudo» delante del comando."
 
 #: cli/main.ts
 msgid "On Windows a USB radio needs the WinUSB driver: install it once with Zadig (https://zadig.akeo.ie) while the radio is in flashing mode. The CS7000-M17 Plus in robot mode cannot be reached from Windows; use the Connect Systems Factory Tool."
-msgstr ""
+msgstr "En Windows, una radio USB necesita el controlador WinUSB: instálalo una sola vez con Zadig (https://zadig.akeo.ie) mientras la radio está en modo de flasheo. Desde Windows no se puede acceder a la CS7000-M17 Plus en modo robot; usa Factory Tool de Connect Systems."
 
 #: cli/main.ts
 msgid "There is nothing to set up here: \"setup\" is for Linux."
-msgstr ""
+msgstr "Aquí no hay nada que configurar: «setup» es para Linux."
 
 #. {file} is the path of the udev rule file
 #: cli/main.ts
 msgid "Already set up: {file} is current. Delete it to undo this."
-msgstr ""
+msgstr "Ya está configurado: {file} está al día. Bórralo para deshacer este cambio."
 
 #. {radios} is a list of radios' names; the parts in quotes are commands and stay as they are
 #: cli/main.ts
 msgid "Radios on a serial cable ({radios}) need none of this: they use a serial port, which Linux gives to the dialout group. If \"ports\" lists the port but opening it is refused, add yourself to that group with \"sudo usermod -aG dialout $USER\", then log out and back in."
-msgstr ""
+msgstr "Las radios con cable serie ({radios}) no necesitan nada de esto: usan un puerto serie, que Linux asigna al grupo dialout. Si «ports» muestra el puerto pero no se permite abrirlo, añádete a ese grupo con «sudo usermod -aG dialout $USER», y después cierra la sesión y vuelve a iniciarla."
 
 #. the part in quotes is a command to type and stays as it is
 #: cli/main.ts
 msgid "\"openrtx-flasher --help\" shows what there is."
-msgstr ""
+msgstr "«openrtx-flasher --help» muestra lo que hay."
 
 #: cli/main.ts
 msgid "openrtx-flasher, build {build}"
-msgstr ""
+msgstr "openrtx-flasher, compilación {build}"
 
 #. {why} is the reason as the USB library gives it
 #: cli/node-env.ts
 msgid "The {radio} is connected, but this user may not open it ({why})."
-msgstr ""
+msgstr "La {radio} está conectada, pero este usuario no tiene permiso para abrirla ({why})."
 
 #. {package} is the name of an npm package
 #: cli/node-env.ts
 msgid "This computer cannot reach {kind, select, serial {serial} hid {USB HID} other {USB}} radios from the command line: the \"{package}\" package is not installed here. Use the web page, or the usual tool for this radio."
-msgstr ""
+msgstr "Este ordenador no puede acceder desde la línea de comandos a las radios con conexión {kind, select, serial {serial} hid {USB HID} other {USB}}: el paquete «{package}» no está instalado aquí. Usa la página web o la herramienta habitual para esta radio."
 
 #. {why} is the reason as the USB library gives it
 #: cli/node-env.ts
 msgid "Could not take over the radio's USB drive: {why}"
-msgstr ""
+msgstr "No se pudo tomar el control de la unidad USB de la radio: {why}"
 
 #: cli/node-env.ts
 msgid "macOS keeps USB drives to itself. Run the command again with \"sudo\" in front: that lets it take the radio over for as long as the flash lasts."
-msgstr ""
+msgstr "macOS se reserva las unidades USB. Vuelve a ejecutar el comando con «sudo» delante: así puede tomar el control de la radio mientras dure el flasheo."
 
 #: cli/node-env.ts
 msgid "This user may not use the radio's USB device. \"openrtx-flasher setup\" lets the person logged in at this computer use it."
-msgstr ""
+msgstr "Este usuario no tiene permiso para usar el dispositivo USB de la radio. «openrtx-flasher setup» permite usarlo a la persona con la sesión iniciada en este ordenador."
 
 #: cli/node-env.ts
 msgid "No {radio} was found on USB. Connect it and put it in normal mode."
-msgstr ""
+msgstr "No se encontró ninguna {radio} por USB. Conéctala y ponla en modo normal."
 
 #: cli/node-env.ts
 msgid "No {radio} was found on USB. Connect it and put it in flashing mode."
-msgstr ""
+msgstr "No se encontró ninguna {radio} por USB. Conéctala y ponla en modo de flasheo."
 
 #: cli/node-env.ts
 msgid "Which USB device is the radio?"
-msgstr ""
+msgstr "¿Qué dispositivo USB es la radio?"
 
 #: cli/node-env.ts
 msgid "No device was chosen."
-msgstr ""
+msgstr "No se eligió ningún dispositivo."
 
 #. {devices} is a list of the devices' names, as they give them
 #: cli/node-env.ts
 msgid "More than one USB device fits ({devices}). Unplug the others and try again."
-msgstr ""
+msgstr "Hay más de un dispositivo USB que encaja ({devices}). Desenchufa los demás y vuelve a intentarlo."
 
 #. {why} is the reason as the USB library gives it
 #: cli/node-env.ts
 msgid "The {radio} is connected, but could not be opened: {why}"
-msgstr ""
+msgstr "La {radio} está conectada, pero no se pudo abrir: {why}"
 
 #: cli/node-env.ts
 msgid "Which serial port is the radio on?"
-msgstr ""
+msgstr "¿En qué puerto serie está la radio?"
 
 #: cli/node-env.ts
 msgid "No serial port was chosen."
-msgstr ""
+msgstr "No se eligió ningún puerto serie."
 
 #. {ports} is a list of port names: /dev/ttyUSB0, /dev/ttyUSB1
 #: cli/node-env.ts
 msgid "Say which serial port the radio is on with --port. This computer has: {ports}."
-msgstr ""
+msgstr "Indica con --port en qué puerto serie está la radio. Este ordenador tiene: {ports}."
 
 #: site/components/BackupGaps.astro
 msgid "The flasher's own read can be made to reach it; it does not yet."
-msgstr ""
+msgstr "La lectura del propio flasheador puede ampliarse para alcanzarlo; todavía no lo hace."
 
 #: site/components/BackupGaps.astro
 msgid "Saving it needs a dumper, a small reader loaded onto the radio for the occasion, which is not built yet."
-msgstr ""
+msgstr "Para guardarlo hace falta un volcador, un pequeño lector que se carga en la radio para la ocasión, y todavía no está hecho."
 
 #: site/components/BackupGaps.astro
 msgid "Backed up whole"
-msgstr ""
+msgstr "Copia de seguridad completa"
 
 #: site/components/BackupGaps.astro
 msgid "{radios}: a backup holds everything the radio keeps, and the flasher can write it back."
-msgstr ""
+msgstr "{radios}: una copia de seguridad contiene todo lo que guarda la radio, y el flasheador puede volver a escribirla."
 
 #: site/components/BackupGaps.astro
 msgid "Not whole, worst first"
-msgstr ""
+msgstr "Incompleta, de peor a mejor"
 
 #: site/components/BackupGaps.astro
 msgid "Worst first means what is lost for good, and how soon flashing loses it. Each item is a memory the backup does not hold, what that costs you, and whether it can be saved some other way."
-msgstr ""
+msgstr "De peor a mejor según lo que se pierde para siempre y lo pronto que el flasheo lo pierde. Cada elemento es una memoria que la copia de seguridad no contiene, lo que eso te cuesta y si se puede guardar de alguna otra forma."
 
 #: site/components/BackupGaps.astro
 msgid "Not saved: {memory}."
-msgstr ""
+msgstr "No se guarda: {memory}."
 
 #: site/components/BackupGaps.astro
 msgid "Saved in part: {memory}."
-msgstr ""
+msgstr "Se guarda en parte: {memory}."
 
 #: site/components/BackupGaps.astro
 msgid "<a>{tool}</a> reads it today."
-msgstr ""
+msgstr "<a>{tool}</a> lo lee hoy."
 
 #: site/components/Licences.astro
 msgid "Work"
-msgstr ""
+msgstr "Obra"
 
 #: site/components/Licences.astro
 msgid "By, and licence"
-msgstr ""
+msgstr "Autor y licencia"
 
 #: site/components/Licences.astro
 msgid "Used for"
-msgstr ""
+msgstr "Se usa para"
 
 #: site/components/RadioTable.astro
 msgid "USB (WebUSB)"
-msgstr ""
+msgstr "USB (WebUSB)"
 
 #: site/components/RadioTable.astro
 msgid "Programming cable (Web Serial)"
-msgstr ""
+msgstr "Cable de programación (Web Serial)"
 
 #: site/components/RadioTable.astro
 msgid "USB (WebHID)"
-msgstr ""
+msgstr "USB (WebHID)"
 
 #: site/components/RadioTable.astro
 msgid "Copied as a file onto its USB drive"
-msgstr ""
+msgstr "Se copia como archivo a su unidad USB"
 
 #. What the command line was checked for, and the date (2026-11-25).
 #: site/components/RadioTable.astro
 msgid "Flashing, {date}"
-msgstr ""
+msgstr "Flasheo, {date}"
 
 #. What the command line was checked for, and the date (2026-11-25).
 #: site/components/RadioTable.astro
 msgid "Backing up, {date}"
-msgstr ""
+msgstr "Copia de seguridad, {date}"
 
 #: site/components/RadioTable.astro
 msgid "Radio"
-msgstr ""
+msgstr "Radio"
 
 #: site/components/RadioTable.astro
 msgid "From the browser"
-msgstr ""
+msgstr "Desde el navegador"
 
 #: site/components/RadioTable.astro
 msgid "Flashing checked on a real radio"
-msgstr ""
+msgstr "Flasheo verificado en una radio real"
 
 #: site/components/RadioTable.astro
 msgid "Checked with the command line"
-msgstr ""
+msgstr "Verificado con la línea de comandos"
 
 #: site/components/RadioTable.astro
 msgid "Backup before flashing"
-msgstr ""
+msgstr "Copia de seguridad antes de flashear"
 
 #: site/components/RadioTable.astro
 msgid "Otherwise"
-msgstr ""
+msgstr "Alternativa"
 
 #: site/components/RadioTable.astro
 msgid "Yes, {date}"
-msgstr ""
+msgstr "Sí, {date}"
 
 #: site/components/RadioTable.astro
 msgid "Not yet"
-msgstr ""
+msgstr "Todavía no"
 
 #: site/components/RadioTable.astro
 msgid "Everything"
-msgstr ""
+msgstr "Todo"
 
 #: site/components/RadioTable.astro
 msgid "{n, plural, one {# critical gap} other {# critical gaps}}"
-msgstr ""
+msgstr "{n, plural, one {# laguna crítica} other {# lagunas críticas}}"
 
 #: site/layouts/Page.astro
 msgid "Flash"
-msgstr ""
+msgstr "Flashear"
 
 #: site/layouts/Page.astro
 msgid "Radios"
-msgstr ""
+msgstr "Radios"
 
 #: site/layouts/Page.astro
 msgid "Backups"
-msgstr ""
+msgstr "Copias de seguridad"
 
 #: site/layouts/Page.astro
 msgid "Credits"
-msgstr ""
+msgstr "Créditos"
 
 #. The browser tab's title on the flasher itself.
 #: site/layouts/Page.astro
 msgid "Flash your radio · OpenRTX"
-msgstr ""
+msgstr "Flashea tu radio · OpenRTX"
 
 #. The browser tab's title on the other pages; {title} is the page's heading.
 #: site/layouts/Page.astro
 msgid "{title} · OpenRTX flasher"
-msgstr ""
+msgstr "{title} · Flasheador de OpenRTX"
 
 #: site/layouts/Page.astro
 msgid "© OpenRTX contributors. Firmware: <a>GPL-3.0-or-later</a>. Flasher: GPL-3.0-or-later, see its <a2>licences and credits</a2>."
-msgstr ""
+msgstr "© Colaboradores de OpenRTX. Firmware: <a>GPL-3.0-or-later</a>. Flasheador: GPL-3.0-or-later; consulta sus <a2>licencias y créditos</a2>."
 
 #. The footer: {commit} is the short commit ID the site was built from.
 #: site/layouts/Page.astro
 msgid "Build {commit}."
-msgstr ""
+msgstr "Compilación {commit}."
 
 #: site/layouts/Page.astro
 msgid "Flasher"
-msgstr ""
+msgstr "Flasheador"
 
 #: site/layouts/Page.astro
 msgid "Language"
-msgstr ""
+msgstr "Idioma"
 
 #: site/layouts/Page.astro
 msgid "The flasher on GitHub"
-msgstr ""
+msgstr "El flasheador en GitHub"
 
 #: site/pages/[...lang]/backups.astro
 msgid "What a backup keeps"
-msgstr ""
+msgstr "Qué conserva una copia de seguridad"
 
 #: site/pages/[...lang]/backups.astro
 msgid "For each radio, whether the flasher's backup holds everything, and what it cannot save yet."
-msgstr ""
+msgstr "Para cada radio, si la copia de seguridad del flasheador lo contiene todo y qué no puede guardar todavía."
 
 #: site/pages/[...lang]/backups.astro
 msgid "Before it flashes, the flasher offers to back the radio up: a copy of what is on it, to go back to if you need to. For most radios that copy is not whole yet. This page says, radio by radio, what it leaves out and what that would cost you, so you can decide before you flash. It is written from the same record the flasher's backup step reads."
-msgstr ""
+msgstr "Antes de flashear, el flasheador ofrece hacer una copia de seguridad de la radio: una copia de lo que hay en ella, a la que volver si lo necesitas. En la mayoría de las radios esa copia todavía no es completa. Esta página indica, radio por radio, qué deja fuera y qué te costaría, para que puedas decidir antes de flashear. Se genera a partir del mismo registro que lee el paso de la copia de seguridad del flasheador."
 
 #: site/pages/[...lang]/backups.astro
 msgid "The memory map behind this page, with sizes, the ranges read and how each read was checked, is in the flasher's <a>backup coverage notes</a>."
-msgstr ""
+msgstr "El mapa de memoria en el que se basa esta página, con los tamaños, los rangos leídos y cómo se verificó cada lectura, está en las <a>notas de cobertura de las copias de seguridad</a> del flasheador."
 
 #: site/pages/[...lang]/credits.astro
 msgid "Flasher licences and credits"
-msgstr ""
+msgstr "Licencias y créditos del flasheador"
 
 #: site/pages/[...lang]/credits.astro
 msgid "What the flasher is built on, and under which licences."
-msgstr ""
+msgstr "Sobre qué está construido el flasheador y bajo qué licencias."
 
 #: site/pages/[...lang]/credits.astro
 msgid "The flasher"
-msgstr ""
+msgstr "El flasheador"
 
 #: site/pages/[...lang]/credits.astro
 msgid "The flasher is free software under the GNU General Public License, version 3 or (at your option) any later version. It comes with no warranty. The source, with the revision of everything it builds on, is at <a>github.com/turnrye/openrtx-web-flasher</a>."
-msgstr ""
+msgstr "El flasheador es software libre bajo la Licencia Pública General de GNU, versión 3 o (a tu elección) cualquier versión posterior. Se ofrece sin ninguna garantía. El código fuente, con la revisión de todo aquello en lo que se basa, está en <a>github.com/turnrye/openrtx-web-flasher</a>."
 
 #: site/pages/[...lang]/credits.astro
 msgid "Ported from"
-msgstr ""
+msgstr "Adaptado de"
 
 #: site/pages/[...lang]/credits.astro
 msgid "The flashers and backup readers are ports of, or follow, these projects."
-msgstr ""
+msgstr "Los flasheadores y los lectores de copia de seguridad son adaptaciones de estos proyectos, o los siguen."
 
 #: site/pages/[...lang]/credits.astro
 msgid "Shipped with the site"
-msgstr ""
+msgstr "Incluido con el sitio"
 
 #: site/pages/[...lang]/credits.astro
 msgid "The firmware"
-msgstr ""
+msgstr "El firmware"
 
 #: site/pages/[...lang]/credits.astro
 msgid "The firmware the flasher offers is OpenRTX, copied unchanged from the project's releases and builds. OpenRTX is free software under the GNU General Public License, version 3 or later; its source is at <a>github.com/OpenRTX/OpenRTX</a>."
-msgstr ""
+msgstr "El firmware que ofrece el flasheador es OpenRTX, copiado sin cambios de las versiones publicadas y las compilaciones del proyecto. OpenRTX es software libre bajo la Licencia Pública General de GNU, versión 3 o posterior; su código fuente está en <a>github.com/OpenRTX/OpenRTX</a>."
 
 #: site/pages/[...lang]/credits.astro
 msgid "Licence texts"
-msgstr ""
+msgstr "Textos de las licencias"
 
 #: site/pages/[...lang]/credits.astro
 msgid "The licence texts below are in English."
-msgstr ""
+msgstr "Los textos de las licencias que siguen están en inglés."
 
 #: site/pages/[...lang]/index.astro
 msgid "Flash your radio"
-msgstr ""
+msgstr "Flashea tu radio"
 
 #: site/pages/[...lang]/index.astro
 msgid "Put OpenRTX on your radio from the browser, with a backup first."
-msgstr ""
+msgstr "Pon OpenRTX en tu radio desde el navegador, con una copia de seguridad previa."
 
 #: site/pages/[...lang]/index.astro
 msgid "This page needs JavaScript to list firmware and talk to the radio."
-msgstr ""
+msgstr "Esta página necesita JavaScript para mostrar el firmware disponible y comunicarse con la radio."
 
 #: site/pages/[...lang]/radios.astro
 msgid "Radios the flasher supports"
-msgstr ""
+msgstr "Radios compatibles con el flasheador"
 
 #: site/pages/[...lang]/radios.astro
 msgid "Every radio the flasher can put OpenRTX on, how it reaches it, whether that was checked on a real radio, and what it can back up first."
-msgstr ""
+msgstr "Todas las radios en las que el flasheador puede poner OpenRTX, cómo accede a cada una, si eso se verificó en una radio real y de qué puede hacer antes una copia de seguridad."
 
 #: site/pages/[...lang]/radios.astro
 msgid "This table is written from the flasher's own list of radios, so it is always what the tool does today. For what OpenRTX itself can do on each radio once it is flashed, see the <a>development status</a>."
-msgstr ""
+msgstr "Esta tabla se genera a partir de la lista de radios del propio flasheador, así que siempre refleja lo que la herramienta hace hoy. Para saber qué puede hacer el propio OpenRTX en cada radio una vez flasheada, consulta el <a>estado del desarrollo</a>."
 
 #: site/pages/[...lang]/radios.astro
 msgid "Reading the table"
-msgstr ""
+msgstr "Cómo leer la tabla"
 
 #: site/pages/[...lang]/radios.astro
 msgid "<b>Flashing checked on a real radio</b> means somebody flashed that model from the web page and the radio started OpenRTX. The <a>bench record</a> has each entry. Until a model is checked, the flasher asks before it writes to it."
-msgstr ""
+msgstr "<b>Flasheo verificado en una radio real</b> significa que alguien flasheó ese modelo desde la página web y la radio arrancó con OpenRTX. El <a>registro de pruebas</a> recoge cada caso. Hasta que un modelo está verificado, el flasheador pregunta antes de escribir en él."
 
 #: site/pages/[...lang]/radios.astro
 msgid "<b>Backup before flashing</b> says whether the flasher can save everything the radio holds. Most radios have gaps: a part of their memory that cannot be read yet. Each gap is listed on <a>what a backup keeps</a>, with what would be lost and whether it can be saved another way."
-msgstr ""
+msgstr "<b>Copia de seguridad antes de flashear</b> indica si el flasheador puede guardar todo lo que contiene la radio. La mayoría de las radios tienen lagunas: una parte de su memoria que todavía no se puede leer. Cada laguna figura en <a>qué conserva una copia de seguridad</a>, con lo que se perdería y si se puede guardar de otra forma."
 
 #: site/pages/[...lang]/radios.astro
 msgid "<b>Otherwise</b> is the usual tool for that radio, for browsers that cannot talk to it and for getting a radio back when a flash went wrong."
-msgstr ""
+msgstr "<b>Alternativa</b> es la herramienta habitual para esa radio, para los navegadores que no pueden comunicarse con ella y para recuperar una radio cuando un flasheo ha salido mal."
 
 #: site/pages/[...lang]/radios.astro
 msgid "A radio that is not here may still run OpenRTX: the <a>hardware pages</a> cover every port, and the <a2>users' guide</a2> has the manual way to flash."
-msgstr ""
+msgstr "Una radio que no aparece aquí quizá pueda usar OpenRTX igualmente: las <a>páginas de hardware</a> cubren todas las adaptaciones, y la <a2>guía del usuario</a2> explica la forma manual de flashear."
