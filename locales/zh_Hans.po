@@ -11,2917 +11,2917 @@ msgstr ""
 #: src/app.tsx
 msgctxt "step of the page"
 msgid "Radio"
-msgstr ""
+msgstr "电台"
 
 #: src/app.tsx
 msgctxt "step of the page"
 msgid "Firmware"
-msgstr ""
+msgstr "固件"
 
 #: src/app.tsx
 msgctxt "step of the page"
 msgid "Back up"
-msgstr ""
+msgstr "备份"
 
 #: src/app.tsx
 msgctxt "step of the page"
 msgid "Flashing mode"
-msgstr ""
+msgstr "刷写模式"
 
 #: src/app.tsx
 msgctxt "step of the page"
 msgid "Flash"
-msgstr ""
+msgstr "刷写"
 
 #: src/app.tsx
 msgid "Could not read that file."
-msgstr ""
+msgstr "无法读取该文件。"
 
 #: src/app.tsx
 msgid "Could not read that backup."
-msgstr ""
+msgstr "无法读取该备份。"
 
 #: src/app.tsx
 msgid "No radio chosen."
-msgstr ""
+msgstr "尚未选择电台。"
 
 #: src/app.tsx
 msgctxt "what pressing a folded step does"
 msgid "change"
-msgstr ""
+msgstr "更改"
 
 #. state of the backup step on its bar; {id} is the end of the radio's serial number, or "no ID"
 #: src/app.tsx
 msgid "saved · radio {id}"
-msgstr ""
+msgstr "已保存 · 电台 {id}"
 
 #. state of the backup step on its bar; {id} is the end of the radio's serial number, or "no ID"
 #: src/app.tsx
 msgid "already backed up · radio {id}"
-msgstr ""
+msgstr "此前已备份 · 电台 {id}"
 
 #. state of the backup step on its bar
 #: src/app.tsx
 msgid "not needed: runs OpenRTX"
-msgstr ""
+msgstr "不需要：已运行 OpenRTX"
 
 #: src/app.tsx
 msgctxt "state of a step"
 msgid "done"
-msgstr ""
+msgstr "已完成"
 
 #: src/app.tsx
 msgctxt "state of a step"
 msgid "skipped"
-msgstr ""
+msgstr "已跳过"
 
 #: src/app.tsx
 msgid "Pick the radio, pick a version, and follow the steps: a backup first, then flashing mode, then the flash."
-msgstr ""
+msgstr "选择电台，选择版本，然后按步骤操作：先备份，再进入刷写模式，最后刷写。"
 
 #. a badge beside the introduction: the flasher itself is a prototype
 #: src/app.tsx
 msgid "Prototype"
-msgstr ""
+msgstr "原型"
 
 #: src/app.tsx
 msgid "A community project, not an official OpenRTX release."
-msgstr ""
+msgstr "这是社区项目，不是 OpenRTX 官方发行版。"
 
 #: src/app.tsx
 msgid "Simulator: flashing goes to a simulated radio. Nothing is sent to real hardware."
-msgstr ""
+msgstr "模拟器：刷写的对象是模拟电台，不会向真实硬件发送任何数据。"
 
 #: src/app.tsx
 msgid "This browser cannot talk to radios. Downloads and instructions work everywhere; to flash from the page, use Chrome or Edge on a computer."
-msgstr ""
+msgstr "此浏览器无法与电台通信。下载和操作说明在任何浏览器中都可用；要在本页面刷写，请在电脑上使用 Chrome 或 Edge。"
 
 #. {source} is the address the firmware files were copied from; {date} is a date and time
 #: src/app.tsx
 msgid "Firmware copied from {source} on {date}."
-msgstr ""
+msgstr "固件于 {date} 从 {source} 复制。"
 
 #: src/app.tsx
 msgid "Feedback on the flasher"
-msgstr ""
+msgstr "反馈刷写工具的问题"
 
 #: src/backup/bundle.ts
 msgid "This file is not a backup: it could not be opened as a zip."
-msgstr ""
+msgstr "此文件不是备份：无法作为 zip 打开。"
 
 #: src/backup/bundle.ts
 msgid "This zip is not a backup: it has no backup.json."
-msgstr ""
+msgstr "此 zip 不是备份：其中没有 backup.json。"
 
 #: src/backup/bundle.ts
 msgid "This backup is damaged: its backup.json cannot be read."
-msgstr ""
+msgstr "此备份已损坏：无法读取其中的 backup.json。"
 
 #. {format} is the name of the format as the file gives it, such as openrtx-backup/2.
 #: src/backup/bundle.ts
 msgid "This backup is in a format this page does not know ({format})."
-msgstr ""
+msgstr "此备份的格式本页面无法识别（{format}）。"
 
 #. {file} is the name of a file inside the backup.
 #: src/backup/bundle.ts
 msgid "This backup is damaged: {file} is missing."
-msgstr ""
+msgstr "此备份已损坏：缺少 {file}。"
 
 #. {file} is the name of a file inside the backup.
 #: src/backup/bundle.ts
 msgid "This backup is damaged: {file} does not match its checksum."
-msgstr ""
+msgstr "此备份已损坏：{file} 与其校验和不符。"
 
 #. {cause} is the browser's own error message.
 #: src/backup/gd77-stock.ts
 msgid "USB write failed: {cause}"
-msgstr ""
+msgstr "USB 写入失败：{cause}"
 
 #. {bytes} is what the radio sent, in hex.
 #: src/backup/gd77-stock.ts
 msgid "{how, select, silent {The radio did not answer like one in normal mode (no reply). Switch it off, then switch it on without holding the side keys, and try again.} said {The radio did not answer like one in normal mode (it said [{bytes}]). Switch it off, then switch it on without holding the side keys, and try again.} identification {The radio did not answer like one in normal mode (its identification is [{bytes}]). Switch it off, then switch it on without holding the side keys, and try again.} unidentified {The radio did not answer like one in normal mode (no identification). Switch it off, then switch it on without holding the side keys, and try again.} other {The radio did not answer like one in normal mode (the identification was not confirmed). Switch it off, then switch it on without holding the side keys, and try again.}}"
-msgstr ""
+msgstr "{how, select, silent {电台的应答不像处于正常模式（无应答）。请关机，然后在不按住侧键的情况下开机，再试一次。} said {电台的应答不像处于正常模式（它应答 [{bytes}]）。请关机，然后在不按住侧键的情况下开机，再试一次。} identification {电台的应答不像处于正常模式（它的标识是 [{bytes}]）。请关机，然后在不按住侧键的情况下开机，再试一次。} unidentified {电台的应答不像处于正常模式（没有标识）。请关机，然后在不按住侧键的情况下开机，再试一次。} other {电台的应答不像处于正常模式（标识未得到确认）。请关机，然后在不按住侧键的情况下开机，再试一次。}}"
 
 #: src/backup/gd77-stock.ts
 msgid "The radio did not switch to memory bank {bank}."
-msgstr ""
+msgstr "电台没有切换到存储区 {bank}。"
 
 #. {address} is a place in the radio's memory and {bytes} what the radio sent, both in hex.
 #: src/backup/gd77-stock.ts
 msgid "Reading the radio failed at 0x{address}: it answered [{bytes}]."
-msgstr ""
+msgstr "在 0x{address} 处读取电台失败：电台应答 [{bytes}]。"
 
 #. {address} is a place in the radio's memory, in hex.
 #: src/backup/gd77-stock.ts
 msgid "Reading the radio failed at 0x{address}: no reply."
-msgstr ""
+msgstr "在 0x{address} 处读取电台失败：无应答。"
 
 #: src/backup/gd77-stock.ts
 #: src/flash/gd77.ts
 msgid "Unknown radio model \"{model}\"."
-msgstr ""
+msgstr "未知的电台型号“{model}”。"
 
 #. goes into a sentence, in brackets: "The radio answered, but not the way the original RT-4D firmware does (no answer)."
 #: src/backup/rt4d-stock.ts
 msgid "no answer"
-msgstr ""
+msgstr "无应答"
 
 #. goes into a sentence, in brackets; FF is a byte in hex.
 #: src/backup/rt4d-stock.ts
 msgid "the radio answered FF"
-msgstr ""
+msgstr "电台应答 FF"
 
 #. goes into a sentence, in brackets: "The radio answered, but not the way the original RT-4D firmware does (the answer stopped after 12 of 1028 bytes)."
 #: src/backup/rt4d-stock.ts
 msgid "the answer stopped after {got} of {wanted} bytes"
-msgstr ""
+msgstr "应答应有 {wanted} 字节，只收到 {got} 字节就中断了"
 
 #. goes into a sentence, in brackets.
 #: src/backup/rt4d-stock.ts
 msgid "the checksum of the answer is wrong"
-msgstr ""
+msgstr "应答的校验和错误"
 
 #. goes into a sentence, in brackets; {got} and {wanted} are bytes in hex.
 #: src/backup/rt4d-stock.ts
 msgid "the answer starts with {got}, not {wanted}"
-msgstr ""
+msgstr "应答以 {got} 开头，而不是 {wanted}"
 
 #: src/backup/rt4d-stock.ts
 msgid "The radio did not answer. Check that the programming cable is pushed in all the way and that the radio is switched on."
-msgstr ""
+msgstr "电台没有应答。请检查写频线是否完全插入，电台是否已开机。"
 
 #: src/backup/rt4d-stock.ts
 msgid "The radio is in flashing mode, where its memory cannot be read. Switch it off, then switch it on normally, without holding any key, and try again."
-msgstr ""
+msgstr "电台处于刷写模式，此时无法读取其存储器。请关机，然后在不按住任何按键的情况下正常开机，再试一次。"
 
 #. {detail} is what was wrong with the answer, such as "the checksum of the answer is wrong".
 #: src/backup/rt4d-stock.ts
 msgid "The radio answered, but not the way the original RT-4D firmware does ({detail}). Check the cable, and that the radio still has its original firmware."
-msgstr ""
+msgstr "电台有应答，但与 RT-4D 原厂固件的应答方式不同（{detail}）。请检查写频线，并确认电台仍在使用原厂固件。"
 
 #: src/backup/rt4d-stock.ts
 msgid "The serial port closed while reading the radio."
-msgstr ""
+msgstr "读取电台时串口被关闭。"
 
 #. {cause} is the browser's own error message.
 #: src/backup/rt4d-stock.ts
 msgid "Lost the serial port: {cause}"
-msgstr ""
+msgstr "串口连接中断：{cause}"
 
 #: src/backup/rt950-stock.ts
 msgid "The radio stopped answering at the key exchange."
-msgstr ""
+msgstr "电台在密钥交换时停止应答。"
 
 #. {answer} is a byte in hex.
 #: src/backup/rt950-stock.ts
 msgid "The radio answered the key exchange with 0x{answer}, which is not what Radtel's firmware sends."
-msgstr ""
+msgstr "电台对密钥交换的应答是 0x{answer}，这不是 Radtel 固件会发送的内容。"
 
 #: src/backup/rt950-stock.ts
 msgid "The radio did not answer. Check that the programming cable is pushed in all the way, that the radio is switched on in normal mode, not flashing mode, and that it still runs Radtel's firmware."
-msgstr ""
+msgstr "电台没有应答。请检查写频线是否完全插入，电台是否已在正常模式（而不是刷写模式）下开机，以及电台是否仍在运行 Radtel 的固件。"
 
 #. {answer} is a byte in hex.
 #: src/backup/rt950-stock.ts
 msgid "The radio answered, but not the way Radtel's firmware does (0x{answer}). Check the cable, and that the radio still runs Radtel's firmware."
-msgstr ""
+msgstr "电台有应答，但与 Radtel 固件的应答方式不同（0x{answer}）。请检查写频线，并确认电台仍在运行 Radtel 的固件。"
 
 #: src/backup/rt950-stock.ts
 msgid "The radio stopped answering when asked to identify itself."
-msgstr ""
+msgstr "在要求电台表明身份时，电台停止应答。"
 
 #: src/backup/rt950-stock.ts
 msgid "The radio stopped answering when asked for its model."
-msgstr ""
+msgstr "在查询电台型号时，电台停止应答。"
 
 #. {model} is the model name the radio gave.
 #: src/backup/rt950-stock.ts
 msgid "This radio says it is \"{model}\", not an RT-950 Pro. Nothing was read."
-msgstr ""
+msgstr "此电台报告自己是“{model}”，不是 RT-950 Pro。未读取任何内容。"
 
 #. {address} is a place in the radio's memory, such as 0xF000.
 #: src/backup/rt950-stock.ts
 msgid "The read stopped at {address}: the radio stopped answering. Nothing was saved; try again."
-msgstr ""
+msgstr "读取在 {address} 处中止：电台停止应答。未保存任何内容，请重试。"
 
 #. {address} is a place in the radio's memory; {got} and {wanted} are bytes in hex.
 #: src/backup/rt950-stock.ts
 msgid "The read stopped at {address}: the answer starts with {got}, not {wanted}. Nothing was saved; try again."
-msgstr ""
+msgstr "读取在 {address} 处中止：应答以 {got} 开头，而不是 {wanted}。未保存任何内容，请重试。"
 
 #. {radio} is the name of a radio, such as GD-77.
 #: src/backup/stock.ts
 msgid "The {radio} is not backed up through its original firmware."
-msgstr ""
+msgstr "{radio} 不通过原厂固件备份。"
 
 #: src/backup/tyt-stock.ts
 msgid "Nothing could be read from the radio. Switch it off and on again, check the cable and retry."
-msgstr ""
+msgstr "无法从电台读取任何内容。请将电台关机后重新开机，检查连接线，然后重试。"
 
 #: src/backup/tyt-stock.ts
 msgid "The radio is in flashing mode. A backup needs it in normal mode: turn it off, turn it on again without holding any key, and retry. Nothing was sent to it."
-msgstr ""
+msgstr "电台处于刷写模式。备份需要电台处于正常模式：关机，在不按住任何按键的情况下重新开机，然后重试。未向电台发送任何内容。"
 
 #. {name} is what the radio calls its memory, as the radio sent it.
 #: src/backup/tyt-stock.ts
 msgid "This is not a radio running its original firmware, so nothing was sent to it. (It reported \"{name}\".)"
-msgstr ""
+msgstr "这不是运行原厂固件的电台，因此未向它发送任何内容。（它报告的是“{name}”。）"
 
 #: src/backup/tyt-stock.ts
 #: src/flash/tyt.ts
 msgctxt "what a radio reported, in place of the name of its memory"
 msgid "no layout"
-msgstr ""
+msgstr "无存储布局"
 
 #: src/coverage.ts
 msgid "A radio that already runs OpenRTX cannot be backed up this way: the read is answered by the manufacturer's firmware, and OpenRTX has replaced it. OpenRTX has no backup command of its own yet."
-msgstr ""
+msgstr "已运行 OpenRTX 的电台无法用这种方式备份：读取请求由厂商固件应答，而 OpenRTX 已经取代了它。OpenRTX 目前还没有自己的备份命令。"
 
 #: src/coverage.ts
 msgid "Run from the first 16 KB of the firmware area (flash sector 3), which the read through the original firmware saves first, and send the rest of the program memory and the three security registers over USB."
-msgstr ""
+msgstr "从固件区的前 16 KB（闪存扇区 3）运行，这部分会由通过原厂固件的读取先行保存；然后通过 USB 发送程序存储器的其余部分和三个安全寄存器。"
 
 #: src/coverage.ts
 msgid "On Linux the first read saves 4,096 bytes, not the 65,535 that cover sector 3, so the dumper must not be loaded from Linux. The snapshot also ends one byte before the end of sector 3."
-msgstr ""
+msgstr "在 Linux 上，第一次读取只保存 4,096 字节，而不是覆盖扇区 3 所需的 65,535 字节，因此不能在 Linux 上加载转储程序。此外，快照在扇区 3 末尾的前一个字节处结束。"
 
 #: src/coverage.ts
 msgid "program memory (STM32F405)"
-msgstr ""
+msgstr "程序存储器（STM32F405）"
 
 #: src/coverage.ts
 msgid "TYT's bootloader (the first 48 KB) and the original firmware"
-msgstr ""
+msgstr "TYT 的引导加载程序（前 48 KB）和原厂固件"
 
 #: src/coverage.ts
 msgid "the first 65,535 bytes: the bootloader and the first 16 KB of the firmware. On Linux 4,096 bytes, because the system caps the request"
-msgstr ""
+msgstr "前 65,535 字节：引导加载程序和固件的前 16 KB。在 Linux 上为 4,096 字节，因为系统限制了请求的大小"
 
 #: src/coverage.ts
 msgid "The original firmware as this radio had it (the other 960 KB). Flashing replaces it, and the only way back is the manufacturer's firmware file for this model and board."
-msgstr ""
+msgstr "此电台原有的原厂固件（其余 960 KB）。刷写会将其替换，唯一的恢复途径是厂商为该型号和主板提供的固件文件。"
 
 #: src/coverage.ts
 msgid "memory chip (W25Q128)"
-msgstr ""
+msgstr "存储芯片（W25Q128）"
 
 #: src/coverage.ts
 msgid "channels, contacts and settings, and the fonts and other resources of the original firmware"
-msgstr ""
+msgstr "信道、联系人和设置，以及原厂固件的字体和其他资源"
 
 #: src/coverage.ts
 msgid "all 16 MiB"
-msgstr ""
+msgstr "全部 16 MiB"
 
 #: src/coverage.ts
 msgid "the memory chip's security registers"
-msgstr ""
+msgstr "存储芯片的安全寄存器"
 
 #: src/coverage.ts
 msgid "the factory calibration as stored (512 bytes in registers 1 and 2) and the hardware option block (64 bytes in register 3)"
-msgstr ""
+msgstr "按存储原样保存的出厂校准数据（寄存器 1 和 2 中的 512 字节）和硬件选项块（寄存器 3 中的 64 字节）"
 
 #: src/coverage.ts
 msgid "nothing of the registers themselves. The backup has what the firmware reports in their place: the calibration as loaded in RAM (info block 05) and the option block (info blocks 01 and 03)"
-msgstr ""
+msgstr "寄存器本身的内容完全没有。备份中保存的是固件代为报告的内容：加载到 RAM 中的校准数据（信息块 05）和选项块（信息块 01 和 03）"
 
 #: src/coverage.ts
 msgid "The factory calibration in the form it is stored, which is not published. OpenRTX reads its calibration from these registers and does not write them."
-msgstr ""
+msgstr "按存储原样保存的出厂校准数据，这些数据没有公开发布。OpenRTX 从这些寄存器读取校准数据，不会写入它们。"
 
 #: src/coverage.ts
 msgid "A reader built from OpenRTX's drivers for these radios, loaded like firmware through the bootloader, that sends the whole EEPROM, the whole memory chip and the program memory over USB."
-msgstr ""
+msgstr "一个基于 OpenRTX 针对这些电台的驱动构建的读取程序，像固件一样通过引导加载程序加载，通过 USB 发送整个 EEPROM、整个存储芯片和程序存储器的内容。"
 
 #: src/coverage.ts
 msgid "The original firmware: the bootloader puts the dumper in its place. That comes back with the manufacturer’s firmware file."
-msgstr ""
+msgstr "原厂固件：引导加载程序会把转储程序写到它的位置。用厂商的固件文件可以恢复。"
 
 #: src/coverage.ts
 msgid "program memory (MK22FN512)"
-msgstr ""
+msgstr "程序存储器（MK22FN512）"
 
 #: src/coverage.ts
 msgid "the bootloader and the original firmware"
-msgstr ""
+msgstr "引导加载程序和原厂固件"
 
 #: src/coverage.ts
 msgid "nothing: neither the bootloader nor the programming protocol reads it"
-msgstr ""
+msgstr "无：引导加载程序和写频协议都不读取它"
 
 #: src/coverage.ts
 msgid "The original firmware as this radio had it. Flashing replaces it, and the only way back is the manufacturer's firmware file."
-msgstr ""
+msgstr "此电台原有的原厂固件。刷写会将其替换，唯一的恢复途径是厂商的固件文件。"
 
 #: src/coverage.ts
 msgid "EEPROM"
-msgstr ""
+msgstr "EEPROM"
 
 #: src/coverage.ts
 msgid "channels, zones and settings"
-msgstr ""
+msgstr "信道、区域和设置"
 
 #: src/coverage.ts
 msgid "64,384 of 65,536 bytes: programming addresses 0x0080 to 0x7BFF and 0x8000 to 0xFFFF"
-msgstr ""
+msgstr "65,536 字节中的 64,384 字节：写频地址 0x0080 至 0x7BFF 和 0x8000 至 0xFFFF"
 
 #: src/coverage.ts
 msgid "The first 128 bytes and 0x7C00 to 0x7FFF. What they hold is not known here."
-msgstr ""
+msgstr "前 128 字节和 0x7C00 至 0x7FFF。这里不清楚其中保存了什么。"
 
 #: src/coverage.ts
 msgid "memory chip"
-msgstr ""
+msgstr "存储芯片"
 
 #. {addr} is an address in the memory chip, in hexadecimal: "8F000".
 #: src/coverage.ts
 msgid "the upper part of the codeplug, and the factory calibration (OpenRTX reads it at 0x{addr})"
-msgstr ""
+msgstr "写频数据的高位部分，以及出厂校准数据（OpenRTX 从 0x{addr} 处读取）"
 
 #. {bytes} is a number of bytes, written "61,088"; {end} is an address in hexadecimal: "1EE9F".
 #: src/coverage.ts
 msgid "{bytes} bytes: programming addresses 0x10000 to 0x{end}. Also the 4 KB the firmware returns at 0x7C00, which holds the calibration on the firmware versions that answer there"
-msgstr ""
+msgstr "{bytes} 字节：写频地址 0x10000 至 0x{end}。另有固件在 0x7C00 处返回的 4 KB；在会应答该地址的固件版本上，其中保存着校准数据"
 
 #: src/coverage.ts
 msgid "The rest of the chip, and with it the factory calibration, which is not published, on a radio whose firmware does not give it at 0x7C00. The backup says when it did not."
-msgstr ""
+msgstr "芯片的其余部分；如果电台的固件不在 0x7C00 处提供出厂校准数据，那么也包括这些没有公开发布的校准数据。未能读到时，备份中会注明。"
 
 #: src/coverage.ts
 msgid "Where the programming addresses land on the chip."
-msgstr ""
+msgstr "写频地址对应芯片上的哪些位置。"
 
 #: src/coverage.ts
 msgid "What the original firmware answers was measured on an MD-9600 only; this model is assumed to answer the same. Some early VHF MD-380s have a 1 MB memory chip, and what the read does past its end is not known."
-msgstr ""
+msgstr "原厂固件的应答情况只在 MD-9600 上实测过；这里假定此型号的应答相同。部分早期 VHF 版 MD-380 使用 1 MB 的存储芯片，读取超出其末尾时会发生什么尚不清楚。"
 
 #: src/coverage.ts
 msgid "What the original firmware answers was measured on an MD-9600 only; this model is assumed to answer the same."
-msgstr ""
+msgstr "原厂固件的应答情况只在 MD-9600 上实测过；这里假定此型号的应答相同。"
 
 #: src/coverage.ts
 msgid "What the original firmware answers was measured on MD-9600s with other tools (RadioFoundry, and the maintainer’s own). This tool’s read has not been run on a radio."
-msgstr ""
+msgstr "原厂固件的应答情况只在 MD-9600 上用其他工具（RadioFoundry 以及维护者自己的工具）实测过。本工具的读取尚未在电台上运行过。"
 
 #: src/coverage.ts
 msgid "all 1 MiB, in flashing mode; the page can write it back"
-msgstr ""
+msgstr "全部 1 MiB，在刷写模式下读取；本页面可以将其写回"
 
 #: src/coverage.ts
 msgid "the factory calibration (OpenRTX reads it at 0x1000 to 0x10DC), other data from the maker, and the original firmware's channels and settings"
-msgstr ""
+msgstr "出厂校准数据（OpenRTX 从 0x1000 至 0x10DC 读取）、厂商的其他数据，以及原厂固件的信道和设置"
 
 #: src/coverage.ts
 msgid "nothing: flashing mode reaches the program memory only"
-msgstr ""
+msgstr "无：刷写模式只能访问程序存储器"
 
 #: src/coverage.ts
 msgid "The factory calibration, which is not published. OpenRTX erases 0x8000 to 0xBFFF of this chip for its own settings the first time it starts."
-msgstr ""
+msgstr "没有公开发布的出厂校准数据。OpenRTX 首次启动时会擦除此芯片的 0x8000 至 0xBFFF，用于存放自己的设置。"
 
 #: src/coverage.ts
 msgid "A reader loaded over DFU in place of the firmware, once the program memory is saved, that sends the 16 MiB chip over USB. It must run before OpenRTX first starts."
-msgstr ""
+msgstr "一个读取程序，在程序存储器保存之后通过 DFU 加载到固件的位置，通过 USB 发送 16 MiB 芯片的内容。它必须在 OpenRTX 首次启动之前运行。"
 
 #: src/coverage.ts
 msgid "What OpenRTX erased (0x8000 to 0xBFFF) on a radio that has already run it."
-msgstr ""
+msgstr "在已经运行过 OpenRTX 的电台上，被 OpenRTX 擦除的内容（0x8000 至 0xBFFF）。"
 
 #: src/coverage.ts
 msgid "program memory (STM32H743)"
-msgstr ""
+msgstr "程序存储器（STM32H743）"
 
 #: src/coverage.ts
 msgid "the Connect Systems bootloader and both firmware slots"
-msgstr ""
+msgstr "Connect Systems 的引导加载程序和两个固件槽位"
 
 #: src/coverage.ts
 msgid "all 2 MiB in DFU mode, but only from a radio that lets itself be read. A radio with its Connect Systems firmware read-protects the chip and gives nothing, and robot mode (the command line) cannot read at all"
-msgstr ""
+msgstr "在 DFU 模式下可读取全部 2 MiB，但前提是电台允许读取。装有 Connect Systems 固件的电台对芯片启用了读保护，什么也读不出来；robot 模式（命令行）则完全无法读取"
 
 #: src/coverage.ts
 msgid "The bootloader and DMR firmware as this radio had them. Flashing OpenRTX leaves both in place, and Connect Systems publishes both."
-msgstr ""
+msgstr "此电台原有的引导加载程序和 DMR 固件。刷写 OpenRTX 不会改动这两者，而且 Connect Systems 公开提供这两者。"
 
 #: src/coverage.ts
 msgid "A reader written to the second firmware slot in robot mode, from the command line only, that sends the memory chip and the program memory over USB."
-msgstr ""
+msgstr "一个读取程序，只能从命令行在 robot 模式下写入第二个固件槽位，通过 USB 发送存储芯片和程序存储器的内容。"
 
 #: src/coverage.ts
 msgid "Whatever the second slot held before."
-msgstr ""
+msgstr "第二个槽位原先保存的内容。"
 
 #: src/coverage.ts
 msgid "Whether code in the second slot can read the protected program memory."
-msgstr ""
+msgstr "第二个槽位中的代码能否读取受保护的程序存储器。"
 
 #: src/coverage.ts
 msgid "nothing: neither flashing mode reaches it"
-msgstr ""
+msgstr "无：两种刷写模式都无法访问它"
 
 #: src/coverage.ts
 msgid "The factory calibration, which is not published. OpenRTX erases 0x1000000 to 0x1003FFF of this chip for its own settings the first time it starts."
-msgstr ""
+msgstr "没有公开发布的出厂校准数据。OpenRTX 首次启动时会擦除此芯片的 0x1000000 至 0x1003FFF，用于存放自己的设置。"
 
 #: src/coverage.ts
 msgid "The same reader in the second firmware slot: it sends all 32 MiB over USB. It must run before OpenRTX first starts."
-msgstr ""
+msgstr "位于第二个固件槽位的同一个读取程序：它通过 USB 发送全部 32 MiB。它必须在 OpenRTX 首次启动之前运行。"
 
 #: src/coverage.ts
 msgid "What OpenRTX erased (0x1000000 to 0x1003FFF) on a radio that has already run it."
-msgstr ""
+msgstr "在已经运行过 OpenRTX 的电台上，被 OpenRTX 擦除的内容（0x1000000 至 0x1003FFF）。"
 
 #: src/coverage.ts
 msgid "program memory (AT32F423)"
-msgstr ""
+msgstr "程序存储器（AT32F423）"
 
 #: src/coverage.ts
 msgid "A reader loaded like firmware through the bootloader that sends the program memory over the programming cable."
-msgstr ""
+msgstr "一个读取程序，像固件一样通过引导加载程序加载，通过写频线发送程序存储器的内容。"
 
 #: src/coverage.ts
 msgid "The original firmware: the bootloader puts the dumper in its place. Only the bootloader would be gained."
-msgstr ""
+msgstr "原厂固件：引导加载程序会把转储程序写到它的位置。换来的只有引导加载程序。"
 
 #: src/coverage.ts
 msgid "calibration, settings, channels, zones, contacts, the boot logo, fonts and voices in the first 4 MiB; the address book above it"
-msgstr ""
+msgstr "前 4 MiB 中的校准数据、设置、信道、区域、联系人、开机徽标、字体和语音；其上方是通讯录"
 
 #: src/coverage.ts
 msgid "all 16 MiB, one 1,024-byte block at a time"
-msgstr ""
+msgstr "全部 16 MiB，每次读取一个 1,024 字节的块"
 
 #: src/coverage.ts
 msgid "The tool this read follows stops at 4 MiB. That the original firmware also answers for the blocks above is taken from the block numbering and from open firmware for a sibling radio, not from an RT-4D. A read that stops there keeps the first 4 MiB and is marked incomplete."
-msgstr ""
+msgstr "本读取所参照的工具在 4 MiB 处停止。原厂固件对更高的块也会应答，这一点是根据块编号和一款同系列电台的开源固件推断的，并非来自 RT-4D 实测。如果读取在该处停止，会保留前 4 MiB，并标记为不完整。"
 
 #: src/coverage.ts
 msgid "program memory"
-msgstr ""
+msgstr "程序存储器"
 
 #: src/coverage.ts
 msgid "Radtel's bootloader (the first 12 KiB, which flashing never writes) and the original firmware"
-msgstr ""
+msgstr "Radtel 的引导加载程序（前 12 KiB，刷写从不写入这部分）和原厂固件"
 
 #: src/coverage.ts
 msgid "nothing: the bootloader cannot be read"
-msgstr ""
+msgstr "无：无法读取引导加载程序"
 
 #: src/coverage.ts
 msgid "The original firmware as this radio had it. Flashing replaces it; Radtel publishes firmware files."
-msgstr ""
+msgstr "此电台原有的原厂固件。刷写会将其替换；Radtel 公开提供固件文件。"
 
 #: src/coverage.ts
 msgid "A reader firmware for this radio. In progress on a branch (rt950pro-full-backup)."
-msgstr ""
+msgstr "针对此电台的读取固件。正在一个分支（rt950pro-full-backup）上开发。"
 
 #: src/coverage.ts
 msgid "The original firmware, where the reader takes its place. That comes back with Radtel’s file."
-msgstr ""
+msgstr "原厂固件，读取程序会占用它的位置。用 Radtel 的文件可以恢复。"
 
 #: src/coverage.ts
 msgid "channels, settings and the calibration areas in the first 64 KiB; fonts, the start-up picture and the rest above"
-msgstr ""
+msgstr "前 64 KiB 中的信道、设置和校准区；其上方是字体、开机画面和其他内容"
 
 #: src/coverage.ts
 msgid "the first 64 KiB, which is as far as the programming protocol’s 16-bit address reaches"
-msgstr ""
+msgstr "前 64 KiB，这是写频协议的 16 位地址所能到达的范围"
 
 #: src/coverage.ts
 msgid "Everything above 64 KiB, which is 63/64 of the chip: fonts, the start-up picture and whatever else Radtel keeps there."
-msgstr ""
+msgstr "64 KiB 以上的全部内容，占芯片的 63/64：字体、开机画面以及 Radtel 存放在那里的其他内容。"
 
 #: src/coverage.ts
 msgid "The same reader firmware sends the whole 4 MiB. In progress on a branch (rt950pro-full-backup)."
-msgstr ""
+msgstr "同一个读取固件可发送全部 4 MiB。正在一个分支（rt950pro-full-backup）上开发。"
 
 #: src/coverage.ts
 msgid "the firmware, and settings and calibration in the last sector"
-msgstr ""
+msgstr "固件，以及最后一个扇区中的设置和校准数据"
 
 #: src/coverage.ts
 msgid "flash of the ESP32-S3"
-msgstr ""
+msgstr "ESP32-S3 的闪存"
 
 #: src/coverage.ts
 msgid "the bootloader, the settings area (NVS), the firmware and an 11.7 MB storage area"
-msgstr ""
+msgstr "引导加载程序、设置区（NVS）、固件和一个 11.7 MB 的存储区"
 
 #: src/coverage.ts
 msgid "the firmware only, and only if you copy CURRENT.UF2 off the drive yourself: the tool reads nothing"
-msgstr ""
+msgstr "仅固件，而且需要你自己把 CURRENT.UF2 从磁盘中复制出来：本工具什么也不读取"
 
 #: src/coverage.ts
 msgid "The bootloader, the settings area and the storage area as the radio came."
-msgstr ""
+msgstr "电台出厂时的引导加载程序、设置区和存储区。"
 
 #: src/coverage.ts
 msgid "In the ESP32-S3’s ROM download mode, esptool reads all 16 MB: `esptool.py read_flash 0 0x1000000 backup.bin`. The page could do the same with esptool-js; that is not built."
-msgstr ""
+msgstr "在 ESP32-S3 的 ROM 下载模式下，esptool 可读取全部 16 MB：`esptool.py read_flash 0 0x1000000 backup.bin`。本页面可以用 esptool-js 做同样的事，但尚未实现。"
 
 #: src/coverage.ts
 msgid "the radio module (SA868S)"
-msgstr ""
+msgstr "射频模块（SA868S）"
 
 #: src/coverage.ts
 msgid "the module's own firmware, which the open sa8x8 firmware replaces before OpenRTX can be used"
-msgstr ""
+msgstr "模块自身的固件；在使用 OpenRTX 之前，需要先用开源的 sa8x8 固件替换它"
 
 #: src/coverage.ts
 msgid "nothing"
-msgstr ""
+msgstr "无"
 
 #: src/coverage.ts
 msgid "The module's original firmware."
-msgstr ""
+msgstr "模块的原厂固件。"
 
 #: src/coverage.ts
 msgid "Not worked out: no way to read the module is known here."
-msgstr ""
+msgstr "尚未解决：目前不知道有什么方法可以读取该模块。"
 
 #: src/coverage.ts
 msgid "How much memory the module has, and whether it can be read at all."
-msgstr ""
+msgstr "模块有多少存储空间，以及它究竟能否读取。"
 
 #: src/coverage.ts
 msgid "flash of the CSK6 module"
-msgstr ""
+msgstr "CSK6 模块的闪存"
 
 #: src/coverage.ts
 msgid "firmware, DSP image, calibration, channels and settings"
-msgstr ""
+msgstr "固件、DSP 镜像、校准数据、信道和设置"
 
 #: src/coverage.ts
 msgid "all 4 MiB, checked against an MD5 the chip computes; the page can write it back"
-msgstr ""
+msgstr "全部 4 MiB，并与芯片自行计算的 MD5 核对；本页面可以将其写回"
 
 #: src/coverage.ts
 msgid "Writing a backup back from the page has not been tried on a radio."
-msgstr ""
+msgstr "尚未在电台上试过从本页面写回备份。"
 
 #. {radio} is a radio's short id, such as "md9600".
 #: src/coverage.ts
 msgid "No backup coverage is recorded for \"{radio}\"."
-msgstr ""
+msgstr "没有“{radio}”的备份覆盖范围记录。"
 
 #: src/coverage.ts
 msgid "size not known"
-msgstr ""
+msgstr "大小未知"
 
 #: src/coverage.ts
 msgid "{n} MiB"
-msgstr ""
+msgstr "{n} MiB"
 
 #: src/coverage.ts
 msgid "{n} KiB"
-msgstr ""
+msgstr "{n} KiB"
 
 #: src/coverage.ts
 msgid "{n} bytes"
-msgstr ""
+msgstr "{n} 字节"
 
 #. how a gap in a backup can be closed; follows "saved in part;" or stands in a table cell.
 #: src/coverage.ts
 msgid "nothing to close"
-msgstr ""
+msgstr "没有可补的缺口"
 
 #. how a gap in a backup can be closed; "it" is the memory that is not saved.
 #: src/coverage.ts
 msgid "the same read can be made to reach it"
-msgstr ""
+msgstr "同样的读取方式可以扩展到这部分"
 
 #. {tool} is the name of a program, such as "esptool"; "it" is the memory that is not saved.
 #: src/coverage.ts
 msgid "{tool} reads it"
-msgstr ""
+msgstr "{tool} 可以读取"
 
 #. how a gap in a backup can be closed; a dumper is a small reader firmware.
 #: src/coverage.ts
 msgid "needs a dumper"
-msgstr ""
+msgstr "需要转储程序"
 
 #. {memory} names a memory ("memory chip"), {size} is its size ("16 MiB"), {closing} says how the gap closes ("needs a dumper").
 #: src/coverage.ts
 msgid "{memory}, {size}: not saved; {closing}"
-msgstr ""
+msgstr "{memory}，{size}：未保存；{closing}"
 
 #. {memory} names a memory ("memory chip"), {size} is its size ("16 MiB"), {closing} says how the gap closes ("needs a dumper").
 #: src/coverage.ts
 msgid "{memory}, {size}: saved in part; {closing}"
-msgstr ""
+msgstr "{memory}，{size}：部分保存；{closing}"
 
 #: src/credits.ts
 msgid "Copyright (c) 2020 v0l"
-msgstr ""
+msgstr "Copyright (c) 2020 v0l"
 
 #: src/credits.ts
 msgid "The TYT flasher is a port of it."
-msgstr ""
+msgstr "TYT 的刷写程序移植自它。"
 
 #: src/credits.ts
 msgid "Copyright Roger Clark VK3KYY and the OpenGD77 contributors"
-msgstr ""
+msgstr "Copyright Roger Clark VK3KYY and the OpenGD77 contributors"
 
 #: src/credits.ts
 msgid "GPL-2.0-or-later, used here under version 3 or later"
-msgstr ""
+msgstr "GPL-2.0-or-later，此处按第 3 版或更高版本使用"
 
 #: src/credits.ts
 msgid "The GD-77 and DM-1801 flasher is a port of it, as carried in OpenRTX."
-msgstr ""
+msgstr "GD-77 和 DM-1801 的刷写程序移植自它，采用的是 OpenRTX 中收录的版本。"
 
 #: src/credits.ts
 msgid "The RT-4D flasher is a port of it."
-msgstr ""
+msgstr "RT-4D 的刷写程序移植自它。"
 
 #: src/credits.ts
 msgid "Marko13 and the OpenRTX contributors"
-msgstr ""
+msgstr "Marko13 及 OpenRTX 贡献者"
 
 #: src/credits.ts
 msgid "The RT-950 Pro flasher follows the bootloader protocol in its rt950_flash.py."
-msgstr ""
+msgstr "RT-950 Pro 的刷写程序遵循其 rt950_flash.py 中的引导加载程序协议。"
 
 #: src/credits.ts
 msgid "Hertzz58 and contributors"
-msgstr ""
+msgstr "Hertzz58 及贡献者"
 
 #: src/credits.ts
 msgid "The RT-950 Pro backup is a port of the read path of its cps_flash.py."
-msgstr ""
+msgstr "RT-950 Pro 的备份移植自其 cps_flash.py 的读取部分。"
 
 #: src/credits.ts
 msgid "Copyright (c) 2026 The RadioFoundry Authors"
-msgstr ""
+msgstr "Copyright (c) 2026 The RadioFoundry Authors"
 
 #: src/credits.ts
 msgid "The TYT backup through the original firmware is a port of it."
-msgstr ""
+msgstr "通过原厂固件进行的 TYT 备份移植自它。"
 
 #: src/credits.ts
 msgid "Copyright (C) 2018-2019 Serge Vakulenko KK6ABQ"
-msgstr ""
+msgstr "Copyright (C) 2018-2019 Serge Vakulenko KK6ABQ"
 
 #: src/credits.ts
 msgid "Codeplug ranges, and the GD-77 and DM-1801 programming protocol."
-msgstr ""
+msgstr "写频数据的地址范围，以及 GD-77 和 DM-1801 的写频协议。"
 
 #: src/credits.ts
 msgid "The CS7000-M17 Plus robot-mode protocol and its table, for the command line."
-msgstr ""
+msgstr "CS7000-M17 Plus 的 robot 模式协议及其数据表，供命令行使用。"
 
 #: src/credits.ts
 msgid "The read command of the RT-4D backup."
-msgstr ""
+msgstr "RT-4D 备份所用的读取命令。"
 
 #: src/credits.ts
 msgid "Two ideas in the USB DFU code; no code is taken from it."
-msgstr ""
+msgstr "USB DFU 代码中的两个思路；没有取用它的任何代码。"
 
 #: src/credits.ts
 msgid "Flashes the Retevis C62. Compiled to WebAssembly unchanged, with its burner images."
-msgstr ""
+msgstr "用于刷写 Retevis C62。未经修改直接编译为 WebAssembly，并附带其烧录器镜像。"
 
 #: src/credits.ts
 msgid "Copyright (c) 2010-2014 Emscripten authors"
-msgstr ""
+msgstr "Copyright (c) 2010-2014 Emscripten authors"
 
 #: src/credits.ts
 msgid "Its runtime is part of the compiled cskburn, with musl libc (MIT, Rich Felker and others)."
-msgstr ""
+msgstr "它的运行时包含在编译后的 cskburn 中，同时包含 musl libc（MIT，Rich Felker 等）。"
 
 #: src/credits.ts
 msgid "Copyright (c) 2015-present Jason Miller"
-msgstr ""
+msgstr "Copyright (c) 2015-present Jason Miller"
 
 #: src/credits.ts
 msgid "Draws the page."
-msgstr ""
+msgstr "用于绘制页面。"
 
 #: src/credits.ts
 msgid "Copyright (c) Arjun Barrett"
-msgstr ""
+msgstr "Copyright (c) Arjun Barrett"
 
 #: src/credits.ts
 msgid "Reads and writes zip files."
-msgstr ""
+msgstr "用于读写 zip 文件。"
 
 #: src/credits.ts
 msgid "Copyright Canonical Ltd."
-msgstr ""
+msgstr "Copyright Canonical Ltd."
 
 #: src/credits.ts
 msgid "The typefaces Ubuntu and Ubuntu Mono, as packaged by Fontsource."
-msgstr ""
+msgstr "Ubuntu 和 Ubuntu Mono 字体，由 Fontsource 打包。"
 
 #: src/credits.ts
 msgid "Copyright 2011, The VT323 Project Authors (Peter Hull)"
-msgstr ""
+msgstr "Copyright 2011, The VT323 Project Authors (Peter Hull)"
 
 #: src/credits.ts
 msgid "The figures in the style of a radio display, as packaged by Fontsource."
-msgstr ""
+msgstr "电台显示屏风格的数字，由 Fontsource 打包。"
 
 #: src/credits.ts
 msgid "The CS7000 and MD-380 drawings are his; the other radios are drawn in his style."
-msgstr ""
+msgstr "CS7000 和 MD-380 的图由他绘制；其他电台按他的风格绘制。"
 
 #: src/credits.ts
 msgid "The OpenRTX project"
-msgstr ""
+msgstr "OpenRTX 项目"
 
 #: src/credits.ts
 msgid "From the OpenRTX website"
-msgstr ""
+msgstr "来自 OpenRTX 网站"
 
 #: src/credits.ts
 msgid "The page icon and header."
-msgstr ""
+msgstr "页面图标和页眉。"
 
 #: src/drivers/cs7000-robot.ts
 msgid "A radio with its Connect Systems firmware cannot be backed up: that firmware read-protects the chip, and the flashing mode has no way to read. Flashing OpenRTX leaves the bootloader and the DMR firmware in place, and Connect Systems publishes both. The 32 MB memory chip, which holds the factory calibration, cannot be read either, and OpenRTX erases a part of that chip for its own settings the first time it starts."
-msgstr ""
+msgstr "装有 Connect Systems 固件的电台无法备份：该固件对芯片启用了读保护，而这种刷写模式没有读取手段。刷写 OpenRTX 不会改动引导加载程序和 DMR 固件，而且 Connect Systems 公开提供这两者。保存出厂校准数据的 32 MB 存储芯片同样无法读取，而 OpenRTX 首次启动时会擦除该芯片的一部分，用于存放自己的设置。"
 
 #: src/drivers/cs7000-robot.ts
 msgid "A backup cannot be written in this flashing mode."
-msgstr ""
+msgstr "在这种刷写模式下无法写入备份。"
 
 #: src/drivers/cs7000-robot.ts
 #: src/flash/cs7000-robot.ts
 msgid "This firmware is not built for the radio's second firmware slot, where OpenRTX goes. Nothing was sent to the radio."
-msgstr ""
+msgstr "此固件不是为电台的第二个固件槽位构建的，而 OpenRTX 要写入该槽位。未向电台发送任何内容。"
 
 #: src/drivers/csk-serial.ts
 msgid "about ten minutes"
-msgstr ""
+msgstr "约十分钟"
 
 #: src/drivers/csk-serial.ts
 msgid "the whole flash: firmware, calibration, channels and settings"
-msgstr ""
+msgstr "整个闪存：固件、校准数据、信道和设置"
 
 #: src/drivers/gd77-hid.ts
 msgid "about a minute"
-msgstr ""
+msgstr "约一分钟"
 
 #: src/drivers/gd77-hid.ts
 msgid "your channels and settings (most of the 64 KB EEPROM and about 60 KB of the memory chip) and, where the firmware allows it, the factory calibration"
-msgstr ""
+msgstr "你的信道和设置（64 KB EEPROM 的大部分和存储芯片中的约 60 KB），以及在固件允许时的出厂校准数据"
 
 #: src/drivers/gd77-hid.ts
 msgid "Not every firmware version lets the calibration be read this way. The backup says if it could not. This read has not been run on a real radio from this page yet."
-msgstr ""
+msgstr "并非每个固件版本都允许用这种方式读取校准数据。读不到时，备份中会注明。这种读取尚未从本页面在真实电台上运行过。"
 
 #. ends with "See" because a link follows it, with the text "what each backup holds".
 #: src/drivers/gd77-hid.ts
 msgid "Not in the backup: the radio's firmware (the program memory is not read at all) and the rest of the 1 MB memory chip. See"
-msgstr ""
+msgstr "不在备份中：电台的固件（程序存储器完全不读取）和 1 MB 存储芯片的其余部分。详见"
 
 #: src/drivers/rt4d-serial.ts
 msgid "about half an hour"
-msgstr ""
+msgstr "约半小时"
 
 #: src/drivers/rt4d-serial.ts
 msgid "the whole 16 MB memory chip: calibration, settings, channels, zones, contacts, the logo, fonts, voices and the address book"
-msgstr ""
+msgstr "整个 16 MB 存储芯片：校准数据、设置、信道、区域、联系人、开机徽标、字体、语音和通讯录"
 
 #: src/drivers/rt4d-serial.ts
 msgid "This read has not been run on a real RT-4D yet. Other tools read the first 4 MB this way; if your radio does not give the rest, the backup keeps what was read and says so."
-msgstr ""
+msgstr "这种读取尚未在真实的 RT-4D 上运行过。其他工具用这种方式读取前 4 MB；如果你的电台不提供其余部分，备份会保留已读到的内容并加以注明。"
 
 #. ends with "See" because a link follows it, with the text "what each backup holds".
 #: src/drivers/rt4d-serial.ts
 msgid "Not in the backup: the radio's firmware. The program memory (256 KB) cannot be read. See"
-msgstr ""
+msgstr "不在备份中：电台的固件。程序存储器（256 KB）无法读取。详见"
 
 #: src/drivers/rt950-serial.ts
 #: src/drivers/stm32-dfu.ts
 msgid "under a minute"
-msgstr ""
+msgstr "不到一分钟"
 
 #: src/drivers/rt950-serial.ts
 msgid "your channels and settings and the factory calibration: the first 64 KB of the 4 MB memory chip, which is as far as the programming cable reaches"
-msgstr ""
+msgstr "你的信道和设置，以及出厂校准数据：4 MB 存储芯片的前 64 KB，这是写频线所能读到的范围"
 
 #: src/drivers/rt950-serial.ts
 msgid "This read has not been run on a real RT-950 Pro yet. It follows the programming protocol as others worked it out; if your radio answers differently, the page says so and saves nothing."
-msgstr ""
+msgstr "这种读取尚未在真实的 RT-950 Pro 上运行过。它依据的是他人分析得出的写频协议；如果你的电台应答不同，页面会提示并且不保存任何内容。"
 
 #. ends with a colon because a link follows it, with the text "Radtel's downloads".
 #: src/drivers/rt950-serial.ts
 msgid "Not in the backup: the rest of the memory chip (fonts, the start-up picture) and the original firmware, because the radio's bootloader cannot be read. Download the firmware version your radio runs before you flash:"
-msgstr ""
+msgstr "不在备份中：存储芯片的其余部分（字体、开机画面）和原厂固件，因为电台的引导加载程序无法读取。刷写之前，请先下载你的电台当前运行的固件版本："
 
 #. the text of a link to Radtel's download page.
 #: src/drivers/rt950-serial.ts
 msgid "Radtel's downloads"
-msgstr ""
+msgstr "Radtel 的下载页面"
 
 #. the text of a link, after a sentence that ends with "See".
 #: src/drivers/shared.ts
 msgid "what each backup holds"
-msgstr ""
+msgstr "各备份包含的内容"
 
 #: src/drivers/stm32-dfu.ts
 msgid "the whole program memory: firmware, settings and calibration"
-msgstr ""
+msgstr "整个程序存储器：固件、设置和校准数据"
 
 #: src/drivers/stm32-dfu.ts
 msgid "the whole program memory, bootloader included"
-msgstr ""
+msgstr "整个程序存储器，包括引导加载程序"
 
 #. {radio} is the radio's name, such as "Module 17".
 #: src/drivers/stm32-dfu.ts
 msgid "This read has not been run on a real {radio} from this page yet. A chip that is read-protected refuses it, and the page says so; nothing is changed by trying."
-msgstr ""
+msgstr "这种读取尚未从本页面在真实的 {radio} 上运行过。启用了读保护的芯片会拒绝读取，页面会提示；尝试读取不会改变任何内容。"
 
 #. {size} is a number of megabytes. Ends with "See" because a link follows it, with the text "what each backup holds".
 #: src/drivers/stm32-dfu.ts
 msgid "Not in the backup: the {size} MB memory chip beside the processor, which holds the factory calibration. This page cannot read it, and OpenRTX erases a part of that chip for its own settings the first time it starts. See"
-msgstr ""
+msgstr "不在备份中：处理器旁边的 {size} MB 存储芯片，其中保存着出厂校准数据。本页面无法读取它，而 OpenRTX 首次启动时会擦除该芯片的一部分，用于存放自己的设置。详见"
 
 #: src/drivers/tyt-dfu.ts
 msgid "up to six minutes"
-msgstr ""
+msgstr "最多六分钟"
 
 #: src/drivers/tyt-dfu.ts
 msgid "the factory info blocks, the first 64 KB of the program memory (the bootloader; 4 KB on Linux) and the whole 16 MB memory chip with your channels and settings"
-msgstr ""
+msgstr "出厂信息块、程序存储器的前 64 KB（引导加载程序；在 Linux 上为 4 KB），以及保存着你的信道和设置的整个 16 MB 存储芯片"
 
 #: src/drivers/tyt-dfu.ts
 msgid "The radio restarts by itself when the read is done."
-msgstr ""
+msgstr "读取完成后电台会自行重启。"
 
 #: src/drivers/tyt-dfu.ts
 msgid "What an MD-9600 answers to this read was measured with other tools. The read from this page has not been run on a real radio yet. Keep a codeplug read with the programming software as well."
-msgstr ""
+msgstr "MD-9600 对这种读取的应答情况是用其他工具实测的。从本页面进行的读取尚未在真实电台上运行过。请另外用写频软件读取并保存一份写频数据。"
 
 #: src/drivers/tyt-dfu.ts
 msgid "This read has been measured on the MD-9600 only, and with other tools. This model may give less; whatever it gives is kept, and the backup says what is missing. Keep a codeplug read with the programming software as well."
-msgstr ""
+msgstr "这种读取只在 MD-9600 上实测过，而且用的是其他工具。此型号提供的内容可能更少；无论读到多少都会保留，备份中会注明缺少什么。请另外用写频软件读取并保存一份写频数据。"
 
 #. ends with "See" because a link follows it, with the text "what each backup holds".
 #: src/drivers/tyt-dfu.ts
 msgid "Not in the backup: the radio's firmware (the other 960 KB of the program memory) and the factory calibration as it is stored, in the memory chip's security registers. The backup has the firmware's own copy of the calibration. See"
-msgstr ""
+msgstr "不在备份中：电台的固件（程序存储器的其余 960 KB），以及按存储原样保存在存储芯片安全寄存器中的出厂校准数据。备份中保存的是固件自己持有的校准数据副本。详见"
 
 #: src/drivers/uf2-copy.ts
 msgid "This radio is flashed by copying the file onto its USB drive."
-msgstr ""
+msgstr "此电台的刷写方式是把文件复制到它的 USB 磁盘上。"
 
 #: src/drivers/uf2-copy.ts
 msgid "The drive holds the firmware the radio runs now as CURRENT.UF2. Copy that file to your computer before you copy the new one over. It is the firmware only: the bootloader, the settings area and the rest of the 16 MB flash are not in it, and neither is the firmware of the radio module (SA868S)."
-msgstr ""
+msgstr "该磁盘上的 CURRENT.UF2 就是电台当前运行的固件。在复制新文件之前，先把这个文件复制到你的电脑上。它只包含固件：引导加载程序、设置区和 16 MB 闪存的其余部分都不在其中，射频模块（SA868S）的固件也不在其中。"
 
 #. {file} is the name of a firmware file.
 #: src/firmware/builds.ts
 #: cli/firmware.ts
 msgid "{file} has no data"
-msgstr ""
+msgstr "{file} 中没有数据"
 
 #. {file} is the name of a firmware file; {status} is a number, such as 404.
 #: src/firmware/builds.ts
 msgid "Could not download {file} (HTTP {status})"
-msgstr ""
+msgstr "无法下载 {file}（HTTP {status}）"
 
 #. {file} is the name of a firmware file.
 #: src/firmware/builds.ts
 msgid "{file} does not match its checksum; reload the page and try again"
-msgstr ""
+msgstr "{file} 与其校验和不符；请重新加载页面后再试"
 
 #. the name of a backup in the list of firmware to choose from; {date} is the day it was made.
 #: src/firmware/builds.ts
 msgid "Backup of {date}"
-msgstr ""
+msgstr "{date} 的备份"
 
 #: src/firmware/github.ts
 msgid "Could not reach GitHub. Check your connection and try again."
-msgstr ""
+msgstr "无法连接 GitHub。请检查网络连接后再试。"
 
 #: src/firmware/github.ts
 msgid "GitHub does not know that repository, branch or pull request."
-msgstr ""
+msgstr "GitHub 上找不到该仓库、分支或拉取请求。"
 
 #: src/firmware/github.ts
 msgid "GitHub refused the lookup (HTTP {status})."
-msgstr ""
+msgstr "GitHub 拒绝了查询（HTTP {status}）。"
 
 #: src/firmware/github.ts
 msgid "GitHub answered with an error (HTTP {status})."
-msgstr ""
+msgstr "GitHub 返回了错误（HTTP {status}）。"
 
 #: src/firmware/github.ts
 msgid "GitHub allows 60 lookups an hour from one address and they are used up. Try again later."
-msgstr ""
+msgstr "GitHub 允许每个地址每小时查询 60 次，现已用完。请稍后再试。"
 
 #. {time} is a time of day, such as 14:05.
 #: src/firmware/github.ts
 msgid "GitHub allows 60 lookups an hour from one address and they are used up. They come back at {time}."
-msgstr ""
+msgstr "GitHub 允许每个地址每小时查询 60 次，现已用完。次数将在 {time} 恢复。"
 
 #. {repo} is a GitHub repository, such as OpenRTX/OpenRTX.
 #: src/firmware/github.ts
 msgid "GitHub does not know the repository {repo}."
-msgstr ""
+msgstr "GitHub 上找不到仓库 {repo}。"
 
 #. {number} is a pull request's number; {repo} is a GitHub repository, such as OpenRTX/OpenRTX.
 #: src/firmware/github.ts
 msgid "GitHub does not know pull request #{number} in {repo}."
-msgstr ""
+msgstr "GitHub 上找不到 {repo} 中的拉取请求 #{number}。"
 
 #. {label} is a branch or a pull request ("PR #588"), {repo} a GitHub repository; {url} is a web address.
 #: src/firmware/github.ts
 msgid "The build for {label} in {repo} is still running. Try again when it has finished: {url}"
-msgstr ""
+msgstr "{repo} 中 {label} 的构建仍在运行。请在它完成后再试：{url}"
 
 #. {label} is a branch or a pull request ("PR #588"), {repo} a GitHub repository.
 #: src/firmware/github.ts
 msgid "No finished builds found for {label}. Looked in {repo}: check the name; a branch has builds once it was pushed with the project’s GitHub workflow."
-msgstr ""
+msgstr "没有找到 {label} 的已完成构建。查找范围是 {repo}：请检查名称；分支要通过项目的 GitHub 工作流推送之后才会有构建。"
 
 #. {label} is a branch or a pull request ("PR #588"), {repo} a GitHub repository.
 #: src/firmware/github.ts
 msgid "The finished builds for {label} in {repo} have no firmware files."
-msgstr ""
+msgstr "{repo} 中 {label} 的已完成构建没有固件文件。"
 
 #. {label} is a branch or a pull request ("PR #588"), {repo} a GitHub repository; {url} is a web address.
 #: src/firmware/github.ts
 msgid "The newest build for {label} in {repo} did not succeed (no result), so it has no firmware files: {url}"
-msgstr ""
+msgstr "{repo} 中 {label} 的最新构建没有成功（无结果），因此没有固件文件：{url}"
 
 #. {label} is a branch or a pull request ("PR #588"), {repo} a GitHub repository; {result} is GitHub's word for how the build ended, such as failure or cancelled; {url} is a web address.
 #: src/firmware/github.ts
 msgid "The newest build for {label} in {repo} did not succeed ({result}), so it has no firmware files: {url}"
-msgstr ""
+msgstr "{repo} 中 {label} 的最新构建没有成功（{result}），因此没有固件文件：{url}"
 
 #: src/flash/cs7000-robot.ts
 #: src/flash/stm32dfu.ts
 msgid "There is no firmware to write."
-msgstr ""
+msgstr "没有可写入的固件。"
 
 #: src/flash/cs7000-robot.ts
 msgid "This firmware is larger than the radio's second firmware slot."
-msgstr ""
+msgstr "此固件超出了电台第二个固件槽位的容量。"
 
 #: src/flash/cs7000-robot.ts
 msgid "{step, select, connect {The radio did not take the connect request.} commit {The radio did not take the commit.} other {The radio did not take block {block} of {blocks}.}}"
-msgstr ""
+msgstr "{step, select, connect {电台没有接受连接请求。} commit {电台没有接受提交。} other {电台没有接受第 {block} 块（共 {blocks} 块）。}}"
 
 #: src/flash/cs7000-robot.ts
 msgid "{step, select, connect {The radio did not answer the connect request.} commit {The radio did not answer the commit.} other {The radio did not answer block {block} of {blocks}.}}"
-msgstr ""
+msgstr "{step, select, connect {电台没有应答连接请求。} commit {电台没有应答提交。} other {电台没有应答第 {block} 块（共 {blocks} 块）。}}"
 
 #. {bytes} is the start of what the radio sent, in hex.
 #: src/flash/cs7000-robot.ts
 msgid "{step, select, connect {The radio answered the connect request with something else ({bytes}).} commit {The radio answered the commit with something else ({bytes}).} other {The radio answered block {block} of {blocks} with something else ({bytes}).}}"
-msgstr ""
+msgstr "{step, select, connect {电台对连接请求的应答不符合预期（{bytes}）。} commit {电台对提交的应答不符合预期（{bytes}）。} other {电台对第 {block} 块（共 {blocks} 块）的应答不符合预期（{bytes}）。}}"
 
 #. {cause} is the browser's own error message.
 #: src/flash/csk.ts
 msgid "The serial port could not be opened: {cause}"
-msgstr ""
+msgstr "无法打开串口：{cause}"
 
 #. {cause} is the browser's own error message.
 #: src/flash/csk.ts
 msgid "The connection to the radio was lost: {cause}"
-msgstr ""
+msgstr "与电台的连接中断：{cause}"
 
 #: src/flash/csk.ts
 msgid "What was read does not match the checksum the radio computed itself, so the data cannot be trusted. Check the cable and try again."
-msgstr ""
+msgstr "读到的内容与电台自行计算的校验和不符，因此这些数据不可信。请检查连接线后再试。"
 
 #: src/flash/csk.ts
 msgid "The radio did not answer. Put it in flashing mode (off, hold the secondary PTT, power on, release) and try again."
-msgstr ""
+msgstr "电台没有应答。请让它进入刷写模式（关机，按住副 PTT 键，开机，松开），然后再试。"
 
 #. cskburn is the name of the program that talks to the radio; {code} is a number.
 #: src/flash/csk.ts
 msgid "cskburn exited with code {code}"
-msgstr ""
+msgstr "cskburn 退出，退出码为 {code}"
 
 #. {first} and {second} are places in the radio's memory, in hex.
 #: src/flash/csk.ts
 msgid "The image written at 0x{first} ({size} bytes) runs into the one written at 0x{second}. Nothing was sent to the radio."
-msgstr ""
+msgstr "写入 0x{first} 的镜像（{size} 字节）与写入 0x{second} 的镜像重叠。未向电台发送任何内容。"
 
 #. {theirs} and {ours} are the last eight characters of two radios' chip IDs.
 #: src/flash/csk.ts
 msgid "This backup is of another radio (ID ending {theirs}); the one connected ends {ours}. Nothing was written to it."
-msgstr ""
+msgstr "此备份属于另一台电台（ID 末尾为 {theirs}）；当前连接的电台 ID 末尾为 {ours}。未向它写入任何内容。"
 
 #: src/flash/csk.ts
 msgid "The radio did not give its chip ID, so it cannot be told whether this backup is its own. Nothing was written to it."
-msgstr ""
+msgstr "电台没有提供芯片 ID，因此无法判断此备份是否属于它。未向它写入任何内容。"
 
 #: src/flash/csk.ts
 msgid "Read {got} of {size} bytes from the radio."
-msgstr ""
+msgstr "只从电台读到 {size} 字节中的 {got} 字节。"
 
 #: src/flash/dfu.ts
 msgid "errTARGET: the file is not for this device, or the address is not valid"
-msgstr ""
+msgstr "errTARGET：文件不适用于此设备，或地址无效"
 
 #: src/flash/dfu.ts
 msgid "errFILE: the device rejected the file"
-msgstr ""
+msgstr "errFILE：设备拒绝了该文件"
 
 #: src/flash/dfu.ts
 msgid "errWRITE: the device could not write its memory"
-msgstr ""
+msgstr "errWRITE：设备无法写入其存储器"
 
 #: src/flash/dfu.ts
 msgid "errERASE: the erase failed"
-msgstr ""
+msgstr "errERASE：擦除失败"
 
 #: src/flash/dfu.ts
 msgid "errCHECK_ERASE: the memory was not blank after the erase"
-msgstr ""
+msgstr "errCHECK_ERASE：擦除后存储器不是空白的"
 
 #: src/flash/dfu.ts
 msgid "errPROG: programming failed"
-msgstr ""
+msgstr "errPROG：编程失败"
 
 #: src/flash/dfu.ts
 msgid "errVERIFY: the device failed its own verify"
-msgstr ""
+msgstr "errVERIFY：设备自身的校验未通过"
 
 #: src/flash/dfu.ts
 msgid "errADDRESS: the address is out of range"
-msgstr ""
+msgstr "errADDRESS：地址超出范围"
 
 #: src/flash/dfu.ts
 msgid "errNOTDONE: the device expected more data"
-msgstr ""
+msgstr "errNOTDONE：设备还在等待更多数据"
 
 #: src/flash/dfu.ts
 msgid "errFIRMWARE: the firmware on the device is corrupt"
-msgstr ""
+msgstr "errFIRMWARE：设备上的固件已损坏"
 
 #: src/flash/dfu.ts
 msgid "errVENDOR: vendor error (on STM32 usually read or write protection)"
-msgstr ""
+msgstr "errVENDOR：厂商错误（在 STM32 上通常是读保护或写保护）"
 
 #: src/flash/dfu.ts
 msgid "errUSBR: unexpected USB reset"
-msgstr ""
+msgstr "errUSBR：意外的 USB 复位"
 
 #: src/flash/dfu.ts
 msgid "errPOR: unexpected power-on reset"
-msgstr ""
+msgstr "errPOR：意外的上电复位"
 
 #: src/flash/dfu.ts
 msgid "errUNKNOWN: unknown error"
-msgstr ""
+msgstr "errUNKNOWN：未知错误"
 
 #: src/flash/dfu.ts
 msgid "errSTALLEDPKT: the device stalled a request it did not expect"
-msgstr ""
+msgstr "errSTALLEDPKT：设备收到了意料之外的请求，以 STALL 回应"
 
 #. {address} is a place in the device's memory, such as 0x08100000.
 #: src/flash/dfu.ts
 msgid "The firmware does not fit this device: {address} is outside its flash memory."
-msgstr ""
+msgstr "固件与此设备不匹配：{address} 超出了它的闪存范围。"
 
 #. {cause} is the browser's own error message.
 #. {cause} is the browser's or the USB library's own error message.
 #: src/flash/dfu.ts
 #: src/flash/usb-storage.ts
 msgid "Could not open the USB device: {cause}"
-msgstr ""
+msgstr "无法打开 USB 设备：{cause}"
 
 #: src/flash/dfu.ts
 msgid "This USB device has no DFU interface. Is it in bootloader mode?"
-msgstr ""
+msgstr "此 USB 设备没有 DFU 接口。它处于引导加载程序模式吗？"
 
 #. {cause} is the browser's own error message.
 #: src/flash/dfu.ts
 msgid "Could not claim the DFU interface: {cause}"
-msgstr ""
+msgstr "无法占用 DFU 接口：{cause}"
 
 #. {setting} is a number; {cause} is the browser's own error message.
 #: src/flash/dfu.ts
 msgid "Could not select DFU alternate setting {setting}: {cause}"
-msgstr ""
+msgstr "无法选择 DFU 备用设置 {setting}：{cause}"
 
 #: src/flash/dfu.ts
 msgid "The device sent a short DFU status reply."
-msgstr ""
+msgstr "设备发回的 DFU 状态（status）应答过短。"
 
 #: src/flash/dfu.ts
 msgid "The device sent an empty DFU state reply."
-msgstr ""
+msgstr "设备发回的 DFU 状态（state）应答为空。"
 
 #. {what} is what was being done, such as "erase of sector 0x08000000" or "write at 0x08000000".
 #: src/flash/dfu.ts
 msgid "The device stayed busy during {what}."
-msgstr ""
+msgstr "设备在{what}期间一直处于忙状态。"
 
 #. {what} is what was being done, such as "write at 0x08000000"; {status} is what the device said went wrong, which starts with a DFU name such as errWRITE.
 #: src/flash/dfu.ts
 msgid "The device reported an error during {what}: {status}."
-msgstr ""
+msgstr "设备在{what}期间报告错误：{status}。"
 
 #. {state} is the name of a DFU state, such as dfuIDLE; {what} is what was being done, such as "write at 0x08000000".
 #: src/flash/dfu.ts
 msgid "Unexpected DFU state {state} after {what}."
-msgstr ""
+msgstr "{what}之后出现意外的 DFU 状态 {state}。"
 
 #. dfuIDLE and {state} are names of DFU states; they are not translated.
 #: src/flash/dfu.ts
 msgid "The device did not return to dfuIDLE (it is in {state})."
-msgstr ""
+msgstr "设备没有回到 dfuIDLE（当前处于 {state}）。"
 
 #. goes into a sentence: "The device reported an error during set address 0x08000000: …"
 #: src/flash/dfu.ts
 msgid "set address {address}"
-msgstr ""
+msgstr "设置地址 {address}"
 
 #. goes into a sentence: "The device reported an error during erase of sector 0x08000000: …"
 #: src/flash/dfu.ts
 msgid "erase of sector {address}"
-msgstr ""
+msgstr "擦除扇区 {address}"
 
 #. {name} is a DFU request, such as DNLOAD; {cause} is the browser's own error message.
 #: src/flash/dfu.ts
 msgid "USB {name} failed: {cause}"
-msgstr ""
+msgstr "USB {name} 失败：{cause}"
 
 #. {name} is a DFU request, such as DNLOAD; {status} is the USB transfer status, a word such as stall.
 #: src/flash/dfu.ts
 msgid "The device refused DFU {name} ({status})."
-msgstr ""
+msgstr "设备拒绝了 DFU {name}（{status}）。"
 
 #: src/flash/gd77.ts
 msgid "This is not an SGL firmware file: the \"SGL!\" header is missing."
-msgstr ""
+msgstr "这不是 SGL 固件文件：缺少“SGL!”文件头。"
 
 #: src/flash/gd77.ts
 msgid "The SGL firmware file is truncated."
-msgstr ""
+msgstr "SGL 固件文件被截断。"
 
 #: src/flash/gd77.ts
 msgid "The SGL firmware file is damaged: its length field does not fit the file."
-msgstr ""
+msgstr "SGL 固件文件已损坏：其长度字段与文件不符。"
 
 #. {what} is what was being done, such as "sending the erase command" or "writing at 0x1c00".
 #: src/flash/gd77.ts
 msgid "No response from the radio while {what}. Is it in firmware update mode and still connected?"
-msgstr ""
+msgstr "在{what}时电台没有应答。它是否处于固件更新模式并且仍然连接着？"
 
 #. {what} is what was being done, such as "sending the erase command" or "writing at 0x1c00"; {cause} is the browser's own error message.
 #: src/flash/gd77.ts
 msgid "USB write failed while {what}: {cause}"
-msgstr ""
+msgstr "在{what}时 USB 写入失败：{cause}"
 
 #. {what} is what was being done, such as "sending the erase command" or "writing at 0x1c00"; {got} and {expected} are bytes in hex.
 #: src/flash/gd77.ts
 msgid "Unexpected response from the radio while {what}: got [{got}], expected [{expected}]."
-msgstr ""
+msgstr "在{what}时电台的应答不符合预期：收到 [{got}]，应为 [{expected}]。"
 
 #. goes into a sentence, after "while": "No response from the radio while sending the download command."
 #: src/flash/gd77.ts
 msgid "sending the download command"
-msgstr ""
+msgstr "发送下载命令"
 
 #. goes into a sentence, after "while".
 #: src/flash/gd77.ts
 msgid "sending the ACK"
-msgstr ""
+msgstr "发送 ACK"
 
 #. goes into a sentence, after "while".
 #: src/flash/gd77.ts
 msgid "sending the encryption key"
-msgstr ""
+msgstr "发送加密密钥"
 
 #. goes into a sentence, after "while".
 #: src/flash/gd77.ts
 msgid "sending the F-PROG command"
-msgstr ""
+msgstr "发送 F-PROG 命令"
 
 #. goes into a sentence, after "while".
 #: src/flash/gd77.ts
 msgid "sending the radio model number"
-msgstr ""
+msgstr "发送电台型号"
 
 #. goes into a sentence, after "while".
 #: src/flash/gd77.ts
 msgid "sending the radio model number 2"
-msgstr ""
+msgstr "发送电台型号 2"
 
 #. goes into a sentence, after "while".
 #: src/flash/gd77.ts
 msgid "sending the version"
-msgstr ""
+msgstr "发送版本"
 
 #. goes into a sentence, after "while".
 #: src/flash/gd77.ts
 msgid "sending the erase command"
-msgstr ""
+msgstr "发送擦除命令"
 
 #. goes into a sentence, after "while".
 #: src/flash/gd77.ts
 msgid "sending the post-erase command"
-msgstr ""
+msgstr "发送擦除后命令"
 
 #. goes into a sentence, after "while".
 #: src/flash/gd77.ts
 msgid "sending the program command"
-msgstr ""
+msgstr "发送编程命令"
 
 #. goes into a sentence, after "while"; {address} is a place in the radio's memory, in hex.
 #: src/flash/gd77.ts
 msgid "writing at 0x{address}"
-msgstr ""
+msgstr "写入 0x{address}"
 
 #. goes into a sentence, after "while"; {address} is a place in the radio's memory, in hex.
 #: src/flash/gd77.ts
 msgid "writing at 0x{address} (checksum)"
-msgstr ""
+msgstr "写入 0x{address}（校验和）"
 
 #. {other} and {model} are names of radios, such as GD-77.
 #: src/flash/gd77.ts
 msgid "The firmware doesn't match the transceiver model: this file is for the {other}, not the {model}."
-msgstr ""
+msgstr "固件与电台型号不匹配：此文件适用于 {other}，而不是 {model}。"
 
 #. {model} is the name of a radio, such as GD-77.
 #: src/flash/gd77.ts
 msgid "The firmware doesn't match the transceiver model: this file is for another radio, not the {model}."
-msgstr ""
+msgstr "固件与电台型号不匹配：此文件适用于另一款电台，而不是 {model}。"
 
 #: src/flash/gd77.ts
 msgid "The firmware file is too large."
-msgstr ""
+msgstr "固件文件太大。"
 
 #: src/flash/rt4d.ts
 msgid "The firmware file is empty."
-msgstr ""
+msgstr "固件文件为空。"
 
 #: src/flash/rt4d.ts
 msgid "The firmware is too large for the RT-4D: {size} bytes, and the bootloader has room for {room}."
-msgstr ""
+msgstr "固件对 RT-4D 来说太大：固件有 {size} 字节，而引导加载程序可容纳的空间只有 {room}。"
 
 #: src/flash/rt4d.ts
 msgid "Could not erase the radio memory: the radio did not answer."
-msgstr ""
+msgstr "无法擦除电台存储器：电台没有应答。"
 
 #. {answer} is a byte in hex, such as 0x15.
 #: src/flash/rt4d.ts
 msgid "Could not erase the radio memory: the radio answered {answer}."
-msgstr ""
+msgstr "无法擦除电台存储器：电台应答 {answer}。"
 
 #: src/flash/rt4d.ts
 msgid "The radio did not answer. Is it connected and in flashing mode?"
-msgstr ""
+msgstr "电台没有应答。它是否已连接并处于刷写模式？"
 
 #. {answer} is a byte in hex, such as 0x15.
 #: src/flash/rt4d.ts
 msgid "The radio is not in flashing mode (it answered {answer})."
-msgstr ""
+msgstr "电台不在刷写模式（它应答 {answer}）。"
 
 #. {address} is a place in the radio's memory, in hex.
 #: src/flash/rt4d.ts
 msgid "Writing failed at 0x{address}: the radio did not answer."
-msgstr ""
+msgstr "在 0x{address} 处写入失败：电台没有应答。"
 
 #. {address} is a place in the radio's memory and {answer} a byte, both in hex.
 #: src/flash/rt4d.ts
 msgid "Writing failed at 0x{address}: the radio answered {answer}."
-msgstr ""
+msgstr "在 0x{address} 处写入失败：电台应答 {answer}。"
 
 #: src/flash/rt950.ts
 msgctxt "answer of a radio’s bootloader"
 msgid "wrong data length"
-msgstr ""
+msgstr "数据长度错误"
 
 #: src/flash/rt950.ts
 msgctxt "answer of a radio’s bootloader"
 msgid "data verification error"
-msgstr ""
+msgstr "数据校验错误"
 
 #: src/flash/rt950.ts
 msgctxt "answer of a radio’s bootloader"
 msgid "flash write error"
-msgstr ""
+msgstr "闪存写入错误"
 
 #: src/flash/rt950.ts
 msgctxt "answer of a radio’s bootloader"
 msgid "ready"
-msgstr ""
+msgstr "就绪"
 
 #: src/flash/rt950.ts
 msgctxt "answer of a radio’s bootloader"
 msgid "model mismatch"
-msgstr ""
+msgstr "型号不匹配"
 
 #: src/flash/rt950.ts
 msgid "This is not an RT-950 Pro .BTF file: it is only {size} bytes."
-msgstr ""
+msgstr "这不是 RT-950 Pro 的 .BTF 文件：它只有 {size} 字节。"
 
 #: src/flash/rt950.ts
 msgid "This is not an RT-950 Pro .BTF file: it does not carry the model name the bootloader looks for. Nothing was sent to the radio."
-msgstr ""
+msgstr "这不是 RT-950 Pro 的 .BTF 文件：其中没有引导加载程序要查找的型号名称。未向电台发送任何内容。"
 
 #: src/flash/rt950.ts
 msgid "Version check failed: the radio did not answer. Is it connected and in flashing mode?"
-msgstr ""
+msgstr "版本检查失败：电台没有应答。它是否已连接并处于刷写模式？"
 
 #. {answer} is what the radio's bootloader said, such as "model mismatch", or a byte in hex.
 #: src/flash/rt950.ts
 msgid "Version check failed: the radio answered \"{answer}\"."
-msgstr ""
+msgstr "版本检查失败：电台应答“{answer}”。"
 
 #: src/flash/rt950.ts
 msgid "The radio refused the firmware: the radio did not answer. Is it connected and in flashing mode?"
-msgstr ""
+msgstr "电台拒绝了固件：电台没有应答。它是否已连接并处于刷写模式？"
 
 #. {answer} is what the radio's bootloader said, such as "model mismatch", or a byte in hex.
 #: src/flash/rt950.ts
 msgid "The radio refused the firmware: the radio answered \"{answer}\"."
-msgstr ""
+msgstr "电台拒绝了固件：电台应答“{answer}”。"
 
 #: src/flash/rt950.ts
 msgid "The radio refused the size of the firmware: the radio did not answer. Is it connected and in flashing mode?"
-msgstr ""
+msgstr "电台拒绝了固件的大小：电台没有应答。它是否已连接并处于刷写模式？"
 
 #. {answer} is what the radio's bootloader said, such as "model mismatch", or a byte in hex.
 #: src/flash/rt950.ts
 msgid "The radio refused the size of the firmware: the radio answered \"{answer}\"."
-msgstr ""
+msgstr "电台拒绝了固件的大小：电台应答“{answer}”。"
 
 #: src/flash/rt950.ts
 msgid "Writing stopped at block {block} of {blocks}: the radio no longer answers."
-msgstr ""
+msgstr "写入在第 {block} 块（共 {blocks} 块）处中止：电台不再应答。"
 
 #. {answer} is what the radio's bootloader said, such as "flash write error", or a byte in hex.
 #: src/flash/rt950.ts
 msgid "Writing failed at block {block} of {blocks}: the radio answered \"{answer}\"."
-msgstr ""
+msgstr "在第 {block} 块（共 {blocks} 块）处写入失败：电台应答“{answer}”。"
 
 #: src/flash/rt950.ts
 msgid "The radio did not confirm the end of the update."
-msgstr ""
+msgstr "电台没有确认更新结束。"
 
 #: src/flash/run.ts
 msgid "This radio cannot be read out."
-msgstr ""
+msgstr "此电台的内容无法读出。"
 
 #: src/flash/run.ts
 msgid "This backup was read from a simulated radio, not a real one, so it cannot be written to a real radio. Nothing was sent to the radio."
-msgstr ""
+msgstr "此备份读取自模拟电台，而不是真实电台，因此不能写入真实电台。未向电台发送任何内容。"
 
 #. {theirs} and {ours} are the last eight characters of two radios' serial numbers.
 #: src/flash/run.ts
 msgid "This backup is of another radio (ID ending {theirs}); the one connected ends {ours}. Nothing was sent to it."
-msgstr ""
+msgstr "此备份属于另一台电台（ID 末尾为 {theirs}）；当前连接的电台 ID 末尾为 {ours}。未向它发送任何内容。"
 
 #: src/flash/serial.ts
 msgid "The serial port closed while talking to the radio."
-msgstr ""
+msgstr "与电台通信时串口被关闭。"
 
 #. {cause} is the browser's own error message.
 #: src/flash/serial.ts
 msgid "Could not open the serial port: {cause}"
-msgstr ""
+msgstr "无法打开串口：{cause}"
 
 #: src/flash/serial.ts
 msgid "The serial port has no data streams."
-msgstr ""
+msgstr "串口没有数据流。"
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: it is too short."
-msgstr ""
+msgstr "不是有效的 DfuSe .dfu 文件：文件太短。"
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: the \"DfuSe\" signature is missing."
-msgstr ""
+msgstr "不是有效的 DfuSe .dfu 文件：缺少“DfuSe”签名。"
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: unsupported format version {version}."
-msgstr ""
+msgstr "不是有效的 DfuSe .dfu 文件：不支持格式版本 {version}。"
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: the DFU suffix is missing."
-msgstr ""
+msgstr "不是有效的 DfuSe .dfu 文件：缺少 DFU 后缀。"
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: the image size does not match the file."
-msgstr ""
+msgstr "不是有效的 DfuSe .dfu 文件：镜像大小与文件不符。"
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: the checksum does not match (corrupt download?)."
-msgstr ""
+msgstr "不是有效的 DfuSe .dfu 文件：校验和不符（下载的文件损坏了？）。"
 
 #. a .dfu file holds numbered "targets", each with numbered "elements"; {target} is a number.
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: target {target} is truncated."
-msgstr ""
+msgstr "不是有效的 DfuSe .dfu 文件：目标 {target} 被截断。"
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: target {target} has a bad signature."
-msgstr ""
+msgstr "不是有效的 DfuSe .dfu 文件：目标 {target} 的签名错误。"
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: target {target} is for alternate setting {setting}, only internal flash is supported."
-msgstr ""
+msgstr "不是有效的 DfuSe .dfu 文件：目标 {target} 针对的是备用设置 {setting}，而这里只支持内部闪存。"
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: target {target} is larger than the file."
-msgstr ""
+msgstr "不是有效的 DfuSe .dfu 文件：目标 {target} 比文件还大。"
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: element {element} of target {target} is truncated."
-msgstr ""
+msgstr "不是有效的 DfuSe .dfu 文件：目标 {target} 的元素 {element} 被截断。"
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: element {element} of target {target} is larger than its target."
-msgstr ""
+msgstr "不是有效的 DfuSe .dfu 文件：目标 {target} 的元素 {element} 比所属目标还大。"
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: target {target} has data after its last element."
-msgstr ""
+msgstr "不是有效的 DfuSe .dfu 文件：目标 {target} 在最后一个元素之后还有数据。"
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: there is data after the last target."
-msgstr ""
+msgstr "不是有效的 DfuSe .dfu 文件：最后一个目标之后还有数据。"
 
 #: src/flash/stm32dfu.ts
 msgid "Not a valid DfuSe .dfu file: it holds no firmware."
-msgstr ""
+msgstr "不是有效的 DfuSe .dfu 文件：其中没有固件。"
 
 #. {address} is where the sector starts in the device's memory, such as 0x08000000.
 #: src/flash/stm32dfu.ts
 msgid "Flash sector {address} is not writable on this device."
-msgstr ""
+msgstr "闪存扇区 {address} 在此设备上不可写。"
 
 #. {address} is a place in the device's memory, such as 0x08000000.
 #: src/flash/stm32dfu.ts
 msgid "The segment at {address} is too large for one DFU transfer."
-msgstr ""
+msgstr "{address} 处的段太大，一次 DFU 传输容纳不下。"
 
 #. goes into a sentence: "The device reported an error during write at 0x08000000: …"
 #: src/flash/stm32dfu.ts
 msgid "write at {address}"
-msgstr ""
+msgstr "写入 {address}"
 
 #. {address} is a place in the device's memory; {why} is the error that stopped the read, a sentence of its own.
 #: src/flash/stm32dfu.ts
 msgid "Could not read the flash back at {address} to verify it (is the chip read-protected?): {why}"
-msgstr ""
+msgstr "无法回读 {address} 处的闪存进行校验（芯片是否启用了读保护？）：{why}"
 
 #. {address} is a place in the device's memory, such as 0x08000000.
 #: src/flash/stm32dfu.ts
 msgid "Verify failed at {address}: the device returned {got} of {wanted} bytes."
-msgstr ""
+msgstr "在 {address} 处校验失败：设备只返回了 {wanted} 字节中的 {got} 字节。"
 
 #. {address} is a place in the device's memory; {wrote} and {read} are a byte each, in hex.
 #: src/flash/stm32dfu.ts
 msgid "Verify failed at {address}: wrote 0x{wrote}, read back 0x{read}."
-msgstr ""
+msgstr "在 {address} 处校验失败：写入的是 0x{wrote}，回读的是 0x{read}。"
 
 #. {address} is a place in the radio's memory; {why} is the error that stopped the read, a sentence of its own.
 #: src/flash/stm32dfu.ts
 msgid "The radio would not let its flash be read at {address}. Its chip is probably read-protected, so it cannot be backed up this way. ({why})"
-msgstr ""
+msgstr "电台不允许读取 {address} 处的闪存。它的芯片很可能启用了读保护，因此无法用这种方式备份。（{why}）"
 
 #. {address} is a place in the radio's memory, such as 0x08000000.
 #: src/flash/stm32dfu.ts
 msgid "Reading stopped at {address}: the device returned {got} of {wanted} bytes."
-msgstr ""
+msgstr "读取在 {address} 处中止：设备只返回了 {wanted} 字节中的 {got} 字节。"
 
 #: src/flash/tyt.ts
 msgid "Not a valid TYT firmware file: it is too short."
-msgstr ""
+msgstr "不是有效的 TYT 固件文件：文件太短。"
 
 #: src/flash/tyt.ts
 msgid "Not a valid TYT firmware file: the \"OutSecurityBin\" magic is missing."
-msgstr ""
+msgstr "不是有效的 TYT 固件文件：缺少“OutSecurityBin”魔数。"
 
 #: src/flash/tyt.ts
 msgid "Not a valid TYT firmware file: the counter magic length is wrong."
-msgstr ""
+msgstr "不是有效的 TYT 固件文件：计数器魔数的长度错误。"
 
 #: src/flash/tyt.ts
 msgid "Not a valid TYT firmware file: it is for a radio model that is not supported."
-msgstr ""
+msgstr "不是有效的 TYT 固件文件：它适用的电台型号不受支持。"
 
 #: src/flash/tyt.ts
 msgid "Not a valid TYT firmware file: the region count is out of bounds."
-msgstr ""
+msgstr "不是有效的 TYT 固件文件：区段数量超出范围。"
 
 #: src/flash/tyt.ts
 msgid "Not a valid TYT firmware file: it is truncated."
-msgstr ""
+msgstr "不是有效的 TYT 固件文件：文件被截断。"
 
 #: src/flash/tyt.ts
 msgid "Not a valid TYT firmware file: it holds no firmware."
-msgstr ""
+msgstr "不是有效的 TYT 固件文件：其中没有固件。"
 
 #. {address} is a place in the radio's memory, such as 0x08100000.
 #: src/flash/tyt.ts
 msgid "The firmware does not fit the radio: {address} is outside its flash memory."
-msgstr ""
+msgstr "固件与此电台不匹配：{address} 超出了它的闪存范围。"
 
 #. {state} is the name of a DFU state, such as dfuDNBUSY; it is not translated.
 #: src/flash/tyt.ts
 msgid "The radio is stuck in DFU state {state}. Restart it in bootloader mode."
-msgstr ""
+msgstr "电台卡在 DFU 状态 {state}。请让它重新进入引导加载程序模式。"
 
 #. {state} is the name of a DFU state, such as dfuERROR; {address} is a place in the radio's memory.
 #: src/flash/tyt.ts
 msgid "{step, select, upgrade {The radio rejected the firmware upgrade command (is this a TYT radio in bootloader mode?) (DFU state {state}).} erase {The radio rejected the erase at {address} (DFU state {state}).} address {The radio rejected the set address {address} (DFU state {state}).} other {The radio rejected the write at {address} (DFU state {state}).}}"
-msgstr ""
+msgstr "{step, select, upgrade {电台拒绝了固件升级命令（这是处于引导加载程序模式的 TYT 电台吗？）（DFU 状态 {state}）。} erase {电台拒绝了在 {address} 处的擦除（DFU 状态 {state}）。} address {电台拒绝了设置地址 {address}（DFU 状态 {state}）。} other {电台拒绝了在 {address} 处的写入（DFU 状态 {state}）。}}"
 
 #. {state} is the name of a DFU state, such as dfuERROR; {address} is a place in the radio's memory.
 #: src/flash/tyt.ts
 msgid "{step, select, upgrade {The radio failed the firmware upgrade command (is this a TYT radio in bootloader mode?) (DFU state {state}).} erase {The radio failed the erase at {address} (DFU state {state}).} address {The radio failed the set address {address} (DFU state {state}).} other {The radio failed the write at {address} (DFU state {state}).}}"
-msgstr ""
+msgstr "{step, select, upgrade {电台执行固件升级命令失败（这是处于引导加载程序模式的 TYT 电台吗？）（DFU 状态 {state}）。} erase {电台在 {address} 处擦除失败（DFU 状态 {state}）。} address {电台设置地址 {address} 失败（DFU 状态 {state}）。} other {电台在 {address} 处写入失败（DFU 状态 {state}）。}}"
 
 #: src/flash/tyt.ts
 msgid "Two regions of this firmware file share a flash sector; it cannot be flashed safely."
-msgstr ""
+msgstr "此固件文件中有两个区段共用同一个闪存扇区；无法安全刷写。"
 
 #: src/flash/tyt.ts
 msgid "The radio is not in flashing mode: it is in normal mode. Nothing was sent to it. Turn it off, hold the keys shown in the flashing mode step, turn it on and try again."
-msgstr ""
+msgstr "电台不在刷写模式：它处于正常模式。未向它发送任何内容。请关机，按住“刷写模式”步骤中所示的按键，开机，然后再试。"
 
 #. {name} is what the radio calls its memory, as the radio sent it.
 #: src/flash/tyt.ts
 msgid "Could not tell whether the radio is in flashing mode, so nothing was sent to it. (It reported \"{name}\".)"
-msgstr ""
+msgstr "无法判断电台是否处于刷写模式，因此未向它发送任何内容。（它报告的是“{name}”。）"
 
 #: src/flash/usb-storage.ts
 msgid "This USB device is not a USB drive. Is the radio in flashing mode?"
-msgstr ""
+msgstr "此 USB 设备不是 USB 磁盘。电台是否处于刷写模式？"
 
 #. {cause} is the USB library's own error message.
 #: src/flash/usb-storage.ts
 msgid "Could not take over the radio's USB drive: {cause}"
-msgstr ""
+msgstr "无法接管电台的 USB 磁盘：{cause}"
 
 #. {status} is the USB transfer status, a word such as stall.
 #: src/flash/usb-storage.ts
 msgid "The radio's USB drive stopped answering: the command was refused ({status})"
-msgstr ""
+msgstr "电台的 USB 磁盘停止应答：命令被拒绝（{status}）"
 
 #: src/flash/usb-storage.ts
 msgid "The radio's USB drive stopped answering: its status reply was not valid"
-msgstr ""
+msgstr "电台的 USB 磁盘停止应答：它的状态应答无效"
 
 #. {cause} is the browser's or the USB library's own error message.
 #: src/flash/usb-storage.ts
 msgid "The radio's USB drive stopped answering: {cause}"
-msgstr ""
+msgstr "电台的 USB 磁盘停止应答：{cause}"
 
 #: src/radios.ts
 msgid "M17 built in"
-msgstr ""
+msgstr "内置 M17"
 
 #: src/radios.ts
 msgid "M17 after a hardware mod"
-msgstr ""
+msgstr "硬件改装后支持 M17"
 
 #: src/radios.ts
 msgid "No M17: the hardware cannot"
-msgstr ""
+msgstr "不支持 M17：硬件无法实现"
 
 #: src/radios.ts
 msgid "M17 not working yet"
-msgstr ""
+msgstr "M17 尚不可用"
 
 #: src/radios.ts
 msgid "M17 not known yet"
-msgstr ""
+msgstr "M17 支持情况尚不清楚"
 
 #. {note} is a qualification, such as "UHF; VHF models receive only".
 #: src/radios.ts
 msgid "M17 built in ({note})"
-msgstr ""
+msgstr "内置 M17（{note}）"
 
 #. {note} is a qualification, such as "UHF; VHF models receive only".
 #: src/radios.ts
 msgid "M17 after a hardware mod ({note})"
-msgstr ""
+msgstr "硬件改装后支持 M17（{note}）"
 
 #. {note} is a qualification, such as "UHF; VHF models receive only".
 #: src/radios.ts
 msgid "No M17: the hardware cannot ({note})"
-msgstr ""
+msgstr "不支持 M17：硬件无法实现（{note}）"
 
 #. {note} is a qualification, such as "UHF; VHF models receive only".
 #: src/radios.ts
 msgid "M17 not working yet ({note})"
-msgstr ""
+msgstr "M17 尚不可用（{note}）"
 
 #. {note} is a qualification, such as "UHF; VHF models receive only".
 #: src/radios.ts
 msgid "M17 not known yet ({note})"
-msgstr ""
+msgstr "M17 支持情况尚不清楚（{note}）"
 
 #: src/radios.ts
 msgid "On Windows you can also use the manufacturer’s firmware upgrade tool with this file."
-msgstr ""
+msgstr "在 Windows 上，你也可以用厂商的固件升级工具写入此文件。"
 
 #: src/radios.ts
 msgid "UHF; VHF models receive only"
-msgstr ""
+msgstr "UHF；VHF 型号只能接收"
 
 #: src/radios.ts
 msgid "Turn the radio off and connect the programming cable."
-msgstr ""
+msgstr "关闭电台，接上写频线。"
 
 #: src/radios.ts
 msgid "Hold PTT and the side button above it, then turn the radio on."
-msgstr ""
+msgstr "按住 PTT 和它上方的侧键，然后打开电台。"
 
 #: src/radios.ts
 msgid "The screen stays dark and the LED blinks: the radio is in flashing mode (TYT calls it firmware upgrade mode)."
-msgstr ""
+msgstr "屏幕保持熄灭，LED 闪烁：电台已进入刷写模式（TYT 称之为固件升级模式）。"
 
 #: src/radios.ts
 msgid "Turn the radio off and on again."
-msgstr ""
+msgstr "关闭电台，再重新打开。"
 
 #: src/radios.ts
 msgid "Remove power and connect the programming cable."
-msgstr ""
+msgstr "断开电源，接上写频线。"
 
 #: src/radios.ts
 msgid "Hold the orange button and P1 (the two keys at the lower left of the front panel), then apply power."
-msgstr ""
+msgstr "按住橙色按键和 P1（前面板左下方的两个按键），然后接通电源。"
 
 #: src/radios.ts
 msgid "The screen blinks on and off with nothing on it: the radio is in flashing mode (TYT calls it firmware upgrade mode)."
-msgstr ""
+msgstr "屏幕一亮一灭地闪烁，不显示任何内容：电台已进入刷写模式（TYT 称之为固件升级模式）。"
 
 #: src/radios.ts
 msgid "Remove power and apply it again."
-msgstr ""
+msgstr "断开电源，再重新接通。"
 
 #: src/radios.ts
 msgid "Hold PTT and the side button above it (SK1), then turn the radio on."
-msgstr ""
+msgstr "按住 PTT 和它上方的侧键（SK1），然后打开电台。"
 
 #: src/radios.ts
 msgid "The screen stays dark: the radio is in flashing mode."
-msgstr ""
+msgstr "屏幕保持熄灭：电台已进入刷写模式。"
 
 #: src/radios.ts
 msgid "Hold the two side buttons below PTT, then turn the radio on."
-msgstr ""
+msgstr "按住 PTT 下方的两个侧键，然后打开电台。"
 
 #: src/radios.ts
 msgid "The screen stays dark and the LED lights: the radio is in flashing mode."
-msgstr ""
+msgstr "屏幕保持熄灭，LED 亮起：电台已进入刷写模式。"
 
 #: src/radios.ts
 msgid "Turn the radio off and connect the USB cable."
-msgstr ""
+msgstr "关闭电台，接上 USB 线。"
 
 #: src/radios.ts
 msgid "Hold the top side key (SK1), then turn the radio on."
-msgstr ""
+msgstr "按住最上面的侧键（SK1），然后打开电台。"
 
 #: src/radios.ts
 msgid "The computer sees an “STM32 BOOTLOADER” device."
-msgstr ""
+msgstr "电脑会识别到一个“STM32 BOOTLOADER”设备。"
 
 #: src/radios.ts
 msgid "On Windows, STM32CubeProgrammer or DfuSe Demo can write the same .dfu file."
-msgstr ""
+msgstr "在 Windows 上，STM32CubeProgrammer 或 DfuSe Demo 可以写入同一个 .dfu 文件。"
 
 #: src/radios.ts
 msgid "Hold the top side key (SK1), then turn the radio on. The screen turns grey."
-msgstr ""
+msgstr "按住最上面的侧键（SK1），然后打开电台。屏幕会变成灰色。"
 
 #: src/radios.ts
 msgid "Wait ten seconds, then turn the radio off. Hold SK3 while turning it on to start OpenRTX; without a key it starts the DMR firmware."
-msgstr ""
+msgstr "等待十秒，然后关闭电台。开机时按住 SK3 会启动 OpenRTX；不按任何按键则启动 DMR 固件。"
 
 #: src/radios.ts
 msgid "OpenRTX goes in the second firmware slot; the Connect Systems bootloader and DMR firmware stay."
-msgstr ""
+msgstr "OpenRTX 写入第二个固件槽位；Connect Systems 的引导加载程序和 DMR 固件保持不变。"
 
 #: src/radios.ts
 msgid "Writing takes a while and the radio shows nothing while it happens."
-msgstr ""
+msgstr "写入需要一段时间，期间电台不显示任何内容。"
 
 #: src/radios.ts
 msgid "A radio that still has its Connect Systems firmware refuses this flashing mode. Use one of the other tools below."
-msgstr ""
+msgstr "仍装有 Connect Systems 固件的电台会拒绝这种刷写模式。请使用下面的其他工具之一。"
 
 #: src/radios.ts
 msgid "Use the .bin file with the Factory Tool (hold PTT and the orange button while turning on). The .dfu file works with dfu-util or DfuSe Demo in DFU mode."
-msgstr ""
+msgstr "用 Factory Tool 写入 .bin 文件（开机时按住 PTT 和橙色按键）。.dfu 文件可在 DFU 模式下配合 dfu-util 或 DfuSe Demo 使用。"
 
 #: src/radios.ts
 msgid "A radio with its Connect Systems firmware on it, as it comes from the factory, cannot be flashed from a browser: that firmware locks the flashing mode a browser can use. Flash it with one of these tools and the .bin file of the build instead. They write OpenRTX into the second firmware slot and leave the Connect Systems bootloader and DMR firmware in place. The steps on this page are for a radio without that firmware."
-msgstr ""
+msgstr "装有 Connect Systems 固件的电台（即出厂状态）无法从浏览器刷写：该固件锁住了浏览器可以使用的那种刷写模式。请改用以下工具之一和构建中的 .bin 文件来刷写。这些工具把 OpenRTX 写入第二个固件槽位，不会改动 Connect Systems 的引导加载程序和 DMR 固件。本页面上的步骤适用于没有该固件的电台。"
 
 #: src/radios.ts
 msgid "Windows. Hold PTT and the orange button on top while turning the radio on, then load the .bin file."
-msgstr ""
+msgstr "Windows。开机时按住 PTT 和顶部的橙色按键，然后载入 .bin 文件。"
 
 #: src/radios.ts
 msgid "Linux. The same flashing mode; give it the .bin file."
-msgstr ""
+msgstr "Linux。使用同一种刷写模式；把 .bin 文件交给它。"
 
 #: src/radios.ts
 msgid "Hold PTT and the orange button on top, then turn the radio on."
-msgstr ""
+msgstr "按住 PTT 和顶部的橙色按键，然后打开电台。"
 
 #: src/radios.ts
 msgid "The LED changes colour in a loop: the radio is in flashing mode (Connect Systems calls it robot mode)."
-msgstr ""
+msgstr "LED 循环变色：电台已进入刷写模式（Connect Systems 称之为 robot 模式）。"
 
 #: src/radios.ts
 msgid "Leave the radio on. Its screen stays grey for about a minute while the bootloader loads the new firmware, then the radio starts it by itself. Do not turn it off while it does."
-msgstr ""
+msgstr "让电台保持开机。引导加载程序载入新固件期间，屏幕会保持灰色约一分钟，随后电台自行启动新固件。在此期间不要关机。"
 
 #: src/radios.ts
 msgid "The radio cannot be read in this mode, so what was written is not compared afterwards."
-msgstr ""
+msgstr "这种模式下无法读取电台，因此写入之后不会核对写入的内容。"
 
 #: src/radios.ts
 msgid "Use the .bin file with the Factory Tool, with the radio in the same flashing mode."
-msgstr ""
+msgstr "让电台处于同一种刷写模式，用 Factory Tool 写入 .bin 文件。"
 
 #: src/radios.ts
 msgid "Turn the radio off and plug the two-pin programming cable into the side of the radio."
-msgstr ""
+msgstr "关闭电台，把双针写频线插入电台侧面。"
 
 #: src/radios.ts
 msgid "Hold PTT, then turn the radio on."
-msgstr ""
+msgstr "按住 PTT，然后打开电台。"
 
 #: src/radios.ts
 msgid "Turn the radio off and plug the programming cable into the side of the radio."
-msgstr ""
+msgstr "关闭电台，把写频线插入电台侧面。"
 
 #: src/radios.ts
 msgid "Hold both side keys below the PTT, then turn the radio on."
-msgstr ""
+msgstr "按住 PTT 下方的两个侧键，然后打开电台。"
 
 #: src/radios.ts
 msgid "It does not start as usual: the radio is in flashing mode (Radtel calls it update mode)."
-msgstr ""
+msgstr "电台不会像平时那样启动：它已进入刷写模式（Radtel 称之为更新模式）。"
 
 #: src/radios.ts
 msgid "The radio restarts by itself with the new firmware."
-msgstr ""
+msgstr "电台会自行重启并运行新固件。"
 
 #: src/radios.ts
 msgid "The radio's own bootloader is kept, so Radtel's update tool can put the original firmware back."
-msgstr ""
+msgstr "电台自身的引导加载程序会保留，因此可以用 Radtel 的更新工具刷回原厂固件。"
 
 #: src/radios.ts
 msgid "Connect the USB cable."
-msgstr ""
+msgstr "接上 USB 线。"
 
 #: src/radios.ts
 msgid "Hold Esc (upper left) and press the reset switch. With the rev 1.0 enclosure, set the rear switch to “FW Update” and press reset."
-msgstr ""
+msgstr "按住 Esc（左上角）并按下复位开关。如果是 rev 1.0 外壳，把背面的开关拨到“FW Update”，然后按复位。"
 
 #: src/radios.ts
 msgid "Press reset (and set the rear switch back, if you used it)."
-msgstr ""
+msgstr "按下复位（如果用过背面的开关，把它拨回原位）。"
 
 #: src/radios.ts
 msgid "Connect the USB-C cable."
-msgstr ""
+msgstr "接上 USB-C 线。"
 
 #: src/radios.ts
 msgid "Turn the radio on and press BOOT (Volume −) right after."
-msgstr ""
+msgstr "打开电台，随即按下 BOOT（音量 −）。"
 
 #: src/radios.ts
 msgid "A USB drive appears on the computer."
-msgstr ""
+msgstr "电脑上会出现一个 USB 磁盘。"
 
 #: src/radios.ts
 msgid "The radio restarts by itself. If it does not, hold the power button for ten seconds and press it again."
-msgstr ""
+msgstr "电台会自行重启。如果没有重启，按住电源键十秒，然后再按一次。"
 
 #: src/radios.ts
 msgid "The radio module (SA868S) needs the open sa8x8 firmware first; see the OpenRTX T-TWR Plus page."
-msgstr ""
+msgstr "射频模块（SA868S）需要先刷入开源的 sa8x8 固件；参见 OpenRTX 的 T-TWR Plus 页面。"
 
 #: src/radios.ts
 msgid "The original firmware cannot be flashed back."
-msgstr ""
+msgstr "原厂固件无法刷回。"
 
 #: src/radios.ts
 msgid "your file manager"
-msgstr ""
+msgstr "你的文件管理器"
 
 #: src/radios.ts
 msgid "DSP image"
-msgstr ""
+msgstr "DSP 镜像"
 
 #: src/radios.ts
 msgid "Turn the radio off and plug a K-plug serial programming cable into the side of the radio."
-msgstr ""
+msgstr "关闭电台，把 K 头串口写频线插入电台侧面。"
 
 #: src/radios.ts
 msgid "Hold the secondary PTT (the lower side button), turn the radio on, then release."
-msgstr ""
+msgstr "按住副 PTT 键（下方的侧键），打开电台，然后松开。"
 
 #: src/radios.ts
 msgid "The screen stays dark: the radio is in flashing mode (LISTENAI calls it burn mode). Do not press the main PTT while flashing."
-msgstr ""
+msgstr "屏幕保持熄灭：电台已进入刷写模式（LISTENAI 称之为烧录模式）。刷写期间不要按主 PTT 键。"
 
 #: src/ui/Activity.tsx
 #: cli/io.ts
 msgid "Connecting to the radio"
-msgstr ""
+msgstr "正在连接电台"
 
 #. start of the status line while a radio's memory is read, e.g. "Reading · 128 KB of 4.0 MB · 0:25 elapsed"
 #: src/ui/Activity.tsx
 msgid "Reading"
-msgstr ""
+msgstr "正在读取"
 
 #. start of the status line while a radio's memory is erased
 #: src/ui/Activity.tsx
 msgid "Erasing"
-msgstr ""
+msgstr "正在擦除"
 
 #. start of the status line while firmware is written to a radio
 #: src/ui/Activity.tsx
 msgid "Writing"
-msgstr ""
+msgstr "正在写入"
 
 #: src/ui/Activity.tsx
 msgid "Checking what was written"
-msgstr ""
+msgstr "正在核对写入的内容"
 
 #. start of the status line when a read or a write has finished
 #: src/ui/Activity.tsx
 #: cli/io.ts
 msgid "Done"
-msgstr ""
+msgstr "已完成"
 
 #. time left in a read or a write; one item of the status line
 #: src/ui/Activity.tsx
 msgid "under a minute left"
-msgstr ""
+msgstr "剩余不到一分钟"
 
 #. time left in a read or a write; one item of the status line
 #: src/ui/Activity.tsx
 msgid "about a minute left"
-msgstr ""
+msgstr "剩余约一分钟"
 
 #. time left in a read or a write; {n} is a number of minutes, 2 or more
 #: src/ui/Activity.tsx
 msgid "about {n} min left"
-msgstr ""
+msgstr "剩余约 {n} 分钟"
 
 #. how much of a read or a write is done; both are sizes, e.g. "128 KB of 4.0 MB"
 #: src/ui/Activity.tsx
 msgid "{done} of {total}"
-msgstr ""
+msgstr "{done} / {total}"
 
 #. {time} is minutes and seconds since the read or write began, e.g. "0:25"
 #: src/ui/Activity.tsx
 msgid "{time} elapsed"
-msgstr ""
+msgstr "已用时 {time}"
 
 #. heading of the folded box with the log; {n} is how many lines it holds
 #: src/ui/Activity.tsx
 msgid "Console ({n, plural, one {# line} other {# lines}})"
-msgstr ""
+msgstr "控制台（{n, plural, other {# 行}}）"
 
 #. heading of the folded box with the log, while it is empty
 #: src/ui/Activity.tsx
 msgid "Console"
-msgstr ""
+msgstr "控制台"
 
 #: src/ui/Activity.tsx
 msgid "Nothing yet."
-msgstr ""
+msgstr "暂无内容。"
 
 #. stands where a radio's ID would, for a radio that reports none: "radio no ID".
 #: src/ui/BackupStep.tsx
 msgid "no ID"
-msgstr ""
+msgstr "无 ID"
 
 #: src/ui/BackupStep.tsx
 msgid "Continue"
-msgstr ""
+msgstr "继续"
 
 #: src/ui/BackupStep.tsx
 msgid "{n, plural, one {# backup} other {# backups}} of this model in this browser."
-msgstr ""
+msgstr "此浏览器中有 {n, plural, other {# 份}}此型号的备份。"
 
 #. a link after "{n} backups of this model in this browser."; {n} is how many there are.
 #: src/ui/BackupStep.tsx
 msgid "{n, plural, one {See it} other {See them}}"
-msgstr ""
+msgstr "{n, plural, other {查看}}"
 
 #: src/ui/BackupStep.tsx
 msgid "What does the radio run now?"
-msgstr ""
+msgstr "电台现在运行的是什么？"
 
 #: src/ui/BackupStep.tsx
 msgctxt "answer to: what does the radio run now?"
 msgid "The original firmware"
-msgstr ""
+msgstr "原厂固件"
 
 #: src/ui/BackupStep.tsx
 msgctxt "answer to: what does the radio run now?"
 msgid "OpenRTX already"
-msgstr ""
+msgstr "已是 OpenRTX"
 
 #: src/ui/BackupStep.tsx
 msgid "The page reads this radio through the firmware its maker put on it. It remembers your answer for the {radio}."
-msgstr ""
+msgstr "页面通过厂商装入的固件读取此电台。它会记住你对 {radio} 的回答。"
 
 #: src/ui/BackupStep.tsx
 msgid "Nothing can be read through OpenRTX: the page reads the {radio} through its original firmware only. There is no backup to take now."
-msgstr ""
+msgstr "通过 OpenRTX 读不到任何内容：页面只能通过原厂固件读取 {radio}。现在没有可做的备份。"
 
 #: src/ui/BackupStep.tsx
 msgid "This browser holds no backup of this model from before."
-msgstr ""
+msgstr "此浏览器中没有此型号此前的备份。"
 
 #: src/ui/BackupStep.tsx
 msgid "Continue without a backup"
-msgstr ""
+msgstr "不备份，继续"
 
 #: src/ui/BackupStep.tsx
 msgid "Save what the radio holds before you flash it."
-msgstr ""
+msgstr "刷写之前，先保存电台中现有的内容。"
 
 #: src/ui/BackupStep.tsx
 msgid "Put the radio in normal mode: switch it on without holding any keys, and connect the programming cable."
-msgstr ""
+msgstr "让电台处于正常模式：不按住任何按键开机，并接上写频线。"
 
 #. {text} is a whole sentence on what the backup leaves out, {label} the words of a link to more.
 #: src/ui/BackupStep.tsx
 msgid "{text} <a>{label}</a>."
-msgstr ""
+msgstr "{text}<a>{label}</a>。"
 
 #: src/ui/BackupStep.tsx
 msgid "This backup will not hold everything in the {radio}. Not saved, or saved only in part:"
-msgstr ""
+msgstr "此备份不会包含 {radio} 中的全部内容。以下部分未保存，或只保存了一部分："
 
 #: src/ui/BackupStep.tsx
 msgid "What would be lost, and how each gap can be closed"
-msgstr ""
+msgstr "会丢失什么，以及每个缺口如何补上"
 
 #: src/ui/BackupStep.tsx
 msgid "This browser cannot read this radio."
-msgstr ""
+msgstr "此浏览器无法读取此电台。"
 
 #: src/ui/BackupStep.tsx
 msgid "With the usual tool:"
-msgstr ""
+msgstr "使用常用工具："
 
 #: src/ui/BackupStep.tsx
 msgid "Your programming software can save the channels and settings."
-msgstr ""
+msgstr "你的写频软件可以保存信道和设置。"
 
 #. {id} is the end of the radio's ID ("…1A2B3C4D"), or the words for a radio without one.
 #: src/ui/BackupStep.tsx
 msgid "This radio ({id}) was already backed up in this browser on {date}, so the page did not read it again. <a>Save a copy of that backup</a>"
-msgstr ""
+msgstr "此电台（{id}）已于 {date} 在此浏览器中备份过，因此页面没有再次读取。<a>保存该备份的副本</a>"
 
 #. {file} is the backup's file name, {size} its size ("1.2 MB").
 #: src/ui/BackupStep.tsx
 msgid "Saved <b>{file}</b> ({size}) to your downloads, and kept a copy in this browser. <a>Save it again</a>"
-msgstr ""
+msgstr "已将 <b>{file}</b>（{size}）保存到你的下载文件夹，并在此浏览器中保留了一份副本。<a>再次保存</a>"
 
 #. {file} is the backup's file name, {size} its size ("1.2 MB").
 #: src/ui/BackupStep.tsx
 msgid "Saved <b>{file}</b> ({size}) to your downloads. <a>Save it again</a>"
-msgstr ""
+msgstr "已将 <b>{file}</b>（{size}）保存到你的下载文件夹。<a>再次保存</a>"
 
 #: src/ui/BackupStep.tsx
 #: cli/main.ts
 msgid "Radio ID: {id}"
-msgstr ""
+msgstr "电台 ID：{id}"
 
 #: src/ui/BackupStep.tsx
 #: cli/main.ts
 msgid "Radio ID: this radio does not report one"
-msgstr ""
+msgstr "电台 ID：此电台不报告 ID"
 
 #. {firmware} is the firmware's name and version, as the radio reports it
 #: src/ui/BackupStep.tsx
 #: cli/main.ts
 msgid "Firmware on the radio: {firmware}"
-msgstr ""
+msgstr "电台上的固件：{firmware}"
 
 #. {file} is a file inside the backup, {note} what the reader said about it.
 #. {file} is the name of a file in the backup; {note} is the reader's own note on what is missing
 #: src/ui/BackupStep.tsx
 #: cli/main.ts
 msgid "{file} is incomplete: {note}"
-msgstr ""
+msgstr "{file} 不完整：{note}"
 
 #. {file} is a file inside the backup.
 #: src/ui/BackupStep.tsx
 #: cli/main.ts
 msgid "{file} is incomplete."
-msgstr ""
+msgstr "{file} 不完整。"
 
 #: src/ui/BackupStep.tsx
 msgid "Reading changes nothing on the radio."
-msgstr ""
+msgstr "读取不会改变电台上的任何内容。"
 
 #: src/ui/BackupStep.tsx
 msgid "Reading the radio…"
-msgstr ""
+msgstr "正在读取电台…"
 
 #: src/ui/BackupStep.tsx
 msgid "Back up again"
-msgstr ""
+msgstr "再次备份"
 
 #: src/ui/BackupStep.tsx
 msgid "Back up again anyway"
-msgstr ""
+msgstr "仍然再次备份"
 
 #: src/ui/BackupStep.tsx
 #: src/ui/FlashStep.tsx
 msgid "Try again"
-msgstr ""
+msgstr "重试"
 
 #: src/ui/BackupStep.tsx
 msgid "Back up now"
-msgstr ""
+msgstr "立即备份"
 
 #. {time} is how long the read takes: "about a minute".
 #: src/ui/BackupStep.tsx
 msgid "Takes {time}."
-msgstr ""
+msgstr "需要{time}。"
 
 #: src/ui/BackupStep.tsx
 msgid "Put the radio in flashing mode again first."
-msgstr ""
+msgstr "请先让电台重新进入刷写模式。"
 
 #: src/ui/BackupStep.tsx
 msgid "Unchecked on this model"
-msgstr ""
+msgstr "尚未在此型号上验证"
 
 #: src/ui/BackupStep.tsx
 #: cli/main.ts
 msgid "Do not unplug or switch off the radio."
-msgstr ""
+msgstr "不要拔线，也不要关闭电台。"
 
 #: src/ui/BackupStep.tsx
 msgid "Skip the backup"
-msgstr ""
+msgstr "跳过备份"
 
 #: src/ui/BackupStep.tsx
 msgid "The page first checks which radio this is, and does not read one it already has again."
-msgstr ""
+msgstr "页面会先检查这是哪一台电台，已经备份过的不会再读一遍。"
 
 #: src/ui/BackupStep.tsx
 msgid "What is in the backup?"
-msgstr ""
+msgstr "备份中有什么？"
 
 #. {holds} says what the backup holds: "the radio’s whole flash memory".
 #: src/ui/BackupStep.tsx
 msgid "The page reads {holds} and saves it as one zip file."
-msgstr ""
+msgstr "页面读取{holds}，并保存为一个 zip 文件。"
 
 #: src/ui/BackupStep.tsx
 msgid "That file is the way back to what the radio runs now: the page can flash it back."
-msgstr ""
+msgstr "这个文件是回到电台当前状态的途径：页面可以把它刷回去。"
 
 #: src/ui/BackupStep.tsx
 msgid "The page cannot write it back. It is a record of what the page could read from your radio, not of everything in it."
-msgstr ""
+msgstr "页面无法把它写回去。它记录的是页面能从你的电台读到的内容，而不是电台中的全部内容。"
 
 #: src/ui/BackupStep.tsx
 #: cli/main.ts
 msgid "Keep it, and keep it private: it is specific to your radio."
-msgstr ""
+msgstr "请妥善保存，并且不要外传：它是你这台电台所特有的。"
 
 #: src/ui/BackupStep.tsx
 msgid "The copy kept in this browser is a convenience. It goes when the browser’s site data is cleared and does not follow you to another computer: the downloaded file is the backup."
-msgstr ""
+msgstr "保留在此浏览器中的副本只是为了方便。清除浏览器的站点数据时它会消失，也不会跟着你到另一台电脑上：下载的文件才是备份。"
 
 #: src/ui/BackupStep.tsx
 msgid "From this read:"
-msgstr ""
+msgstr "本次读取的信息："
 
 #: src/ui/BackupsSection.tsx
 msgid "Backups in this browser"
-msgstr ""
+msgstr "此浏览器中的备份"
 
 #. one stored backup: {date} it was taken, {id} the end of the radio's serial number or "no ID", {size} of the file
 #: src/ui/BackupsSection.tsx
 msgid "{date} · radio {id} · {size}"
-msgstr ""
+msgstr "{date} · 电台 {id} · {size}"
 
 #. {build} is a firmware version's label, {commit} its commit, {date} when it was flashed
 #: src/ui/BackupsSection.tsx
 msgid "Last flashed here: {build} ({commit}), {date}"
-msgstr ""
+msgstr "上次在此处刷写：{build}（{commit}），{date}"
 
 #. {build} is a firmware version's label, {date} when it was flashed
 #: src/ui/BackupsSection.tsx
 msgid "Last flashed here: {build}, {date}"
-msgstr ""
+msgstr "上次在此处刷写：{build}，{date}"
 
 #: src/ui/BackupsSection.tsx
 msgid "Save a copy"
-msgstr ""
+msgstr "保存副本"
 
 #: src/ui/BackupsSection.tsx
 msgctxt "button: flash this backup onto its radio"
 msgid "Restore"
-msgstr ""
+msgstr "恢复"
 
 #: src/ui/BackupsSection.tsx
 msgid "Really forget it?"
-msgstr ""
+msgstr "确定要删除吗？"
 
 #: src/ui/BackupsSection.tsx
 msgctxt "button: delete this stored backup"
 msgid "Forget"
-msgstr ""
+msgstr "删除"
 
 #: src/ui/BackupsSection.tsx
 msgid "Copies kept by this browser. They go when its site data is cleared and do not follow you to another computer: the downloaded file is the backup. Only restore a backup onto the radio it came from."
-msgstr ""
+msgstr "这些是此浏览器保留的副本。清除浏览器的站点数据时它们会消失，也不会跟着你到另一台电脑上：下载的文件才是备份。备份只能恢复到它所来自的那台电台上。"
 
 #: src/ui/BeforeYouStart.tsx
 msgid "Before you start"
-msgstr ""
+msgstr "开始之前"
 
 #: src/ui/BeforeYouStart.tsx
 msgid "What you need"
-msgstr ""
+msgstr "需要准备什么"
 
 #: src/ui/BeforeYouStart.tsx
 msgid "Chrome or Edge on a computer, not a phone or a tablet. The radio’s programming cable. About ten minutes."
-msgstr ""
+msgstr "电脑上的 Chrome 或 Edge，不能是手机或平板。电台的写频线。大约十分钟时间。"
 
 #: src/ui/BeforeYouStart.tsx
 msgid "What flashing changes"
-msgstr ""
+msgstr "刷写会改变什么"
 
 #. the words in “…” quote OpenRTX's English users' guide, which <a> links to
 #: src/ui/BeforeYouStart.tsx
 msgid "The firmware. The OpenRTX <a>users’ guide</a> says it “will just replace your firmware without erasing your codeplug or other settings”. The backup step saves what the page can read first."
-msgstr ""
+msgstr "固件。OpenRTX <a>用户指南</a>中说，它“只会替换你的固件，不会擦除你的写频数据或其他设置”。备份步骤会先保存页面能读到的内容。"
 
 #: src/ui/BeforeYouStart.tsx
 msgid "What does not work yet"
-msgstr ""
+msgstr "哪些功能还不能用"
 
 #: src/ui/BeforeYouStart.tsx
 msgid "OpenRTX does not do everything the original firmware does, and it differs per radio. Look your radio up on the <a>development status</a> page before you flash."
-msgstr ""
+msgstr "原厂固件的功能 OpenRTX 并非都有，而且各电台情况不同。刷写之前，请在<a>开发状态</a>页面上查一下你的电台。"
 
 #: src/ui/BeforeYouStart.tsx
 msgid "How to go back"
-msgstr ""
+msgstr "如何刷回去"
 
 #: src/ui/BeforeYouStart.tsx
 msgid "For most radios: flash the manufacturer’s firmware with the manufacturer’s tool, as for one of its own updates. The flash step says where a radio differs. Where the page can read a radio’s whole memory, the backup step keeps a copy it can flash back."
-msgstr ""
+msgstr "对大多数电台：用厂商的工具刷写厂商的固件，和安装厂商自己的更新一样。个别电台有所不同，刷写步骤中会说明。对于页面能读取整个存储器的电台，备份步骤会保留一份可以刷回去的副本。"
 
 #. {sha} is the short form of a commit, e.g. "commit fa09ad4"
 #: src/ui/BuildFacts.tsx
 msgid "commit {sha}"
-msgstr ""
+msgstr "提交 {sha}"
 
 #. when a backup was taken; {date} is a date and time, e.g. "taken 25 Nov 2026, 11:20"
 #: src/ui/BuildFacts.tsx
 msgid "taken {date}"
-msgstr ""
+msgstr "备份于 {date}"
 
 #. when an OpenRTX release was published; {date} is a date and time
 #: src/ui/BuildFacts.tsx
 msgid "released {date}"
-msgstr ""
+msgstr "发布于 {date}"
 
 #. when a firmware build was made; {date} is a date and time
 #: src/ui/BuildFacts.tsx
 msgid "built {date}"
-msgstr ""
+msgstr "构建于 {date}"
 
 #: src/ui/BuildFacts.tsx
 #: src/ui/FirmwareStep.tsx
 msgid "Release notes"
-msgstr ""
+msgstr "发行说明"
 
 #: src/ui/BuildFacts.tsx
 #: src/ui/FirmwareStep.tsx
 msgid "CI run"
-msgstr ""
+msgstr "CI 运行记录"
 
 #: src/ui/Chooser.tsx
 msgid "Pick the serial port of the programming cable: the entry that goes away when you unplug the cable."
-msgstr ""
+msgstr "选择写频线对应的串口：拔掉写频线时会消失的那一项。"
 
 #: src/ui/Chooser.tsx
 msgid "Pick the radio: it is usually the only entry, and may be listed without a name."
-msgstr ""
+msgstr "选择电台：它通常是唯一的一项，可能没有显示名称。"
 
 #. “Digital Radio in USB mode” is the name the radio gives itself; do not translate it
 #: src/ui/Chooser.tsx
 msgid "Pick the radio: it is usually the only entry, listed as “Digital Radio in USB mode”."
-msgstr ""
+msgstr "选择电台：它通常是唯一的一项，显示为“Digital Radio in USB mode”。"
 
 #. “STM32 BOOTLOADER” is the name the radio gives itself; do not translate it
 #: src/ui/Chooser.tsx
 msgid "Pick the radio: it is usually the only entry, listed as “STM32 BOOTLOADER”."
-msgstr ""
+msgstr "选择电台：它通常是唯一的一项，显示为“STM32 BOOTLOADER”。"
 
 #: src/ui/Chooser.tsx
 msgid "Your browser will show a list of devices."
-msgstr ""
+msgstr "浏览器会显示一个设备列表。"
 
 #: src/ui/Chooser.tsx
 msgid "The cable carries data and is pushed in all the way. Some USB cables only charge."
-msgstr ""
+msgstr "连接线可以传输数据，并且已完全插入。有些 USB 线只能充电。"
 
 #: src/ui/Chooser.tsx
 msgid "The radio is switched on in normal mode, without any key held."
-msgstr ""
+msgstr "电台已在正常模式下开机，没有按住任何按键。"
 
 #: src/ui/Chooser.tsx
 msgid "The radio is in flashing mode. If you are not sure, switch it off and do the flashing mode step again."
-msgstr ""
+msgstr "电台处于刷写模式。如果不确定，请关机并重做“刷写模式”步骤。"
 
 #. “OpenRTX already” is the label of a choice in the backup step; translate it the same way there
 #: src/ui/Chooser.tsx
 msgid "The radio still runs its original firmware. One that already runs OpenRTX cannot be read: answer “OpenRTX already” above."
-msgstr ""
+msgstr "电台仍在运行原厂固件。已经运行 OpenRTX 的电台无法读取：请在上方回答“已是 OpenRTX”。"
 
 #. Zadig is a program's name
 #: src/ui/Chooser.tsx
 msgid "On Windows, the radio needs the WinUSB driver before the browser can see it. Install it once with <a>Zadig</a> while the radio is connected in this mode."
-msgstr ""
+msgstr "在 Windows 上，电台需要先装好 WinUSB 驱动，浏览器才能看到它。在电台以这种模式连接时，用 <a>Zadig</a> 安装一次即可。"
 
 #. "dialout" is the name of a group on Linux; do not translate it
 #: src/ui/Chooser.tsx
 msgid "On Linux, your user needs permission for serial ports: usually membership of the dialout group."
-msgstr ""
+msgstr "在 Linux 上，你的用户需要有串口的访问权限：通常是加入 dialout 组。"
 
 #: src/ui/Chooser.tsx
 msgid "On Linux, your user needs permission for the device: a udev rule that lets you open it."
-msgstr ""
+msgstr "在 Linux 上，你的用户需要有该设备的访问权限：需要一条允许你打开它的 udev 规则。"
 
 #: src/ui/Chooser.tsx
 msgid "No other program has the radio open: programming software, or another tab of this page."
-msgstr ""
+msgstr "没有其他程序占用电台：例如写频软件，或本页面的另一个标签页。"
 
 #: src/ui/Chooser.tsx
 msgid "Radio not in the list?"
-msgstr ""
+msgstr "列表里没有电台？"
 
 #: src/ui/Chooser.tsx
 msgid "Then press the button again."
-msgstr ""
+msgstr "然后再按一次按钮。"
 
 #: src/ui/EnterStep.tsx
 msgid "Reading the radio ended flashing mode. Put the radio in it again."
-msgstr ""
+msgstr "读取电台使刷写模式结束了。请让电台重新进入刷写模式。"
 
 #: src/ui/EnterStep.tsx
 msgid "The keys to hold are shown in gold."
-msgstr ""
+msgstr "需要按住的按键以金色标出。"
 
 #: src/ui/EnterStep.tsx
 msgid "OpenRTX’s documentation does not give the key combination for this radio yet; this is the usual one. If the radio starts in normal mode, check its manual."
-msgstr ""
+msgstr "OpenRTX 的文档尚未给出此电台的按键组合；这里显示的是常见的组合。如果电台以正常模式启动，请查阅它的说明书。"
 
 #: src/ui/EnterStep.tsx
 msgid "It is in flashing mode"
-msgstr ""
+msgstr "已进入刷写模式"
 
 #. {radio} is a radio model, e.g. "TYT MD-UV380"
 #: src/ui/Experimental.tsx
 msgid "Flashing the {radio} from this page is not checked yet."
-msgstr ""
+msgstr "从本页面刷写 {radio} 尚未经过验证。"
 
 #. {radio} is a radio model, {tool} the name of a program
 #: src/ui/Experimental.tsx
 msgid "Nobody has confirmed a flash from this page on a real {radio}. If a flash goes wrong, the radio can be left without working firmware until it is flashed again, from this page or with <a>{tool}</a>, the tool that recovers it."
-msgstr ""
+msgstr "还没有人确认过从本页面在真实的 {radio} 上刷写成功。如果刷写出错，电台可能没有可用的固件，直到再次刷写为止：可以从本页面刷写，也可以用 <a>{tool}</a>，它是能救回电台的工具。"
 
 #: src/ui/Experimental.tsx
 msgid "If this is the first radio you flash, you may prefer to wait until this model is checked."
-msgstr ""
+msgstr "如果这是你刷写的第一台电台，不妨等到此型号通过验证之后再刷。"
 
 #: src/ui/Experimental.tsx
 msgid "I can recover my radio: turn on experimental flashing"
-msgstr ""
+msgstr "我能救回我的电台：开启实验性刷写"
 
 #. {build} is a build's name ("v0.4.2", a file name), {names} a list of file names.
 #: src/ui/FirmwareStep.tsx
 msgid "{build} has no file for the {radio}. It contains: {names}."
-msgstr ""
+msgstr "{build} 中没有适用于 {radio} 的文件。其中包含：{names}。"
 
 #: src/ui/FirmwareStep.tsx
 msgid "{build} has no file for the {radio}. It contains: nothing."
-msgstr ""
+msgstr "{build} 中没有适用于 {radio} 的文件。其中什么也没有。"
 
 #. {model} and {radio} are radio models.
 #: src/ui/FirmwareStep.tsx
 msgid "This is a backup of a {model}, not of the {radio}."
-msgstr ""
+msgstr "这是 {model} 的备份，不是 {radio} 的备份。"
 
 #: src/ui/FirmwareStep.tsx
 msgid "This backup was read through the radio’s original firmware. It is a record of what the page could read from the radio; this page cannot write it back."
-msgstr ""
+msgstr "此备份是通过电台的原厂固件读取的。它记录的是页面能从电台读到的内容；本页面无法把它写回去。"
 
 #: src/ui/FirmwareStep.tsx
 msgid "This backup is incomplete, so the page will not write it back."
-msgstr ""
+msgstr "此备份不完整，因此页面不会把它写回去。"
 
 #: src/ui/FirmwareStep.tsx
 msgctxt "badge on a file that was loaded"
 msgid "Not usable"
-msgstr ""
+msgstr "不可用"
 
 #: src/ui/FirmwareStep.tsx
 msgctxt "badge on a file that was loaded"
 msgid "Loaded"
-msgstr ""
+msgstr "已载入"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Choose another"
-msgstr ""
+msgstr "另选一个"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Write the repository as owner/name, for example OpenRTX/OpenRTX."
-msgstr ""
+msgstr "请按 owner/name 的形式填写仓库，例如 OpenRTX/OpenRTX。"
 
 #: src/ui/FirmwareStep.tsx
 msgid "{file} is not the build zip. Download it with the link above first."
-msgstr ""
+msgstr "{file} 不是构建 zip。请先用上面的链接下载。"
 
 #. {file} is the file that was dropped, {build} the build's name ("PR #588"), {artifact}.zip the file GitHub offers.
 #: src/ui/FirmwareStep.tsx
 msgid "{file} is not the zip of {build}: its SHA-256 is not the one GitHub lists for {artifact}.zip of that build. It was not loaded. Download the zip again with the link above, and drop that one."
-msgstr ""
+msgstr "{file} 不是 {build} 的 zip：它的 SHA-256 与 GitHub 为该构建的 {artifact}.zip 列出的值不同。文件没有载入。请用上面的链接重新下载 zip，再把下载到的文件拖放进来。"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Repository"
-msgstr ""
+msgstr "仓库"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Branch or pull request"
-msgstr ""
+msgstr "分支或拉取请求"
 
 #: src/ui/FirmwareStep.tsx
 msgid "my-branch, #588 or a GitHub link"
-msgstr ""
+msgstr "my-branch、#588 或 GitHub 链接"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Looking…"
-msgstr ""
+msgstr "正在查找…"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Find build"
-msgstr ""
+msgstr "查找构建"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Leave the repository empty for OpenRTX itself, or name a fork that builds with the project’s GitHub workflow."
-msgstr ""
+msgstr "仓库留空表示 OpenRTX 本身；也可以填写一个使用项目 GitHub 工作流进行构建的 fork。"
 
 #. {build} is the build's name ("PR #588"), {commit} a short commit hash, {date} a date and time.
 #: src/ui/FirmwareStep.tsx
 msgid "Found <a>{build}</a> <s>· commit <code>{commit}</code> · built {date}</s>"
-msgstr ""
+msgstr "已找到 <a>{build}</a> <s>· 提交 <code>{commit}</code> · 构建于 {date}</s>"
 
 #: src/ui/FirmwareStep.tsx
 msgid "This build has no file for the {radio}."
-msgstr ""
+msgstr "此构建中没有适用于 {radio} 的文件。"
 
 #: src/ui/FirmwareStep.tsx
 msgid "GitHub keeps a build’s files for a limited time and has deleted these. Push to the branch again or re-run the workflow to get new ones."
-msgstr ""
+msgstr "GitHub 只在有限的时间内保留构建的文件，这些文件已被删除。请再次向该分支推送，或重新运行工作流，以生成新的文件。"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Browsers cannot fetch GitHub build files for a page, so there are two steps:"
-msgstr ""
+msgstr "浏览器无法替页面获取 GitHub 的构建文件，因此需要两步："
 
 #. {name}.zip is a file name, {size} its size ("1.2 MB").
 #: src/ui/FirmwareStep.tsx
 msgid "<a>Download {name}.zip</a> <s>({size}, opens in a new tab)</s>"
-msgstr ""
+msgstr "<a>下载 {name}.zip</a> <s>（{size}，在新标签页中打开）</s>"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Drop it here. The page checks that it is the zip of this build."
-msgstr ""
+msgstr "把它拖放到这里。页面会检查它是不是此构建的 zip。"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Drop {name}.zip here"
-msgstr ""
+msgstr "把 {name}.zip 拖放到这里"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Checked: this is the zip GitHub lists for the build (SHA-256)."
-msgstr ""
+msgstr "已验证：这就是 GitHub 为该构建列出的 zip（SHA-256）。"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Could not be checked: GitHub lists no SHA-256 for this build’s zip, so the page cannot tell whether this is it."
-msgstr ""
+msgstr "无法验证：GitHub 没有为此构建的 zip 列出 SHA-256，因此页面无法判断这是不是那个文件。"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Could not read {file}."
-msgstr ""
+msgstr "无法读取 {file}。"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Drop a firmware file, a build zip or a backup here"
-msgstr ""
+msgstr "把固件文件、构建 zip 或备份拖放到这里"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Loading…"
-msgstr ""
+msgstr "正在载入…"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Not bundled with this copy of the site"
-msgstr ""
+msgstr "未随本站点副本一同提供"
 
 #. {radio} is a radio model, {build} a build's name ("v0.4.2"), {commit} a short commit hash.
 #: src/ui/FirmwareStep.tsx
 msgid "Last flashed here onto a {radio}: {build} ({commit}), {date}."
-msgstr ""
+msgstr "上次在此处刷写到 {radio}：{build}（{commit}），{date}。"
 
 #. {radio} is a radio model, {build} a build's name ("v0.4.2").
 #: src/ui/FirmwareStep.tsx
 msgid "Last flashed here onto a {radio}: {build}, {date}."
-msgstr ""
+msgstr "上次在此处刷写到 {radio}：{build}，{date}。"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Current release"
-msgstr ""
+msgstr "当前发行版"
 
 #: src/ui/FirmwareStep.tsx
 msgctxt "badge on the current release"
 msgid "Recommended"
-msgstr ""
+msgstr "推荐"
 
 #: src/ui/FirmwareStep.tsx
 msgid "None for this radio yet"
-msgstr ""
+msgstr "此电台暂无发行版"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Use the development build"
-msgstr ""
+msgstr "使用开发版构建"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Development build"
-msgstr ""
+msgstr "开发版构建"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Not built for this radio"
-msgstr ""
+msgstr "未为此电台构建"
 
 #. {date} is when the development build was made.
 #: src/ui/FirmwareStep.tsx
 msgid "{date} · newest changes, less tested"
-msgstr ""
+msgstr "{date} · 包含最新改动，测试较少"
 
 #: src/ui/FirmwareStep.tsx
 msgctxt "firmware from somewhere else"
 msgid "Other"
-msgstr ""
+msgstr "其他"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Choose…"
-msgstr ""
+msgstr "选择…"
 
 #: src/ui/FirmwareStep.tsx
 msgid "A past release, a branch, a pull request, a fork, or a file"
-msgstr ""
+msgstr "以往的发行版、分支、拉取请求、fork 或文件"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Where the firmware comes from"
-msgstr ""
+msgstr "固件来源"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Past release"
-msgstr ""
+msgstr "以往的发行版"
 
 #: src/ui/FirmwareStep.tsx
 msgctxt "where the firmware comes from"
 msgid "File"
-msgstr ""
+msgstr "文件"
 
 #: src/ui/FirmwareStep.tsx
 msgctxt "label of the list of past releases"
 msgid "Release"
-msgstr ""
+msgstr "发行版"
 
 #: src/ui/FirmwareStep.tsx
 msgid "Choose a release…"
-msgstr ""
+msgstr "选择发行版…"
 
 #. {release} is a release's name ("v0.4.1"), {date} its date.
 #: src/ui/FirmwareStep.tsx
 msgid "{release} · {date} · not built for this radio"
-msgstr ""
+msgstr "{release} · {date} · 未为此电台构建"
 
 #: src/ui/FirmwareStep.tsx
 msgid "No earlier release has a build for the {radio}."
-msgstr ""
+msgstr "更早的发行版中没有适用于 {radio} 的构建。"
 
 #: src/ui/FlashStep.tsx
 msgid "Download {file}"
-msgstr ""
+msgstr "下载 {file}"
 
 #. {build} is a build's name ("v0.4.2", "PR #588"), {radio} a radio model.
 #. heads what is about to be written: {build} names a release or a build ("v0.4.5"), {radio} is the radio's name
 #: src/ui/FlashStep.tsx
 #: cli/main.ts
 msgid "{build} for the {radio}"
-msgstr ""
+msgstr "适用于 {radio} 的 {build}"
 
 #: src/ui/FlashStep.tsx
 #: cli/main.ts
 msgid "This is a backup. Only restore it onto the radio it came from."
-msgstr ""
+msgstr "这是一份备份。只能把它恢复到它所来自的那台电台上。"
 
 #. {file} is a file name, {what} what the file is ("DSP image"), {address} a flash address in hex.
 #: src/ui/FlashStep.tsx
 msgid "<code>{file}</code> · {size} · the {what}, written at 0x{address} in the same run"
-msgstr ""
+msgstr "<code>{file}</code> · {size} · {what}，在同一次操作中写入 0x{address}"
 
 #. {companion} and {file} are file names, {what} what the missing file is ("DSP image").
 #: src/ui/FlashStep.tsx
 msgid "This build has no {companion}. OpenRTX on the {radio} needs its {what} as well as {file}: without it the radio starts with a black screen. Use the build zip, which has both, unless this radio already runs OpenRTX."
-msgstr ""
+msgstr "此构建中没有 {companion}。{radio} 上的 OpenRTX 除了 {file} 之外还需要{what}：缺少它，电台开机后会黑屏。请使用同时包含两者的构建 zip，除非此电台已经在运行 OpenRTX。"
 
 #. {build} is a build's name ("v0.4.2").
 #: src/ui/FlashStep.tsx
 msgid "{build} is what this browser last flashed onto this radio, on {date}. Flashing it again changes nothing unless that flash went wrong."
-msgstr ""
+msgstr "{build} 就是此浏览器上次（{date}）刷写到这台电台的版本。除非那次刷写出了问题，否则再刷一次不会有任何变化。"
 
 #. {build} is a build's name ("v0.4.2"), {radio} a radio model.
 #: src/ui/FlashStep.tsx
 msgid "{build} is what this browser last flashed onto a {radio}, on {date}. Flashing it again changes nothing unless that flash went wrong."
-msgstr ""
+msgstr "{build} 就是此浏览器上次（{date}）刷写到 {radio} 的版本。除非那次刷写出了问题，否则再刷一次不会有任何变化。"
 
 #: src/ui/FlashStep.tsx
 msgid "Download the file and copy it onto the USB drive that appeared."
-msgstr ""
+msgstr "下载文件，并把它复制到出现的 USB 磁盘上。"
 
 #. {api} is the name of a browser feature: WebUSB, Web Serial or WebHID.
 #: src/ui/FlashStep.tsx
 msgid "This browser has no {api}, which the page needs to talk to this radio. Use Chrome or Edge on a computer, or flash it yourself with the file below."
-msgstr ""
+msgstr "此浏览器不支持 {api}，而页面需要它才能与此电台通信。请在电脑上使用 Chrome 或 Edge，或者用下面的文件自行刷写。"
 
 #: src/ui/FlashStep.tsx
 msgctxt "badge: flashing this radio was checked on hardware"
 msgid "Checked"
-msgstr ""
+msgstr "已验证"
 
 #. {details} lists the firmware version, the computer and the date of the check.
 #: src/ui/FlashStep.tsx
 msgid "Checked on a real radio: {details}."
-msgstr ""
+msgstr "已在真实电台上验证：{details}。"
 
 #: src/ui/FlashStep.tsx
 msgctxt "badge: flashing this radio was not checked on hardware"
 msgid "Not checked yet"
-msgstr ""
+msgstr "尚未验证"
 
 #: src/ui/FlashStep.tsx
 msgid "Experimental flashing is on."
-msgstr ""
+msgstr "实验性刷写已开启。"
 
 #: src/ui/FlashStep.tsx
 msgctxt "button: turn experimental flashing off"
 msgid "Turn off"
-msgstr ""
+msgstr "关闭"
 
 #: src/ui/FlashStep.tsx
 msgid "The radio was partly written. It may not start until a flash completes: put it in flashing mode again and try again."
-msgstr ""
+msgstr "电台只写入了一部分。在完成一次完整的刷写之前，它可能无法启动：请让它重新进入刷写模式，然后再试。"
 
 #: src/ui/FlashStep.tsx
 msgid "Nothing was written to the radio."
-msgstr ""
+msgstr "未向电台写入任何内容。"
 
 #. {build} describes the build: "v0.4.2, commit feedc0d, built 20 Nov 2026".
 #: src/ui/FlashStep.tsx
 msgid "Done. The {radio} now holds <b>{build}</b>."
-msgstr ""
+msgstr "完成。{radio} 现在装的是 <b>{build}</b>。"
 
 #. {after} is a whole sentence: what to do with this radio after a flash.
 #: src/ui/FlashStep.tsx
 msgid "Next: {after}"
-msgstr ""
+msgstr "下一步：{after}"
 
 #. {after} is a whole sentence: what to do with this radio after a flash.
 #: src/ui/FlashStep.tsx
 msgid "Next: {after} It should start OpenRTX."
-msgstr ""
+msgstr "下一步：{after}它应当会启动 OpenRTX。"
 
 #: src/ui/FlashStep.tsx
 msgid "The <a>users’ guide</a> covers the screens, the menus and M17."
-msgstr ""
+msgstr "<a>用户指南</a>介绍了各个界面、菜单和 M17。"
 
 #. {tool} is the name of a program, such as radio_tool. “Flash again” is the button below.
 #: src/ui/FlashStep.tsx
 msgid "If the radio does not start: put it in flashing mode again and press “Flash again”. The way back is the manufacturer’s firmware, written with <a>{tool}</a>, or a backup this page took: restore it from the Backups list below."
-msgstr ""
+msgstr "如果电台无法启动：让它重新进入刷写模式，然后按“再次刷写”。退路是用 <a>{tool}</a> 写入厂商的固件，或者使用本页面做过的备份：从下方的备份列表中恢复。"
 
 #. {tool} is the name of a program, such as radio_tool. “Flash again” is the button below.
 #: src/ui/FlashStep.tsx
 msgid "If the radio does not start: put it in flashing mode again and press “Flash again”. The way back is the manufacturer’s firmware, written with <a>{tool}</a>."
-msgstr ""
+msgstr "如果电台无法启动：让它重新进入刷写模式，然后按“再次刷写”。退路是用 <a>{tool}</a> 写入厂商的固件。"
 
 #: src/ui/FlashStep.tsx
 msgid "On Windows the radio needs the WinUSB driver before the browser can see it. Install it once with <a>Zadig</a> while the radio is in flashing mode."
-msgstr ""
+msgstr "在 Windows 上，电台需要先装好 WinUSB 驱动，浏览器才能看到它。在电台处于刷写模式时，用 <a>Zadig</a> 安装一次即可。"
 
 #: src/ui/FlashStep.tsx
 msgid "Flash another {radio}"
-msgstr ""
+msgstr "再刷写一台 {radio}"
 
 #: src/ui/FlashStep.tsx
 msgid "Flashing…"
-msgstr ""
+msgstr "正在刷写…"
 
 #: src/ui/FlashStep.tsx
 msgid "Connect and flash"
-msgstr ""
+msgstr "连接并刷写"
 
 #: src/ui/FlashStep.tsx
 msgid "Flash again"
-msgstr ""
+msgstr "再次刷写"
 
 #: src/ui/FlashStep.tsx
 msgid "Do not unplug or switch off the radio, and keep this tab open."
-msgstr ""
+msgstr "不要拔线，不要关闭电台，并保持此标签页打开。"
 
 #: src/ui/FlashStep.tsx
 msgid "Did the radio start OpenRTX? Your answer helps get the {radio} checked."
-msgstr ""
+msgstr "电台启动 OpenRTX 了吗？你的回答有助于让 {radio} 通过验证。"
 
 #: src/ui/FlashStep.tsx
 msgid "Yes, report that it worked"
-msgstr ""
+msgstr "是，报告刷写成功"
 
 #: src/ui/FlashStep.tsx
 msgid "No, report a problem"
-msgstr ""
+msgstr "否，报告问题"
 
 #: src/ui/FlashStep.tsx
 msgid "Not working?"
-msgstr ""
+msgstr "不成功？"
 
 #: src/ui/FlashStep.tsx
 msgid "Report a problem"
-msgstr ""
+msgstr "报告问题"
 
 #: src/ui/FlashStep.tsx
 msgid "Use another tool instead"
-msgstr ""
+msgstr "改用其他工具"
 
 #: src/ui/FlashStep.tsx
 msgid "Download the .bin file and write it with one of these:"
-msgstr ""
+msgstr "下载 .bin 文件，并用以下工具之一写入："
 
 #. {tool} is the name of a program, such as radio_tool.
 #: src/ui/FlashStep.tsx
 msgid "Download the file and write it with <a>{tool}</a>."
-msgstr ""
+msgstr "下载文件，并用 <a>{tool}</a> 写入。"
 
 #. where the reader is, on a narrow screen: "Step 2 of 5 · Firmware"; {title} is the step's name
 #: src/ui/ProgressRail.tsx
 msgid "Step {n} of {total} · {title}"
-msgstr ""
+msgstr "第 {n} 步，共 {total} 步 · {title}"
 
 #. what a screen reader calls the list of the page's steps
 #. what a screen reader calls the progress bar of a read or a write
 #: src/ui/ProgressRail.tsx
 #: src/ui/common.tsx
 msgid "Progress"
-msgstr ""
+msgstr "进度"
 
 #: src/ui/RadioPicker.tsx
 msgctxt "filter: radios of every maker"
 msgid "All"
-msgstr ""
+msgstr "全部"
 
 #: src/ui/RadioPicker.tsx
 msgid "Maker"
-msgstr ""
+msgstr "厂商"
 
 #: src/ui/RadioPicker.tsx
 msgid "M17 without a hardware mod"
-msgstr ""
+msgstr "无需硬件改装即可使用 M17"
 
 #: src/ui/RadioPicker.tsx
 msgid "Every radio here runs OpenRTX. Some need a small hardware modification before they can use M17 digital voice; each card says which, from the <a>M17 page</a>."
-msgstr ""
+msgstr "这里的每款电台都能运行 OpenRTX。其中一些需要先做一处小的硬件改装，才能使用 M17 数字语音；每张卡片上都依据 <a>M17 页面</a>注明了是哪种情况。"
 
 #: src/ui/RadioPicker.tsx
 msgid "No radio matches."
-msgstr ""
+msgstr "没有符合条件的电台。"
 
 #: src/ui/RadioPicker.tsx
 msgid "Show all radios"
-msgstr ""
+msgstr "显示所有电台"
 
 #. heading of the folded group of radios OpenRTX has not released firmware for; {n} is how many it holds
 #: src/ui/RadioPicker.tsx
 msgid "No release yet ({n})"
-msgstr ""
+msgstr "尚无发行版（{n}）"
 
 #: src/ui/RadioPicker.tsx
 msgid "OpenRTX has not released firmware for these radios yet. They take a development build, or a file you bring."
-msgstr ""
+msgstr "OpenRTX 尚未为这些电台发布固件。它们可以使用开发版构建，或你自备的文件。"
 
 #. on the button that copied the report, once it has
 #: src/ui/Report.tsx
 msgid "Copied"
-msgstr ""
+msgstr "已复制"
 
 #: src/ui/Report.tsx
 msgid "This browser would not copy it"
-msgstr ""
+msgstr "此浏览器不允许复制"
 
 #: src/ui/Report.tsx
 msgid "Copy report"
-msgstr ""
+msgstr "复制报告"
 
 #: src/ui/Report.tsx
 msgid "The report opens on the project’s issue tracker, where you can read and change it before you send it. It is public once sent. The page sends nothing by itself."
-msgstr ""
+msgstr "报告会在项目的问题跟踪器中打开，发送之前你可以查看和修改。发送之后即为公开内容。页面本身不会发送任何内容。"
 
 #: src/ui/Report.tsx
 msgid "Still failing? What to check, and how to report it"
-msgstr ""
+msgstr "仍然失败？要检查什么，以及如何报告"
 
 #: src/ui/Report.tsx
 msgid "Report this"
-msgstr ""
+msgstr "报告此问题"
 
 #: src/ui/common.tsx
 msgctxt "what pressing a folded step does"
 msgid "open"
-msgstr ""
+msgstr "展开"
 
 #: src/ui/common.tsx
 msgid "Choose a file"
-msgstr ""
+msgstr "选择文件"
 
 #: cli/args.ts
 msgid "the radios, or what one of them needs"
-msgstr ""
+msgstr "电台列表，或某款电台所需的条件"
 
 #: cli/args.ts
 msgid "the releases and the development build"
-msgstr ""
+msgstr "发行版和开发版构建"
 
 #: cli/args.ts
 msgid "save a radio's firmware files"
-msgstr ""
+msgstr "保存某款电台的固件文件"
 
 #: cli/args.ts
 msgid "read the radio into a backup zip"
-msgstr ""
+msgstr "把电台读取为备份 zip"
 
 #: cli/args.ts
 msgid "write firmware, or a backup zip, to the radio"
-msgstr ""
+msgstr "把固件或备份 zip 写入电台"
 
 #: cli/args.ts
 msgid "the serial ports on this computer"
-msgstr ""
+msgstr "这台电脑上的串口"
 
 #: cli/args.ts
 msgid "let this computer reach radios without sudo (Linux)"
-msgstr ""
+msgstr "让这台电脑无需 sudo 即可访问电台（Linux）"
 
 #: cli/args.ts
 msgid "openrtx-flasher: back up and flash radios with OpenRTX from a terminal."
-msgstr ""
+msgstr "openrtx-flasher：在终端中备份电台并刷写 OpenRTX。"
 
 #. <radio> and "radios" are words of the command line and stay as they are
 #: cli/args.ts
 msgid "<radio> is a name from \"radios\", such as c62 or mduv3x0."
-msgstr ""
+msgstr "<radio> 是“radios”列出的名称，例如 c62 或 mduv3x0。"
 
 #. <firmware> is a word of the command line and stays as it is
 #: cli/args.ts
 msgid "<firmware> is one of:"
-msgstr ""
+msgstr "<firmware> 可以是："
 
 #: cli/args.ts
 msgid "the current release"
-msgstr ""
+msgstr "当前发行版"
 
 #: cli/args.ts
 msgid "a past release"
-msgstr ""
+msgstr "以往的发行版"
 
 #: cli/args.ts
 msgid "the development build (the latest CI build of master)"
-msgstr ""
+msgstr "开发版构建（master 的最新 CI 构建）"
 
 #. a list of examples of what can be typed; 588 is a pull request's number
 #: cli/args.ts
 msgid "588, my-branch, owner:branch, or a github.com pull request or branch address"
-msgstr ""
+msgstr "588、my-branch、owner:branch，或 github.com 上拉取请求或分支的地址"
 
 #: cli/args.ts
 msgid "the CI build of a pull request, branch or fork"
-msgstr ""
+msgstr "拉取请求、分支或 fork 的 CI 构建"
 
 #. one of the things <firmware> can be, in a list: "a file" on this computer
 #: cli/args.ts
 msgid "a file"
-msgstr ""
+msgstr "文件"
 
 #. one of the things <firmware> can be, in a list: "a file" on this computer
 #: cli/args.ts
 msgid "firmware, a CI zip, or a backup zip made by \"backup\" or the web page"
-msgstr ""
+msgstr "固件、CI zip，或由“backup”或网页生成的备份 zip"
 
 #: cli/args.ts
 msgid "Options:"
-msgstr ""
+msgstr "选项："
 
 #: cli/args.ts
 msgid "the serial port the radio is on (RT-4D, C62); see \"ports\""
-msgstr ""
+msgstr "电台所在的串口（RT-4D、C62）；参见“ports”"
 
 #: cli/args.ts
 msgid "where \"backup\" and \"fetch\" save (default: this folder)"
-msgstr ""
+msgstr "“backup”和“fetch”的保存位置（默认：当前文件夹）"
 
 #: cli/args.ts
 msgid "back up a radio that already has a backup in --out"
-msgstr ""
+msgstr "即使 --out 中已有该电台的备份，也再次备份"
 
 #: cli/args.ts
 msgid "do not ask before writing"
-msgstr ""
+msgstr "写入前不询问"
 
 #: cli/args.ts
 msgid "go on with a radio nobody has checked this tool on"
-msgstr ""
+msgstr "对尚无人用本工具验证过的电台继续操作"
 
 #: cli/args.ts
 msgid "where firmware comes from (default OpenRTX/OpenRTX)"
-msgstr ""
+msgstr "固件来源（默认 OpenRTX/OpenRTX）"
 
 #: cli/args.ts
 msgid "use this cskburn for the C62 instead of the pinned download"
-msgstr ""
+msgstr "对 C62 使用这个 cskburn，而不是下载指定版本"
 
 #. fail, protected, wrongmode and slow are values to type and stay as they are
 #: cli/args.ts
 msgid "simulated radio, no hardware: fail, protected, wrongmode or slow"
-msgstr ""
+msgstr "模拟电台，不需要硬件：fail、protected、wrongmode 或 slow"
 
 #: cli/args.ts
 msgid "\"setup\": print the udev rule file and change nothing"
-msgstr ""
+msgstr "“setup”：只打印 udev 规则文件，不做任何更改"
 
 #. {languages} is a list of language codes: en, es, fr
 #: cli/args.ts
 msgid "the language to speak ({languages}); default: this computer's"
-msgstr ""
+msgstr "使用的语言（{languages}）；默认：这台电脑的语言"
 
 #. two lines of at most 80 characters; break the translation where it fits
 #: cli/args.ts
@@ -2929,155 +2929,157 @@ msgid ""
 "Listing and release files need no login. GitHub only gives CI builds to logged-in\n"
 "users: without GITHUB_TOKEN they are downloaded through nightly.link instead."
 msgstr ""
+"列出信息和下载发行版文件无需登录。GitHub 只向已登录用户提供 CI 构建：\n"
+"没有 GITHUB_TOKEN 时，会改为通过 nightly.link 下载。"
 
 #: cli/args.ts
 msgid "There is no \"{name}\" command."
-msgstr ""
+msgstr "没有“{name}”这个命令。"
 
 #: cli/args.ts
 msgid "\"backup\" needs a radio."
-msgstr ""
+msgstr "“backup”需要指定电台。"
 
 #. {name} is the command that was typed: fetch or flash
 #: cli/args.ts
 msgid "\"{name}\" needs a radio and a firmware."
-msgstr ""
+msgstr "“{name}”需要指定电台和固件。"
 
 #. {name} is a command and {word} is the first word typed after everything the command takes
 #: cli/args.ts
 msgid "\"{name}\" does not take \"{word}\"."
-msgstr ""
+msgstr "“{name}”不接受“{word}”。"
 
 #. {folder} is a folder's path and {why} is the operating system's reason, in its own words
 #: cli/backups.ts
 msgid "Backups cannot be saved in {folder}: {why}. Nothing was read. Name another folder with --out."
-msgstr ""
+msgstr "无法把备份保存到 {folder}：{why}。未读取任何内容。请用 --out 指定另一个文件夹。"
 
 #: cli/bin.ts
 msgid "Downloading cskburn {version} from LISTENAI (once)"
-msgstr ""
+msgstr "正在从 LISTENAI 下载 cskburn {version}（只需一次）"
 
 #. {why} is the reason as the network library gives it
 #: cli/cskburn.ts
 msgid "Could not download cskburn ({why}). Check your connection, or name a cskburn you already have with --cskburn."
-msgstr ""
+msgstr "无法下载 cskburn（{why}）。请检查网络连接，或用 --cskburn 指定你已有的 cskburn。"
 
 #. {actual} is a checksum, 64 hex digits
 #: cli/cskburn.ts
 msgid "The cskburn download does not match its checksum (got {actual}), so it was not used."
-msgstr ""
+msgstr "下载的 cskburn 与其校验和不符（得到 {actual}），因此没有使用。"
 
 #: cli/cskburn.ts
 msgid "Could not unpack the cskburn download. Install cskburn yourself and name it with --cskburn."
-msgstr ""
+msgstr "无法解压下载的 cskburn。请自行安装 cskburn，并用 --cskburn 指定它。"
 
 #: cli/cskburn.ts
 msgid "The simulated C62 runs the WebAssembly build of cskburn, and this computer has none. In a checkout of the project, \"npm run vendor\" builds it."
-msgstr ""
+msgstr "模拟的 C62 运行 cskburn 的 WebAssembly 构建，而这台电脑上没有。在项目的检出目录中，“npm run vendor”可以构建它。"
 
 #. {what} names a file and the build it is from: "openrtx_c62.bin of v0.4.5"
 #: cli/firmware.ts
 msgid "Downloading {what}"
-msgstr ""
+msgstr "正在下载 {what}"
 
 #. {what} names a file and the build it is from: "openrtx_c62.bin of v0.4.5"
 #: cli/firmware.ts
 msgid "Could not download {what}. Check your connection and try again."
-msgstr ""
+msgstr "无法下载 {what}。请检查网络连接后再试。"
 
 #. {what} names a file and the build it is from: "openrtx_c62.bin of v0.4.5"
 #: cli/firmware.ts
 msgid "Could not download {what} (HTTP {status})."
-msgstr ""
+msgstr "无法下载 {what}（HTTP {status}）。"
 
 #. {what} names a file and the build it is from: "openrtx_c62.bin of v0.4.5"
 #: cli/firmware.ts
 msgid "{what} is not the file GitHub described, so it was not used."
-msgstr ""
+msgstr "{what} 不是 GitHub 所描述的文件，因此没有使用。"
 
 #. {why} is the operating system's reason, in its own words
 #: cli/firmware.ts
 msgid "The download could not be kept in the cache ({why}); it is used all the same."
-msgstr ""
+msgstr "下载的文件无法保存到缓存中（{why}）；仍会照常使用。"
 
 #: cli/firmware.ts
 msgid "\"{text}\" is not a repository. Write it as owner/name."
-msgstr ""
+msgstr "“{text}”不是仓库。请按 owner/name 的形式填写。"
 
 #. {build} names a CI build, such as "pull request #588"; {radio} is a radio's name
 #: cli/firmware.ts
 msgid "The build of {build} has no firmware for the {radio}."
-msgstr ""
+msgstr "{build} 的构建中没有适用于 {radio} 的固件。"
 
 #: cli/firmware.ts
 msgid "GitHub no longer keeps the build of {build}. Run it again, or pick another."
-msgstr ""
+msgstr "GitHub 已不再保留 {build} 的构建。请重新运行它，或另选一个。"
 
 #. names a download, as in "Downloading {file} of {build} from GitHub"; {build} is such as "pull request #588"
 #: cli/firmware.ts
 msgid "{file} of {build} from GitHub"
-msgstr ""
+msgstr "{build} 的 {file}（来自 GitHub）"
 
 #. names a download, as in "Downloading {file} of {build} through …"; {build} is such as "pull request #588"
 #: cli/firmware.ts
 msgid "{file} of {build} through nightly.link (GitHub wants a login for CI builds; set GITHUB_TOKEN to use yours)"
-msgstr ""
+msgstr "{build} 的 {file}（通过 nightly.link；GitHub 要求登录才能获取 CI 构建，设置 GITHUB_TOKEN 可使用你自己的登录）"
 
 #: cli/firmware.ts
 msgid "{repo} has no release with firmware."
-msgstr ""
+msgstr "{repo} 中没有带固件的发行版。"
 
 #: cli/firmware.ts
 msgid "There is no file {file}."
-msgstr ""
+msgstr "文件 {file} 不存在。"
 
 #: cli/firmware.ts
 msgid "{repo} has no release {release}."
-msgstr ""
+msgstr "{repo} 中没有发行版 {release}。"
 
 #. names a download, as in "Downloading {file} of {build}"; {build} is a release or a build, such as "v0.4.5"
 #: cli/firmware.ts
 msgid "{file} of {build}"
-msgstr ""
+msgstr "{build} 的 {file}"
 
 #. {done} and {total} are sizes such as "120 KB"
 #: cli/io.ts
 msgid "Reading {done} of {total} ({percent}%)"
-msgstr ""
+msgstr "正在读取 {done} / {total}（{percent}%）"
 
 #: cli/io.ts
 msgid "Erasing ({percent}%)"
-msgstr ""
+msgstr "正在擦除（{percent}%）"
 
 #. {done} and {total} are sizes such as "120 KB"
 #: cli/io.ts
 msgid "Writing {done} of {total} ({percent}%)"
-msgstr ""
+msgstr "正在写入 {done} / {total}（{percent}%）"
 
 #. {done} and {total} are sizes such as "120 KB"
 #: cli/io.ts
 msgid "Checking what was written {done} of {total} ({percent}%)"
-msgstr ""
+msgstr "正在核对写入的内容 {done} / {total}（{percent}%）"
 
 #. {asked} is what was typed after --lang; {languages} is a list of language codes: en, es, fr
 #: cli/locale.ts
 msgid "There is no language \"{asked}\". --lang takes one of: {languages}."
-msgstr ""
+msgstr "没有“{asked}”这种语言。--lang 可以是：{languages}。"
 
 #. {platform} is the computer's kind as Node names it: linux-arm64
 #: cli/main.ts
 msgid "There is no ready-made cskburn for this computer ({platform}). Build it from https://github.com/LISTENAI/cskburn and name it with --cskburn."
-msgstr ""
+msgstr "没有适用于这台电脑（{platform}）的现成 cskburn。请从 https://github.com/LISTENAI/cskburn 自行构建，并用 --cskburn 指定它。"
 
 #. {file} is the path of the udev rule file
 #: cli/main.ts
 msgid "{file} is from another version of this tool; this one replaces it."
-msgstr ""
+msgstr "{file} 来自本工具的另一个版本；当前版本会替换它。"
 
 #. {file} is the path of the udev rule file, which is printed below this
 #: cli/main.ts
 msgid "Linux gives a new USB device to root. A udev rule hands radios in flashing mode to whoever is logged in at this computer, so this tool can reach them as you. It is one file, {file}:"
-msgstr ""
+msgstr "Linux 会把新接入的 USB 设备交给 root。udev 规则可以把处于刷写模式的电台交给在这台电脑上登录的用户，这样本工具就能以你的身份访问它们。只需要一个文件，{file}："
 
 #. two lines of at most 100 characters; break the translation where it fits
 #: cli/main.ts
@@ -3085,23 +3087,25 @@ msgid ""
 "Installing it takes three commands: copy the file into place, reload the rules, apply them to\n"
 "devices already connected."
 msgstr ""
+"安装它需要三条命令：把文件复制到位，重新加载规则，再把规则应用到\n"
+"已连接的设备上。"
 
 #: cli/main.ts
 msgid "Run them now? sudo asks for your password."
-msgstr ""
+msgstr "现在运行这些命令吗？sudo 会询问你的密码。"
 
 #. {file} is the path of a copy of the udev rule file
 #: cli/main.ts
 msgid "Nothing was changed. Run the commands above yourself, then try again. {file} holds the file."
-msgstr ""
+msgstr "未做任何更改。请自行运行上面的命令，然后再试。文件保存在 {file}。"
 
 #: cli/main.ts
 msgid "That failed (exit code {code}), and the rest was not run."
-msgstr ""
+msgstr "该命令失败（退出码 {code}），其余命令没有运行。"
 
 #: cli/main.ts
 msgid "Installed {file}. Delete it to undo this."
-msgstr ""
+msgstr "已安装 {file}。删除它即可撤销。"
 
 #. {file} is the path of the udev rule file; {command} is a command to type, on a line of its own
 #: cli/main.ts
@@ -3109,772 +3113,774 @@ msgid ""
 "{file} is installed, and the radio is still refused. The rule gives devices to someone logged in at this computer: not over SSH, and not where systemd-logind does not run. Unplug the radio, put it in flashing mode again and try once more. If it is still refused, run this once as root:\n"
 "  {command}"
 msgstr ""
+"{file} 已安装，但电台仍然被拒绝访问。该规则把设备交给在这台电脑上本地登录的用户：通过 SSH 登录不算，在没有运行 systemd-logind 的系统上也不起作用。请拔下电台，让它重新进入刷写模式，然后再试一次。如果仍然被拒绝，请以 root 身份运行一次：\n"
+"  {command}"
 
 #: cli/main.ts
 msgid "Looking for the {radio} again."
-msgstr ""
+msgstr "正在重新查找 {radio}。"
 
 #: cli/main.ts
 msgid "There is no radio \"{id}\". \"openrtx-flasher radios\" lists them."
-msgstr ""
+msgstr "没有“{id}”这款电台。“openrtx-flasher radios”会列出所有电台。"
 
 #: cli/main.ts
 #: cli/node-env.ts
 msgid "Windows keeps this kind of USB device to itself. Use the Connect Systems Factory Tool with the .bin file instead."
-msgstr ""
+msgstr "Windows 会独占这类 USB 设备。请改用 Connect Systems 的 Factory Tool 和 .bin 文件。"
 
 #: cli/main.ts
 msgid "macOS keeps USB drives to itself, and only an administrator can take one over. Run this command with \"sudo\" in front."
-msgstr ""
+msgstr "macOS 会独占 USB 磁盘，只有管理员才能接管。请在此命令前加上“sudo”再运行。"
 
 #: cli/main.ts
 msgid "On Windows the radio needs the WinUSB driver. Install it once with Zadig while the radio is in flashing mode."
-msgstr ""
+msgstr "在 Windows 上，电台需要 WinUSB 驱动。在电台处于刷写模式时，用 Zadig 安装一次即可。"
 
 #: cli/main.ts
 msgctxt "how a radio is connected"
 msgid "serial programming cable"
-msgstr ""
+msgstr "串口写频线"
 
 #: cli/main.ts
 msgctxt "how a radio is connected"
 msgid "USB drive"
-msgstr ""
+msgstr "USB 磁盘"
 
 #: cli/main.ts
 msgctxt "how a radio is connected"
 msgid "USB"
-msgstr ""
+msgstr "USB"
 
 #: cli/main.ts
 msgctxt "what a backup of a radio is"
 msgid "not possible"
-msgstr ""
+msgstr "无法备份"
 
 #: cli/main.ts
 msgctxt "what a backup of a radio is"
 msgid "copy a file off its drive"
-msgstr ""
+msgstr "从它的磁盘上复制一个文件"
 
 #. what a backup of a radio is, after "backup:"; {time} is how long it takes, such as "about 2 minutes"
 #: cli/main.ts
 msgid "read in {mode, select, normal {normal} other {flashing}} mode, {time}; {restorable, select, yes {can be flashed back} other {a record, cannot be written back}}"
-msgstr ""
+msgstr "在{mode, select, normal {正常} other {刷写}}模式下读取，{time}；{restorable, select, yes {可以刷回} other {仅作记录，无法写回}}"
 
 #: cli/main.ts
 msgid "That is every memory the radio has."
-msgstr ""
+msgstr "这就是电台的全部存储器。"
 
 #. heads a list of the memories of the radio that a backup does not hold completely
 #: cli/main.ts
 msgid "Not saved whole, each a critical gap:"
-msgstr ""
+msgstr "未完整保存，每一项都是关键缺口："
 
 #: cli/main.ts
 msgid "What is lost, and how each gap can be closed: {url}"
-msgstr ""
+msgstr "会丢失什么，以及每个缺口如何补上：{url}"
 
 #. {flashed}, {backedUp} and {pageDate} are dates: 2026-11-26; "one" is the radio
 #: cli/main.ts
 msgid "On real hardware: {tool, select, both {this tool was checked on a real one for flashing ({flashed}) and backing up ({backedUp})} flash {this tool was checked on a real one for flashing ({flashed})} backup {this tool was checked on a real one for backing up ({backedUp})} other {this tool has not been checked on a real one}}; {page, select, yes {the web page was ({pageDate})} other {nor has the web page}}"
-msgstr ""
+msgstr "在真实硬件上：{tool, select, both {本工具已在真实电台上验证过刷写（{flashed}）和备份（{backedUp}）} flash {本工具已在真实电台上验证过刷写（{flashed}）} backup {本工具已在真实电台上验证过备份（{backedUp}）} other {本工具尚未在真实电台上验证}}；{page, select, yes {网页已验证（{pageDate}）} other {网页尚未验证}}"
 
 #. <radio> is a word of the command line and stays as it is
 #: cli/main.ts
 msgid "Radios, by the name to use for <radio>:"
-msgstr ""
+msgstr "电台，按 <radio> 处使用的名称列出："
 
 #. one line about a radio: {connection} is how it is connected ("USB"), {backup} what a backup of it is ("not possible")
 #: cli/main.ts
 msgid "{connection}; backup: {backup}"
-msgstr ""
+msgstr "{connection}；备份：{backup}"
 
 #. {radios} is a list of radios' names for the command line: c62, mduv3x0
 #: cli/main.ts
 msgid "Flashing was checked with this tool on real hardware for: {radios}."
-msgstr ""
+msgstr "已用本工具在真实硬件上验证过刷写的电台：{radios}。"
 
 #: cli/main.ts
 msgid "Flashing was checked with this tool on real hardware for: none of them yet."
-msgstr ""
+msgstr "已用本工具在真实硬件上验证过刷写的电台：暂无。"
 
 #. {radios} is a list of radios' names for the command line: c62, mduv3x0
 #: cli/main.ts
 msgid "Backing up was checked with this tool on real hardware for: {radios}."
-msgstr ""
+msgstr "已用本工具在真实硬件上验证过备份的电台：{radios}。"
 
 #: cli/main.ts
 msgid "Backing up was checked with this tool on real hardware for: none of them yet."
-msgstr ""
+msgstr "已用本工具在真实硬件上验证过备份的电台：暂无。"
 
 #. the part in quotes is a command to type and stays as it is
 #: cli/main.ts
 msgid "\"openrtx-flasher radios <radio>\" says what one of them needs."
-msgstr ""
+msgstr "“openrtx-flasher radios <radio>”会说明某款电台所需的条件。"
 
 #. {connection} is how the radio is connected: "USB", "USB drive", "serial programming cable"
 #: cli/main.ts
 msgid "Connection: {connection}"
-msgstr ""
+msgstr "连接方式：{connection}"
 
 #. {ext} is the ending of a file's name: bin
 #: cli/main.ts
 msgid "Firmware: a .{ext} file"
-msgstr ""
+msgstr "固件：.{ext} 文件"
 
 #. {file} is a file's name, {what} says what the file is ("DSP image") and {address} is a hex number
 #: cli/main.ts
 msgid "Also needs {file} from the same build: the {what}, written at 0x{address}"
-msgstr ""
+msgstr "还需要同一构建中的 {file}：{what}，写入 0x{address}"
 
 #. heads the steps that put the radio in flashing mode
 #: cli/main.ts
 msgid "Flashing mode:"
-msgstr ""
+msgstr "刷写模式："
 
 #: cli/main.ts
 msgid "Flashing mode (a best guess: the OpenRTX documentation does not say):"
-msgstr ""
+msgstr "刷写模式（仅为推测：OpenRTX 文档中没有说明）："
 
 #. {after} is a sentence or more about what the radio does once it is flashed
 #: cli/main.ts
 msgid "After flashing: {after}"
-msgstr ""
+msgstr "刷写之后：{after}"
 
 #. {summary} is what a backup of the radio is: "read in flashing mode, about 2 minutes; can be flashed back"
 #: cli/main.ts
 msgid "Backup: {summary}."
-msgstr ""
+msgstr "备份：{summary}。"
 
 #. {holds} is what the backup holds, as the page words it: "the whole internal flash (1 MB)"
 #: cli/main.ts
 msgid "It holds {holds}."
-msgstr ""
+msgstr "其中包含{holds}。"
 
 #. {text} is a sentence or more about how this radio is backed up, or why it cannot be
 #: cli/main.ts
 msgid "Backup: {text}"
-msgstr ""
+msgstr "备份：{text}"
 
 #. {tool} is the name of the program people usually flash this radio with, {url} its address
 #: cli/main.ts
 msgid "The usual tool: {tool}, {url}"
-msgstr ""
+msgstr "常用工具：{tool}，{url}"
 
 #. {repo} is a GitHub repository: OpenRTX/OpenRTX; <firmware> is a word of the command line and stays as it is
 #: cli/main.ts
 msgid "Firmware from {repo}, by the word to use for <firmware>:"
-msgstr ""
+msgstr "来自 {repo} 的固件，按 <firmware> 处使用的词列出："
 
 #: cli/main.ts
 msgid "No release has firmware attached."
-msgstr ""
+msgstr "没有附带固件的发行版。"
 
 #. follows the name of a branch; {date} is a date (2026-10-04) and {commit} seven hex digits
 #: cli/main.ts
 msgid "the development build of {date}, commit {commit}"
-msgstr ""
+msgstr "{date} 的开发版构建，提交 {commit}"
 
 #. {problem} is a sentence saying why the development build could not be looked up
 #: cli/main.ts
 msgid "The development build: {problem}"
-msgstr ""
+msgstr "开发版构建：{problem}"
 
 #. ends the list of what can be typed for <firmware>
 #: cli/main.ts
 msgid "Also: a pull request number, a branch, owner:branch for a fork, or a file."
-msgstr ""
+msgstr "另外还可以用：拉取请求编号、分支、表示 fork 的 owner:branch，或文件。"
 
 #: cli/main.ts
 msgid "A simulated radio needs no port."
-msgstr ""
+msgstr "模拟电台不需要串口。"
 
 #: cli/main.ts
 #: cli/node-env.ts
 msgid "This computer has no serial port. Plug in the programming cable."
-msgstr ""
+msgstr "这台电脑上没有串口。请插上写频线。"
 
 #. {model} and {radio} are radios' names
 #: cli/main.ts
 msgid "This backup is of a {model}, not a {radio}."
-msgstr ""
+msgstr "这是 {model} 的备份，不是 {radio} 的备份。"
 
 #: cli/main.ts
 msgid "This backup was read through the radio’s original firmware. It is a record of what could be read from the radio and cannot be written back."
-msgstr ""
+msgstr "此备份是通过电台的原厂固件读取的。它记录的是能从电台读到的内容，无法写回去。"
 
 #. {build} names a release or a build ("v0.4.5"); the file's name stays as it is
 #: cli/main.ts
 msgid "{build} has no firmware for the {radio}. Its file is called openrtx_{id}_<version>.{ext} (or zephyr.bin)."
-msgstr ""
+msgstr "{build} 中没有适用于 {radio} 的固件。它的文件名为 openrtx_{id}_<version>.{ext}（或 zephyr.bin）。"
 
 #. {build} names a release or a build ("v0.4.5"); the file's name stays as it is
 #: cli/main.ts
 msgid "{build} has no firmware for the {radio}. Its file is called openrtx_{id}_<version>.{ext}."
-msgstr ""
+msgstr "{build} 中没有适用于 {radio} 的固件。它的文件名为 openrtx_{id}_<version>.{ext}。"
 
 #: cli/main.ts
 msgid "That is a backup, not firmware."
-msgstr ""
+msgstr "这是备份，不是固件。"
 
 #. {path} is a file's path, {size} is such as "237 KB" and {hash} is 64 hex digits
 #: cli/main.ts
 msgid "Saved {path} ({size}, SHA-256 {hash})"
-msgstr ""
+msgstr "已保存 {path}（{size}，SHA-256 {hash}）"
 
 #. {tool} is the name of the program people usually flash this radio with, {url} its address
 #: cli/main.ts
 msgid "To write it yourself: {tool}, {url}"
-msgstr ""
+msgstr "如需自行写入：{tool}，{url}"
 
 #: cli/main.ts
 msgid "Simulator: this goes to a simulated radio. Nothing is sent to real hardware."
-msgstr ""
+msgstr "模拟器：操作的对象是模拟电台，不会向真实硬件发送任何数据。"
 
 #. {details} is the version, the computer and the date of the check, as they were noted
 #: cli/main.ts
 msgid "Flashing was checked on a real radio: {details}."
-msgstr ""
+msgstr "刷写已在真实电台上验证：{details}。"
 
 #. {details} is the version, the computer and the date of the check, as they were noted
 #: cli/main.ts
 msgid "Backing up was checked on a real radio: {details}."
-msgstr ""
+msgstr "备份已在真实电台上验证：{details}。"
 
 #: cli/main.ts
 msgid "Nobody has checked flashing a real {radio} with this command-line tool yet. A failed flash can leave the radio without working firmware until you flash it again with the usual tool."
-msgstr ""
+msgstr "还没有人验证过用这个命令行工具刷写真实的 {radio}。刷写失败可能使电台没有可用的固件，直到你用常用工具重新刷写为止。"
 
 #: cli/main.ts
 msgid "Nobody has checked backing up a real {radio} with this command-line tool yet. Reading does not change the radio, but what an unchecked reader saves may be wrong or incomplete."
-msgstr ""
+msgstr "还没有人验证过用这个命令行工具备份真实的 {radio}。读取不会改变电台，但未经验证的读取程序保存的内容可能有误或不完整。"
 
 #. "one" is a radio of this kind; {date} is a date: 2026-11-26
 #: cli/main.ts
 msgid "Backing up one was checked ({date}); flashing is another path through this tool."
-msgstr ""
+msgstr "这款电台的备份已验证（{date}）；刷写走的是本工具中的另一条路径。"
 
 #. "one" is a radio of this kind; {date} is a date: 2026-11-26
 #: cli/main.ts
 msgid "Flashing one was checked ({date}); backing up is another path through this tool."
-msgstr ""
+msgstr "这款电台的刷写已验证（{date}）；备份走的是本工具中的另一条路径。"
 
 #: cli/main.ts
 msgid "The web page was checked on one; this tool reaches the radio another way."
-msgstr ""
+msgstr "网页已在这款电台上验证过；本工具访问电台的方式与网页不同。"
 
 #: cli/main.ts
 msgid "I can recover my radio: go on?"
-msgstr ""
+msgstr "我能救回我的电台：继续吗？"
 
 #: cli/main.ts
 msgid "Read the radio all the same?"
-msgstr ""
+msgstr "仍然读取电台吗？"
 
 #: cli/main.ts
 msgid "Stopped. Nothing was sent to the radio."
-msgstr ""
+msgstr "已停止。未向电台发送任何内容。"
 
 #: cli/main.ts
 msgid "Stopped: add --experimental to go on. Nothing was sent to the radio."
-msgstr ""
+msgstr "已停止：加上 --experimental 才会继续。未向电台发送任何内容。"
 
 #: cli/main.ts
 msgid "The {radio} is flashed by copying a file onto its USB drive:"
-msgstr ""
+msgstr "{radio} 的刷写方式是把文件复制到它的 USB 磁盘上："
 
 #. the part in quotes is a command to type; {id} and {firmware} are the words that were typed
 #: cli/main.ts
 msgid "Get the file with \"openrtx-flasher fetch {id} {firmware}\" and copy it onto the drive."
-msgstr ""
+msgstr "用“openrtx-flasher fetch {id} {firmware}”获取文件，然后把它复制到该磁盘上。"
 
 #: cli/main.ts
 msgid "This is a backup of the whole flash. The flashing mode this tool uses for the {radio} cannot write one. Nothing was sent to the radio."
-msgstr ""
+msgstr "这是整个闪存的备份。本工具对 {radio} 使用的刷写模式无法写入这种备份。未向电台发送任何内容。"
 
 #. {file} is a file's name, {size} is such as "237 KB", {what} says what the file is ("DSP image"), {address} is a hex number
 #: cli/main.ts
 msgid "{file}, {size}: the {what}, written at 0x{address} in the same run"
-msgstr ""
+msgstr "{file}，{size}：{what}，在同一次操作中写入 0x{address}"
 
 #. {missing} and {file} are files' names; {what} says what the missing file is ("DSP image")
 #: cli/main.ts
 msgid "This build has no {missing}. OpenRTX on the {radio} needs its {what} as well as {file}: without it the radio starts with a black screen. Use the build zip, which has both, unless this radio already runs OpenRTX."
-msgstr ""
+msgstr "此构建中没有 {missing}。{radio} 上的 OpenRTX 除了 {file} 之外还需要{what}：缺少它，电台开机后会黑屏。请使用同时包含两者的构建 zip，除非此电台已经在运行 OpenRTX。"
 
 #: cli/main.ts
 msgid "Put the radio in flashing mode (a best guess: the OpenRTX documentation does not say):"
-msgstr ""
+msgstr "让电台进入刷写模式（仅为推测：OpenRTX 文档中没有说明）："
 
 #: cli/main.ts
 msgid "Put the radio in flashing mode:"
-msgstr ""
+msgstr "让电台进入刷写模式："
 
 #. {file} is the firmware file's name and {radio} is the radio's name
 #: cli/main.ts
 msgid "Write {file} to the {radio} now?"
-msgstr ""
+msgstr "现在把 {file} 写入 {radio} 吗？"
 
 #: cli/main.ts
 msgid "Stopped: add --yes to write without being asked. Nothing was sent to the radio."
-msgstr ""
+msgstr "已停止：加上 --yes 可不经询问直接写入。未向电台发送任何内容。"
 
 #. {message} is a sentence or more saying what went wrong
 #: cli/main.ts
 msgid "Failed: {message} Put the radio back in flashing mode and try again."
-msgstr ""
+msgstr "失败：{message}请让电台重新进入刷写模式，然后再试。"
 
 #. {url} is the address of the issue tracker, with the report filled in
 #: cli/main.ts
 msgid "To report this: {url}"
-msgstr ""
+msgstr "如需报告此问题：{url}"
 
 #. {after} is a sentence or more about what the radio does once it is flashed
 #: cli/main.ts
 msgid "Done. {after}"
-msgstr ""
+msgstr "完成。{after}"
 
 #: cli/main.ts
 msgid "Simulator: the simulated radio holds exactly what was written."
-msgstr ""
+msgstr "模拟器：模拟电台中保存的正是所写入的内容。"
 
 #: cli/main.ts
 msgid "Did the radio start OpenRTX? Your answer helps get the {radio} checked with this tool."
-msgstr ""
+msgstr "电台启动 OpenRTX 了吗？你的回答有助于让 {radio} 在本工具上通过验证。"
 
 #. an answer to "Did the radio start OpenRTX?", before a link
 #: cli/main.ts
 msgctxt "answer to a question"
 msgid "Yes:"
-msgstr ""
+msgstr "是："
 
 #. an answer to "Did the radio start OpenRTX?", before a link
 #: cli/main.ts
 msgctxt "answer to a question"
 msgid "No:"
-msgstr ""
+msgstr "否："
 
 #: cli/main.ts
 msgid "A link opens the issue tracker with the report filled in, for you to read and send. Nothing is sent by itself."
-msgstr ""
+msgstr "链接会打开问题跟踪器，报告已经填好，由你查看并发送。不会自动发送任何内容。"
 
 #. {holds} is what the backup holds ("the whole internal flash (1 MB)"), {time} how long it takes ("about 2 minutes")
 #: cli/main.ts
 msgid "Backing up the {radio}: {holds}. It takes {time}."
-msgstr ""
+msgstr "正在备份 {radio}：{holds}。需要{time}。"
 
 #: cli/main.ts
 msgid "The backup is the way back to what the radio runs now: \"flash\" can write it back."
-msgstr ""
+msgstr "备份是回到电台当前状态的途径：“flash”可以把它写回去。"
 
 #: cli/main.ts
 msgid "The backup cannot be written back. It is a record of what could be read from the radio, not of everything in it."
-msgstr ""
+msgstr "此备份无法写回去。它记录的是能从电台读到的内容，而不是电台中的全部内容。"
 
 #: cli/main.ts
 msgid "The radio must be in normal mode: switched on without holding any keys, with the programming cable connected."
-msgstr ""
+msgstr "电台必须处于正常模式：不按住任何按键开机，并接好写频线。"
 
 #: cli/main.ts
 msgid "The radio must be in flashing mode:"
-msgstr ""
+msgstr "电台必须处于刷写模式："
 
 #. {id} is the end of the radio's ID, {folder} a folder's path and {file} the backup's file name
 #: cli/main.ts
 msgid "This radio (ID ending {id}) already has a backup in {folder}: {file}. Nothing more was read. Add --again to read it anyway."
-msgstr ""
+msgstr "这台电台（ID 末尾为 {id}）在 {folder} 中已有备份：{file}。没有再次读取。加上 --again 可以仍然读取。"
 
 #. {id} is the end of the radio's ID and {folder} a folder's path
 #: cli/main.ts
 msgid "This radio (ID ending {id}) already has a backup in {folder}: see there. Nothing more was read. Add --again to read it anyway."
-msgstr ""
+msgstr "这台电台（ID 末尾为 {id}）在 {folder} 中已有备份，请到该文件夹查看。没有再次读取。加上 --again 可以仍然读取。"
 
 #. {folder} is a folder's path and {why} is the operating system's reason, in its own words
 #: cli/main.ts
 msgid "The radio was read, but the backup could not be saved in {folder}: {why}"
-msgstr ""
+msgstr "电台已读取，但备份无法保存到 {folder}：{why}"
 
 #: cli/main.ts
 msgid "Name a folder you can write to with --out and read the radio again."
-msgstr ""
+msgstr "请用 --out 指定一个你有写入权限的文件夹，然后重新读取电台。"
 
 #. {path} is the backup file's path and {size} is such as "1.2 MB"
 #: cli/main.ts
 msgid "Saved {path} ({size})."
-msgstr ""
+msgstr "已保存 {path}（{size}）。"
 
 #. {file} is the name of an earlier backup's file
 #: cli/main.ts
 msgid "That is the ID of {file} as well. It is not yet known whether two of these radios can have the same ID, so the radio was read again."
-msgstr ""
+msgstr "{file} 的 ID 也是这个。目前还不清楚两台这样的电台是否可能有相同的 ID，因此重新读取了电台。"
 
 #: cli/main.ts
 msgid "Reading ended flashing mode. Put the radio in flashing mode again before you flash it."
-msgstr ""
+msgstr "读取使刷写模式结束了。刷写之前，请让电台重新进入刷写模式。"
 
 #: cli/main.ts
 msgid "Simulator: the backup holds exactly what the simulated radio held, and nothing was written to it."
-msgstr ""
+msgstr "模拟器：备份中保存的正是模拟电台中的内容，没有向模拟电台写入任何内容。"
 
 #. {message} is a sentence or more saying what went wrong
 #: cli/main.ts
 msgid "Failed: {message} Check that the radio is in normal mode and try again."
-msgstr ""
+msgstr "失败：{message}请检查电台是否处于正常模式，然后再试。"
 
 #: cli/main.ts
 msgid "macOS needs no setup. The one exception is the CS7000-M17 Plus in robot mode: it is a USB drive, which macOS keeps to itself, so flash it with \"sudo\" in front of the command."
-msgstr ""
+msgstr "macOS 不需要设置。唯一的例外是处于 robot 模式的 CS7000-M17 Plus：它是一个 USB 磁盘，而 macOS 会独占 USB 磁盘，因此刷写它时要在命令前加上“sudo”。"
 
 #: cli/main.ts
 msgid "On Windows a USB radio needs the WinUSB driver: install it once with Zadig (https://zadig.akeo.ie) while the radio is in flashing mode. The CS7000-M17 Plus in robot mode cannot be reached from Windows; use the Connect Systems Factory Tool."
-msgstr ""
+msgstr "在 Windows 上，USB 电台需要 WinUSB 驱动：在电台处于刷写模式时，用 Zadig（https://zadig.akeo.ie）安装一次即可。处于 robot 模式的 CS7000-M17 Plus 无法从 Windows 访问；请使用 Connect Systems 的 Factory Tool。"
 
 #: cli/main.ts
 msgid "There is nothing to set up here: \"setup\" is for Linux."
-msgstr ""
+msgstr "这里没有需要设置的内容：“setup”是给 Linux 用的。"
 
 #. {file} is the path of the udev rule file
 #: cli/main.ts
 msgid "Already set up: {file} is current. Delete it to undo this."
-msgstr ""
+msgstr "已经设置好：{file} 是最新的。删除它即可撤销。"
 
 #. {radios} is a list of radios' names; the parts in quotes are commands and stay as they are
 #: cli/main.ts
 msgid "Radios on a serial cable ({radios}) need none of this: they use a serial port, which Linux gives to the dialout group. If \"ports\" lists the port but opening it is refused, add yourself to that group with \"sudo usermod -aG dialout $USER\", then log out and back in."
-msgstr ""
+msgstr "使用串口线的电台（{radios}）不需要这些：它们使用串口，而 Linux 把串口交给 dialout 组。如果“ports”列出了该串口，但打开时被拒绝，请用“sudo usermod -aG dialout $USER”把自己加入该组，然后注销并重新登录。"
 
 #. the part in quotes is a command to type and stays as it is
 #: cli/main.ts
 msgid "\"openrtx-flasher --help\" shows what there is."
-msgstr ""
+msgstr "“openrtx-flasher --help”会显示可用的命令和选项。"
 
 #: cli/main.ts
 msgid "openrtx-flasher, build {build}"
-msgstr ""
+msgstr "openrtx-flasher，构建 {build}"
 
 #. {why} is the reason as the USB library gives it
 #: cli/node-env.ts
 msgid "The {radio} is connected, but this user may not open it ({why})."
-msgstr ""
+msgstr "{radio} 已连接，但当前用户无权打开它（{why}）。"
 
 #. {package} is the name of an npm package
 #: cli/node-env.ts
 msgid "This computer cannot reach {kind, select, serial {serial} hid {USB HID} other {USB}} radios from the command line: the \"{package}\" package is not installed here. Use the web page, or the usual tool for this radio."
-msgstr ""
+msgstr "这台电脑无法从命令行访问{kind, select, serial {串口电台} hid {USB HID 电台} other {USB 电台}}：这里没有安装“{package}”包。请使用网页，或此电台的常用工具。"
 
 #. {why} is the reason as the USB library gives it
 #: cli/node-env.ts
 msgid "Could not take over the radio's USB drive: {why}"
-msgstr ""
+msgstr "无法接管电台的 USB 磁盘：{why}"
 
 #: cli/node-env.ts
 msgid "macOS keeps USB drives to itself. Run the command again with \"sudo\" in front: that lets it take the radio over for as long as the flash lasts."
-msgstr ""
+msgstr "macOS 会独占 USB 磁盘。请在命令前加上“sudo”重新运行：这样它就能在刷写期间接管电台。"
 
 #: cli/node-env.ts
 msgid "This user may not use the radio's USB device. \"openrtx-flasher setup\" lets the person logged in at this computer use it."
-msgstr ""
+msgstr "当前用户无权使用电台的 USB 设备。“openrtx-flasher setup”可以让在这台电脑上登录的人使用它。"
 
 #: cli/node-env.ts
 msgid "No {radio} was found on USB. Connect it and put it in normal mode."
-msgstr ""
+msgstr "在 USB 上没有找到 {radio}。请连接它，并让它处于正常模式。"
 
 #: cli/node-env.ts
 msgid "No {radio} was found on USB. Connect it and put it in flashing mode."
-msgstr ""
+msgstr "在 USB 上没有找到 {radio}。请连接它，并让它进入刷写模式。"
 
 #: cli/node-env.ts
 msgid "Which USB device is the radio?"
-msgstr ""
+msgstr "哪个 USB 设备是电台？"
 
 #: cli/node-env.ts
 msgid "No device was chosen."
-msgstr ""
+msgstr "没有选择设备。"
 
 #. {devices} is a list of the devices' names, as they give them
 #: cli/node-env.ts
 msgid "More than one USB device fits ({devices}). Unplug the others and try again."
-msgstr ""
+msgstr "有不止一个 USB 设备符合条件（{devices}）。请拔掉其他设备后再试。"
 
 #. {why} is the reason as the USB library gives it
 #: cli/node-env.ts
 msgid "The {radio} is connected, but could not be opened: {why}"
-msgstr ""
+msgstr "{radio} 已连接，但无法打开：{why}"
 
 #: cli/node-env.ts
 msgid "Which serial port is the radio on?"
-msgstr ""
+msgstr "电台在哪个串口上？"
 
 #: cli/node-env.ts
 msgid "No serial port was chosen."
-msgstr ""
+msgstr "没有选择串口。"
 
 #. {ports} is a list of port names: /dev/ttyUSB0, /dev/ttyUSB1
 #: cli/node-env.ts
 msgid "Say which serial port the radio is on with --port. This computer has: {ports}."
-msgstr ""
+msgstr "请用 --port 指明电台所在的串口。这台电脑上有：{ports}。"
 
 #: site/components/BackupGaps.astro
 msgid "The flasher's own read can be made to reach it; it does not yet."
-msgstr ""
+msgstr "刷写工具自身的读取可以扩展到这部分，只是目前还没有做到。"
 
 #: site/components/BackupGaps.astro
 msgid "Saving it needs a dumper, a small reader loaded onto the radio for the occasion, which is not built yet."
-msgstr ""
+msgstr "保存它需要转储程序，也就是为此临时加载到电台上的小型读取程序，目前尚未开发。"
 
 #: site/components/BackupGaps.astro
 msgid "Backed up whole"
-msgstr ""
+msgstr "完整备份"
 
 #: site/components/BackupGaps.astro
 msgid "{radios}: a backup holds everything the radio keeps, and the flasher can write it back."
-msgstr ""
+msgstr "{radios}：备份包含电台保存的全部内容，刷写工具可以把它写回去。"
 
 #: site/components/BackupGaps.astro
 msgid "Not whole, worst first"
-msgstr ""
+msgstr "未完整备份，最严重的排在前面"
 
 #: site/components/BackupGaps.astro
 msgid "Worst first means what is lost for good, and how soon flashing loses it. Each item is a memory the backup does not hold, what that costs you, and whether it can be saved some other way."
-msgstr ""
+msgstr "“最严重”看的是哪些内容会永久丢失，以及刷写之后多快会丢失。每一项都列出备份中没有的一块存储器、这会让你损失什么，以及能否用其他方式保存。"
 
 #: site/components/BackupGaps.astro
 msgid "Not saved: {memory}."
-msgstr ""
+msgstr "未保存：{memory}。"
 
 #: site/components/BackupGaps.astro
 msgid "Saved in part: {memory}."
-msgstr ""
+msgstr "部分保存：{memory}。"
 
 #: site/components/BackupGaps.astro
 msgid "<a>{tool}</a> reads it today."
-msgstr ""
+msgstr "<a>{tool}</a> 目前就可以读取。"
 
 #: site/components/Licences.astro
 msgid "Work"
-msgstr ""
+msgstr "项目"
 
 #: site/components/Licences.astro
 msgid "By, and licence"
-msgstr ""
+msgstr "作者与许可证"
 
 #: site/components/Licences.astro
 msgid "Used for"
-msgstr ""
+msgstr "用途"
 
 #: site/components/RadioTable.astro
 msgid "USB (WebUSB)"
-msgstr ""
+msgstr "USB（WebUSB）"
 
 #: site/components/RadioTable.astro
 msgid "Programming cable (Web Serial)"
-msgstr ""
+msgstr "写频线（Web Serial）"
 
 #: site/components/RadioTable.astro
 msgid "USB (WebHID)"
-msgstr ""
+msgstr "USB（WebHID）"
 
 #: site/components/RadioTable.astro
 msgid "Copied as a file onto its USB drive"
-msgstr ""
+msgstr "作为文件复制到它的 USB 磁盘上"
 
 #. What the command line was checked for, and the date (2026-11-25).
 #: site/components/RadioTable.astro
 msgid "Flashing, {date}"
-msgstr ""
+msgstr "刷写，{date}"
 
 #. What the command line was checked for, and the date (2026-11-25).
 #: site/components/RadioTable.astro
 msgid "Backing up, {date}"
-msgstr ""
+msgstr "备份，{date}"
 
 #: site/components/RadioTable.astro
 msgid "Radio"
-msgstr ""
+msgstr "电台"
 
 #: site/components/RadioTable.astro
 msgid "From the browser"
-msgstr ""
+msgstr "浏览器连接方式"
 
 #: site/components/RadioTable.astro
 msgid "Flashing checked on a real radio"
-msgstr ""
+msgstr "已在真实电台上验证刷写"
 
 #: site/components/RadioTable.astro
 msgid "Checked with the command line"
-msgstr ""
+msgstr "已用命令行验证"
 
 #: site/components/RadioTable.astro
 msgid "Backup before flashing"
-msgstr ""
+msgstr "刷写前的备份"
 
 #: site/components/RadioTable.astro
 msgid "Otherwise"
-msgstr ""
+msgstr "其他途径"
 
 #: site/components/RadioTable.astro
 msgid "Yes, {date}"
-msgstr ""
+msgstr "是，{date}"
 
 #: site/components/RadioTable.astro
 msgid "Not yet"
-msgstr ""
+msgstr "尚未"
 
 #: site/components/RadioTable.astro
 msgid "Everything"
-msgstr ""
+msgstr "全部内容"
 
 #: site/components/RadioTable.astro
 msgid "{n, plural, one {# critical gap} other {# critical gaps}}"
-msgstr ""
+msgstr "{n, plural, other {# 个关键缺口}}"
 
 #: site/layouts/Page.astro
 msgid "Flash"
-msgstr ""
+msgstr "刷写"
 
 #: site/layouts/Page.astro
 msgid "Radios"
-msgstr ""
+msgstr "电台"
 
 #: site/layouts/Page.astro
 msgid "Backups"
-msgstr ""
+msgstr "备份"
 
 #: site/layouts/Page.astro
 msgid "Credits"
-msgstr ""
+msgstr "致谢"
 
 #. The browser tab's title on the flasher itself.
 #: site/layouts/Page.astro
 msgid "Flash your radio · OpenRTX"
-msgstr ""
+msgstr "刷写你的电台 · OpenRTX"
 
 #. The browser tab's title on the other pages; {title} is the page's heading.
 #: site/layouts/Page.astro
 msgid "{title} · OpenRTX flasher"
-msgstr ""
+msgstr "{title} · OpenRTX 刷写工具"
 
 #: site/layouts/Page.astro
 msgid "© OpenRTX contributors. Firmware: <a>GPL-3.0-or-later</a>. Flasher: GPL-3.0-or-later, see its <a2>licences and credits</a2>."
-msgstr ""
+msgstr "© OpenRTX 贡献者。固件：<a>GPL-3.0-or-later</a>。刷写工具：GPL-3.0-or-later，参见其<a2>许可证与致谢</a2>。"
 
 #. The footer: {commit} is the short commit ID the site was built from.
 #: site/layouts/Page.astro
 msgid "Build {commit}."
-msgstr ""
+msgstr "构建 {commit}。"
 
 #: site/layouts/Page.astro
 msgid "Flasher"
-msgstr ""
+msgstr "刷写工具"
 
 #: site/layouts/Page.astro
 msgid "Language"
-msgstr ""
+msgstr "语言"
 
 #: site/layouts/Page.astro
 msgid "The flasher on GitHub"
-msgstr ""
+msgstr "GitHub 上的刷写工具"
 
 #: site/pages/[...lang]/backups.astro
 msgid "What a backup keeps"
-msgstr ""
+msgstr "备份保存了什么"
 
 #: site/pages/[...lang]/backups.astro
 msgid "For each radio, whether the flasher's backup holds everything, and what it cannot save yet."
-msgstr ""
+msgstr "对每款电台，说明刷写工具的备份是否包含全部内容，以及目前还无法保存什么。"
 
 #: site/pages/[...lang]/backups.astro
 msgid "Before it flashes, the flasher offers to back the radio up: a copy of what is on it, to go back to if you need to. For most radios that copy is not whole yet. This page says, radio by radio, what it leaves out and what that would cost you, so you can decide before you flash. It is written from the same record the flasher's backup step reads."
-msgstr ""
+msgstr "刷写之前，刷写工具会提议先备份电台：把电台上的内容复制一份，需要时可以恢复。对大多数电台来说，这份副本目前还不完整。本页面逐款电台说明备份遗漏了什么，以及这会让你损失什么，方便你在刷写之前做出决定。本页面与刷写工具的备份步骤依据的是同一份记录。"
 
 #: site/pages/[...lang]/backups.astro
 msgid "The memory map behind this page, with sizes, the ranges read and how each read was checked, is in the flasher's <a>backup coverage notes</a>."
-msgstr ""
+msgstr "本页面所依据的存储器映射，包括大小、读取的范围以及每种读取的验证方式，见刷写工具的<a>备份覆盖范围说明</a>。"
 
 #: site/pages/[...lang]/credits.astro
 msgid "Flasher licences and credits"
-msgstr ""
+msgstr "刷写工具的许可证与致谢"
 
 #: site/pages/[...lang]/credits.astro
 msgid "What the flasher is built on, and under which licences."
-msgstr ""
+msgstr "刷写工具基于哪些项目构建，以及它们采用的许可证。"
 
 #: site/pages/[...lang]/credits.astro
 msgid "The flasher"
-msgstr ""
+msgstr "刷写工具"
 
 #: site/pages/[...lang]/credits.astro
 msgid "The flasher is free software under the GNU General Public License, version 3 or (at your option) any later version. It comes with no warranty. The source, with the revision of everything it builds on, is at <a>github.com/turnrye/openrtx-web-flasher</a>."
-msgstr ""
+msgstr "刷写工具是自由软件，采用 GNU 通用公共许可证（GNU General Public License）第 3 版或（由你选择）任何更高版本。它不提供任何担保。源代码以及它所依赖的各个项目的修订版本，见 <a>github.com/turnrye/openrtx-web-flasher</a>。"
 
 #: site/pages/[...lang]/credits.astro
 msgid "Ported from"
-msgstr ""
+msgstr "移植来源"
 
 #: site/pages/[...lang]/credits.astro
 msgid "The flashers and backup readers are ports of, or follow, these projects."
-msgstr ""
+msgstr "各刷写程序和备份读取程序移植自或遵循以下项目。"
 
 #: site/pages/[...lang]/credits.astro
 msgid "Shipped with the site"
-msgstr ""
+msgstr "随站点分发"
 
 #: site/pages/[...lang]/credits.astro
 msgid "The firmware"
-msgstr ""
+msgstr "固件"
 
 #: site/pages/[...lang]/credits.astro
 msgid "The firmware the flasher offers is OpenRTX, copied unchanged from the project's releases and builds. OpenRTX is free software under the GNU General Public License, version 3 or later; its source is at <a>github.com/OpenRTX/OpenRTX</a>."
-msgstr ""
+msgstr "刷写工具提供的固件是 OpenRTX，未经修改，直接复制自该项目的发行版和构建。OpenRTX 是自由软件，采用 GNU 通用公共许可证第 3 版或更高版本；其源代码见 <a>github.com/OpenRTX/OpenRTX</a>。"
 
 #: site/pages/[...lang]/credits.astro
 msgid "Licence texts"
-msgstr ""
+msgstr "许可证文本"
 
 #: site/pages/[...lang]/credits.astro
 msgid "The licence texts below are in English."
-msgstr ""
+msgstr "以下许可证文本为英文。"
 
 #: site/pages/[...lang]/index.astro
 msgid "Flash your radio"
-msgstr ""
+msgstr "刷写你的电台"
 
 #: site/pages/[...lang]/index.astro
 msgid "Put OpenRTX on your radio from the browser, with a backup first."
-msgstr ""
+msgstr "从浏览器把 OpenRTX 刷入你的电台，刷写前先备份。"
 
 #: site/pages/[...lang]/index.astro
 msgid "This page needs JavaScript to list firmware and talk to the radio."
-msgstr ""
+msgstr "本页面需要 JavaScript 才能列出固件并与电台通信。"
 
 #: site/pages/[...lang]/radios.astro
 msgid "Radios the flasher supports"
-msgstr ""
+msgstr "刷写工具支持的电台"
 
 #: site/pages/[...lang]/radios.astro
 msgid "Every radio the flasher can put OpenRTX on, how it reaches it, whether that was checked on a real radio, and what it can back up first."
-msgstr ""
+msgstr "刷写工具可以刷入 OpenRTX 的每一款电台：如何连接，是否已在真实电台上验证，以及刷写前能备份什么。"
 
 #: site/pages/[...lang]/radios.astro
 msgid "This table is written from the flasher's own list of radios, so it is always what the tool does today. For what OpenRTX itself can do on each radio once it is flashed, see the <a>development status</a>."
-msgstr ""
+msgstr "此表格根据刷写工具自身的电台列表生成，因此始终反映该工具当前的实际情况。至于刷写之后 OpenRTX 本身在每款电台上能做什么，请参见<a>开发状态</a>。"
 
 #: site/pages/[...lang]/radios.astro
 msgid "Reading the table"
-msgstr ""
+msgstr "如何阅读此表格"
 
 #: site/pages/[...lang]/radios.astro
 msgid "<b>Flashing checked on a real radio</b> means somebody flashed that model from the web page and the radio started OpenRTX. The <a>bench record</a> has each entry. Until a model is checked, the flasher asks before it writes to it."
-msgstr ""
+msgstr "<b>已在真实电台上验证刷写</b>表示有人从网页刷写过该型号，并且电台启动了 OpenRTX。每条记录见<a>实测记录</a>。在某个型号通过验证之前，刷写工具会在写入前先询问。"
 
 #: site/pages/[...lang]/radios.astro
 msgid "<b>Backup before flashing</b> says whether the flasher can save everything the radio holds. Most radios have gaps: a part of their memory that cannot be read yet. Each gap is listed on <a>what a backup keeps</a>, with what would be lost and whether it can be saved another way."
-msgstr ""
+msgstr "<b>刷写前的备份</b>说明刷写工具能否保存电台中的全部内容。大多数电台都有缺口：即存储器中目前还无法读取的部分。每个缺口都列在<a>备份保存了什么</a>页面上，并说明会丢失什么，以及能否用其他方式保存。"
 
 #: site/pages/[...lang]/radios.astro
 msgid "<b>Otherwise</b> is the usual tool for that radio, for browsers that cannot talk to it and for getting a radio back when a flash went wrong."
-msgstr ""
+msgstr "<b>其他途径</b>是该电台的常用工具，供无法与电台通信的浏览器使用，也用于在刷写出错时救回电台。"
 
 #: site/pages/[...lang]/radios.astro
 msgid "A radio that is not here may still run OpenRTX: the <a>hardware pages</a> cover every port, and the <a2>users' guide</a2> has the manual way to flash."
-msgstr ""
+msgstr "不在此列表中的电台仍有可能运行 OpenRTX：<a>硬件页面</a>涵盖了每一个移植版本，<a2>用户指南</a2>中有手动刷写的方法。"
