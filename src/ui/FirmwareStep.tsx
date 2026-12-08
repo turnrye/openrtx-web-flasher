@@ -18,6 +18,7 @@ import {
   type CiRun,
   type ZipCheck,
 } from '../firmware/github.ts';
+import { readFirmwareLink, rememberFirmwareLink } from '../firmware/link.ts';
 import { rich, t, tc } from '../i18n/index.ts';
 import type { Radio } from '../radios.ts';
 import { lastFlashed, lastRepo } from '../settings.ts';
@@ -106,10 +107,13 @@ function Loaded(props: { radio: Radio; build: Build; onAgain: () => void; childr
   );
 }
 
-/** Builds of a branch, pull request or fork, made by GitHub CI. */
-function CiPane({ radio, build, onBuild }: Props) {
-  const [repo, setRepo] = useState(lastRepo.get());
-  const [ref, setRef] = useState('');
+/**
+ * Builds of a branch, pull request or fork, made by GitHub CI. `filled` is what a link
+ * to the page named (src/firmware/link.ts): the form starts with it and looks it up.
+ */
+function CiPane({ radio, build, onBuild, filled }: Props & { filled?: { repo: string; ref: string } }) {
+  const [repo, setRepo] = useState(filled ? filled.repo : lastRepo.get());
+  const [ref, setRef] = useState(filled?.ref ?? '');
   const [run, setRun] = useState<CiRun | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -133,6 +137,7 @@ function CiPane({ radio, build, onBuild }: Props) {
     try {
       lastRepo.set(repo);
       setRun(await findRun(query));
+      rememberFirmwareLink({ kind: 'ci', repo, ref });
     } catch (e) {
       fail(e);
     } finally {
@@ -165,6 +170,11 @@ function CiPane({ radio, build, onBuild }: Props) {
     setCheck(verdict);
     onBuild(buildFromRun(run, bytes));
   };
+
+  // A link that names a repository or a branch is looked up as if "Find build" was pressed.
+  useEffect(() => {
+    if (filled && (filled.repo || filled.ref)) void find();
+  }, []);
 
   return (
     <div class="flex flex-col gap-4" data-testid="ci-panel">
@@ -389,8 +399,48 @@ export function FirmwareStep({ radio, manifest, build, onBuild }: Props) {
 
   /** True for the two builds that have a tile of their own. */
   const onTile = (b: Build | null) => !!b && (b.id === current?.id || b.id === dev?.id);
-  const [otherOpen, setOtherOpen] = useState(!!build && !onTile(build));
-  const [pane, setPane] = useState<Pane>('past');
+  // What the page's address asks for (src/firmware/link.ts), until it has been followed
+  // or the person chose something themselves. A build that is already chosen wins.
+  const [link, setLink] = useState(() => (build ? null : readFirmwareLink(location.search)));
+  const linkedOther = link?.kind === 'past' || link?.kind === 'ci' || link?.kind === 'file';
+  const [otherOpen, setOtherOpen] = useState((!!build && !onTile(build)) || linkedOther);
+  const [pane, setPane] = useState<Pane>(
+    link?.kind === 'ci' ? 'ci' : link?.kind === 'file' ? 'file' : 'past',
+  );
+
+  // A link to a build that ships with the site is followed once the list of builds is
+  // there, when that build has a file for the radio.
+  useEffect(() => {
+    if (!manifest || !link || link.kind === 'ci' || link.kind === 'file') return;
+    // A release by name may be the current one as well as a past one.
+    const version = link.kind === 'past' ? link.version : undefined;
+    const linked =
+      link.kind === 'release'
+        ? current
+        : link.kind === 'dev'
+          ? dev
+          : releases.find((b) => b.label === version);
+    setLink(null);
+    if (linked && fileForRadio(radio, linked)) onBuild(linked);
+  }, [manifest]);
+
+  // A link to "Other" is followed by the time the panel shows: the form is filled in.
+  useEffect(() => {
+    if (linkedOther && link?.kind !== 'past') setLink(null);
+  }, []);
+
+  // The address follows the choice, so that it can be copied as a link to it. A CI build
+  // is written there when it is looked up, with what was typed.
+  useEffect(() => {
+    if (link) return;
+    if (!build) {
+      if (otherOpen && pane === 'file') rememberFirmwareLink({ kind: 'file' });
+      else if (!(otherOpen && pane === 'ci')) rememberFirmwareLink(null);
+    } else if (build.id === current?.id) rememberFirmwareLink({ kind: 'release' });
+    else if (build.id === dev?.id) rememberFirmwareLink({ kind: 'dev' });
+    else if (build.kind === 'release') rememberFirmwareLink({ kind: 'past', version: build.label });
+    else if (build.kind !== 'ci') rememberFirmwareLink(build.backup ? null : { kind: 'file' });
+  }, [build?.id, otherOpen, pane, link]);
 
   // A build that arrives from elsewhere (a file dropped on the page, a backup chosen to
   // restore) shows up where it would have been chosen by hand.
@@ -411,6 +461,7 @@ export function FirmwareStep({ radio, manifest, build, onBuild }: Props) {
   /** Switches the way under "Other"; what was chosen the other way is dropped. */
   const switchPane = (next: Pane) => {
     if (next === pane) return;
+    setLink(null);
     setPane(next);
     onBuild(null);
   };
@@ -562,7 +613,15 @@ export function FirmwareStep({ radio, manifest, build, onBuild }: Props) {
                 {t('No earlier release has a build for the {radio}.', { radio: radio.name })}
               </p>
             ))}
-          {pane === 'ci' && <CiPane radio={radio} manifest={manifest} build={build} onBuild={onBuild} />}
+          {pane === 'ci' && (
+            <CiPane
+              radio={radio}
+              manifest={manifest}
+              build={build}
+              onBuild={onBuild}
+              filled={link?.kind === 'ci' ? link : undefined}
+            />
+          )}
           {pane === 'file' && <FilePane radio={radio} manifest={manifest} build={build} onBuild={onBuild} />}
         </div>
       )}

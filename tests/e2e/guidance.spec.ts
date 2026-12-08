@@ -715,7 +715,9 @@ test('the page remembers what it last flashed, per radio, and says when the same
   await expect(page.getByTestId('last-flashed')).toContainText(
     `Last flashed here onto a Module 17: ${release.label}`,
   );
-  await page.getByTestId(`build-${release.id}`).click();
+  // The address kept the release, so it is chosen again without a click.
+  await expect(page).toHaveURL(/[?&]firmware=release#mod17$/);
+  await expect(step(page, 'step-firmware').getByTestId('step-state')).toContainText(release.label);
   await skipToFlash(page);
   await expect(page.getByTestId('same-build')).toContainText(
     `${release.label} is what this browser last flashed`,
