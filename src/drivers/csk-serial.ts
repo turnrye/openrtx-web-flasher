@@ -5,6 +5,7 @@
  */
 import { siteUrl } from '../base.ts';
 import { backupCsk, flashCsk, type CskModuleLoader } from '../flash/csk.ts';
+import { t } from '../i18n/index.ts';
 import type { SerialDriver } from './types.ts';
 
 /** The CSK6's flash size on the C62 and C2. */
@@ -35,8 +36,8 @@ export const cskSerial: SerialDriver = {
   backup: () => ({
     how: 'read',
     mode: 'flashing',
-    time: 'about ten minutes',
-    holds: 'the whole flash: firmware, calibration, channels and settings',
+    time: t('about ten minutes'),
+    holds: t('the whole flash: firmware, calibration, channels and settings'),
     endsFlashingMode: true,
     restorable: true,
     command: 'cskburn -C 6 -b 115200 -s <serial port> --chip-id --verify-all --read 0x0:0x400000:backup.bin',

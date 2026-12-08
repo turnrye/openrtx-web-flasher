@@ -4,6 +4,7 @@
  * Shown in the flashing-mode step, before the page asks for the radio, and again where
  * the flash step offers other tools.
  */
+import { t } from '../i18n/index.ts';
 import type { OtherTool, Radio } from '../radios.ts';
 import { Notice, Out } from './common.tsx';
 
@@ -11,9 +12,9 @@ import { Notice, Out } from './common.tsx';
 export function OtherTools({ tools }: { tools: OtherTool[] }) {
   return (
     <ul class="flex list-disc flex-col gap-1 ps-5" data-testid="other-tools">
-      {tools.map((t) => (
-        <li key={t.url}>
-          <Out href={t.url}>{t.tool}</Out>: {t.text}
+      {tools.map((tool) => (
+        <li key={tool.url}>
+          <Out href={tool.url}>{tool.tool}</Out>: {t(tool.text)}
         </li>
       ))}
     </ul>
@@ -26,7 +27,7 @@ export function UseInstead({ radio }: { radio: Radio }) {
   return (
     <Notice tone="warning" testid="use-instead">
       <div class="flex flex-col gap-2">
-        <p>{radio.useInstead.why}</p>
+        <p>{t(radio.useInstead.why)}</p>
         <OtherTools tools={radio.useInstead.tools} />
       </div>
     </Notice>

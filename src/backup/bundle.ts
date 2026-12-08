@@ -6,6 +6,7 @@
  */
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
 import { sha256Hex } from '../bytes.ts';
+import { t } from '../i18n/index.ts';
 import type { BackupPart, IdKind, PartKind, RadioBackup } from './types.ts';
 
 /** Format name and version written into every manifest. */
@@ -55,6 +56,17 @@ export interface BundleManifest {
 export interface Bundle {
   manifest: BundleManifest;
   parts: BackupPart[];
+}
+
+/**
+ * A file that is not a backup this page can open, with a message to show as it is, in
+ * the language in use.
+ */
+export class BundleError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'BundleError';
+  }
 }
 
 /** "20261121-0605" in local time. */
@@ -131,37 +143,46 @@ export function isBundle(zip: Uint8Array): boolean {
 }
 
 /**
- * Opens a bundle and checks every part against the manifest. Throws with a message a
- * person can read when the file is not a bundle, is of a newer format, or a part is
- * missing or does not match its checksum.
+ * Opens a bundle and checks every part against the manifest. Throws a BundleError, with a
+ * message a person can read, when the file is not a bundle, is of a newer format, or a
+ * part is missing or does not match its checksum.
  */
 export async function openBundle(zip: Uint8Array): Promise<Bundle> {
   let files: Record<string, Uint8Array>;
   try {
     files = unzipSync(zip);
   } catch {
-    throw new Error('This file is not a backup: it could not be opened as a zip.');
+    throw new BundleError(t('This file is not a backup: it could not be opened as a zip.'));
   }
   // macOS's Compress wraps an unpacked backup in a folder; accept that.
   const prefix = Object.keys(files)
     .find((name) => name.endsWith('backup.json'))
     ?.replace(/backup\.json$/, '');
-  if (prefix === undefined) throw new Error('This zip is not a backup: it has no backup.json.');
+  if (prefix === undefined) throw new BundleError(t('This zip is not a backup: it has no backup.json.'));
   let manifest: BundleManifest;
   try {
     manifest = JSON.parse(strFromU8(files[`${prefix}backup.json`])) as BundleManifest;
   } catch {
-    throw new Error('This backup is damaged: its backup.json cannot be read.');
+    throw new BundleError(t('This backup is damaged: its backup.json cannot be read.'));
   }
   if (manifest.format !== BUNDLE_FORMAT) {
-    throw new Error(`This backup is in a format this page does not know (${String(manifest.format)}).`);
+    throw new BundleError(
+      // i18n: {format} is the name of the format as the file gives it, such as openrtx-backup/2.
+      t('This backup is in a format this page does not know ({format}).', {
+        format: String(manifest.format),
+      }),
+    );
   }
   const parts: BackupPart[] = [];
   for (const part of manifest.parts) {
     const data = files[`${prefix}${part.file}`];
-    if (!data) throw new Error(`This backup is damaged: ${part.file} is missing.`);
+    // i18n: {file} is the name of a file inside the backup.
+    if (!data) throw new BundleError(t('This backup is damaged: {file} is missing.', { file: part.file }));
     if (data.length !== part.size || (await sha256Hex(data)) !== part.sha256) {
-      throw new Error(`This backup is damaged: ${part.file} does not match its checksum.`);
+      throw new BundleError(
+        // i18n: {file} is the name of a file inside the backup.
+        t('This backup is damaged: {file} does not match its checksum.', { file: part.file }),
+      );
     }
     parts.push({
       file: part.file,

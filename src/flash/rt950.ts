@@ -12,8 +12,9 @@
  * same branch makes one). It is sent as it is; the bootloader unscrambles it. The
  * bootloader itself, the first 12 KiB of flash, is never written.
  */
+import { format, msg, msgc, t, tc } from '../i18n/index.ts';
 import { withSerial } from './serial.ts';
-import { FlashError, type FlashContext } from './types.ts';
+import { FlashError, flashError, type FlashContext } from './types.ts';
 
 /** Serial speed; 8 data bits, no parity, 1 stop bit. */
 export const RT950_BAUD_RATE = 115200;
@@ -43,11 +44,11 @@ const DATA_BLOCK_RETRIES = 5;
 /** What the bootloader's result codes mean (RESULT_NAMES in the reference). */
 const RESULTS: Record<number, string> = {
   0x06: 'ACK',
-  0xe1: 'wrong data length',
-  0xe2: 'data verification error',
-  0xe3: 'flash write error',
-  0xe5: 'ready',
-  0xe6: 'model mismatch',
+  0xe1: msgc('answer of a radio’s bootloader', 'wrong data length'),
+  0xe2: msgc('answer of a radio’s bootloader', 'data verification error'),
+  0xe3: msgc('answer of a radio’s bootloader', 'flash write error'),
+  0xe5: msgc('answer of a radio’s bootloader', 'ready'),
+  0xe6: msgc('answer of a radio’s bootloader', 'model mismatch'),
 };
 
 /** Options for flashRt950(); the defaults are the reference's timings. */
@@ -103,9 +104,23 @@ export function rt950ModelOf(btf: Uint8Array): string | null {
   return String.fromCharCode(...name);
 }
 
-/** A result code as words. */
+/** A result code as words, in English: for the log. */
 function resultName(result: number): string {
   return RESULTS[result] ?? `0x${result.toString(16).padStart(2, '0')}`;
+}
+
+/**
+ * The error for a step the bootloader answered with something else than its
+ * acknowledgement. `text` is an English message that `msg()` marked; its {answer} is the
+ * result code `values.answer` as words, in the language in use for the person and in
+ * English for the log.
+ */
+function refusal(text: string, values: Record<string, number>): FlashError {
+  const english = resultName(values.answer);
+  return new FlashError(
+    t(text, { ...values, answer: tc('answer of a radio’s bootloader', english) }),
+    format(text, { ...values, answer: english }),
+  );
 }
 
 /** Resolves after `ms` milliseconds. */
@@ -134,12 +149,16 @@ export async function flashRt950(
 
   // The bootloader checks little, so a wrong file is refused here, before anything is sent.
   if (btf.length < BTF_MIN_SIZE) {
-    throw new FlashError(`This is not an RT-950 Pro .BTF file: it is only ${btf.length} bytes.`);
+    throw flashError(
+      msg('This is not an RT-950 Pro .BTF file: it is only {size} bytes.', { size: btf.length }),
+    );
   }
   const model = rt950ModelOf(btf);
   if (model !== RT950_MODEL) {
-    throw new FlashError(
-      'This is not an RT-950 Pro .BTF file: it does not carry the model name the bootloader looks for. Nothing was sent to the radio.',
+    throw flashError(
+      msg(
+        'This is not an RT-950 Pro .BTF file: it does not carry the model name the bootloader looks for. Nothing was sent to the radio.',
+      ),
     );
   }
   const blocks = Math.ceil(btf.length / RT950_BLOCK_SIZE);
@@ -167,13 +186,15 @@ export async function flashRt950(
       return answer[3];
     };
 
-    /** Sends a command that must be acknowledged; `what` names the step in the error. */
-    const step = async (bytes: Uint8Array, what: string): Promise<void> => {
+    /**
+     * Sends a command that must be acknowledged. The errors are English messages that
+     * `msg()` marked: `silent` for no answer, `refused` for an answer that is not the
+     * acknowledgement, with {answer} where the answer goes.
+     */
+    const step = async (bytes: Uint8Array, silent: string, refused: string): Promise<void> => {
       const result = await command(bytes, responseTimeoutMs);
-      if (result === null) {
-        throw new FlashError(`${what}: the radio did not answer. Is it connected and in flashing mode?`);
-      }
-      if (result !== RESULT_ACK) throw new FlashError(`${what}: the radio answered "${resultName(result)}".`);
+      if (result === null) throw flashError(silent);
+      if (result !== RESULT_ACK) throw refusal(refused, { answer: result });
     };
 
     // Direct mode: the radio was switched on in the bootloader. Throw away stale input,
@@ -185,13 +206,27 @@ export async function flashRt950(
       probe === null ? 'No answer to the probe; trying anyway' : `Bootloader answered: ${resultName(probe)}`,
     );
 
-    await step(rt950Packet(CMD_VERSION, 0, new TextEncoder().encode(VERSION_STRING)), 'Version check failed');
+    await step(
+      rt950Packet(CMD_VERSION, 0, new TextEncoder().encode(VERSION_STRING)),
+      msg('Version check failed: the radio did not answer. Is it connected and in flashing mode?'),
+      // i18n: {answer} is what the radio's bootloader said, such as "model mismatch", or a byte in hex.
+      msg('Version check failed: the radio answered "{answer}".'),
+    );
     const signature = btf.subarray(RT950_MODEL_OFFSET, RT950_MODEL_OFFSET + MODEL_SIZE);
-    await step(rt950Packet(CMD_MODEL, 0, signature), 'The radio refused the firmware');
+    await step(
+      rt950Packet(CMD_MODEL, 0, signature),
+      msg('The radio refused the firmware: the radio did not answer. Is it connected and in flashing mode?'),
+      // i18n: {answer} is what the radio's bootloader said, such as "model mismatch", or a byte in hex.
+      msg('The radio refused the firmware: the radio answered "{answer}".'),
+    );
     ctx.log(`Model "${model.trimEnd()}" accepted`);
     await step(
       rt950Packet(CMD_PKG_COUNT, 0, Uint8Array.of(((blocks - 1) >> 8) & 0xff, (blocks - 1) & 0xff)),
-      'The radio refused the size of the firmware',
+      msg(
+        'The radio refused the size of the firmware: the radio did not answer. Is it connected and in flashing mode?',
+      ),
+      // i18n: {answer} is what the radio's bootloader said, such as "model mismatch", or a byte in hex.
+      msg('The radio refused the size of the firmware: the radio answered "{answer}".'),
     );
 
     ctx.log('Flashing');
@@ -217,18 +252,24 @@ export async function flashRt950(
         );
       }
       if (result !== RESULT_ACK) {
-        throw new FlashError(
-          result === null
-            ? `Writing stopped at block ${seq} of ${blocks}: the radio no longer answers.`
-            : `Writing failed at block ${seq} of ${blocks}: the radio answered "${resultName(result)}".`,
-        );
+        if (result === null) {
+          throw flashError(
+            msg('Writing stopped at block {block} of {blocks}: the radio no longer answers.', {
+              block: seq,
+              blocks,
+            }),
+          );
+        }
+        // i18n: {answer} is what the radio's bootloader said, such as "flash write error", or a byte in hex.
+        const failed = msg('Writing failed at block {block} of {blocks}: the radio answered "{answer}".');
+        throw refusal(failed, { block: seq, blocks, answer: result });
       }
       await sleep(settleMs);
       ctx.progress({ phase: 'write', done: (seq + 1) * RT950_BLOCK_SIZE, total });
     }
 
     const end = await command(rt950Packet(CMD_END), dataTimeoutMs);
-    if (end === null) throw new FlashError('The radio did not confirm the end of the update.');
+    if (end === null) throw flashError(msg('The radio did not confirm the end of the update.'));
     if (end !== RESULT_ACK)
       ctx.log(`Warning: the radio answered "${resultName(end)}" to the end of the update.`);
 

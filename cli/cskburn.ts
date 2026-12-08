@@ -32,6 +32,7 @@ import { unzipSync } from 'fflate';
 import { cacheDir, download } from '../scripts/cache.mjs';
 import type { CskModuleLoader } from '../src/flash/csk.ts';
 import { FlashError } from '../src/flash/types.ts';
+import { t } from '../src/i18n/index.ts';
 import pins from '../vendor.json' with { type: 'json' };
 
 /** A program pinned in vendor.json under "tools": one archive per platform. */
@@ -68,14 +69,19 @@ export async function pinnedCskburn(
 
   const archive = await get(build.url).catch((e: unknown) => {
     throw new FlashError(
-      `Could not download cskburn (${e instanceof Error ? e.message.split('\n')[0] : String(e)}). ` +
-        'Check your connection, or name a cskburn you already have with --cskburn.',
+      // i18n: {why} is the reason as the network library gives it
+      t(
+        'Could not download cskburn ({why}). ' +
+          'Check your connection, or name a cskburn you already have with --cskburn.',
+        { why: e instanceof Error ? e.message.split('\n')[0] : String(e) },
+      ),
     );
   });
   const actual = createHash('sha256').update(archive).digest('hex');
   if (actual !== build.sha256) {
     throw new FlashError(
-      `The cskburn download does not match its checksum (got ${actual}), so it was not used.`,
+      // i18n: {actual} is a checksum, 64 hex digits
+      t('The cskburn download does not match its checksum (got {actual}), so it was not used.', { actual }),
     );
   }
   // Unpack beside the target and rename, so an interrupted run leaves nothing half done.
@@ -98,7 +104,7 @@ export async function pinnedCskburn(
   if (!existsSync(join(work, name))) {
     rmSync(work, { recursive: true, force: true });
     throw new FlashError(
-      'Could not unpack the cskburn download. Install cskburn yourself and name it with --cskburn.',
+      t('Could not unpack the cskburn download. Install cskburn yourself and name it with --cskburn.'),
     );
   }
   chmodSync(join(work, name), 0o755);
@@ -278,8 +284,10 @@ export function wasmCskburn(root = packageRoot(), cache = cacheDir()): CskModule
     const dir = [join(root, 'public', 'cskburn'), ...cached].find((d) => existsSync(join(d, 'cskburn.mjs')));
     if (!dir) {
       throw new FlashError(
-        'The simulated C62 runs the WebAssembly build of cskburn, and this computer has none. ' +
-          'In a checkout of the project, "npm run vendor" builds it.',
+        t(
+          'The simulated C62 runs the WebAssembly build of cskburn, and this computer has none. ' +
+            'In a checkout of the project, "npm run vendor" builds it.',
+        ),
       );
     }
     const module = (await import(/* @vite-ignore */ pathToFileURL(join(dir, 'cskburn.mjs')).href)) as {

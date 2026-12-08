@@ -14,8 +14,9 @@ import {
   type Known,
   type RadioBackup,
 } from '../backup/types.ts';
+import { msg, t } from '../i18n/index.ts';
 import { backupFor, idIsPerUnit, type Radio } from '../radios.ts';
-import { FlashError, WrongRadioError, type FlashContext, type Segment } from './types.ts';
+import { FlashError, flashError, WrongRadioError, type FlashContext, type Segment } from './types.ts';
 
 export { setCskburnLoader } from '../drivers/csk-serial.ts';
 
@@ -84,11 +85,11 @@ async function readDevice(
   known?: Known,
 ): Promise<RadioBackup | AlreadyBackedUp> {
   const backup = backupFor(radio);
-  if (backup.how !== 'read') throw new FlashError('This radio cannot be read out.');
+  if (backup.how !== 'read') throw flashError(msg('This radio cannot be read out.'));
   if (backup.mode === 'normal') return readStock(radio, picked.device, ctx, known);
   const driver = driverFor(radio);
   const reader = driver.api === null ? null : forDevice(driver);
-  if (!reader?.read) throw new FlashError('This radio cannot be read out.');
+  if (!reader?.read) throw flashError(msg('This radio cannot be read out.'));
   return reader.read(picked.device, { radio, ctx, size, known });
 }
 
@@ -103,26 +104,38 @@ export interface BackupOrigin {
   simulated?: boolean;
 }
 
-/** Why a backup of a simulated radio is not written to a real one. */
-export const SIMULATED_BACKUP =
+/**
+ * Why a backup of a simulated radio is not written to a real one: the English message,
+ * which whoever shows it passes to `t()`.
+ */
+export const SIMULATED_BACKUP = msg(
   'This backup was read from a simulated radio, not a real one, so it cannot be written to a real radio. ' +
-  'Nothing was sent to the radio.';
+    'Nothing was sent to the radio.',
+);
 
 /**
  * Why the backup that `origin` describes must not be written to the picked device, as
  * far as can be told without asking the radio anything: it was read from a simulated
  * radio and this one is real, or the device's USB serial number is not the one in the
- * backup. Null when nothing speaks against it. A C62 only says who it is when asked, so
- * `flashDevice` checks its chip ID in the run that writes.
+ * backup, in the language in use. Null when nothing speaks against it. A C62 only says who
+ * it is when asked, so `flashDevice` checks its chip ID in the run that writes.
  */
 export function restoreRefusal(origin: BackupOrigin, picked: PickedDevice): string | null {
+  const refusal = refusalInEnglish(origin, picked);
+  return refusal === null ? null : t(refusal);
+}
+
+/** `restoreRefusal` in English, as `msg()` marked it. */
+function refusalInEnglish(origin: BackupOrigin, picked: PickedDevice): string | null {
   if (origin.simulated && !isSimulated(picked.device)) return SIMULATED_BACKUP;
   if (origin.idKind !== 'usb-serial' || !origin.radioId || picked.api !== 'usb') return null;
   const serial = usbSerial(picked.device);
   if (serial === null || serial === origin.radioId) return null;
-  return (
-    `This backup is of another radio (ID ending ${origin.radioId.slice(-8)}); the one connected ends ` +
-    `${serial.slice(-8)}. Nothing was sent to it.`
+  // i18n: {theirs} and {ours} are the last eight characters of two radios' serial numbers.
+  return msg(
+    'This backup is of another radio (ID ending {theirs}); the one connected ends {ours}. ' +
+      'Nothing was sent to it.',
+    { theirs: origin.radioId.slice(-8), ours: serial.slice(-8) },
   );
 }
 
@@ -146,8 +159,8 @@ export async function flashDevice(
   restore: BackupOrigin | null = null,
   also: Segment[] = [],
 ): Promise<void> {
-  const refusal = restore && restoreRefusal(restore, picked);
-  if (refusal) throw new WrongRadioError(refusal);
+  const refusal = restore && refusalInEnglish(restore, picked);
+  if (refusal) throw new WrongRadioError(t(refusal), refusal);
   const driver = driverFor(radio);
   if (driver.api === null) throw new FlashError(driver.byHand);
   return forDevice(driver).flash(picked.device, { radio, firmware, ctx, restore, also });

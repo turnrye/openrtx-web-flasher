@@ -5,7 +5,8 @@
  * (src/drivers/) knows which.
  */
 import { driverFor, forDevice } from '../drivers/index.ts';
-import { FlashError, type FlashContext } from '../flash/types.ts';
+import { flashError, type FlashContext } from '../flash/types.ts';
+import { msg } from '../i18n/index.ts';
 import type { Radio } from '../radios.ts';
 import type { AlreadyBackedUp, Known, RadioBackup } from './types.ts';
 
@@ -30,7 +31,10 @@ export async function readStock(
   const backup = driver.backup(radio);
   const reader = driver.api === null ? null : forDevice(driver);
   if (!reader?.read || backup.how !== 'read' || backup.mode !== 'normal') {
-    throw new FlashError(`The ${radio.name} is not backed up through its original firmware.`);
+    throw flashError(
+      // i18n: {radio} is the name of a radio, such as GD-77.
+      msg('The {radio} is not backed up through its original firmware.', { radio: radio.name }),
+    );
   }
   return reader.read(device, { radio, ctx, known });
 }

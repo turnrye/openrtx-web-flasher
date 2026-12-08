@@ -15,7 +15,8 @@
  * that can take the interface over.
  */
 import { bytesOf } from '../bytes.ts';
-import { FlashError, messageOf } from './types.ts';
+import { msg, t } from '../i18n/index.ts';
+import { FlashError, flashError, messageOf } from './types.ts';
 
 const MASS_STORAGE_CLASS = 0x08;
 const SCSI_SUBCLASS = 0x06;
@@ -66,6 +67,9 @@ function statusOf(bytes: Uint8Array, tag: number): number | null {
   return bytes[12];
 }
 
+/** A command that failed in a way this file words itself; anything else that fails is worded with its cause. */
+class StorageFailure extends FlashError {}
+
 /** A claimed mass-storage interface and the two kinds of command the flashers send. */
 export class UsbStorage {
   private tag = 0;
@@ -88,7 +92,8 @@ export class UsbStorage {
         await dev.selectConfiguration(dev.configurations[0]?.configurationValue ?? 1);
       }
     } catch (e) {
-      throw new FlashError(`Could not open the USB device: ${messageOf(e)}`);
+      // i18n: {cause} is the browser's or the USB library's own error message.
+      throw flashError(msg('Could not open the USB device: {cause}', { cause: messageOf(e) }));
     }
     const isStorage = (a: USBAlternateInterface) =>
       a.interfaceClass === MASS_STORAGE_CLASS &&
@@ -101,14 +106,15 @@ export class UsbStorage {
     const endpointIn = bulk('in');
     const endpointOut = bulk('out');
     if (!iface || endpointIn === undefined || endpointOut === undefined) {
-      throw new FlashError('This USB device is not a USB drive. Is the radio in flashing mode?');
+      throw flashError(msg('This USB device is not a USB drive. Is the radio in flashing mode?'));
     }
     try {
       await dev.claimInterface(iface.interfaceNumber);
     } catch (e) {
       // The command line's device says what to do about it on this computer.
       if (e instanceof FlashError) throw e;
-      throw new FlashError(`Could not take over the radio's USB drive: ${messageOf(e)}`);
+      // i18n: {cause} is the USB library's own error message.
+      throw flashError(msg("Could not take over the radio's USB drive: {cause}", { cause: messageOf(e) }));
     }
     return new UsbStorage(dev, iface.interfaceNumber, endpointIn, endpointOut);
   }
@@ -160,7 +166,13 @@ export class UsbStorage {
     let data: Uint8Array = new Uint8Array(0);
     try {
       const sent = await this.dev.transferOut(this.endpointOut, cbw as Uint8Array<ArrayBuffer>);
-      if (sent.status !== 'ok') throw new Error(`the command was refused (${sent.status})`);
+      if (sent.status !== 'ok') {
+        // i18n: {status} is the USB transfer status, a word such as stall.
+        const refused = msg("The radio's USB drive stopped answering: the command was refused ({status})", {
+          status: sent.status,
+        });
+        throw new StorageFailure(t(refused), refused);
+      }
 
       if (out) {
         const result = await this.dev.transferOut(this.endpointOut, out as Uint8Array<ArrayBuffer>);
@@ -180,11 +192,16 @@ export class UsbStorage {
         csw = await this.dev.transferIn(this.endpointIn, CSW_SIZE);
       }
       const status = csw.status === 'ok' ? statusOf(bytesOf(csw.data), tag) : null;
-      if (status === null || status > CSW_FAILED) throw new Error('its status reply was not valid');
+      if (status === null || status > CSW_FAILED) {
+        const invalid = msg("The radio's USB drive stopped answering: its status reply was not valid");
+        throw new StorageFailure(t(invalid), invalid);
+      }
       return { status, data };
     } catch (e) {
       await this.resetRecovery();
-      throw new FlashError(`The radio's USB drive stopped answering: ${messageOf(e)}`);
+      if (e instanceof StorageFailure) throw e;
+      // i18n: {cause} is the browser's or the USB library's own error message.
+      throw flashError(msg("The radio's USB drive stopped answering: {cause}", { cause: messageOf(e) }));
     }
   }
 

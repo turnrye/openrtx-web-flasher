@@ -2,6 +2,7 @@
 import { execSync } from 'node:child_process';
 import { defineConfig } from 'vitest/config';
 import preact from '@preact/preset-vite';
+import { po } from './scripts/vite-po.mjs';
 
 /** Where reports go unless FEEDBACK_URL says otherwise: this project's issues. */
 const DEFAULT_FEEDBACK_URL = 'https://github.com/turnrye/openrtx-web-flasher/issues/new';
@@ -35,7 +36,7 @@ export function buildDefines(): Record<string, string> {
 // The site itself is built by Astro (astro.config.ts). This file is what Vitest reads,
 // and where the command line's build (cli/vite.config.ts) takes the constants from.
 export default defineConfig({
-  plugins: [preact()],
+  plugins: [preact(), po()],
   define: buildDefines(),
   test: {
     include: ['src/**/*.test.ts', 'cli/**/*.test.ts', 'scripts/**/*.test.mjs'],

@@ -4,7 +4,8 @@
  * time limit. Shared by the flashers and readers that speak over Web Serial themselves
  * (the C62's cskburn brings its own serial layer).
  */
-import { FlashError, messageOf } from './types.ts';
+import { msg } from '../i18n/index.ts';
+import { flashError, messageOf } from './types.ts';
 
 /** Reads with a timeout over a stream reader: a byte at a time, or a buffer full. */
 export class SerialReader {
@@ -15,11 +16,11 @@ export class SerialReader {
 
   /**
    * Wraps `reader`; the caller keeps ownership of the lock. `closed` is the error when
-   * the port goes away in the middle.
+   * the port goes away in the middle: an English message that `msg()` marked.
    */
   constructor(
     private readonly reader: ReadableStreamDefaultReader<Uint8Array>,
-    private readonly closed = 'The serial port closed while talking to the radio.',
+    private readonly closed = msg('The serial port closed while talking to the radio.'),
   ) {}
 
   /** Waits for input when none is buffered; false when none arrives within `timeoutMs`. */
@@ -34,7 +35,7 @@ export class SerialReader {
       clearTimeout(timer);
       if (result === null) return false;
       this.pending = null;
-      if (result.done) throw new FlashError(this.closed);
+      if (result.done) throw flashError(this.closed);
       this.chunk = result.value;
       this.at = 0;
     }
@@ -91,7 +92,10 @@ export class SerialReader {
 export interface SerialSession {
   /** Serial speed; always 8 data bits, no parity, 1 stop bit, no flow control. */
   baudRate: number;
-  /** The error when the port goes away in the middle, where the usual words do not fit. */
+  /**
+   * The error when the port goes away in the middle, where the usual words do not fit: an
+   * English message that `msg()` marked.
+   */
   closed?: string;
 }
 
@@ -114,13 +118,14 @@ export async function withSerial<T>(
       flowControl: 'none',
     });
   } catch (e) {
-    throw new FlashError(`Could not open the serial port: ${messageOf(e)}`);
+    // i18n: {cause} is the browser's own error message.
+    throw flashError(msg('Could not open the serial port: {cause}', { cause: messageOf(e) }));
   }
 
   let reader: ReadableStreamDefaultReader<Uint8Array> | undefined;
   let writer: WritableStreamDefaultWriter<Uint8Array> | undefined;
   try {
-    if (!port.readable || !port.writable) throw new FlashError('The serial port has no data streams.');
+    if (!port.readable || !port.writable) throw flashError(msg('The serial port has no data streams.'));
     reader = port.readable.getReader();
     writer = port.writable.getWriter();
     return await use(new SerialReader(reader, options.closed), writer);

@@ -34,7 +34,7 @@ export interface ReadJob {
 
 /** What every driver says, whether or not the page talks to the radio. */
 interface Described {
-  /** What backing up `radio` involves: the data `backupFor` returns. */
+  /** What backing up `radio` involves: the data `backupFor` returns, its texts in the language in use. */
   backup: (radio: Radio) => Backup;
   /** Whether the ID a backup read finds first belongs to one radio only (`idIsPerUnit`). Absent: it does not. */
   idIsPerUnit?: (radio: Radio) => boolean;
@@ -87,7 +87,7 @@ export interface SerialDriver extends DeviceDriver<'serial', SerialPort> {
 /** A method the page does not carry out: the person does it by hand. */
 export interface ManualDriver extends Described {
   api: null;
-  /** Why there is no device to pick and nothing to flash, for the user. */
+  /** Why there is no device to pick and nothing to flash, for the user, in the language in use. */
   byHand: string;
 }
 

@@ -3,13 +3,23 @@
 // The radios the flasher knows, straight from its catalogue (src/radios.ts) and its
 // backup record (src/coverage.ts): what this page shows is what the tool does.
 import { gapsFor } from '../../src/coverage.ts';
+import { t } from '../../src/i18n/index.ts';
+import type { LocaleInfo } from '../../src/i18n/locales.ts';
 import { apiFor, checksFor, RADIOS } from '../../src/radios.ts';
+import { pageHref } from '../i18n.ts';
+
+interface Props {
+  /** The language of the page this is on. */
+  locale: LocaleInfo;
+}
+const { locale } = Astro.props;
 
 /** How the browser reaches a radio, in a few words. */
-const CONNECTION = { usb: 'USB (WebUSB)', serial: 'Programming cable (Web Serial)', hid: 'USB (WebHID)' };
-
-/** What the command line was checked for, as the table words it. */
-const CHECKED = { flash: 'Flashing', backup: 'Backing up' };
+const CONNECTION = {
+  usb: t('USB (WebUSB)'),
+  serial: t('Programming cable (Web Serial)'),
+  hid: t('USB (WebHID)'),
+};
 
 const rows = RADIOS.map((radio) => {
   const api = apiFor(radio.method);
@@ -17,28 +27,28 @@ const rows = RADIOS.map((radio) => {
   const { commandLine } = checksFor(radio);
   return {
     radio,
-    connection: api ? CONNECTION[api] : 'Copied as a file onto its USB drive',
+    connection: api ? CONNECTION[api] : t('Copied as a file onto its USB drive'),
     gaps,
     // One entry for each thing the command line was checked for on a real radio.
-    commandLine: (['flash', 'backup'] as const).flatMap((purpose) =>
-      commandLine[purpose] ? [`${CHECKED[purpose]}, ${commandLine[purpose].date}`] : [],
-    ),
+    commandLine: [
+      // i18n: What the command line was checked for, and the date (2026-11-25).
+      commandLine.flash && t('Flashing, {date}', { date: commandLine.flash.date }),
+      // i18n: What the command line was checked for, and the date (2026-11-25).
+      commandLine.backup && t('Backing up, {date}', { date: commandLine.backup.date }),
+    ].filter((entry) => !!entry),
   };
 });
-
-/** The site's top, with a slash at the end: links here work from any page that shows the table. */
-const top = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
 <table data-testid="radio-table">
   <thead>
     <tr>
-      <th>Radio</th>
-      <th>From the browser</th>
-      <th>Flashing checked on a real radio</th>
-      <th>Checked with the command line</th>
-      <th>Backup before flashing</th>
-      <th>Otherwise</th>
+      <th>{t('Radio')}</th>
+      <th>{t('From the browser')}</th>
+      <th>{t('Flashing checked on a real radio')}</th>
+      <th>{t('Checked with the command line')}</th>
+      <th>{t('Backup before flashing')}</th>
+      <th>{t('Otherwise')}</th>
     </tr>
   </thead>
   <tbody>
@@ -46,24 +56,24 @@ const top = import.meta.env.BASE_URL.replace(/\/?$/, '/');
       rows.map(({ radio, connection, gaps, commandLine }) => (
         <tr>
           <td>
-            <a href={`${top}#${radio.id}`}>{radio.name}</a>
+            <a href={pageHref(locale, `#${radio.id}`)}>{radio.name}</a>
             {radio.aka && <br />}
             {radio.aka && <small>{radio.aka}</small>}
           </td>
           <td>{connection}</td>
-          <td>{radio.verified ? `Yes, ${radio.verified.date}` : 'Not yet'}</td>
-          <td>{commandLine.join('; ') || 'Not yet'}</td>
+          <td>{radio.verified ? t('Yes, {date}', { date: radio.verified.date }) : t('Not yet')}</td>
+          <td>{commandLine.join('; ') || t('Not yet')}</td>
           <td>
             {gaps.length === 0 ? (
-              'Everything'
+              t('Everything')
             ) : (
-              <a href={`${top}backups/#${radio.id}`}>
-                {gaps.length === 1 ? '1 critical gap' : `${gaps.length} critical gaps`}
+              <a href={pageHref(locale, `backups/#${radio.id}`)}>
+                {t('{n, plural, one {# critical gap} other {# critical gaps}}', { n: gaps.length })}
               </a>
             )}
           </td>
           <td>
-            <a href={radio.manual.url}>{radio.manual.tool}</a>
+            <a href={radio.manual.url}>{t(radio.manual.tool)}</a>
           </td>
         </tr>
       ))

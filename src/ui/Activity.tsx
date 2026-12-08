@@ -7,15 +7,21 @@
  */
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Progress } from '../flash/types.ts';
+import { msg, t } from '../i18n/index.ts';
 import { formatSize, Meter } from './common.tsx';
 
+/** What each phase is called in the status line, in English; shown through `t`. */
 const PHASE_TEXT: Record<Progress['phase'], string> = {
-  connect: 'Connecting to the radio',
-  read: 'Reading',
-  erase: 'Erasing',
-  write: 'Writing',
-  verify: 'Checking what was written',
-  done: 'Done',
+  connect: msg('Connecting to the radio'),
+  // i18n: start of the status line while a radio's memory is read, e.g. "Reading · 128 KB of 4.0 MB · 0:25 elapsed"
+  read: msg('Reading'),
+  // i18n: start of the status line while a radio's memory is erased
+  erase: msg('Erasing'),
+  // i18n: start of the status line while firmware is written to a radio
+  write: msg('Writing'),
+  verify: msg('Checking what was written'),
+  // i18n: start of the status line when a read or a write has finished
+  done: msg('Done'),
 };
 
 /** Phases whose progress counts bytes. */
@@ -34,9 +40,12 @@ export function clock(ms: number): string {
 export function remaining(done: number, total: number, elapsedMs: number): string {
   if (elapsedMs < 4000 || done <= 0 || done >= total) return '';
   const seconds = (elapsedMs / 1000) * ((total - done) / done);
-  if (seconds < 50) return 'under a minute left';
-  if (seconds < 90) return 'about a minute left';
-  return `about ${Math.round(seconds / 60)} min left`;
+  // i18n: time left in a read or a write; one item of the status line
+  if (seconds < 50) return t('under a minute left');
+  // i18n: time left in a read or a write; one item of the status line
+  if (seconds < 90) return t('about a minute left');
+  // i18n: time left in a read or a write; {n} is a number of minutes, 2 or more
+  return t('about {n} min left', { n: Math.round(seconds / 60) });
 }
 
 /** The line that says what is happening: the phase, how much, for how long, how much longer. */
@@ -46,11 +55,16 @@ export function describe(
   phaseMs: number,
   phaseStartDone: number,
 ): string {
-  const parts = [PHASE_TEXT[progress.phase]];
+  // The line is a row of separate facts, each a message of its own, with a dot between them.
+  const parts = [t(PHASE_TEXT[progress.phase])];
   if (COUNTS_BYTES.includes(progress.phase) && progress.total > 1) {
-    parts.push(`${formatSize(progress.done)} of ${formatSize(progress.total)}`);
+    parts.push(
+      // i18n: how much of a read or a write is done; both are sizes, e.g. "128 KB of 4.0 MB"
+      t('{done} of {total}', { done: formatSize(progress.done), total: formatSize(progress.total) }),
+    );
   }
-  parts.push(`${clock(elapsedMs)} elapsed`);
+  // i18n: {time} is minutes and seconds since the read or write began, e.g. "0:25"
+  parts.push(t('{time} elapsed', { time: clock(elapsedMs) }));
   const left = remaining(progress.done - phaseStartDone, progress.total - phaseStartDone, phaseMs);
   if (left) parts.push(left);
   return parts.join(' · ');
@@ -85,8 +99,11 @@ export function Console({ lines, running }: { lines: string[]; running: boolean 
   return (
     <details class="collapse-arrow collapse border border-separator bg-base-200" data-testid="console">
       <summary class="collapse-title min-h-0 py-2 text-sm text-base-content/80">
-        Console
-        {lines.length > 0 && ` (${lines.length} ${lines.length === 1 ? 'line' : 'lines'})`}
+        {lines.length > 0
+          ? // i18n: heading of the folded box with the log; {n} is how many lines it holds
+            t('Console ({n, plural, one {# line} other {# lines}})', { n: lines.length })
+          : // i18n: heading of the folded box with the log, while it is empty
+            t('Console')}
       </summary>
       <div class="collapse-content">
         <pre
@@ -94,7 +111,7 @@ export function Console({ lines, running }: { lines: string[]; running: boolean 
           class="max-h-64 overflow-auto font-mono text-sm break-words whitespace-pre-wrap"
           data-testid="log"
         >
-          {lines.length > 0 ? lines.join('\n') : 'Nothing yet.'}
+          {lines.length > 0 ? lines.join('\n') : t('Nothing yet.')}
         </pre>
       </div>
     </details>

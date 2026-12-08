@@ -6,6 +6,7 @@
  * lists.
  */
 import { useState } from 'preact/hooks';
+import { rich, t, tc } from '../i18n/index.ts';
 import { m17Label, makersOf, type Maker, type Radio } from '../radios.ts';
 import { Out } from './common.tsx';
 import { RadioArt } from './RadioArt.tsx';
@@ -97,13 +98,13 @@ function Filters({
         data-testid={`maker-${maker === null ? 'all' : maker.toLowerCase().replace(/\s+/g, '-')}`}
         onClick={() => onFilter({ ...filter, maker })}
       >
-        {maker ?? 'All'}
+        {maker ?? tc('filter: radios of every maker', 'All')}
       </button>
     );
   };
   return (
     <div class="flex flex-wrap items-center gap-x-6 gap-y-3" data-testid="filters">
-      <div class="flex flex-wrap gap-2" role="group" aria-label="Maker">
+      <div class="flex flex-wrap gap-2" role="group" aria-label={t('Maker')}>
         {chip(null)}
         {makers.map(chip)}
       </div>
@@ -115,7 +116,7 @@ function Filters({
           data-testid="m17-ready"
           onChange={(e) => onFilter({ ...filter, m17Ready: e.currentTarget.checked })}
         />
-        M17 without a hardware mod
+        {t('M17 without a hardware mod')}
       </label>
     </div>
   );
@@ -147,20 +148,22 @@ export function RadioPicker({ released, unreleased, chosen, onChoose }: Props) {
   return (
     <div class="flex flex-col gap-4">
       <p class="text-sm text-base-content/80" data-testid="m17-legend">
-        Every radio here runs OpenRTX. Some need a small hardware modification before they can use M17 digital
-        voice; each card says which, from the <Out href={'https://openrtx.org/#/M17/m17'}>M17 page</Out>.
+        {rich(
+          'Every radio here runs OpenRTX. Some need a small hardware modification before they can use M17 digital voice; each card says which, from the <a>M17 page</a>.',
+          { a: (c) => <Out href={'https://openrtx.org/#/M17/m17'}>{c}</Out> },
+        )}
       </p>
       <Filters makers={makers} filter={filter} onFilter={applyFilter} />
       {releasedShown.length === 0 && unreleasedShown.length === 0 && (
         <p class="text-sm" data-testid="no-match">
-          No radio matches.{' '}
+          {t('No radio matches.')}{' '}
           <button
             type="button"
             class="link link-primary"
             data-testid="show-all"
             onClick={() => setFilter(NO_FILTER)}
           >
-            Show all radios
+            {t('Show all radios')}
           </button>
         </p>
       )}
@@ -174,12 +177,14 @@ export function RadioPicker({ released, unreleased, chosen, onChoose }: Props) {
             onToggle={(e) => setUnreleasedOpen(e.currentTarget.open)}
           >
             <summary class="collapse-title min-h-0 py-3 font-medium">
-              No release yet ({unreleasedShown.length})
+              {/* i18n: heading of the folded group of radios OpenRTX has not released firmware for; {n} is how many it holds */}
+              {t('No release yet ({n})', { n: unreleasedShown.length })}
             </summary>
             <div class="collapse-content flex flex-col gap-3">
               <p class="text-sm text-base-content/80">
-                OpenRTX has not released firmware for these radios yet. They take a development build, or a
-                file you bring.
+                {t(
+                  'OpenRTX has not released firmware for these radios yet. They take a development build, or a file you bring.',
+                )}
               </p>
               <div class={grid}>{unreleasedShown.map(card)}</div>
             </div>

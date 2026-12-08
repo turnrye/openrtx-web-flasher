@@ -16,7 +16,8 @@
  * is in the .sgl file; only the header is decoded, to get the length and the key.
  */
 import { hexSpaced } from '../bytes.ts';
-import { FlashError, messageOf, type FlashContext } from './types.ts';
+import { format, msg, t, type Params } from '../i18n/index.ts';
+import { FlashError, flashError, messageOf, type FlashContext } from './types.ts';
 
 /** Radios this flasher knows the handshake for. */
 export type Gd77Model = 'GD-77' | 'DM-1801';
@@ -123,7 +124,7 @@ function ascii(text: string, length = text.length, fill = 0xff): Uint8Array {
 export function parseSgl(sgl: Uint8Array): ParsedSgl {
   const magic = ascii('SGL!');
   if (sgl.length < 16 || !magic.every((b, i) => sgl[i] === b)) {
-    throw new FlashError('This is not an SGL firmware file: the "SGL!" header is missing.');
+    throw flashError(msg('This is not an SGL firmware file: the "SGL!" header is missing.'));
   }
   const modelTag = sgl[11];
   // Bytes 12..15, XORed with "SGL!": header offset (little endian) and a 2-byte XOR key.
@@ -133,14 +134,14 @@ export function parseSgl(sgl: Uint8Array): ParsedSgl {
   const start = offset + 6;
   const header = new Uint8Array(0x61);
   if (start + header.length > sgl.length) {
-    throw new FlashError('The SGL firmware file is truncated.');
+    throw flashError(msg('The SGL firmware file is truncated.'));
   }
   for (let i = 0; i < header.length; i++) header[i] = sgl[start + i] ^ xor[i % 2];
 
   const length = (header[0] | (header[1] << 8) | (header[2] << 16) | (header[3] << 24)) >>> 0;
   const key = header.slice(0x5d, 0x61);
   if (length === 0 || length > sgl.length - start - header.length) {
-    throw new FlashError('The SGL firmware file is damaged: its length field does not fit the file.');
+    throw flashError(msg('The SGL firmware file is damaged: its length field does not fit the file.'));
   }
   const name = TAG_NAMES[modelTag];
   return {
@@ -254,6 +255,22 @@ function setAddressAndLength(frame: Uint8Array, address: number, length: number)
   frame[5] = length & 0xff;
 }
 
+/**
+ * What is being done when a step fails, for its error: the English words, marked with
+ * `msg()`, and for a write the address they name. Only made into text when the step fails.
+ */
+type Activity = () => string;
+
+/**
+ * The error for a step that failed. `text` is an English message that `msg()` marked,
+ * with {what} where the activity goes: there are too many activities to write every
+ * sentence out once for each.
+ */
+function failedWhile(text: string, what: Activity, values: Params = {}): FlashError {
+  const doing = what();
+  return new FlashError(t(text, { ...values, what: t(doing) }), format(text, { ...values, what: doing }));
+}
+
 /** Request/response exchange with the bootloader over one HIDDevice. */
 class Gd77Link {
   private readonly queue: Uint8Array[] = [];
@@ -280,17 +297,17 @@ class Gd77Link {
   }
 
   /** Waits for the next input report. */
-  private nextResponse(what: string): Promise<Uint8Array> {
+  private nextResponse(what: Activity): Promise<Uint8Array> {
     const queued = this.queue.shift();
     if (queued) return Promise.resolve(queued);
     return new Promise<Uint8Array>((resolve, reject) => {
       const timer = setTimeout(() => {
         this.waiter = null;
-        reject(
-          new FlashError(
-            `No response from the radio while ${what}. Is it in firmware update mode and still connected?`,
-          ),
+        // i18n: {what} is what was being done, such as "sending the erase command" or "writing at 0x1c00".
+        const silent = msg(
+          'No response from the radio while {what}. Is it in firmware update mode and still connected?',
         );
+        reject(failedWhile(silent, what));
       }, this.timeoutMs);
       this.waiter = (response) => {
         clearTimeout(timer);
@@ -300,21 +317,25 @@ class Gd77Link {
     });
   }
 
-  /** sendAndCheckResponse(): sends `payload` and requires `expected` back. */
-  async exchange(payload: Uint8Array, expected: Uint8Array, what: string): Promise<void> {
+  /** sendAndCheckResponse(): sends `payload` and requires `expected` back; `what` names the step in the error. */
+  async exchange(payload: Uint8Array, expected: Uint8Array, what: Activity): Promise<void> {
     // One response per command; anything left over belongs to nothing we can name.
     this.queue.length = 0;
     const { reportId, data } = encodeGd77Frame(this.framing, payload);
     try {
       await this.dev.sendReport(reportId, data);
     } catch (e) {
-      throw new FlashError(`USB write failed while ${what}: ${messageOf(e)}`);
+      // i18n: {what} is what was being done, such as "sending the erase command" or "writing at 0x1c00"; {cause} is the browser's own error message.
+      const failed = msg('USB write failed while {what}: {cause}');
+      throw failedWhile(failed, what, { cause: messageOf(e) });
     }
     const response = await this.nextResponse(what);
     if (!responseMatches(response, expected)) {
-      throw new FlashError(
-        `Unexpected response from the radio while ${what}: got [${hexSpaced(response)}], expected [${hexSpaced(expected)}].`,
+      // i18n: {what} is what was being done, such as "sending the erase command" or "writing at 0x1c00"; {got} and {expected} are bytes in hex.
+      const unexpected = msg(
+        'Unexpected response from the radio while {what}: got [{got}], expected [{expected}].',
       );
+      throw failedWhile(unexpected, what, { got: hexSpaced(response), expected: hexSpaced(expected) });
     }
   }
 }
@@ -334,21 +355,31 @@ async function sendInitialCommands(
   // The last byte of PROGRAM is 0x0F in the script, not 0xFF; kept as it is.
   const program = Uint8Array.of(0x50, 0x52, 0x4f, 0x47, 0x52, 0x41, 0x4d, 0x0f);
   const steps: [what: string, command: Uint8Array, expected: Uint8Array, erase?: boolean][] = [
-    ['sending the download command', ascii('DOWNLOAD'), ascii('#UPDATE?')],
-    ['sending the ACK', RESPONSE_OK, RESPONSE_OK],
-    ['sending the encryption key', keyCommand, id],
-    ['sending the F-PROG command', ascii('F-PROG', 8), RESPONSE_OK],
-    ['sending the radio model number', ascii(info.group, 16), RESPONSE_OK],
-    ['sending the radio model number 2', ascii(info.model, 8), RESPONSE_OK],
-    ['sending the version', ascii('V1.00.01'), RESPONSE_OK],
-    ['sending the erase command', ascii('F-ERASE', 8), RESPONSE_OK, true],
-    ['sending the post-erase command', RESPONSE_OK, RESPONSE_OK],
-    ['sending the program command', program, RESPONSE_OK],
+    // i18n: goes into a sentence, after "while": "No response from the radio while sending the download command."
+    [msg('sending the download command'), ascii('DOWNLOAD'), ascii('#UPDATE?')],
+    // i18n: goes into a sentence, after "while".
+    [msg('sending the ACK'), RESPONSE_OK, RESPONSE_OK],
+    // i18n: goes into a sentence, after "while".
+    [msg('sending the encryption key'), keyCommand, id],
+    // i18n: goes into a sentence, after "while".
+    [msg('sending the F-PROG command'), ascii('F-PROG', 8), RESPONSE_OK],
+    // i18n: goes into a sentence, after "while".
+    [msg('sending the radio model number'), ascii(info.group, 16), RESPONSE_OK],
+    // i18n: goes into a sentence, after "while".
+    [msg('sending the radio model number 2'), ascii(info.model, 8), RESPONSE_OK],
+    // i18n: goes into a sentence, after "while".
+    [msg('sending the version'), ascii('V1.00.01'), RESPONSE_OK],
+    // i18n: goes into a sentence, after "while".
+    [msg('sending the erase command'), ascii('F-ERASE', 8), RESPONSE_OK, true],
+    // i18n: goes into a sentence, after "while".
+    [msg('sending the post-erase command'), RESPONSE_OK, RESPONSE_OK],
+    // i18n: goes into a sentence, after "while".
+    [msg('sending the program command'), program, RESPONSE_OK],
   ];
   for (const [what, command, expected, erase] of steps) {
     ctx.log(what.charAt(0).toUpperCase() + what.slice(1));
     if (erase) ctx.progress({ phase: 'erase', done: 0, total });
-    await link.exchange(command, expected, what);
+    await link.exchange(command, expected, () => what);
     if (erase) ctx.progress({ phase: 'erase', done: total, total });
   }
 }
@@ -365,7 +396,11 @@ async function sendFileData(link: Gd77Link, payload: Uint8Array, ctx: FlashConte
   ctx.progress({ phase: 'write', done: 0, total });
   while (address < total) {
     if (address % BLOCK_LENGTH === 0) checksumStart = address;
-    const what = `writing at 0x${address.toString(16)}`;
+    const at = address.toString(16);
+    // i18n: goes into a sentence, after "while"; {address} is a place in the radio's memory, in hex.
+    const what: Activity = () => msg('writing at 0x{address}', { address: at });
+    // i18n: goes into a sentence, after "while"; {address} is a place in the radio's memory, in hex.
+    const checksum: Activity = () => msg('writing at 0x{address} (checksum)', { address: at });
 
     if (address + DATA_TRANSFER_SIZE < total) {
       setAddressAndLength(frame, address, DATA_TRANSFER_SIZE);
@@ -373,11 +408,7 @@ async function sendFileData(link: Gd77Link, payload: Uint8Array, ctx: FlashConte
       await link.exchange(frame, RESPONSE_OK, what);
       address += DATA_TRANSFER_SIZE;
       if (address % BLOCK_LENGTH === 0) {
-        await link.exchange(
-          checksumFrame(payload, checksumStart, address),
-          RESPONSE_OK,
-          `${what} (checksum)`,
-        );
+        await link.exchange(checksumFrame(payload, checksumStart, address), RESPONSE_OK, checksum);
       }
     } else {
       const size = total - address;
@@ -385,7 +416,7 @@ async function sendFileData(link: Gd77Link, payload: Uint8Array, ctx: FlashConte
       frame.set(payload.subarray(address, address + size), 6);
       await link.exchange(frame, RESPONSE_OK, what);
       address += size;
-      await link.exchange(checksumFrame(payload, checksumStart, address), RESPONSE_OK, `${what} (checksum)`);
+      await link.exchange(checksumFrame(payload, checksumStart, address), RESPONSE_OK, checksum);
     }
     ctx.progress({ phase: 'write', done: address, total });
   }
@@ -404,16 +435,29 @@ export async function flashGd77(
   options: Gd77Options = {},
 ): Promise<void> {
   const info = MODELS[model];
-  if (!info) throw new FlashError(`Unknown radio model "${String(model)}".`);
+  if (!info) throw flashError(msg('Unknown radio model "{model}".', { model: String(model) }));
 
   const { payload, key, modelTag } = parseSgl(sgl);
   if (modelTag !== info.tag) {
     const other = TAG_NAMES[modelTag];
-    throw new FlashError(
-      `The firmware doesn't match the transceiver model: this file is for ${other ? `the ${other}` : 'another radio'}, not the ${model}.`,
+    throw flashError(
+      other
+        ? // i18n: {other} and {model} are names of radios, such as GD-77.
+          msg(
+            "The firmware doesn't match the transceiver model: this file is for the {other}, not the {model}.",
+            {
+              other,
+              model,
+            },
+          )
+        : // i18n: {model} is the name of a radio, such as GD-77.
+          msg(
+            "The firmware doesn't match the transceiver model: this file is for another radio, not the {model}.",
+            { model },
+          ),
     );
   }
-  if (payload.length > GD77_MAX_PAYLOAD) throw new FlashError('The firmware file is too large.');
+  if (payload.length > GD77_MAX_PAYLOAD) throw flashError(msg('The firmware file is too large.'));
   const total = payload.length;
 
   const framing = gd77Framing(dev, options.framing);

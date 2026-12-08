@@ -7,22 +7,32 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
 import type { Progress } from '../flash/types.ts';
+import { formatLocale, t, tc } from '../i18n/index.ts';
 
 /** "237 KB" or "1.2 MB". */
 export function formatSize(bytes: number): string {
   return bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.round(bytes / 1024)} KB`;
 }
 
-/** "4 Oct 2026" in the reader's locale; empty for a missing date. */
+/** "4 Oct 2026" in the page's language (in English, the reader's locale); empty for a missing date. */
 export function formatDate(iso?: string): string {
   if (!iso) return '';
-  return new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+  return new Date(iso).toLocaleDateString(formatLocale(), {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  });
 }
 
-/** "4 Oct 2026, 10:23" in the reader's locale and time zone; empty for a missing date. */
-export function formatDateTime(iso?: string): string {
+/**
+ * "4 Oct 2026, 10:23" in the page's language (in English, the reader's locale) and the
+ * reader's time zone; empty for a missing date.
+ * @param iso the date
+ * @param locale the language to write it in; left out for the page's
+ */
+export function formatDateTime(iso?: string, locale: string | undefined = formatLocale()): string {
   if (!iso) return '';
-  return new Date(iso).toLocaleString(undefined, {
+  return new Date(iso).toLocaleString(locale, {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
@@ -176,7 +186,7 @@ export function Step(props: {
       {clickable && (
         <span class="flex-none text-sm font-medium text-primary">
           <span class="font-normal text-base-content/60 max-sm:hidden">{props.state ? ' · ' : ''}</span>
-          {props.hint ?? 'open'}
+          {props.hint ?? tc('what pressing a folded step does', 'open')}
         </span>
       )}
     </>
@@ -231,7 +241,10 @@ const PHASE_LABEL: Record<Progress['phase'], string> = {
   done: 'DONE',
 };
 
-/** Progress bar with the phase in the radio's own short words. */
+/**
+ * Progress bar with the phase in the radio's own short words. Those stay English in every
+ * language: a fixed-width readout, like the display of the radio itself.
+ */
 export function Meter(props: {
   progress: Progress;
   failed?: boolean;
@@ -258,7 +271,8 @@ export function Meter(props: {
         class={`progress h-3 flex-1 ${failed ? 'progress-error' : 'progress-success'}`}
         value={waiting ? undefined : exact}
         max={100}
-        aria-label="Progress"
+        // i18n: what a screen reader calls the progress bar of a read or a write
+        aria-label={t('Progress')}
       />
       <span
         class="w-14 flex-none text-end font-readout text-xl leading-none tabular-nums"
@@ -300,7 +314,7 @@ export function DropZone(props: {
       <div>{props.children}</div>
       {/* A button, not a label around the input: a hidden input takes no keyboard focus. */}
       <button class="btn" type="button" data-testid="choose-file" onClick={() => input.current?.click()}>
-        Choose a file
+        {t('Choose a file')}
       </button>
       <input
         ref={input}

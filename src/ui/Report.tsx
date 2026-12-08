@@ -6,6 +6,7 @@
 import { useState } from 'preact/hooks';
 import { reportBody, reportTitle, reportUrl, type Report } from '../feedback.ts';
 import type { Purpose } from '../flash/run.ts';
+import { t } from '../i18n/index.ts';
 import type { Radio } from '../radios.ts';
 import { Checks } from './Chooser.tsx';
 
@@ -17,7 +18,7 @@ function complete(draft: ReportDraft): Report {
   return { ...draft, userAgent: navigator.userAgent, buildId: __BUILD_ID__ };
 }
 
-/** A link to the tracker's new-issue page with `report` filled in, in a new tab. */
+/** A link to the tracker's new-issue page with `report` filled in, in a new tab. `label` is in the page's language. */
 export function ReportLink(props: { report: ReportDraft; label: string; testid: string; plain?: boolean }) {
   return (
     <a
@@ -39,14 +40,15 @@ export function CopyReport({ report }: { report: ReportDraft }) {
     const full = complete(report);
     try {
       await navigator.clipboard.writeText(`${reportTitle(full)}\n\n${reportBody(full)}`);
-      setSaid('Copied');
+      // i18n: on the button that copied the report, once it has
+      setSaid(t('Copied'));
     } catch {
-      setSaid('This browser would not copy it');
+      setSaid(t('This browser would not copy it'));
     }
   };
   return (
     <button class="btn btn-ghost btn-sm" type="button" data-testid="copy-report" onClick={() => void copy()}>
-      {said || 'Copy report'}
+      {said || t('Copy report')}
     </button>
   );
 }
@@ -55,8 +57,9 @@ export function CopyReport({ report }: { report: ReportDraft }) {
 export function ReportNote() {
   return (
     <p class="text-sm text-muted">
-      The report opens on the project’s issue tracker, where you can read and change it before you send it. It
-      is public once sent. The page sends nothing by itself.
+      {t(
+        'The report opens on the project’s issue tracker, where you can read and change it before you send it. It is public once sent. The page sends nothing by itself.',
+      )}
     </p>
   );
 }
@@ -70,12 +73,12 @@ export function StillFailing(props: { radio: Radio; purpose: Purpose; report: Re
   return (
     <details class="collapse-arrow collapse border border-separator" data-testid="still-failing">
       <summary class="collapse-title min-h-0 py-2 text-sm">
-        Still failing? What to check, and how to report it
+        {t('Still failing? What to check, and how to report it')}
       </summary>
       <div class="collapse-content flex flex-col gap-3">
         <Checks radio={props.radio} purpose={props.purpose} />
         <div class="flex flex-wrap items-center gap-2">
-          <ReportLink report={props.report} label="Report this" testid="report-failed" />
+          <ReportLink report={props.report} label={t('Report this')} testid="report-failed" />
           <CopyReport report={props.report} />
         </div>
         <ReportNote />

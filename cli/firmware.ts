@@ -30,6 +30,7 @@ import {
   type Fetcher,
 } from '../src/firmware/github.ts';
 import { messageOf } from '../src/flash/types.ts';
+import { t } from '../src/i18n/index.ts';
 import { RADIOS, type Radio } from '../src/radios.ts';
 
 /** Where firmware comes from unless --repo says otherwise. */
@@ -102,16 +103,24 @@ async function cached(
     const bytes = new Uint8Array(readFileSync(kept));
     if (await valid(bytes)) return bytes;
   }
-  source.say(`Downloading ${what}`);
+  // i18n: {what} names a file and the build it is from: "openrtx_c62.bin of v0.4.5"
+  source.say(t('Downloading {what}', { what }));
   let response: Response;
   try {
     response = await githubFetch(source)(url);
   } catch {
-    throw new Error(`Could not download ${what}. Check your connection and try again.`);
+    // i18n: {what} names a file and the build it is from: "openrtx_c62.bin of v0.4.5"
+    throw new Error(t('Could not download {what}. Check your connection and try again.', { what }));
   }
-  if (!response.ok) throw new Error(`Could not download ${what} (HTTP ${response.status}).`);
+  if (!response.ok) {
+    // i18n: {what} names a file and the build it is from: "openrtx_c62.bin of v0.4.5"
+    throw new Error(t('Could not download {what} (HTTP {status}).', { what, status: response.status }));
+  }
   const bytes = new Uint8Array(await response.arrayBuffer());
-  if (!(await valid(bytes))) throw new Error(`${what} is not the file GitHub described, so it was not used.`);
+  if (!(await valid(bytes))) {
+    // i18n: {what} names a file and the build it is from: "openrtx_c62.bin of v0.4.5"
+    throw new Error(t('{what} is not the file GitHub described, so it was not used.', { what }));
+  }
   if (kept) {
     try {
       mkdirSync(dirname(kept), { recursive: true });
@@ -121,16 +130,22 @@ async function cached(
     } catch (e) {
       // The cache only saves a download next time: what arrived and checked out is used.
       const why = messageOf(e);
-      source.say(`The download could not be kept in the cache (${why}); it is used all the same.`);
+      // i18n: {why} is the operating system's reason, in its own words
+      source.say(t('The download could not be kept in the cache ({why}); it is used all the same.', { why }));
     }
   }
   return bytes;
 }
 
+/** What to say when `text` does not name a repository. */
+function notRepository(text: string | undefined): string {
+  return t('"{text}" is not a repository. Write it as owner/name.', { text: String(text) });
+}
+
 /** The repository `text` names, as "owner/name". */
 function repoOf(text: string | undefined): string {
   const query = parseQuery(text ?? '', '', DEFAULT_REPO);
-  if (!query) throw new Error(`"${text}" is not a repository. Write it as owner/name.`);
+  if (!query) throw new Error(notRepository(text));
   return query.repo;
 }
 
@@ -173,22 +188,38 @@ export function developmentRun(repoText: string | undefined, source: Source): Pr
 async function ciBuild(query: BuildQuery, radio: Radio, source: Source): Promise<Build> {
   const run = await findRun(query, githubFetch(source));
   const artifact = artifactFor(run, radio.id);
-  if (!artifact) throw new Error(`The build of ${run.label} has no firmware for the ${radio.name}.`);
+  if (!artifact) {
+    throw new Error(
+      // i18n: {build} names a CI build, such as "pull request #588"; {radio} is a radio's name
+      t('The build of {build} has no firmware for the {radio}.', { build: run.label, radio: radio.name }),
+    );
+  }
   if (artifact.expired) {
-    throw new Error(`GitHub no longer keeps the build of ${run.label}. Run it again, or pick another.`);
+    throw new Error(
+      t('GitHub no longer keeps the build of {build}. Run it again, or pick another.', { build: run.label }),
+    );
   }
   const url = source.token
     ? `${API}/repos/${run.repo}/actions/artifacts/${artifact.id}/zip`
     : artifact.downloadUrl;
-  const how = source.token
-    ? 'from GitHub'
-    : 'through nightly.link (GitHub wants a login for CI builds; set GITHUB_TOKEN to use yours)';
+  const names = { file: `${artifact.name}.zip`, build: run.label };
+  // The download's name is a part of four sentences ("Downloading …", "Could not download …"):
+  // it is a file's name with where it is from, which reads as a name in each of them.
+  // i18n: names a download, as in "Downloading {file} of {build} from GitHub"; {build} is such as "pull request #588"
+  let what = t('{file} of {build} from GitHub', names);
+  if (!source.token) {
+    // i18n: names a download, as in "Downloading {file} of {build} through …"; {build} is such as "pull request #588"
+    what = t(
+      '{file} of {build} through nightly.link (GitHub wants a login for CI builds; set GITHUB_TOKEN to use yours)',
+      names,
+    );
+  }
   const zip = await cached(
     source,
     [run.repo.replace('/', '__'), 'runs', String(run.runId), `${artifact.name}.zip`],
     url,
     isZip,
-    `${artifact.name}.zip of ${run.label} ${how}`,
+    what,
   );
   return buildFromRun(run, zip);
 }
@@ -206,35 +237,35 @@ export async function resolveBuild(
 ): Promise<Build> {
   if (what === 'release') {
     const [latest] = await releases(repoText, source);
-    if (!latest) throw new Error(`${repoOf(repoText)} has no release with firmware.`);
+    if (!latest) throw new Error(t('{repo} has no release with firmware.', { repo: repoOf(repoText) }));
     return latest;
   }
   if (existsSync(what) && statSync(what).isFile()) {
     return buildFromLocalFile(new File([readFileSync(what)], basename(what)));
   }
   if (/\.(bin|dfu|sgl|uf2|wrap|zip)$/i.test(what) && !/^https?:/i.test(what)) {
-    throw new Error(`There is no file ${what}.`);
+    throw new Error(t('There is no file {file}.', { file: what }));
   }
   if (/^v\d/.test(what)) {
     const repo = repoOf(repoText);
     const releasePath = `/repos/${repo}/releases/tags/${encodeURIComponent(what)}`;
     const release = await api<ApiRelease>(releasePath, githubFetch(source)).catch((e: unknown) => {
       // The API's own words are about branches and pull requests.
-      throw e instanceof GithubError && e.message.includes('does not know')
-        ? new Error(`${repo} has no release ${what}.`)
+      throw e instanceof GithubError && e.status === 404
+        ? new Error(t('{repo} has no release {release}.', { repo, release: what }))
         : e;
     });
     return buildFromRelease(repo, release);
   }
   const query = parseQuery(repoText ?? '', what, DEFAULT_REPO);
-  if (!query) throw new Error(`"${repoText}" is not a repository. Write it as owner/name.`);
+  if (!query) throw new Error(notRepository(repoText));
   return ciBuild(query, radio, source);
 }
 
 /** The bytes of one file of `build`: in the build already, in the cache, or downloaded and checked. */
 export async function fileData(build: Build, file: BuildFile, source: Source): Promise<Uint8Array> {
   if (file.data) return file.data;
-  if (!file.path) throw new Error(`${file.name} has no data`);
+  if (!file.path) throw new Error(t('{file} has no data', { file: file.name }));
   const [repo, tag] = build.id.split(':');
   /** True for the bytes GitHub described: by digest, else by size. */
   const valid = async (bytes: Uint8Array) =>
@@ -244,6 +275,7 @@ export async function fileData(build: Build, file: BuildFile, source: Source): P
     [repo.replace('/', '__'), 'releases', tag, file.name],
     file.path,
     valid,
-    `${file.name} of ${build.label}`,
+    // i18n: names a download, as in "Downloading {file} of {build}"; {build} is a release or a build, such as "v0.4.5"
+    t('{file} of {build}', { file: file.name, build: build.label }),
   );
 }

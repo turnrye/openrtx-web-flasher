@@ -31,7 +31,8 @@
  */
 import { hexSpaced } from '../bytes.ts';
 import { DfuDevice, DfuState, dfuStateName, hex32, type DfuStatus } from '../flash/dfu.ts';
-import { FlashError, messageOf, type FlashContext } from '../flash/types.ts';
+import { englishOf, FlashError, flashError, type FlashContext } from '../flash/types.ts';
+import { format, msg, t, tc } from '../i18n/index.ts';
 import type { AlreadyBackedUp, BackupPart, Known, RadioBackup } from './types.ts';
 
 /** Radio families this reader knows. */
@@ -231,9 +232,12 @@ function hex2(value: number): string {
   return value.toString(16).padStart(2, '0');
 }
 
-/** Text of a thrown value, without a final full stop so it fits inside a sentence. */
+/**
+ * Text of a thrown value, without a final full stop so it fits inside a sentence. In
+ * English: it goes into the log and into the notes a backup keeps.
+ */
 function reasonOf(e: unknown): string {
-  return messageOf(e).replace(/\.$/, '');
+  return englishOf(e).replace(/\.$/, '');
 }
 
 /** Rethrows a guard refusal: that is a bug in this file, never a reading error. */
@@ -522,8 +526,8 @@ async function readOriginal(
   }
 
   if (parts.every((part) => part.data.length === 0)) {
-    throw new FlashError(
-      'Nothing could be read from the radio. Switch it off and on again, check the cable and retry.',
+    throw flashError(
+      msg('Nothing could be read from the radio. Switch it off and on again, check the cable and retry.'),
     );
   }
   ctx.progress({ phase: 'done', done: total, total });
@@ -568,15 +572,25 @@ export async function readTytStock(
   try {
     const kind = dfu.alternateSetting === 0 ? tytStockDeviceKind(dfu.interfaceName) : null;
     if (kind === 'bootloader') {
-      throw new FlashError(
-        'The radio is in flashing mode. A backup needs it in normal mode: ' +
-          'turn it off, turn it on again without holding any key, and retry. Nothing was sent to it.',
+      throw flashError(
+        msg(
+          'The radio is in flashing mode. A backup needs it in normal mode: ' +
+            'turn it off, turn it on again without holding any key, and retry. Nothing was sent to it.',
+        ),
       );
     }
     if (kind === null) {
-      throw new FlashError(
+      // i18n: {name} is what the radio calls its memory, as the radio sent it.
+      const other = msg(
         'This is not a radio running its original firmware, so nothing was sent to it. ' +
-          `(It reported "${dfu.interfaceName ?? 'no layout'}".)`,
+          '(It reported "{name}".)',
+      );
+      throw new FlashError(
+        t(other, {
+          name:
+            dfu.interfaceName ?? tc('what a radio reported, in place of the name of its memory', 'no layout'),
+        }),
+        format(other, { name: dfu.interfaceName ?? 'no layout' }),
       );
     }
     ctx.log('The radio runs its original firmware. Reading it changes nothing on the radio.');

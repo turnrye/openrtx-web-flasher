@@ -9,7 +9,8 @@
  * memory-layout string.
  */
 import { bytesOf } from '../bytes.ts';
-import { FlashError, messageOf, type FlashContext } from './types.ts';
+import { format, msg, t } from '../i18n/index.ts';
+import { FlashError, flashError, messageOf, type FlashContext } from './types.ts';
 
 /** DFU class requests (bRequest). */
 export const DfuRequest = {
@@ -57,23 +58,24 @@ const STATE_NAMES = [
   'dfuERROR',
 ];
 
+/** What each DFU status code means, in English; an error shows it through `t()`. The name before the colon is not translated. */
 const STATUS_TEXT = [
   'OK',
-  'errTARGET: the file is not for this device, or the address is not valid',
-  'errFILE: the device rejected the file',
-  'errWRITE: the device could not write its memory',
-  'errERASE: the erase failed',
-  'errCHECK_ERASE: the memory was not blank after the erase',
-  'errPROG: programming failed',
-  'errVERIFY: the device failed its own verify',
-  'errADDRESS: the address is out of range',
-  'errNOTDONE: the device expected more data',
-  'errFIRMWARE: the firmware on the device is corrupt',
-  'errVENDOR: vendor error (on STM32 usually read or write protection)',
-  'errUSBR: unexpected USB reset',
-  'errPOR: unexpected power-on reset',
-  'errUNKNOWN: unknown error',
-  'errSTALLEDPKT: the device stalled a request it did not expect',
+  msg('errTARGET: the file is not for this device, or the address is not valid'),
+  msg('errFILE: the device rejected the file'),
+  msg('errWRITE: the device could not write its memory'),
+  msg('errERASE: the erase failed'),
+  msg('errCHECK_ERASE: the memory was not blank after the erase'),
+  msg('errPROG: programming failed'),
+  msg('errVERIFY: the device failed its own verify'),
+  msg('errADDRESS: the address is out of range'),
+  msg('errNOTDONE: the device expected more data'),
+  msg('errFIRMWARE: the firmware on the device is corrupt'),
+  msg('errVENDOR: vendor error (on STM32 usually read or write protection)'),
+  msg('errUSBR: unexpected USB reset'),
+  msg('errPOR: unexpected power-on reset'),
+  msg('errUNKNOWN: unknown error'),
+  msg('errSTALLEDPKT: the device stalled a request it did not expect'),
 ];
 
 const DFU_INTERFACE_CLASS = 0xfe;
@@ -91,7 +93,7 @@ export function dfuStateName(state: number): string {
   return STATE_NAMES[state] ?? `state ${state}`;
 }
 
-/** Description of a DFU status code for messages. */
+/** Description of a DFU status code for messages, in English; `t()` of it is the description in the language in use. */
 export function dfuStatusText(status: number): string {
   return STATUS_TEXT[status] ?? `status ${status}`;
 }
@@ -210,8 +212,11 @@ export function sectorsTouched(
     cursor = Math.max(cursor, s.start + s.size);
   }
   if (length > 0 && cursor < end) {
-    throw new FlashError(
-      `The firmware does not fit this device: ${hex32(cursor)} is outside its flash memory.`,
+    throw flashError(
+      // i18n: {address} is a place in the device's memory, such as 0x08100000.
+      msg('The firmware does not fit this device: {address} is outside its flash memory.', {
+        address: hex32(cursor),
+      }),
     );
   }
   return hit;
@@ -275,18 +280,20 @@ export class DfuDevice {
         await dev.selectConfiguration(dev.configurations[0]?.configurationValue ?? 1);
       }
     } catch (e) {
-      throw new FlashError(`Could not open the USB device: ${messageOf(e)}`);
+      // i18n: {cause} is the browser's own error message.
+      throw flashError(msg('Could not open the USB device: {cause}', { cause: messageOf(e) }));
     }
     const isDfu = (a: USBAlternateInterface) =>
       a.interfaceClass === DFU_INTERFACE_CLASS && a.interfaceSubclass === DFU_INTERFACE_SUBCLASS;
     const iface = dev.configuration?.interfaces.find((i) => i.alternates.some(isDfu));
     if (!iface) {
-      throw new FlashError('This USB device has no DFU interface. Is it in bootloader mode?');
+      throw flashError(msg('This USB device has no DFU interface. Is it in bootloader mode?'));
     }
     try {
       await dev.claimInterface(iface.interfaceNumber);
     } catch (e) {
-      throw new FlashError(`Could not claim the DFU interface: ${messageOf(e)}`);
+      // i18n: {cause} is the browser's own error message.
+      throw flashError(msg('Could not claim the DFU interface: {cause}', { cause: messageOf(e) }));
     }
 
     const descriptors = await readDfuDescriptors(dev, iface.interfaceNumber, ctx);
@@ -307,7 +314,13 @@ export class DfuDevice {
       try {
         await dev.selectAlternateInterface(iface.interfaceNumber, chosen);
       } catch (e) {
-        throw new FlashError(`Could not select DFU alternate setting ${chosen}: ${messageOf(e)}`);
+        throw flashError(
+          // i18n: {setting} is a number; {cause} is the browser's own error message.
+          msg('Could not select DFU alternate setting {setting}: {cause}', {
+            setting: chosen,
+            cause: messageOf(e),
+          }),
+        );
       }
     }
 
@@ -345,7 +358,7 @@ export class DfuDevice {
   /** DFU_GETSTATUS: one status read, no waiting. */
   async getStatus(): Promise<DfuStatus> {
     const raw = await this.requestIn(DfuRequest.GETSTATUS, 'GETSTATUS', 0, 6);
-    if (raw.length < 6) throw new FlashError('The device sent a short DFU status reply.');
+    if (raw.length < 6) throw flashError(msg('The device sent a short DFU status reply.'));
     return { status: raw[0], pollTimeout: raw[1] | (raw[2] << 8) | (raw[3] << 16), state: raw[4] };
   }
 
@@ -362,30 +375,42 @@ export class DfuDevice {
   /** DFU_GETSTATE: the state byte, without the side effects of GETSTATUS. */
   async getState(): Promise<number> {
     const raw = await this.requestIn(DfuRequest.GETSTATE, 'GETSTATE', 0, 1);
-    if (raw.length < 1) throw new FlashError('The device sent an empty DFU state reply.');
+    if (raw.length < 1) throw flashError(msg('The device sent an empty DFU state reply.'));
     return raw[0];
   }
 
   /**
    * Polls GETSTATUS after a DNLOAD until the device is done, sleeping bwPollTimeout
    * between polls. Throws a FlashError naming `what` if it ends anywhere but
-   * dfuDNLOAD-IDLE.
+   * dfuDNLOAD-IDLE. `what` is English, and shown through `t()`: words that `msg()` marked,
+   * such as "write at 0x08000000".
    */
   async waitDownloadIdle(what: string): Promise<void> {
     let st = await this.getStatus();
     for (let polls = 0; st.state === DfuState.dfuDNBUSY || st.state === DfuState.dfuDNLOAD_SYNC;) {
       if (++polls > MAX_BUSY_POLLS) {
-        throw new FlashError(`The device stayed busy during ${what}.`);
+        // i18n: {what} is what was being done, such as "erase of sector 0x08000000" or "write at 0x08000000".
+        const busy = msg('The device stayed busy during {what}.');
+        throw new FlashError(t(busy, { what: t(what) }), format(busy, { what }));
       }
       if (st.pollTimeout > 0) await this.ctx.sleep(st.pollTimeout);
       st = await this.getStatus();
     }
     if (st.state === DfuState.dfuERROR) {
       await this.clearStatus().catch(() => {});
-      throw new FlashError(`The device reported an error during ${what}: ${dfuStatusText(st.status)}.`);
+      // i18n: {what} is what was being done, such as "write at 0x08000000"; {status} is what the device said went wrong, which starts with a DFU name such as errWRITE.
+      const reported = msg('The device reported an error during {what}: {status}.');
+      const status = dfuStatusText(st.status);
+      throw new FlashError(
+        t(reported, { what: t(what), status: t(status) }),
+        format(reported, { what, status }),
+      );
     }
     if (st.state !== DfuState.dfuDNLOAD_IDLE) {
-      throw new FlashError(`Unexpected DFU state ${dfuStateName(st.state)} after ${what}.`);
+      // i18n: {state} is the name of a DFU state, such as dfuIDLE; {what} is what was being done, such as "write at 0x08000000".
+      const unexpected = msg('Unexpected DFU state {state} after {what}.');
+      const state = dfuStateName(st.state);
+      throw new FlashError(t(unexpected, { state, what: t(what) }), format(unexpected, { state, what }));
     }
   }
 
@@ -401,21 +426,37 @@ export class DfuDevice {
       st = await this.getStatus();
     }
     if (st.state !== DfuState.dfuIDLE) {
-      throw new FlashError(`The device did not return to dfuIDLE (it is in ${dfuStateName(st.state)}).`);
+      throw flashError(
+        // i18n: dfuIDLE and {state} are names of DFU states; they are not translated.
+        msg('The device did not return to dfuIDLE (it is in {state}).', { state: dfuStateName(st.state) }),
+      );
     }
   }
 
   /** DfuSe: sets the address pointer used by the following block transfers. */
   async setAddress(address: number): Promise<void> {
-    await this.dfuseCommand(DfuSeCommand.SET_ADDRESS, address, `set address ${hex32(address)}`);
+    await this.dfuseCommand(
+      DfuSeCommand.SET_ADDRESS,
+      address,
+      // i18n: goes into a sentence: "The device reported an error during set address 0x08000000: …"
+      msg('set address {address}', { address: hex32(address) }),
+    );
   }
 
   /** DfuSe: erases the flash sector that contains `address`. */
   async eraseSector(address: number): Promise<void> {
-    await this.dfuseCommand(DfuSeCommand.ERASE, address, `erase of sector ${hex32(address)}`);
+    await this.dfuseCommand(
+      DfuSeCommand.ERASE,
+      address,
+      // i18n: goes into a sentence: "The device reported an error during erase of sector 0x08000000: …"
+      msg('erase of sector {address}', { address: hex32(address) }),
+    );
   }
 
-  /** DfuSe: writes `data` as block `blockNum` (2 or more) and waits until it is done. */
+  /**
+   * DfuSe: writes `data` as block `blockNum` (2 or more) and waits until it is done. `what`
+   * names the write in the error when it fails, as for `waitDownloadIdle`.
+   */
   async writeBlock(blockNum: number, data: Uint8Array, what: string): Promise<void> {
     await this.download(blockNum, data);
     await this.waitDownloadIdle(what);
@@ -435,10 +476,12 @@ export class DfuDevice {
       const payload = data as Uint8Array<ArrayBuffer> | undefined;
       result = await this.dev.controlTransferOut(this.setup(request, value), payload);
     } catch (e) {
-      throw new FlashError(`USB ${name} failed: ${messageOf(e)}`);
+      // i18n: {name} is a DFU request, such as DNLOAD; {cause} is the browser's own error message.
+      throw flashError(msg('USB {name} failed: {cause}', { name, cause: messageOf(e) }));
     }
     if (result.status !== 'ok') {
-      throw new FlashError(`The device refused DFU ${name} (${result.status}).`);
+      // i18n: {name} is a DFU request, such as DNLOAD; {status} is the USB transfer status, a word such as stall.
+      throw flashError(msg('The device refused DFU {name} ({status}).', { name, status: result.status }));
     }
   }
 
@@ -448,10 +491,12 @@ export class DfuDevice {
     try {
       result = await this.dev.controlTransferIn(this.setup(request, value), length);
     } catch (e) {
-      throw new FlashError(`USB ${name} failed: ${messageOf(e)}`);
+      // i18n: {name} is a DFU request, such as DNLOAD; {cause} is the browser's own error message.
+      throw flashError(msg('USB {name} failed: {cause}', { name, cause: messageOf(e) }));
     }
     if (result.status !== 'ok') {
-      throw new FlashError(`The device refused DFU ${name} (${result.status}).`);
+      // i18n: {name} is a DFU request, such as DNLOAD; {status} is the USB transfer status, a word such as stall.
+      throw flashError(msg('The device refused DFU {name} ({status}).', { name, status: result.status }));
     }
     return bytesOf(result.data);
   }

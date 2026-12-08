@@ -19,7 +19,8 @@
  * The table is copied from it; the code is written here.
  */
 import { hexSpaced } from '../bytes.ts';
-import { FlashError, type FlashContext } from './types.ts';
+import { msg } from '../i18n/index.ts';
+import { FlashError, flashError, type FlashContext } from './types.ts';
 import { UsbStorage } from './usb-storage.ts';
 
 /** Where the radio's second firmware slot is in the chip's flash. */
@@ -127,18 +128,23 @@ function word(image: Uint8Array, offset: number): number {
  * otherwise: the bootloader would start whatever it is given.
  */
 export function checkSecondSlotImage(image: Uint8Array): void {
-  if (image.length < 8) throw new FlashError('There is no firmware to write.');
+  if (image.length < 8) throw flashError(msg('There is no firmware to write.'));
   if (image.length > SECOND_SLOT_SIZE) {
-    throw new FlashError("This firmware is larger than the radio's second firmware slot.");
+    throw flashError(msg("This firmware is larger than the radio's second firmware slot."));
   }
   const reset = word(image, 4);
   if (word(image, 0) !== STACK_POINTER || reset < SECOND_SLOT || reset >= SECOND_SLOT + SECOND_SLOT_SIZE) {
-    throw new FlashError(
-      "This firmware is not built for the radio's second firmware slot, where OpenRTX goes. " +
-        'Nothing was sent to the radio.',
+    throw flashError(
+      msg(
+        "This firmware is not built for the radio's second firmware slot, where OpenRTX goes. " +
+          'Nothing was sent to the radio.',
+      ),
     );
   }
 }
+
+/** What a frame is for, for the error when the radio does not take it: a block has its number and how many there are. */
+type RobotStep = { step: 'connect' | 'commit' } | { step: 'block'; block: number; blocks: number };
 
 /** One exchange with the radio: frames out scrambled, answers back in the clear. */
 class RobotLink {
@@ -172,11 +178,20 @@ class RobotLink {
    * FlashError naming `what` when the radio does not take the frame or answers with
    * something else.
    */
-  async exchange(frame: Uint8Array, what: string): Promise<Uint8Array> {
+  async exchange(frame: Uint8Array, what: RobotStep): Promise<Uint8Array> {
     const command = parseRobotFrame(frame)!.command;
+    const values = { block: 0, blocks: 0, ...what };
     await this.fetch(); // anything left over from before is not the answer to this
     if (!(await this.storage.write(CDB_SEND, scramble(frame)))) {
-      throw new FlashError(`The radio did not take ${what}.`);
+      throw flashError(
+        msg(
+          '{step, select, ' +
+            'connect {The radio did not take the connect request.} ' +
+            'commit {The radio did not take the commit.} ' +
+            'other {The radio did not take block {block} of {blocks}.}}',
+          values,
+        ),
+      );
     }
     let seen: Uint8Array = new Uint8Array(0);
     for (let tries = 0; tries < ANSWER_TRIES; tries++) {
@@ -186,10 +201,23 @@ class RobotLink {
     }
     const answer = parseRobotFrame(seen);
     if (answer?.command !== (command | ROBOT_ANSWER)) {
-      throw new FlashError(
+      throw flashError(
         seen.length === 0
-          ? `The radio did not answer ${what}.`
-          : `The radio answered ${what} with something else (${hexSpaced(seen.subarray(0, 12))}).`,
+          ? msg(
+              '{step, select, ' +
+                'connect {The radio did not answer the connect request.} ' +
+                'commit {The radio did not answer the commit.} ' +
+                'other {The radio did not answer block {block} of {blocks}.}}',
+              values,
+            )
+          : // i18n: {bytes} is the start of what the radio sent, in hex.
+            msg(
+              '{step, select, ' +
+                'connect {The radio answered the connect request with something else ({bytes}).} ' +
+                'commit {The radio answered the commit with something else ({bytes}).} ' +
+                'other {The radio answered block {block} of {blocks} with something else ({bytes}).}}',
+              { ...values, bytes: hexSpaced(seen.subarray(0, 12)) },
+            ),
       );
     }
     return answer.payload;
@@ -208,10 +236,7 @@ export async function flashCs7000Robot(dev: USBDevice, image: Uint8Array, ctx: F
   const storage = await UsbStorage.open(dev);
   try {
     const link = new RobotLink(storage, ctx);
-    const state = await link.exchange(
-      robotFrame(RobotCommand.CONNECT, CONNECT_PAYLOAD),
-      'the connect request',
-    );
+    const state = await link.exchange(robotFrame(RobotCommand.CONNECT, CONNECT_PAYLOAD), { step: 'connect' });
     ctx.log(`Connected to the radio's bootloader (it answered ${hexSpaced(state) || 'nothing more'}).`);
 
     const blocks = Math.ceil(total / ROBOT_BLOCK);
@@ -227,10 +252,13 @@ export async function flashCs7000Robot(dev: USBDevice, image: Uint8Array, ctx: F
     };
     for (let index = 0; index < blocks; index++) {
       const at = `block ${index + 1} of ${blocks}`;
-      note(at, await link.exchange(dataFrame(image, index), at));
+      note(at, await link.exchange(dataFrame(image, index), { step: 'block', block: index + 1, blocks }));
       ctx.progress({ phase: 'write', done: Math.min((index + 1) * ROBOT_BLOCK, total), total });
     }
-    note('the commit', await link.exchange(robotFrame(RobotCommand.COMMIT, new Uint8Array(0)), 'the commit'));
+    const commit = await link.exchange(robotFrame(RobotCommand.COMMIT, new Uint8Array(0)), {
+      step: 'commit',
+    });
+    note('the commit', commit);
     if (unusual > 1) ctx.log(`${unusual} of its answers were unusual in that way.`);
     ctx.log(`The radio took all ${blocks} blocks. This mode cannot read them back to compare.`);
     ctx.progress({ phase: 'done', done: total, total });

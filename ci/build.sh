@@ -28,6 +28,7 @@ npm run lint
 npm run lint:css
 npm run lint:sh
 npm run typecheck
+npm run i18n:check
 
 if [ "${MIRROR:-strict}" = "skip" ]; then
   step "Firmware mirror skipped"

@@ -3,6 +3,7 @@
  * The last step: write the firmware from the browser, or hand over the file and the
  * command for the usual tool.
  */
+import type { ComponentChildren } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { siteUrl } from '../base.ts';
 import { isChooserCancel, type DeviceEnv } from '../devices.ts';
@@ -15,8 +16,9 @@ import {
   type Build,
   type BuildFile,
 } from '../firmware/builds.ts';
+import { rich, t, tc } from '../i18n/index.ts';
 import { flashDevice, type PickedDevice, type Purpose } from '../flash/run.ts';
-import { WrongRadioError, type Progress, type Segment } from '../flash/types.ts';
+import { englishOf, WrongRadioError, type Progress, type Segment } from '../flash/types.ts';
 import { apiFor, backupFor, filesFor, type Radio } from '../radios.ts';
 import { lastFlashed, type Flashed } from '../settings.ts';
 import { Activity, paintGate } from './Activity.tsx';
@@ -65,7 +67,7 @@ const ACTIONS = 'flex flex-wrap items-center gap-x-4 gap-y-2';
 /** A download link for a mirrored file, or a button for one that only exists in memory. */
 function Download({ file, primary }: { file: BuildFile; primary?: boolean }) {
   const cls = `btn h-auto min-h-(--size) py-1 break-all ${primary ? 'btn-primary' : ''}`;
-  const text = `Download ${file.name}`;
+  const text = t('Download {file}', { file: file.name });
   if (file.path) {
     return (
       <a class={cls} href={siteUrl(file.path)} download={file.name} data-testid="download">
@@ -110,6 +112,8 @@ export function FlashStep(props: Props) {
   const [status, setStatus] = useState<Status>('idle');
   const [progress, setProgress] = useState<Progress>({ phase: 'connect', done: 0, total: 1 });
   const [message, setMessage] = useState('');
+  // The same message in English, for the report and for telling what kind of failure it was.
+  const [english, setEnglish] = useState('');
   /** Whether the attempt that failed had begun to erase or write. */
   const [wrote, setWrote] = useState(false);
   /** True when the flash was refused because the backup is another radio's: nothing to report. */
@@ -187,6 +191,7 @@ export function FlashStep(props: Props) {
       setLog([...lines]);
     };
     setMessage('');
+    setEnglish('');
     setCancelled(false);
     setLog([]);
     const paint = paintGate();
@@ -201,6 +206,7 @@ export function FlashStep(props: Props) {
       setWrote(false);
       setStatus('error');
       setMessage(e instanceof Error ? e.message : String(e));
+      setEnglish(englishOf(e));
       return;
     }
     setStatus('running');
@@ -239,8 +245,9 @@ export function FlashStep(props: Props) {
       const text = e instanceof Error ? e.message : String(e);
       // The radio may have dropped off; ask for it again next time.
       dropDevice();
-      say(`Failed: ${text}`);
+      say(`Failed: ${englishOf(e)}`);
       setMessage(text);
+      setEnglish(englishOf(e));
       setRefused(e instanceof WrongRadioError);
       setWrote(beganWriting(phases, lines));
       setStatus('error');
@@ -248,6 +255,9 @@ export function FlashStep(props: Props) {
       onBusy(false);
     }
   };
+
+  /** The link to the usual tool for this radio, around the tool's name in a sentence. */
+  const toolLink = (name: ComponentChildren) => <Out href={radio.manual.url}>{name}</Out>;
 
   /** A report that the radio did not start after a flash the page called done. */
   const notStarted: ReportDraft = {
@@ -262,7 +272,8 @@ export function FlashStep(props: Props) {
         <RadioArt id={radio.id} class="h-24 w-14 flex-none" />
         <div class="flex min-w-0 flex-col gap-1">
           <div class="text-lg font-medium">
-            {build.label} for the {radio.name}
+            {/* i18n: {build} is a build's name ("v0.4.2", "PR #588"), {radio} a radio model. */}
+            {t('{build} for the {radio}', { build: build.label, radio: radio.name })}
           </div>
           <div class="text-sm break-all text-base-content/80">
             <code>{file.name}</code> · {formatSize(file.size)}
@@ -273,20 +284,31 @@ export function FlashStep(props: Props) {
           </div>
           {build.backup && (
             <div class="text-sm text-primary" data-testid="restoring">
-              This is a backup. Only restore it onto the radio it came from.
+              {t('This is a backup. Only restore it onto the radio it came from.')}
             </div>
           )}
           {companions.map((c) =>
             c.found ? (
               <div class="text-sm break-all text-base-content/80" key={c.file} data-testid="also-writes">
-                <code>{c.file}</code> · {formatSize(c.found.size)} · the {c.what}, written at 0x
-                {c.address.toString(16)} in the same run
+                {/* i18n: {file} is a file name, {what} what the file is ("DSP image"), {address} a flash address in hex. */}
+                {rich(
+                  '<code>{file}</code> · {size} · the {what}, written at 0x{address} in the same run',
+                  { code: (content) => <code>{content}</code> },
+                  {
+                    file: c.file,
+                    size: formatSize(c.found.size),
+                    what: t(c.what),
+                    address: c.address.toString(16),
+                  },
+                )}
               </div>
             ) : (
               <div class="text-sm text-warning" key={c.file} role="alert" data-testid="missing-companion">
-                This build has no {c.file}. OpenRTX on the {radio.name} needs its {c.what} as well as{' '}
-                {file.name}: without it the radio starts with a black screen. Use the build zip, which has
-                both, unless this radio already runs OpenRTX.
+                {/* i18n: {companion} and {file} are file names, {what} what the missing file is ("DSP image"). */}
+                {t(
+                  'This build has no {companion}. OpenRTX on the {radio} needs its {what} as well as {file}: without it the radio starts with a black screen. Use the build zip, which has both, unless this radio already runs OpenRTX.',
+                  { companion: c.file, radio: radio.name, what: t(c.what), file: file.name },
+                )}
               </div>
             ),
           )}
@@ -300,31 +322,42 @@ export function FlashStep(props: Props) {
 
       {sameBuild(before, build) && status !== 'done' && (
         <Notice tone="info" testid="same-build">
-          {build.label} is what this browser last flashed onto{' '}
-          {onThisRadio ? 'this radio' : `a ${radio.name}`}, on {formatDate(before.at)}. Flashing it again
-          changes nothing unless that flash went wrong.
+          {onThisRadio
+            ? // i18n: {build} is a build's name ("v0.4.2").
+              t(
+                '{build} is what this browser last flashed onto this radio, on {date}. Flashing it again changes nothing unless that flash went wrong.',
+                { build: build.label, date: formatDate(before.at) },
+              )
+            : // i18n: {build} is a build's name ("v0.4.2"), {radio} a radio model.
+              t(
+                '{build} is what this browser last flashed onto a {radio}, on {date}. Flashing it again changes nothing unless that flash went wrong.',
+                { build: build.label, radio: radio.name, date: formatDate(before.at) },
+              )}
         </Notice>
       )}
 
       {radio.flashNotes && (
         <ul class="flex list-disc flex-col gap-1 ps-5" data-testid="flash-notes">
           {radio.flashNotes.map((n) => (
-            <li key={n}>{n}</li>
+            <li key={n}>{t(n)}</li>
           ))}
         </ul>
       )}
       {radio.method === 'uf2-copy' ? (
         <>
-          <p>Download the file and copy it onto the USB drive that appeared.</p>
+          <p>{t('Download the file and copy it onto the USB drive that appeared.')}</p>
           <div class={ACTIONS}>
             <Download file={file} primary />
           </div>
-          <p class="text-sm text-muted">{radio.after}</p>
+          <p class="text-sm text-muted">{t(radio.after)}</p>
         </>
       ) : !supported ? (
         <Notice tone="info" testid="unsupported">
-          This browser has no {API_NAME[api!]}, which the page needs to talk to this radio. Use Chrome or Edge
-          on a computer, or flash it yourself with the file below.
+          {/* i18n: {api} is the name of a browser feature: WebUSB, Web Serial or WebHID. */}
+          {t(
+            'This browser has no {api}, which the page needs to talk to this radio. Use Chrome or Edge on a computer, or flash it yourself with the file below.',
+            { api: API_NAME[api!] },
+          )}
         </Notice>
       ) : !allowed ? (
         <ExperimentalGate radio={radio} onTurnOn={() => props.onExperimental(true)} />
@@ -332,19 +365,24 @@ export function FlashStep(props: Props) {
         <>
           {radio.verified ? (
             <p class="flex flex-wrap items-center gap-2 text-sm" data-testid="verified">
-              <span class="badge badge-success badge-sm">Checked</span>
+              <span class="badge badge-success badge-sm">
+                {tc('badge: flashing this radio was checked on hardware', 'Checked')}
+              </span>
               <span>
-                Checked on a real radio:{' '}
-                {[radio.verified.version, radio.verified.platform, formatDate(radio.verified.date)]
-                  .filter(Boolean)
-                  .join(', ')}
-                .
+                {/* i18n: {details} lists the firmware version, the computer and the date of the check. */}
+                {t('Checked on a real radio: {details}.', {
+                  details: [radio.verified.version, radio.verified.platform, formatDate(radio.verified.date)]
+                    .filter(Boolean)
+                    .join(', '),
+                })}
               </span>
             </p>
           ) : (
             <p class="flex flex-wrap items-center gap-2 text-sm" data-testid="experimental-note">
-              <span class="badge badge-outline badge-warning badge-sm">Not checked yet</span>
-              <span>Experimental flashing is on.</span>
+              <span class="badge badge-outline badge-warning badge-sm">
+                {tc('badge: flashing this radio was not checked on hardware', 'Not checked yet')}
+              </span>
+              <span>{t('Experimental flashing is on.')}</span>
               <button
                 class="link link-primary"
                 type="button"
@@ -352,7 +390,7 @@ export function FlashStep(props: Props) {
                 data-testid="turn-off-experimental"
                 onClick={() => props.onExperimental(false)}
               >
-                Turn off
+                {tc('button: turn experimental flashing off', 'Turn off')}
               </button>
             </p>
           )}
@@ -360,11 +398,13 @@ export function FlashStep(props: Props) {
             <Notice tone="error" role="alert" testid="flash-error">
               <p>{message}</p>
               {/* Some flashers say it themselves, in their own words. */}
-              {!/nothing was sent/i.test(message) && (
+              {!/nothing was sent/i.test(english) && (
                 <p class="mt-1 text-sm" data-testid="flash-wrote">
                   {wrote
-                    ? 'The radio was partly written. It may not start until a flash completes: put it in flashing mode again and try again.'
-                    : 'Nothing was written to the radio.'}
+                    ? t(
+                        'The radio was partly written. It may not start until a flash completes: put it in flashing mode again and try again.',
+                      )
+                    : t('Nothing was written to the radio.')}
                 </p>
               )}
             </Notice>
@@ -373,12 +413,19 @@ export function FlashStep(props: Props) {
             <Notice tone="success" role="status" testid="done">
               <div class="flex flex-col gap-2">
                 <p class="font-medium">
-                  Done. The {radio.name} now holds{' '}
-                  <span data-testid="done-build">{describeBuild(build)}</span>.
+                  {/* i18n: {build} describes the build: "v0.4.2, commit feedc0d, built 20 Nov 2026". */}
+                  {rich(
+                    'Done. The {radio} now holds <b>{build}</b>.',
+                    { b: (c) => <span data-testid="done-build">{c}</span> },
+                    { radio: radio.name, build: describeBuild(build, true) },
+                  )}
                 </p>
                 <p data-testid="after">
-                  Next: {radio.after}
-                  {build.backup ? '' : ' It should start OpenRTX.'}
+                  {build.backup
+                    ? // i18n: {after} is a whole sentence: what to do with this radio after a flash.
+                      t('Next: {after}', { after: t(radio.after) })
+                    : // i18n: {after} is a whole sentence: what to do with this radio after a flash.
+                      t('Next: {after} It should start OpenRTX.', { after: t(radio.after) })}
                 </p>
               </div>
             </Notice>
@@ -386,27 +433,38 @@ export function FlashStep(props: Props) {
           {status === 'done' && (
             <ul class="flex list-disc flex-col gap-2 ps-5" data-testid="after-flash">
               <li>
-                The{' '}
-                <Out href={'https://openrtx.org/#/user_guide'} testid="after-guide">
-                  users’ guide
-                </Out>{' '}
-                covers the screens, the menus and M17.
+                {rich('The <a>users’ guide</a> covers the screens, the menus and M17.', {
+                  a: (c) => (
+                    <Out href={'https://openrtx.org/#/user_guide'} testid="after-guide">
+                      {c}
+                    </Out>
+                  ),
+                })}
               </li>
               <li data-testid="if-not-starting">
-                If the radio does not start: put it in flashing mode again and press “Flash again”. The way
-                back is the manufacturer’s firmware, written with{' '}
-                <Out href={radio.manual.url}>{radio.manual.tool}</Out>
                 {backup.how === 'read' && backup.restorable
-                  ? ', or a backup this page took: restore it from the Backups list below.'
-                  : '.'}
+                  ? // i18n: {tool} is the name of a program, such as radio_tool. “Flash again” is the button below.
+                    rich(
+                      'If the radio does not start: put it in flashing mode again and press “Flash again”. The way back is the manufacturer’s firmware, written with <a>{tool}</a>, or a backup this page took: restore it from the Backups list below.',
+                      { a: toolLink },
+                      { tool: radio.manual.tool },
+                    )
+                  : // i18n: {tool} is the name of a program, such as radio_tool. “Flash again” is the button below.
+                    rich(
+                      'If the radio does not start: put it in flashing mode again and press “Flash again”. The way back is the manufacturer’s firmware, written with <a>{tool}</a>.',
+                      { a: toolLink },
+                      { tool: radio.manual.tool },
+                    )}
               </li>
             </ul>
           )}
           {status !== 'running' && status !== 'done' && <ChooserHint radio={radio} />}
           {onWindows && api === 'usb' && status === 'idle' && (
             <p class="text-sm text-base-content/80" data-testid="windows-driver">
-              On Windows the radio needs the WinUSB driver before the browser can see it. Install it once with{' '}
-              <Out href="https://zadig.akeo.ie">Zadig</Out> while the radio is in flashing mode.
+              {rich(
+                'On Windows the radio needs the WinUSB driver before the browser can see it. Install it once with <a>Zadig</a> while the radio is in flashing mode.',
+                { a: (c) => <Out href="https://zadig.akeo.ie">{c}</Out> },
+              )}
             </p>
           )}
           <div class={ACTIONS}>
@@ -417,7 +475,7 @@ export function FlashStep(props: Props) {
                 data-testid="flash-another"
                 onClick={props.onAnother}
               >
-                Flash another {radio.name}
+                {t('Flash another {radio}', { radio: radio.name })}
               </button>
             )}
             <button
@@ -431,15 +489,17 @@ export function FlashStep(props: Props) {
                 <span class="loading loading-spinner loading-sm" data-testid="spinner" />
               )}
               {status === 'running'
-                ? 'Flashing…'
+                ? t('Flashing…')
                 : status === 'idle'
-                  ? 'Connect and flash'
+                  ? t('Connect and flash')
                   : status === 'error'
-                    ? 'Try again'
-                    : 'Flash again'}
+                    ? t('Try again')
+                    : t('Flash again')}
             </button>
             {status === 'running' && (
-              <span class="text-sm">Do not unplug or switch off the radio, and keep this tab open.</span>
+              <span class="text-sm">
+                {t('Do not unplug or switch off the radio, and keep this tab open.')}
+              </span>
             )}
           </div>
           {cancelled && <ChooserHelp radio={radio} purpose="flash" />}
@@ -450,14 +510,18 @@ export function FlashStep(props: Props) {
                 class="flex flex-col gap-2 rounded-box border border-base-300 p-4"
                 data-testid="ask-worked"
               >
-                <p>Did the radio start OpenRTX? Your answer helps get the {radio.name} checked.</p>
+                <p>
+                  {t('Did the radio start OpenRTX? Your answer helps get the {radio} checked.', {
+                    radio: radio.name,
+                  })}
+                </p>
                 <div class="flex flex-wrap items-center gap-2">
                   <ReportLink
                     report={{ ...about, outcome: 'worked' }}
-                    label="Yes, report that it worked"
+                    label={t('Yes, report that it worked')}
                     testid="report-worked"
                   />
-                  <ReportLink report={notStarted} label="No, report a problem" testid="report-failed" />
+                  <ReportLink report={notStarted} label={t('No, report a problem')} testid="report-failed" />
                   <CopyReport report={{ ...about, outcome: 'worked' }} />
                 </div>
                 <ReportNote />
@@ -465,8 +529,8 @@ export function FlashStep(props: Props) {
             ) : (
               // A checked radio: more successes say nothing new.
               <p class="text-sm" data-testid="ask-problem">
-                Not working?{' '}
-                <ReportLink report={notStarted} label="Report a problem" testid="report-failed" plain />
+                {t('Not working?')}{' '}
+                <ReportLink report={notStarted} label={t('Report a problem')} testid="report-failed" plain />
               </p>
             ))}
           {/* Always in the same place among its neighbours, so the console stays open when the flash ends. */}
@@ -483,7 +547,7 @@ export function FlashStep(props: Props) {
             <StillFailing
               radio={radio}
               purpose="flash"
-              report={{ ...about, outcome: 'failed', error: message }}
+              report={{ ...about, outcome: 'failed', error: english }}
             />
           )}
         </>
@@ -496,17 +560,22 @@ export function FlashStep(props: Props) {
           data-testid="other-tool"
           open={!supported || !!radio.useInstead}
         >
-          <summary class="collapse-title min-h-0 py-2 text-sm">Use another tool instead</summary>
+          <summary class="collapse-title min-h-0 py-2 text-sm">{t('Use another tool instead')}</summary>
           <div class="collapse-content flex flex-col gap-3">
             {radio.useInstead ? (
               <>
-                <p>Download the .bin file and write it with one of these:</p>
+                <p>{t('Download the .bin file and write it with one of these:')}</p>
                 <OtherTools tools={radio.useInstead.tools} />
               </>
             ) : (
               <>
                 <p>
-                  Download the file and write it with <Out href={radio.manual.url}>{radio.manual.tool}</Out>.
+                  {/* i18n: {tool} is the name of a program, such as radio_tool. */}
+                  {rich(
+                    'Download the file and write it with <a>{tool}</a>.',
+                    { a: toolLink },
+                    { tool: radio.manual.tool },
+                  )}
                 </p>
                 {command && (
                   <pre
@@ -516,7 +585,7 @@ export function FlashStep(props: Props) {
                     {command}
                   </pre>
                 )}
-                {radio.manual.windows && <p class="text-sm text-muted">{radio.manual.windows}</p>}
+                {radio.manual.windows && <p class="text-sm text-muted">{t(radio.manual.windows)}</p>}
               </>
             )}
             <div class="flex flex-wrap items-center gap-2">

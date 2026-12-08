@@ -8,6 +8,7 @@
  * lets a page read them. So the page hands the user the nightly.link address and takes
  * the zip back by drag and drop.
  */
+import { formatLocale, t } from '../i18n/index.ts';
 import { radioById, RADIOS } from '../radios.ts';
 import { filesFromZip, sha256Hex, type Build } from './builds.ts';
 
@@ -46,7 +47,11 @@ export interface CiRun {
   artifacts: Artifact[];
 }
 
-/** Error whose message can be shown to the user as-is. */
+/**
+ * Error whose message can be shown to the user as-is, in the language in use. To tell one
+ * error from another, go by `status` (404: GitHub does not know what was asked for), never
+ * by the words.
+ */
 export class GithubError extends Error {
   /** The HTTP status GitHub answered with, when it answered. */
   readonly status?: number;
@@ -97,32 +102,46 @@ export async function api<T>(path: string, fetcher: Fetcher): Promise<T> {
   try {
     response = await fetcher(`${API}${path}`, { headers });
   } catch {
-    throw new GithubError('Could not reach GitHub. Check your connection and try again.');
+    throw new GithubError(t('Could not reach GitHub. Check your connection and try again.'));
   }
   const status = response.status;
   if (status === 404) {
-    throw new GithubError('GitHub does not know that repository, branch or pull request.', status);
+    throw new GithubError(t('GitHub does not know that repository, branch or pull request.'), status);
   }
   if (status === 403 || status === 429) {
     // A refusal with lookups left is about something else than the hourly limit.
     const left = response.headers.get('x-ratelimit-remaining');
-    if (left !== null && left !== '0')
-      throw new GithubError(`GitHub refused the lookup (HTTP ${status}).`, status);
-    throw new GithubError(
-      `GitHub allows 60 lookups an hour from one address and they are used up. ${limitReset(response)}`,
-      status,
-    );
+    if (left !== null && left !== '0') {
+      throw new GithubError(t('GitHub refused the lookup (HTTP {status}).', { status }), status);
+    }
+    throw new GithubError(usedUp(response), status);
   }
-  if (!response.ok) throw new GithubError(`GitHub answered with an error (HTTP ${status}).`, status);
+  if (!response.ok) {
+    throw new GithubError(t('GitHub answered with an error (HTTP {status}).', { status }), status);
+  }
   return (await response.json()) as T;
 }
 
-/** When the hourly limit starts again, from the header GitHub sends with a refusal. */
-function limitReset(response: Response): string {
+/**
+ * That the hourly limit is used up, and when it starts again, from the header GitHub
+ * sends with a refusal.
+ */
+function usedUp(response: Response): string {
   const seconds = Number(response.headers.get('x-ratelimit-reset'));
-  if (!Number.isFinite(seconds) || seconds <= 0) return 'Try again later.';
-  const at = new Date(seconds * 1000).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
-  return `They come back at ${at}.`;
+  if (!Number.isFinite(seconds) || seconds <= 0) {
+    return t('GitHub allows 60 lookups an hour from one address and they are used up. Try again later.');
+  }
+  const at = new Date(seconds * 1000).toLocaleTimeString(formatLocale(), {
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+  // i18n: {time} is a time of day, such as 14:05.
+  return t(
+    'GitHub allows 60 lookups an hour from one address and they are used up. They come back at {time}.',
+    {
+      time: at,
+    },
+  );
 }
 
 /** Runs an API call; an answer of "not found" is told as `missing`. */
@@ -182,13 +201,15 @@ function holdsFirmware(name: string): boolean {
  */
 export async function findRun(query: BuildQuery, fetcher: Fetcher = fetch): Promise<CiRun> {
   const repo = query.repo;
-  const noRepo = `GitHub does not know the repository ${repo}.`;
+  // i18n: {repo} is a GitHub repository, such as OpenRTX/OpenRTX.
+  const noRepo = t('GitHub does not know the repository {repo}.', { repo });
   let label: string;
   let filter: string;
   if (query.pr !== undefined) {
     const pull = await known(
       api<{ head: { sha: string } }>(`/repos/${repo}/pulls/${query.pr}`, fetcher),
-      `GitHub does not know pull request #${query.pr} in ${repo}.`,
+      // i18n: {number} is a pull request's number; {repo} is a GitHub repository, such as OpenRTX/OpenRTX.
+      t('GitHub does not know pull request #{number} in {repo}.', { number: query.pr, repo }),
     );
     filter = `head_sha=${pull.head.sha}`;
     label = `PR #${query.pr}`;
@@ -246,7 +267,6 @@ async function whyNone(
   finished: ApiRun[],
   fetcher: Fetcher,
 ): Promise<string> {
-  const what = `${label} in ${repo}`;
   let newest: ApiRun | undefined;
   try {
     const { workflow_runs: all } = await api<{ workflow_runs: ApiRun[] }>(
@@ -258,15 +278,37 @@ async function whyNone(
     // The reason is a courtesy: without it, say what is known.
   }
   if (newest && newest.status !== 'completed') {
-    return `The build for ${what} is still running. Try again when it has finished: ${newest.html_url}`;
+    // i18n: {label} is a branch or a pull request ("PR #588"), {repo} a GitHub repository; {url} is a web address.
+    return t('The build for {label} in {repo} is still running. Try again when it has finished: {url}', {
+      label,
+      repo,
+      url: newest.html_url,
+    });
   }
   const last = finished.at(0);
   if (!last) {
-    return `No finished builds found for ${label}. Looked in ${repo}: check the name; a branch has builds once it was pushed with the project’s GitHub workflow.`;
+    // i18n: {label} is a branch or a pull request ("PR #588"), {repo} a GitHub repository.
+    return t(
+      'No finished builds found for {label}. Looked in {repo}: check the name; a branch has builds once it was pushed with the project’s GitHub workflow.',
+      { label, repo },
+    );
   }
-  return last.conclusion === 'success'
-    ? `The finished builds for ${what} have no firmware files.`
-    : `The newest build for ${what} did not succeed (${last.conclusion ?? 'no result'}), so it has no firmware files: ${last.html_url}`;
+  if (last.conclusion === 'success') {
+    // i18n: {label} is a branch or a pull request ("PR #588"), {repo} a GitHub repository.
+    return t('The finished builds for {label} in {repo} have no firmware files.', { label, repo });
+  }
+  if (last.conclusion === null) {
+    // i18n: {label} is a branch or a pull request ("PR #588"), {repo} a GitHub repository; {url} is a web address.
+    return t(
+      'The newest build for {label} in {repo} did not succeed (no result), so it has no firmware files: {url}',
+      { label, repo, url: last.html_url },
+    );
+  }
+  // i18n: {label} is a branch or a pull request ("PR #588"), {repo} a GitHub repository; {result} is GitHub's word for how the build ended, such as failure or cancelled; {url} is a web address.
+  return t(
+    'The newest build for {label} in {repo} did not succeed ({result}), so it has no firmware files: {url}',
+    { label, repo, result: last.conclusion, url: last.html_url },
+  );
 }
 
 /** The artifact that holds `radioId`'s firmware: its own zip, else the all-radios zip. */

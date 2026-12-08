@@ -41,7 +41,8 @@ import {
   type Gd77Framing,
   type Gd77Model,
 } from '../flash/gd77.ts';
-import { FlashError, messageOf, type FlashContext } from '../flash/types.ts';
+import { FlashError, flashError, messageOf, type FlashContext } from '../flash/types.ts';
+import { msg } from '../i18n/index.ts';
 import type { BackupPart, PartKind, RadioBackup } from './types.ts';
 
 /** Bytes per read request; the most the radio returns (hid.c, OpenGD77CPS). */
@@ -176,7 +177,8 @@ class StockLink {
     try {
       await this.dev.sendReport(reportId, data);
     } catch (e) {
-      throw new FlashError(`USB write failed: ${messageOf(e)}`);
+      // i18n: {cause} is the browser's own error message.
+      throw flashError(msg('USB write failed: {cause}', { cause: messageOf(e) }));
     }
     return this.nextReply();
   }
@@ -188,23 +190,38 @@ class StockLink {
   }
 }
 
-/** The error for a radio that does not take the programming-software handshake. */
-function notNormalMode(detail: string): FlashError {
-  return new FlashError(
-    `The radio did not answer like one in normal mode (${detail}). Switch it off, then switch it on without holding the side keys, and try again.`,
+/**
+ * The error for a radio that does not take the programming-software handshake. `how` is
+ * what went wrong; `bytes` is what the radio said, in hex, where that is part of it.
+ */
+function notNormalMode(
+  how: 'silent' | 'said' | 'identification' | 'unidentified' | 'unconfirmed',
+  bytes = '',
+): FlashError {
+  return flashError(
+    // i18n: {bytes} is what the radio sent, in hex.
+    msg(
+      '{how, select, ' +
+        'silent {The radio did not answer like one in normal mode (no reply). Switch it off, then switch it on without holding the side keys, and try again.} ' +
+        'said {The radio did not answer like one in normal mode (it said [{bytes}]). Switch it off, then switch it on without holding the side keys, and try again.} ' +
+        'identification {The radio did not answer like one in normal mode (its identification is [{bytes}]). Switch it off, then switch it on without holding the side keys, and try again.} ' +
+        'unidentified {The radio did not answer like one in normal mode (no identification). Switch it off, then switch it on without holding the side keys, and try again.} ' +
+        'other {The radio did not answer like one in normal mode (the identification was not confirmed). Switch it off, then switch it on without holding the side keys, and try again.}}',
+      { how, bytes },
+    ),
   );
 }
 
 /** hid_identify(): enters programming mode and returns the 16 identification bytes. */
 async function identify(link: StockLink): Promise<Uint8Array> {
   const first = await link.exchange(CMD_PRG);
-  if (first === null) throw notNormalMode('no reply');
-  if (first.length !== 1 || first[0] !== CMD_ACK[0]) throw notNormalMode(`it said [${hexSpaced(first)}]`);
+  if (first === null) throw notNormalMode('silent');
+  if (first.length !== 1 || first[0] !== CMD_ACK[0]) throw notNormalMode('said', hexSpaced(first));
   const ident = await link.exchange(CMD_PRG2);
   if (ident?.length !== IDENT_BYTES) {
-    throw notNormalMode(ident ? `its identification is [${hexSpaced(ident)}]` : 'no identification');
+    throw ident ? notNormalMode('identification', hexSpaced(ident)) : notNormalMode('unidentified');
   }
-  if (!(await link.acknowledged(CMD_ACK))) throw notNormalMode('the identification was not confirmed');
+  if (!(await link.acknowledged(CMD_ACK))) throw notNormalMode('unconfirmed');
   return ident;
 }
 
@@ -224,7 +241,7 @@ class StockReader {
   private async select(bank: number): Promise<void> {
     const command = Uint8Array.of(0x43, 0x57, 0x42, 0x04, 0x00, bank, 0x00, 0x00);
     if (!(await this.link.acknowledged(command))) {
-      throw new FlashError(`The radio did not switch to memory bank ${bank}.`);
+      throw flashError(msg('The radio did not switch to memory bank {bank}.', { bank }));
     }
     this.bank = bank;
   }
@@ -239,8 +256,16 @@ class StockReader {
       const request = Uint8Array.of(CMD_READ, (address >> 8) & 0xff, address & 0xff, count);
       const reply = await this.link.exchange(request);
       if (reply?.length !== 4 + count) {
-        throw new FlashError(
-          `Reading the radio failed at 0x${address.toString(16)}: ${reply ? `it answered [${hexSpaced(reply)}]` : 'no reply'}.`,
+        const at = address.toString(16);
+        throw flashError(
+          reply
+            ? // i18n: {address} is a place in the radio's memory and {bytes} what the radio sent, both in hex.
+              msg('Reading the radio failed at 0x{address}: it answered [{bytes}].', {
+                address: at,
+                bytes: hexSpaced(reply),
+              })
+            : // i18n: {address} is a place in the radio's memory, in hex.
+              msg('Reading the radio failed at 0x{address}: no reply.', { address: at }),
         );
       }
       if (!this.headerChecked) {
@@ -273,7 +298,7 @@ export async function readGd77Stock(
   options: Gd77StockOptions = {},
 ): Promise<RadioBackup> {
   const names = IDENT_NAMES[model];
-  if (!names) throw new FlashError(`Unknown radio model "${String(model)}".`);
+  if (!names) throw flashError(msg('Unknown radio model "{model}".', { model: String(model) }));
   const ranges = gd77CodeplugRanges(model);
   const wantCalibration = options.calibration !== false;
   const total =
@@ -338,7 +363,7 @@ export async function readGd77Stock(
         calibration = await reader.read(start, start + GD77_CALIBRATION_WINDOW_BYTES, onBytes);
       } catch (e) {
         if (!(e instanceof FlashError)) throw e;
-        ctx.log(`The calibration window did not read: ${e.message}`);
+        ctx.log(`The calibration window did not read: ${e.english}`);
         noCalibration = 'The calibration could not be read this way: the radio refused the request.';
       }
     }

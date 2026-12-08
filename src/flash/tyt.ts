@@ -12,7 +12,8 @@
  * The radio is sent exactly what radio_tool sends, in the same order.
  */
 import { DfuDevice, DfuSeCommand, DfuState, dfuStateName, dfuseCommandBytes, hex32 } from './dfu.ts';
-import { FlashError, type FlashContext, type Segment } from './types.ts';
+import { format, msg, t, tc } from '../i18n/index.ts';
+import { FlashError, flashError, type FlashContext, type Segment } from './types.ts';
 
 const HEADER_SIZE = 0x100;
 const REGION_TABLE_OFFSET = 0x80;
@@ -73,30 +74,41 @@ interface SectorSpan {
  * magic and the region table, then the data. Throws FlashError on anything else.
  */
 export function parseTytFirmware(bytes: Uint8Array): TytFirmware {
-  const bad = (why: string) => new FlashError(`Not a valid TYT firmware file: ${why}.`);
-  if (bytes.length < HEADER_SIZE) throw bad('it is too short');
-  if (START_MAGIC.some((b, i) => bytes[i] !== b)) throw bad('the "OutSecurityBin" magic is missing');
+  if (bytes.length < HEADER_SIZE) throw flashError(msg('Not a valid TYT firmware file: it is too short.'));
+  if (START_MAGIC.some((b, i) => bytes[i] !== b)) {
+    throw flashError(msg('Not a valid TYT firmware file: the "OutSecurityBin" magic is missing.'));
+  }
 
   const counter = bytes.subarray(0x30, 0x7c);
-  if (counter[0] > 3) throw bad('the counter magic length is wrong');
+  if (counter[0] > 3) {
+    throw flashError(msg('Not a valid TYT firmware file: the counter magic length is wrong.'));
+  }
   const model = MODELS.find((m) => m.magic.every((b, i) => counter[i] === b));
-  if (!model) throw bad('it is for a radio model that is not supported');
+  if (!model) {
+    throw flashError(msg('Not a valid TYT firmware file: it is for a radio model that is not supported.'));
+  }
 
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   let regions = view.getUint32(0x7c, true);
   if (regions === 0xffffffff) regions = 1; // some stock files leave the count blank
-  if (regions > MAX_REGIONS) throw bad('the region count is out of bounds');
+  if (regions > MAX_REGIONS) {
+    throw flashError(msg('Not a valid TYT firmware file: the region count is out of bounds.'));
+  }
 
   const segments: Segment[] = [];
   let offset = HEADER_SIZE;
   for (let r = 0; r < regions; r++) {
     const address = view.getUint32(REGION_TABLE_OFFSET + r * 8, true);
     const length = view.getUint32(REGION_TABLE_OFFSET + r * 8 + 4, true);
-    if (offset + length > bytes.length) throw bad('it is truncated');
+    if (offset + length > bytes.length) {
+      throw flashError(msg('Not a valid TYT firmware file: it is truncated.'));
+    }
     segments.push({ address, data: bytes.slice(offset, offset + length) });
     offset += length;
   }
-  if (segments.every((s) => s.data.length === 0)) throw bad('it holds no firmware');
+  if (segments.every((s) => s.data.length === 0)) {
+    throw flashError(msg('Not a valid TYT firmware file: it holds no firmware.'));
+  }
 
   const name = bytes.subarray(0x10, 0x20);
   const end = name.indexOf(0);
@@ -123,8 +135,11 @@ function sectorSpans(start: number, end: number): SectorSpan[] {
     sectorStart = sectorEnd;
   }
   if (address < end) {
-    throw new FlashError(
-      `The firmware does not fit the radio: ${hex32(address)} is outside its flash memory.`,
+    throw flashError(
+      // i18n: {address} is a place in the radio's memory, such as 0x08100000.
+      msg('The firmware does not fit the radio: {address} is outside its flash memory.', {
+        address: hex32(address),
+      }),
     );
   }
   return spans;
@@ -143,8 +158,11 @@ async function initDownload(dfu: DfuDevice): Promise<void> {
     if (state === DfuState.dfuERROR) await dfu.clearStatus();
     else await dfu.abort();
   }
-  throw new FlashError(
-    `The radio is stuck in DFU state ${dfuStateName(state)}. Restart it in bootloader mode.`,
+  throw flashError(
+    // i18n: {state} is the name of a DFU state, such as dfuDNBUSY; it is not translated.
+    msg('The radio is stuck in DFU state {state}. Restart it in bootloader mode.', {
+      state: dfuStateName(state),
+    }),
   );
 }
 
@@ -153,26 +171,50 @@ async function initDownload(dfu: DfuDevice): Promise<void> {
  * GETSTATUS expecting dfuDNLOAD-IDLE. Like radio_tool it does not wait bwPollTimeout;
  * the radio holds off the second GETSTATUS until it is done.
  */
-async function tytDownload(dfu: DfuDevice, data: Uint8Array, blockNum: number, what: string) {
+async function tytDownload(dfu: DfuDevice, data: Uint8Array, blockNum: number, step: TytStep, at = 0) {
   await initDownload(dfu);
   await dfu.download(blockNum, data);
+  const address = hex32(at);
   const busy = await dfu.getStatus();
   if (busy.state !== DfuState.dfuDNBUSY) {
-    throw new FlashError(`The radio rejected the ${what} (DFU state ${dfuStateName(busy.state)}).`);
+    throw flashError(
+      // i18n: {state} is the name of a DFU state, such as dfuERROR; {address} is a place in the radio's memory.
+      msg(
+        '{step, select, ' +
+          'upgrade {The radio rejected the firmware upgrade command (is this a TYT radio in bootloader mode?) (DFU state {state}).} ' +
+          'erase {The radio rejected the erase at {address} (DFU state {state}).} ' +
+          'address {The radio rejected the set address {address} (DFU state {state}).} ' +
+          'other {The radio rejected the write at {address} (DFU state {state}).}}',
+        { step, address, state: dfuStateName(busy.state) },
+      ),
+    );
   }
   const done = await dfu.getStatus();
   if (done.state !== DfuState.dfuDNLOAD_IDLE) {
-    throw new FlashError(`The radio failed the ${what} (DFU state ${dfuStateName(done.state)}).`);
+    throw flashError(
+      // i18n: {state} is the name of a DFU state, such as dfuERROR; {address} is a place in the radio's memory.
+      msg(
+        '{step, select, ' +
+          'upgrade {The radio failed the firmware upgrade command (is this a TYT radio in bootloader mode?) (DFU state {state}).} ' +
+          'erase {The radio failed the erase at {address} (DFU state {state}).} ' +
+          'address {The radio failed the set address {address} (DFU state {state}).} ' +
+          'other {The radio failed the write at {address} (DFU state {state}).}}',
+        { step, address, state: dfuStateName(done.state) },
+      ),
+    );
   }
 }
+
+/** What one `tytDownload` does, for its error: all but the upgrade command name an address. */
+type TytStep = 'upgrade' | 'erase' | 'address' | 'write';
 
 /** Refuses regions that share a flash sector: erasing for the second would wipe the first. */
 function checkNoSharedSectors(plan: SectorSpan[][]): void {
   const seen = new Set<number>();
   for (const spans of plan) {
     if (spans.some((s) => seen.has(s.sectorStart))) {
-      throw new FlashError(
-        'Two regions of this firmware file share a flash sector; it cannot be flashed safely.',
+      throw flashError(
+        msg('Two regions of this firmware file share a flash sector; it cannot be flashed safely.'),
       );
     }
     for (const s of spans) seen.add(s.sectorStart);
@@ -206,14 +248,23 @@ function requireUpgradeMode(dfu: DfuDevice): void {
   const start = dfu.layout?.[0]?.start;
   if (start === BOOTLOADER_FLASH_START) return;
   if (start !== undefined) {
-    throw new FlashError(
-      'The radio is not in flashing mode: it is in normal mode. Nothing was sent to it. ' +
-        'Turn it off, hold the keys shown in the flashing mode step, turn it on and try again.',
+    throw flashError(
+      msg(
+        'The radio is not in flashing mode: it is in normal mode. Nothing was sent to it. ' +
+          'Turn it off, hold the keys shown in the flashing mode step, turn it on and try again.',
+      ),
     );
   }
-  throw new FlashError(
+  // i18n: {name} is what the radio calls its memory, as the radio sent it.
+  const unknown = msg(
     'Could not tell whether the radio is in flashing mode, so nothing was sent to it. ' +
-      `(It reported "${dfu.interfaceName ?? 'no layout'}".)`,
+      '(It reported "{name}".)',
+  );
+  throw new FlashError(
+    t(unknown, {
+      name: dfu.interfaceName ?? tc('what a radio reported, in place of the name of its memory', 'no layout'),
+    }),
+    format(unknown, { name: dfu.interfaceName ?? 'no layout' }),
   );
 }
 
@@ -228,12 +279,7 @@ export async function flashTyt(dev: USBDevice, wrapped: Uint8Array, ctx: FlashCo
   try {
     requireUpgradeMode(dfu);
     ctx.log(`Firmware for ${fw.radio} (${fw.firmwareModel}), ${total} bytes.`);
-    await tytDownload(
-      dfu,
-      Uint8Array.of(TYT_CUSTOM_COMMAND, TYT_FIRMWARE_UPGRADE),
-      0,
-      'firmware upgrade command (is this a TYT radio in bootloader mode?)',
-    );
+    await tytDownload(dfu, Uint8Array.of(TYT_CUSTOM_COMMAND, TYT_FIRMWARE_UPGRADE), 0, 'upgrade');
 
     let erased = 0;
     let written = 0;
@@ -243,7 +289,7 @@ export async function flashTyt(dev: USBDevice, wrapped: Uint8Array, ctx: FlashCo
       for (const span of spans) {
         ctx.log(`Erasing ${hex32(span.address)}, ${span.size} bytes.`);
         const erase = dfuseCommandBytes(DfuSeCommand.ERASE, span.address);
-        await tytDownload(dfu, erase, 0, `erase at ${hex32(span.address)}`);
+        await tytDownload(dfu, erase, 0, 'erase', span.address);
         erased += span.size;
         ctx.progress({ phase: 'erase', done: erased, total });
       }
@@ -256,12 +302,12 @@ export async function flashTyt(dev: USBDevice, wrapped: Uint8Array, ctx: FlashCo
       for (const span of spans) {
         ctx.log(`Writing ${hex32(span.address)}, ${span.size} bytes.`);
         const setAddress = dfuseCommandBytes(DfuSeCommand.SET_ADDRESS, span.address);
-        await tytDownload(dfu, setAddress, 0, `set address ${hex32(span.address)}`);
+        await tytDownload(dfu, setAddress, 0, 'address', span.address);
         const blocks = Math.ceil(span.size / TRANSFER_SIZE);
         for (let i = 0; i < blocks; i++) {
           const offset = sectorOffset + TRANSFER_SIZE * i;
           const chunk = data.subarray(offset, offset + Math.min(TRANSFER_SIZE, data.length - offset));
-          await tytDownload(dfu, chunk, 2 + i, `write at ${hex32(segment.address + offset)}`);
+          await tytDownload(dfu, chunk, 2 + i, 'write', segment.address + offset);
           ctx.progress({ phase: 'write', done: written + offset + chunk.length, total });
         }
         sectorOffset += span.size;

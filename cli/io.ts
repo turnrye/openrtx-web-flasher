@@ -2,6 +2,7 @@
 /** How the command line talks to the person at the terminal: lines, one progress line, questions. */
 import { createInterface } from 'node:readline/promises';
 import type { Progress } from '../src/flash/types.ts';
+import { t } from '../src/i18n/index.ts';
 
 /** The terminal, or a stand-in for it in tests. */
 export interface Io {
@@ -22,15 +23,6 @@ export function formatSize(bytes: number): string {
   return bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.round(bytes / 1024)} KB`;
 }
 
-const PHASE_TEXT: Record<Progress['phase'], string> = {
-  connect: 'Connecting to the radio',
-  read: 'Reading',
-  erase: 'Erasing',
-  write: 'Writing',
-  verify: 'Checking what was written',
-  done: 'Done',
-};
-
 /** Percent of a progress report, 0 to 100. */
 function percent(p: Progress): number {
   return p.total > 0 ? Math.min(100, Math.floor((p.done / p.total) * 100)) : 0;
@@ -38,9 +30,24 @@ function percent(p: Progress): number {
 
 /** One progress report as text: "Writing 120 KB of 300 KB (40%)". */
 export function progressText(p: Progress): string {
-  if (p.phase === 'connect' || p.phase === 'done') return PHASE_TEXT[p.phase];
-  const amounts = p.phase === 'erase' ? '' : ` ${formatSize(p.done)} of ${formatSize(p.total)}`;
-  return `${PHASE_TEXT[p.phase]}${amounts} (${percent(p)}%)`;
+  const amounts = { done: formatSize(p.done), total: formatSize(p.total), percent: percent(p) };
+  switch (p.phase) {
+    case 'connect':
+      return t('Connecting to the radio');
+    case 'read':
+      // i18n: {done} and {total} are sizes such as "120 KB"
+      return t('Reading {done} of {total} ({percent}%)', amounts);
+    case 'erase':
+      return t('Erasing ({percent}%)', { percent: percent(p) });
+    case 'write':
+      // i18n: {done} and {total} are sizes such as "120 KB"
+      return t('Writing {done} of {total} ({percent}%)', amounts);
+    case 'verify':
+      // i18n: {done} and {total} are sizes such as "120 KB"
+      return t('Checking what was written {done} of {total} ({percent}%)', amounts);
+    case 'done':
+      return t('Done');
+  }
 }
 
 /** The streams `terminalIo` needs; process.stdin and process.stdout fit. */

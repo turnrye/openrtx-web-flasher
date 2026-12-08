@@ -4,19 +4,32 @@
 // backup record (src/coverage.ts), as the flasher's own backup step reads it. The memory
 // map behind it stays in docs/backup-coverage.md.
 import { coverageFor, gapsFor, isComplete, OPENRTX_LIMIT, WORST_FIRST, type Closing } from '../../src/coverage.ts';
+import { escapeHtml, html, t } from '../../src/i18n/index.ts';
+import type { LocaleInfo } from '../../src/i18n/locales.ts';
 import { radioById, RADIOS } from '../../src/radios.ts';
+import { pageHref } from '../i18n.ts';
 
-/** The site's top, with a slash at the end. */
-const top = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+interface Props {
+  /** The language of the page this is on. */
+  locale: LocaleInfo;
+}
+const { locale } = Astro.props;
 
 const whole = RADIOS.filter((radio) => isComplete(radio));
+/** The radios that are backed up whole, each a link to the flasher with it chosen, as one list in words. */
+const wholeNames = new Intl.ListFormat(locale.id, { type: 'conjunction' }).format(
+  whole.map((radio) => `<a href="${pageHref(locale, `#${radio.id}`)}">${escapeHtml(radio.name)}</a>`),
+);
+
 /** Whether a gap can be saved another way, for a reader rather than the command line. */
 function closing(close: Closing): string {
   switch (close.how) {
     case 'read-more':
-      return "The flasher's own read can be made to reach it; it does not yet.";
+      return t("The flasher's own read can be made to reach it; it does not yet.");
     case 'dumper':
-      return 'Saving it needs a dumper, a small reader loaded onto the radio for the occasion, which is not built yet.';
+      return t(
+        'Saving it needs a dumper, a small reader loaded onto the radio for the occasion, which is not built yet.',
+      );
     default:
       return '';
   }
@@ -25,20 +38,22 @@ function closing(close: Closing): string {
 const withGaps = WORST_FIRST.map((id) => radioById(id)).flatMap((radio) => (radio ? [radio] : []));
 ---
 
-<h2 id="whole">Backed up whole</h2>
-<p data-testid="backups-whole">
-  {whole.map((radio, i) => (
-    <>
-      {i > 0 && (i === whole.length - 1 ? ' and ' : ', ')}
-      <a href={`${top}#${radio.id}`}>{radio.name}</a>
-    </>
-  ))}: a backup holds everything the radio keeps, and the flasher can write it back.
-</p>
+<h2 id="whole">{t('Backed up whole')}</h2>
+<p
+  data-testid="backups-whole"
+  set:html={html('{radios}: a backup holds everything the radio keeps, and the flasher can write it back.').replace(
+    '{radios}',
+    wholeNames,
+  )}
+/>
 
-<h2 id="gaps">Not whole, worst first</h2>
+<h2 id="gaps">{t('Not whole, worst first')}</h2>
 <p>
-  Worst first means what is lost for good, and how soon flashing loses it. Each item is a memory the backup
-  does not hold, what that costs you, and whether it can be saved some other way.
+  {
+    t(
+      'Worst first means what is lost for good, and how soon flashing loses it. Each item is a memory the backup does not hold, what that costs you, and whether it can be saved some other way.',
+    )
+  }
 </p>
 {
   withGaps.map((radio) => (
@@ -47,18 +62,23 @@ const withGaps = WORST_FIRST.map((id) => radioById(id)).flatMap((radio) => (radi
       <ul>
         {gapsFor(radio).map((gap) => (
           <li>
-            <strong>{gap.saved === 'none' ? 'Not saved' : 'Saved in part'}: {gap.name}.</strong> {gap.lost}{' '}
+            <strong>
+              {gap.saved === 'none'
+                ? t('Not saved: {memory}.', { memory: t(gap.name) })
+                : t('Saved in part: {memory}.', { memory: t(gap.name) })}
+            </strong>{' '}
+            {gap.lost && t(gap.lost)}{' '}
             {gap.close.how === 'other-tool' ? (
-              <>
-                <a href={gap.close.url}>{gap.close.tool}</a> reads it today.
-              </>
+              <Fragment
+                set:html={html('<a>{tool}</a> reads it today.', { a: `<a href="${gap.close.url}">` }, { tool: gap.close.tool })}
+              />
             ) : (
               closing(gap.close)
             )}
           </li>
         ))}
       </ul>
-      {coverageFor(radio).needsOriginalFirmware && <p>{OPENRTX_LIMIT}</p>}
+      {coverageFor(radio).needsOriginalFirmware && <p>{t(OPENRTX_LIMIT)}</p>}
     </section>
   ))
 }

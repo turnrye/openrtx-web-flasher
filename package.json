@@ -27,10 +27,12 @@
     "lint:css": "stylelint \"site/styles/**/*.css\"",
     "lint:sh": "node scripts/shellcheck.mjs ci/*.sh",
     "typecheck": "tsc --noEmit",
+    "i18n": "node scripts/i18n-extract.mjs",
+    "i18n:check": "node scripts/i18n-extract.mjs --check",
     "test": "vitest run",
     "coverage-doc": "vitest run src/coverage.test.ts -u",
     "e2e": "playwright test",
-    "check": "npm run format:check && npm run lint && npm run lint:css && npm run lint:sh && npm run typecheck && npm test"
+    "check": "npm run format:check && npm run lint && npm run lint:css && npm run lint:sh && npm run typecheck && npm run i18n:check && npm test"
   },
   "dependencies": {
     "@fontsource/ubuntu": "^5.3.0",
