@@ -15,6 +15,7 @@ import { backupFor, type Radio } from '../src/radios.ts';
 import type { Io } from './io.ts';
 import { NodeHidDevice, type HidInfo, type HidModule } from './node-hid.ts';
 import { NodeSerialPort, type PortInfo, type SerialModule } from './node-serial.ts';
+import { NodeTcpPort, tcpAddress } from './node-tcp.ts';
 
 /** A device as the libusb `usb` package lists it, before WebUSB has opened it. */
 export interface ListedUsbDevice {
@@ -339,6 +340,8 @@ export function nodeEnv(modules: NodeModules, io: Io, port?: string, platform = 
     },
 
     serial: async () => {
+      // An emulator's or a network serial server's line needs no serial package.
+      if (port && tcpAddress(port)) return new NodeTcpPort(port) as unknown as SerialPort;
       const serial = await modules.serial();
       if (port) return new NodeSerialPort(serial, port) as unknown as SerialPort;
       const ports = await serial.SerialPort.list();
