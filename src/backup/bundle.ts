@@ -17,7 +17,9 @@ export type BundleSource =
   /** In its bootloader or flashing mode; the image can be written back the same way. */
   | 'flashing-mode'
   /** From the original firmware, in normal mode, with its programming-software protocol. */
-  | 'original-firmware';
+  | 'original-firmware'
+  /** Through OpenRTX's own firmware on the radio, which can write it back (the ID-5100's EEPROM). */
+  | 'openrtx-firmware';
 
 /** One part as the manifest describes it. */
 export interface ManifestPart {
