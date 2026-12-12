@@ -168,6 +168,7 @@ The first run takes a little longer, because npm builds the program from the sou
 | `flash <radio> <firmware>` | writes firmware, or a backup zip, to the radio       |
 | `ports`                    | the serial ports, for `--port` (RT-4D, RT-950, C62)  |
 | `setup`                    | on Linux, lets you reach radios without sudo, once   |
+| `id5100 <action>`          | the Icom ID-5100 (experimental): see below           |
 
 `<firmware>` is `release`, a past release (`v0.4.5`), `master` (the development build), a
 pull request number, a branch, `owner:branch` for a fork, or a file: firmware, a CI zip,
@@ -197,6 +198,13 @@ nightly.link.
   [Linux: one setup, then no sudo](#linux-one-setup-then-no-sudo) says what it does and
   why. On macOS the CS7000-M17 Plus in robot mode needs `sudo` in front of the command,
   because macOS keeps USB drives to itself.
+
+The Icom ID-5100 is not in the page's catalogue. `id5100 install`, `flash-main`,
+`flash-head`, `restore-stock`, `backup`, `restore-backup` and `eeinit` flash its main unit
+and head through Icom's own loader, back up the main unit's EEPROM through OpenRTX, and
+put Icom's firmware back. They are dry runs until `--write`, and experimental: checked in
+an emulator against Icom's loaders, not yet on a radio. Icom's updater is downloaded from
+Icom when it is needed. [docs/id5100.md](docs/id5100.md) has the cables and the steps.
 
 ### Linux: one setup, then no sudo
 
@@ -405,6 +413,9 @@ match, and builds what needs building into `public/` (not in git):
 - **shellcheck**, the one checker that is not an npm package.
 - **cskburn as LISTENAI releases it**, for the command line. It is not part of the build:
   the command line downloads it into the cache the first time a C62 is flashed.
+- **Icom's ID-5100 updater**, for the command line: the stock firmware and Icom's RAM
+  flashers come out of it. It is not part of the build: the command line downloads it from
+  Icom, once the person has agreed to Icom's terms, and checks it against `vendor.json`.
 
 The command line's three device libraries (`usb`, `serialport`, `node-hid`) are optional
 npm packages. The page does not use them, and a computer they cannot be installed on
@@ -487,6 +498,8 @@ Ported from or built on other people's work:
 - RT-950 Pro flasher: follows the bootloader protocol in `scripts/rt950_flash.py` of
   Marko13's [RT-950 Pro port of OpenRTX](https://github.com/Marko13-dev/OpenRTX/tree/rt950pro)
   (GPL-3.0-or-later).
+- Icom ID-5100 flasher (command line): Icom's update protocol, worked out from Icom's
+  own updater and its loaders, and run against them in an emulator.
 - USB DFU: written from the DFU 1.1 specification and ST's AN3156, with two ideas from
   [webdfu](https://github.com/devanlai/webdfu) (ISC).
 - C62 flasher: [cskburn](https://github.com/LISTENAI/cskburn) by LISTENAI (Apache-2.0),

@@ -35,9 +35,36 @@ describe('command line arguments', () => {
       experimental: false,
       again: false,
       print: false,
+      write: false,
+      check: false,
+      viaMain: false,
+      cable: false,
+      enterLoader: undefined,
     });
     const { options } = parse(['flash', 'c62', 'master', '-y', '--experimental', '--again']);
     expect(options).toMatchObject({ yes: true, experimental: true, again: true });
+  });
+
+  it('reads the id5100 actions and their options', () => {
+    const { command, options } = parse([
+      'id5100',
+      'flash-head',
+      'head.bin',
+      '--cable',
+      '--enter-loader',
+      'openrtx',
+      '--write',
+      '--updater',
+      'e7.zip',
+    ]);
+    expect(command).toEqual({ name: 'id5100', action: 'flash-head', file: 'head.bin' });
+    expect(options).toMatchObject({ cable: true, enterLoader: 'openrtx', write: true, updater: 'e7.zip' });
+    expect(parse(['id5100', 'backup']).command).toEqual({
+      name: 'id5100',
+      action: 'backup',
+      file: undefined,
+    });
+    expect(() => parse(['id5100'])).toThrow('needs an action');
   });
 
   it('takes options before, between and after the words', () => {

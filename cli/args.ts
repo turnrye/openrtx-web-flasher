@@ -23,6 +23,8 @@ export function usage(): string {
     ['openrtx-flasher flash <radio> <firmware>', t('write firmware, or a backup zip, to the radio')],
     ['openrtx-flasher ports', t('the serial ports on this computer')],
     ['openrtx-flasher setup', t('let this computer reach radios without sudo (Linux)')],
+    // i18n: "id5100" is a word of the command line and stays as it is
+    ['openrtx-flasher id5100 <action>', t('the Icom ID-5100: flash, back up, go back to stock; see below')],
   ];
   const wide = Math.max(...commands.map(([command]) => command.length)) + 3;
   return [
@@ -54,6 +56,22 @@ export function usage(): string {
     // i18n: fail, protected, wrongmode and slow are values to type and stay as they are
     row('--sim[=<how>]', t('simulated radio, no hardware: fail, protected, wrongmode or slow')),
     row('--print', t('"setup": print the udev rule file and change nothing')),
+    '',
+    // i18n: heads the list of what "id5100" does; the words in the list stay as they are
+    t('id5100 <action> (experimental: checked in an emulator, not yet on a radio):'),
+    row('install <main.bin>', t('the first install: flash the main unit, back up its EEPROM, set it up')),
+    row('flash-main <main.bin>', t('write OpenRTX to the main unit, over the [DATA] jack')),
+    row('flash-head <head.bin>', t('write OpenRTX to the head, over its cable or through the main unit')),
+    row('restore-stock main|head', t('put Icom’s firmware back')),
+    row('backup', t('save the main unit’s EEPROM into a backup zip in --out')),
+    row('restore-backup <file>', t('write such a backup back to the EEPROM')),
+    row('eeinit <backup>', t('let OpenRTX set up its part of the EEPROM, once it is backed up')),
+    row('--write', t('id5100: write (without it, a dry run that sends nothing)')),
+    row('--check', t('id5100: connect and run the loader’s checks, erase nothing')),
+    row('--updater <file>', t('id5100: Icom’s updater (zip or .exe) instead of downloading it')),
+    row('--cable', t('id5100 flash-head: over the head cable (the default)')),
+    row('--via-main', t('id5100 flash-head: through a main unit that runs Icom’s firmware')),
+    row('--enter-loader <how>', t('id5100 flash-head --cable: none, openrtx or stock (default none)')),
     row(
       '--lang <code>',
       // i18n: {languages} is a list of language codes: en, es, fr
@@ -79,7 +97,8 @@ export type Command =
   | { name: 'help' | 'version' | 'firmware' | 'ports' | 'setup' }
   | { name: 'radios'; radio?: string }
   | { name: 'backup'; radio: string }
-  | { name: 'fetch' | 'flash'; radio: string; firmware: string };
+  | { name: 'fetch' | 'flash'; radio: string; firmware: string }
+  | { name: 'id5100'; action: string; file?: string };
 
 /** The options every command shares. */
 export interface Options {
@@ -95,6 +114,18 @@ export interface Options {
   experimental: boolean;
   again: boolean;
   print: boolean;
+  /** id5100: write, not a dry run. */
+  write: boolean;
+  /** id5100: run the loader's checks only. */
+  check: boolean;
+  /** id5100: Icom's updater, named. */
+  updater?: string;
+  /** id5100 flash-head: through the main unit. */
+  viaMain: boolean;
+  /** id5100 flash-head: over the head cable. */
+  cable: boolean;
+  /** id5100 flash-head: what sends the head to its loader. */
+  enterLoader?: string;
 }
 
 /** A parsed command line. */
@@ -112,6 +143,7 @@ const WORDS: Record<string, [number, number]> = {
   backup: [1, 1],
   fetch: [2, 2],
   flash: [2, 2],
+  id5100: [1, 2],
 };
 
 /** Parses `argv` (without node and the script). Throws UsageError on anything it does not understand. */
@@ -134,6 +166,12 @@ export function parse(argv: string[]): Parsed {
         experimental: { type: 'boolean', default: false },
         again: { type: 'boolean', default: false },
         print: { type: 'boolean', default: false },
+        write: { type: 'boolean', default: false },
+        check: { type: 'boolean', default: false },
+        updater: { type: 'string' },
+        'via-main': { type: 'boolean', default: false },
+        cable: { type: 'boolean', default: false },
+        'enter-loader': { type: 'string' },
         help: { type: 'boolean', short: 'h', default: false },
         version: { type: 'boolean', default: false },
       },
@@ -141,7 +179,8 @@ export function parse(argv: string[]): Parsed {
   } catch (e) {
     throw new UsageError(e instanceof Error ? e.message.split('. ')[0] : String(e));
   }
-  const { help, version, ...options } = values;
+  const { help, version, 'via-main': viaMain, 'enter-loader': enterLoader, ...shared } = values;
+  const options: Options = { ...shared, viaMain, enterLoader };
   const [name, ...rest] = words;
   if (help || name === 'help' || (name === undefined && !version))
     return { command: { name: 'help' }, options };
@@ -152,6 +191,8 @@ export function parse(argv: string[]): Parsed {
   const takes = WORDS[name];
   if (rest.length < takes[0]) {
     if (name === 'backup') throw new UsageError(t('"backup" needs a radio.'));
+    if (name === 'id5100')
+      throw new UsageError(t('"id5100" needs an action; "openrtx-flasher --help" lists them.'));
     // i18n: {name} is the command that was typed: fetch or flash
     throw new UsageError(t('"{name}" needs a radio and a firmware.', { name }));
   }
@@ -168,6 +209,8 @@ export function parse(argv: string[]): Parsed {
     case 'fetch':
     case 'flash':
       return { command: { name, radio, firmware }, options };
+    case 'id5100':
+      return { command: { name, action: radio, file: firmware }, options };
     default:
       return { command: { name: name as 'firmware' | 'ports' | 'setup' }, options };
   }

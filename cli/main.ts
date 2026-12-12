@@ -44,6 +44,7 @@ import { parse, usage, UsageError, type Options } from './args.ts';
 import { checkWritable, knownBackups, saveBackup } from './backups.ts';
 import { nativeCskburn, platformName, wasmCskburn } from './cskburn.ts';
 import { DEFAULT_REPO, developmentRun, fileData, releases, resolveBuild, type Source } from './firmware.ts';
+import { id5100 } from './id5100.ts';
 import { formatSize, type Io } from './io.ts';
 import { cliLocale } from './locale.ts';
 import { NoAccessError, nodeEnv, portLabel, type NodeModules } from './node-env.ts';
@@ -1069,8 +1070,14 @@ export async function main(argv: string[], host: Host): Promise<number> {
         return await backup(radioNamed(command.radio), options, host);
       case 'flash':
         return await flash(radioNamed(command.radio), command.firmware, options, host);
+      case 'id5100':
+        return await id5100(command.action, command.file, options, host);
     }
   } catch (e) {
+    if (e instanceof UsageError) {
+      io.say(e.message);
+      return 2;
+    }
     io.say(messageOf(e));
     return 1;
   }
