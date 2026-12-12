@@ -89,6 +89,18 @@
       }
     }
   },
+  "downloads": {
+    "comment": "Files the command line downloads when they are needed, and refuses when the checksum differs. Never part of the build or the repository.",
+    "icom-id5100-updater": {
+      "version": "Release E7",
+      "file": "5100_firmup_release_e7.zip",
+      "url": "https://www.icomamerica.com/api/download.php?post_id=2589&fl=JTJGdXBsb2FkcyUyRnN1cHBvcnQlMkZmaXJtd2FyZV9kcml2ZXIlMkZjb21tb24lMkY1MTAwX2Zpcm11cF9yZWxlYXNlX2U3LnppcA==",
+      "page": "https://www.icomamerica.com/support/firmware_driver/2589/",
+      "sha256": "dfe3ec0100590135227246e09c314fd439def2620721a452a68d72461c201472",
+      "license": "Icom Inc.; downloaded from Icom under the terms on its download page",
+      "use": "Icom's ID-5100 firmware updater. The command line takes the stock images and Icom's RAM flashers out of it (src/flash/id5100-updater.ts) to flash and restore an ID-5100."
+    }
+  },
   "ports": {
     "comment": "Code that was written by porting or following another project. Not fetched; recorded so a later change upstream can be compared. The commit is the upstream revision that was read.",
     "src/flash/tyt.ts": {
