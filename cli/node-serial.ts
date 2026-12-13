@@ -28,7 +28,7 @@ export interface NativePort {
   close(done: (error?: Error | null) => void): void;
   write(data: Uint8Array, done: (error?: Error | null) => void): void;
   drain(done: (error?: Error | null) => void): void;
-  set(signals: { dtr?: boolean; rts?: boolean }, done: (error?: Error | null) => void): void;
+  set(signals: { dtr?: boolean; rts?: boolean; brk?: boolean }, done: (error?: Error | null) => void): void;
   on(event: 'data', listener: (data: Uint8Array) => void): unknown;
   on(event: 'error', listener: (error: Error) => void): unknown;
   on(event: 'close', listener: () => void): unknown;
@@ -176,13 +176,14 @@ export class NodeSerialPort {
     await call((done) => native.close(done));
   }
 
-  /** SerialPort.setSignals(): DTR and RTS. */
+  /** SerialPort.setSignals(): DTR, RTS and break. */
   async setSignals(signals: SerialOutputSignals): Promise<void> {
     const native = this.native;
     if (!native) throw new DOMException('The port is closed.', 'InvalidStateError');
     const wanted = {
       ...(signals.dataTerminalReady === undefined ? {} : { dtr: signals.dataTerminalReady }),
       ...(signals.requestToSend === undefined ? {} : { rts: signals.requestToSend }),
+      ...(signals.break === undefined ? {} : { brk: signals.break }),
     };
     await call((done) => native.set(wanted, done));
   }

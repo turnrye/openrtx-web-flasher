@@ -59,7 +59,8 @@ describe('a serial port of this computer as a Web Serial port', () => {
     await expect(port.open({ baudRate: 9600 })).rejects.toThrow('already open');
     await port.setSignals({ dataTerminalReady: false, requestToSend: true });
     await port.setSignals({ requestToSend: false });
-    expect(serial.signals).toEqual([{ dtr: false, rts: true }, { rts: false }]);
+    await port.setSignals({ break: true });
+    expect(serial.signals).toEqual([{ dtr: false, rts: true }, { rts: false }, { brk: true }]);
 
     // A locked stream keeps the port open; a cancelled one is replaced by a fresh one.
     const first = port.readable!;

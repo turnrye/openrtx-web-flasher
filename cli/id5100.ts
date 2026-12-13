@@ -24,6 +24,7 @@ import {
   headPlan,
   headProblems,
   headVersionSent,
+  ID5100_BAUD_RATE,
   mainImage,
   mainPlan,
   mainProblems,
@@ -51,6 +52,7 @@ import { checkWritable, saveBackup } from './backups.ts';
 import { formatSize, type Io } from './io.ts';
 import type { Host } from './main.ts';
 import { nodeEnv } from './node-env.ts';
+import { tcpAddress } from './node-tcp.ts';
 
 /** The radio, as a backup names it. */
 export const ID5100 = { id: 'id5100', name: 'Icom ID-5100' };
@@ -69,6 +71,14 @@ const ACTIONS: Record<string, 'file' | 'none'> = {
   'restore-backup': 'file',
   eeinit: 'file',
 };
+
+/** What sends the main unit to Icom's loader first: nothing, or a [DATA] break held through a restart. */
+type MainEntry = 'none' | 'break';
+
+/** How long the break stays on after the person says the radio is plugged in again. */
+const BREAK_HOLD_MS = 2000;
+/** How long the break stays on when there is nobody to ask. */
+const BREAK_UNATTENDED_MS = 120_000;
 
 /** The ports of one run: the radio's, or simulated ones that keep their state for the whole run. */
 interface Rig {
@@ -349,6 +359,56 @@ function imageOf(file: string): { data: Uint8Array; label: string } {
   return { data: new Uint8Array(readFileSync(file)), label: basename(file) };
 }
 
+/** The --enter-loader of an action on the main unit. */
+function mainEntry(options: Options): MainEntry {
+  const entry = options.enterLoader ?? 'none';
+  if (entry !== 'none' && entry !== 'break') {
+    throw new UsageError(t('--enter-loader for the main unit is none or break.'));
+  }
+  if (entry === 'break' && options.port && tcpAddress(options.port)) {
+    throw new UsageError(t('--enter-loader break needs a serial port: a tcp:// line cannot hold a break.'));
+  }
+  return entry;
+}
+
+/**
+ * Holds the [DATA] line in break while the person restarts the radio, then lets go.
+ * OpenRTX's startup checks for that before any of its own code runs and starts Icom's
+ * loader, so this reaches a main unit whose OpenRTX hangs. False when the person stopped.
+ */
+async function breakIntoLoader(port: SerialPort, io: Io): Promise<boolean> {
+  const ctx = contextFor(io);
+  await port.open({ baudRate: ID5100_BAUD_RATE });
+  let held = false;
+  let go = true;
+  try {
+    await port.setSignals({ break: true });
+    held = true;
+    io.say(
+      t(
+        'The [DATA] line is held in break. Unplug the radio’s DC cable, wait a minute (the main unit runs on ' +
+          'for a while), and plug it in again.',
+      ),
+    );
+    if (io.interactive) {
+      go = await io.confirm(t('Is the DC cable plugged in again?'));
+    } else {
+      io.say(t('The break is held for 2 minutes.'));
+      await ctx.sleep(BREAK_UNATTENDED_MS);
+    }
+    if (go) await ctx.sleep(BREAK_HOLD_MS);
+  } finally {
+    if (held) await port.setSignals({ break: false });
+    await port.close();
+  }
+  if (!go) {
+    io.say(t('Stopped. Nothing was sent to the radio.'));
+    return false;
+  }
+  io.say(t('Break released: OpenRTX’s startup hands over to Icom’s loader.'));
+  return true;
+}
+
 /** Writes (or checks) the main unit; true when it worked. Says what it is about to do first. */
 async function writeMain(
   image: Uint8Array,
@@ -366,8 +426,9 @@ async function writeMain(
   ) {
     return false;
   }
-  if (options.write) io.say(t('Do not unplug or switch off the radio.'));
   try {
+    if (mainEntry(options) === 'break' && !(await breakIntoLoader(await rig.main(), io))) return false;
+    if (options.write) io.say(t('Do not unplug or switch off the radio.'));
     await flashId5100Main(await rig.main(), image, stock, contextFor(io), { checkOnly: !options.write });
   } catch (e) {
     io.say(
@@ -378,6 +439,9 @@ async function writeMain(
         { message: messageOf(e) },
       ),
     );
+    if (options.enterLoader !== 'break') {
+      io.say(t('If the main unit runs OpenRTX and does not answer, add --enter-loader break.'));
+    }
     return false;
   }
   if (!options.write) {
@@ -397,6 +461,7 @@ async function writeMain(
 /** `flash-main` and `restore-stock main`. */
 async function flashMain(file: string | null, options: Options, host: Host): Promise<number> {
   const { io } = host;
+  mainEntry(options);
   const stock = await loadStock(options, host);
   if (!stock) return 1;
   const { data, label } = file ? imageOf(file) : { data: stock.main, label: t('Icom’s firmware') };
@@ -668,6 +733,7 @@ async function eeinit(file: string, options: Options, host: Host): Promise<numbe
 /** `install`: the first install on the main unit, in one go. */
 async function install(file: string, options: Options, host: Host): Promise<number> {
   const { io } = host;
+  mainEntry(options);
   checkWritable(options.out);
   const stock = await loadStock(options, host);
   if (!stock) return 1;
