@@ -3155,6 +3155,10 @@ msgstr ""
 msgid "id5100 flash-head --cable: none, openrtx or stock (default none)"
 msgstr ""
 
+#: cli/args.ts
+msgid "id5100 flash-main, restore-stock main, install: none or break (default none)"
+msgstr ""
+
 #. {languages} is a list of language codes: en, es, fr
 #: cli/args.ts
 msgid "the language to speak ({languages}); default: this computer's"
@@ -3392,12 +3396,40 @@ msgid "Never writes 0x08000000-0x08003FFF (Icom’s loader) or 0x080BF800 on (th
 msgstr ""
 
 #: cli/id5100.ts
+msgid "--enter-loader for the main unit is none or break."
+msgstr ""
+
+#: cli/id5100.ts
+msgid "--enter-loader break needs a serial port: a tcp:// line cannot hold a break."
+msgstr ""
+
+#: cli/id5100.ts
+msgid "The [DATA] line is held in break. Unplug the radio’s DC cable, wait a minute (the main unit runs on for a while), and plug it in again."
+msgstr ""
+
+#: cli/id5100.ts
+msgid "Is the DC cable plugged in again?"
+msgstr ""
+
+#: cli/id5100.ts
+msgid "The break is held for 2 minutes."
+msgstr ""
+
+#: cli/id5100.ts
+msgid "Break released: OpenRTX’s startup hands over to Icom’s loader."
+msgstr ""
+
+#: cli/id5100.ts
 msgid "Write {file} to the main unit now?"
 msgstr ""
 
 #. {message} is a sentence or more saying what went wrong
 #: cli/id5100.ts
 msgid "Failed: {message} Icom’s boot code is untouched. Switch the radio off and on and run this again: a main unit whose update was cut short starts in Icom’s loader and takes the next one."
+msgstr ""
+
+#: cli/id5100.ts
+msgid "If the main unit runs OpenRTX and does not answer, add --enter-loader break."
 msgstr ""
 
 #: cli/id5100.ts

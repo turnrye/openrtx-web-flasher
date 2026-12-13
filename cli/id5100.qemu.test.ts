@@ -13,7 +13,8 @@
  * ID5100_QEMU_LONG=1 also puts the stock firmware back: 3280 frames, about 20 minutes.
  * ID5100_OPENRTX_MAIN=/path/to/openrtx_id5100_main_full.bin (a build with the EEPROM
  * commands) also runs `install` and `restore-backup` against OpenRTX itself, with the
- * machine's emulated EEPROM.
+ * machine's emulated EEPROM, and `flash-main --enter-loader break` (a build with the
+ * [DATA] break check, and a QEMU whose machine has `data-break`).
  * ID5100_QEMU_SHOW=1 prints what the command line said.
  */
 import { spawn, type ChildProcess } from 'node:child_process';
@@ -23,6 +24,7 @@ import { join } from 'node:path';
 import { afterAll, afterEach, describe, expect, it } from 'vitest';
 import { openBundle } from '../src/backup/bundle.ts';
 import { backupDevice } from '../src/flash/run.ts';
+import type { NativePort, SerialModule } from './node-serial.ts';
 import { stockFromUpdater } from '../src/flash/id5100-updater.ts';
 import type { Id5100Stock } from '../src/flash/id5100.ts';
 import { main, type Host } from './main.ts';
@@ -33,6 +35,8 @@ const UPDATER = process.env.ID5100_UPDATER ?? '';
 const OPENRTX_MAIN = process.env.ID5100_OPENRTX_MAIN ?? '';
 /** Where the stock application decides whether to start its update service, at power-on. */
 const UPDATE_DECISION = 0xfff62d54;
+/** The boot block's loader branch, which OpenRTX's startup takes on a [DATA] break. */
+const BOOT_LOADER_ENTRY = 0xffffc650;
 const MINUTE = 60_000;
 
 /** A free TCP port on this computer. */
@@ -106,10 +110,130 @@ class Gdb {
   }
 }
 
+/** QEMU's machine protocol, for what a person does to the radio: the DC cable, the [DATA] line. */
+class Qmp {
+  private lines: string[] = [];
+  private waiting: (() => void) | null = null;
+
+  private constructor(private readonly socket: Socket) {
+    let partial = '';
+    socket.setEncoding('utf8');
+    socket.on('data', (data: string) => {
+      const parts = (partial + data).split('\n');
+      partial = parts.pop()!;
+      this.lines.push(...parts.filter((l) => l.trim() !== ''));
+      this.waiting?.();
+    });
+  }
+
+  /** Connects, trying while QEMU starts, and leaves capabilities negotiation. */
+  static async open(port: number): Promise<Qmp> {
+    for (let attempt = 0; ; attempt++) {
+      try {
+        const socket = await new Promise<Socket>((resolve, reject) => {
+          const s = connect(port, '127.0.0.1', () => resolve(s));
+          s.once('error', reject);
+        });
+        const qmp = new Qmp(socket);
+        await qmp.answer(); // the greeting
+        await qmp.execute('qmp_capabilities');
+        return qmp;
+      } catch (e) {
+        if (attempt > 50) throw e;
+        await sleep(100);
+      }
+    }
+  }
+
+  /** The next line that is not an event. */
+  private async answer(): Promise<Record<string, unknown>> {
+    for (;;) {
+      const line = this.lines.shift();
+      if (line !== undefined) {
+        const message = JSON.parse(line) as Record<string, unknown>;
+        if (!('event' in message)) return message;
+        continue;
+      }
+      await new Promise<void>((resolve) => (this.waiting = resolve));
+      this.waiting = null;
+    }
+  }
+
+  /** Runs one command; throws on an error answer. */
+  async execute(command: string, args?: Record<string, unknown>): Promise<void> {
+    this.socket.write(JSON.stringify({ execute: command, ...(args ? { arguments: args } : {}) }) + '\n');
+    const answer = await this.answer();
+    if ('error' in answer) throw new Error(`${command}: ${JSON.stringify(answer.error)}`);
+  }
+
+  /** Closes the connection. */
+  close(): void {
+    this.socket.destroy();
+  }
+}
+
+/**
+ * A `serialport` package whose one port is QEMU's [DATA] line at `sci`. A break is the
+ * machine's `data-break`; asserting one also restarts the machine, as the person
+ * plugging the radio's DC cable back in does.
+ */
+function dataLine(sci: number, qmp: Qmp): SerialModule {
+  /** The port. */
+  class Port implements NativePort {
+    private socket: Socket | null = null;
+    private listeners: { data: ((data: Uint8Array) => void)[]; close: (() => void)[] } = {
+      data: [],
+      close: [],
+    };
+
+    /** Connects to the chardev. */
+    open(done: (error?: Error | null) => void): void {
+      const socket = connect(sci, '127.0.0.1', () => done(null));
+      socket.once('error', done);
+      socket.on('data', (data: Buffer) => this.listeners.data.forEach((l) => l(data)));
+      socket.on('close', () => this.listeners.close.forEach((l) => l()));
+      this.socket = socket;
+    }
+
+    /** Disconnects. */
+    close(done: (error?: Error | null) => void): void {
+      this.socket?.end(() => done(null));
+      this.socket = null;
+    }
+
+    /** Sends bytes. */
+    write(data: Uint8Array, done: (error?: Error | null) => void): void {
+      this.socket!.write(Buffer.from(data), (error) => done(error ?? null));
+    }
+
+    /** Nothing is buffered here. */
+    drain(done: (error?: Error | null) => void): void {
+      done(null);
+    }
+
+    /** The break, through the machine; DTR and RTS do not exist on [DATA]. */
+    set(signals: { brk?: boolean }, done: (error?: Error | null) => void): void {
+      if (signals.brk === undefined) return done(null);
+      void (async () => {
+        await qmp.execute('qom-set', { path: '/machine', property: 'data-break', value: signals.brk });
+        if (signals.brk) await qmp.execute('system_reset');
+      })().then(() => done(null), done);
+    }
+
+    /** Registers a listener. */
+    on(event: string, listener: never): unknown {
+      if (event === 'data' || event === 'close') this.listeners[event].push(listener);
+      return this;
+    }
+  }
+  return { SerialPort: Object.assign(Port, { list: () => Promise.resolve([{ path: '/dev/data' }]) }) };
+}
+
 /** One QEMU run of the main unit. */
 class Qemu {
   readonly flash: string;
   readonly sci: number;
+  readonly qmp: number;
   private readonly process: ChildProcess;
 
   private constructor(
@@ -119,9 +243,11 @@ class Qemu {
     sci: number,
     gdb: number | null,
     eeprom: string | null,
+    qmp: number,
   ) {
     this.flash = join(dir, `${name}.flash.bin`);
     this.sci = sci;
+    this.qmp = qmp;
     const args = [
       '-M',
       `id5100-rx610,flash-out=${this.flash},sci-log=${join(dir, `${name}.sci.log`)}` +
@@ -138,6 +264,8 @@ class Qemu {
       '-serial',
       `tcp:127.0.0.1:${sci},server=on,wait=off`,
       ...(gdb === null ? [] : ['-gdb', `tcp:127.0.0.1:${gdb}`, '-S']),
+      '-qmp',
+      `tcp:127.0.0.1:${qmp},server=on,wait=off`,
     ];
     this.process = spawn(QEMU, args, { stdio: 'ignore' });
   }
@@ -152,7 +280,8 @@ class Qemu {
   ): Promise<{ qemu: Qemu; gdb: number }> {
     const sci = await freePort();
     const gdbPort = gdb ? await freePort() : 0;
-    const qemu = new Qemu(image, dir, name, sci, gdb ? gdbPort : null, eeprom);
+    const qmp = await freePort();
+    const qemu = new Qemu(image, dir, name, sci, gdb ? gdbPort : null, eeprom, qmp);
     running.push(qemu);
     await sleep(500);
     return { qemu, gdb: gdbPort };
@@ -218,9 +347,19 @@ async function inUpdateMode(bios: string, dir: string): Promise<Qemu> {
   return qemu;
 }
 
-/** Runs the command line against QEMU's [DATA] port. */
+/** Runs the command line against QEMU's [DATA] port, over TCP or through `serial`. */
 async function flasher(sci: number, ...words: string[]) {
-  const io = fakeIo();
+  return flasherOn(`tcp://127.0.0.1:${sci}`, null, undefined, ...words);
+}
+
+/** Runs the command line on `port`; `serial` is the serial package, `answers` what the person says. */
+async function flasherOn(
+  port: string,
+  serial: SerialModule | null,
+  answers: boolean[] | undefined,
+  ...words: string[]
+) {
+  const io = fakeIo(answers);
   const host: Host = {
     io,
     fetch: () => Promise.reject(new Error('no network in this test')),
@@ -228,7 +367,8 @@ async function flasher(sci: number, ...words: string[]) {
     cache: null,
     modules: {
       usb: () => Promise.reject(new Error('no USB')),
-      serial: () => Promise.reject(new Error('no serial package: tcp:// needs none')),
+      serial: () =>
+        serial ? Promise.resolve(serial) : Promise.reject(new Error('no serial package: tcp:// needs none')),
       hid: () => Promise.reject(new Error('no HID')),
     },
     cskburn: () => Promise.resolve(null),
@@ -240,17 +380,7 @@ async function flasher(sci: number, ...words: string[]) {
     asRoot: '',
   };
   const code = await main(
-    [
-      'id5100',
-      ...words,
-      '--port',
-      `tcp://127.0.0.1:${sci}`,
-      '--updater',
-      UPDATER,
-      '--write',
-      '--yes',
-      '--experimental',
-    ],
+    ['id5100', ...words, '--port', port, '--updater', UPDATER, '--write', '--yes', '--experimental'],
     host,
   );
   if (process.env.ID5100_QEMU_SHOW) process.stderr.write(`${io.text()}\n`);
@@ -345,5 +475,43 @@ describe.skipIf(!QEMU || !UPDATER)('id5100 flash-main in QEMU, against Icom’s 
       expect(back.code).toBe(0);
     },
     120 * MINUTE,
+  );
+
+  it.skipIf(!OPENRTX_MAIN)(
+    'restarts OpenRTX into the boot block’s loader with a [DATA] break, before any of its own code',
+    async () => {
+      const dir = folder();
+      const icom = await stockImages();
+      const { qemu, gdb } = await Qemu.start(OPENRTX_MAIN, dir, 'break', true);
+      const g = await Gdb.open(gdb);
+      await g.command('?');
+      expect(await g.command(`Z0,${BOOT_LOADER_ENTRY.toString(16)},1`)).toBe('OK');
+      // OpenRTX starts without a break, and never reaches the loader branch on its own.
+      const stopped = g.command('c');
+      const qmp = await Qmp.open(qemu.qmp);
+      await sleep(3000);
+      const app = spinner(icom.main);
+      const file = join(dir, 'spinner.bin');
+      writeFileSync(file, app);
+      const run = flasherOn(
+        '/dev/data',
+        dataLine(qemu.sci, qmp),
+        [true],
+        'flash-main',
+        file,
+        '--enter-loader',
+        'break',
+      );
+      expect(await stopped).toMatch(/^T05/);
+      expect(await g.command('D')).toBe('OK');
+      g.close();
+      const { code, text } = await run;
+      qmp.close();
+      expect(text).toContain('Break released');
+      expect(text).toContain('Checksum');
+      expect(code).toBe(0);
+      expect(await flashBecomes(qemu.flash, app)).toBe(true);
+    },
+    10 * MINUTE,
   );
 });

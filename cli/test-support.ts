@@ -66,8 +66,8 @@ export function fakeIo(answers?: (boolean | number | null)[]): FakeIo {
 export interface FakeSerial extends SerialModule {
   /** The options of every port constructed, oldest first. */
   constructed: { path: string; baudRate: number }[];
-  /** DTR and RTS as last set. */
-  signals: { dtr?: boolean; rts?: boolean }[];
+  /** DTR, RTS and break, as set, oldest first. */
+  signals: { dtr?: boolean; rts?: boolean; brk?: boolean }[];
 }
 
 /**
@@ -131,10 +131,11 @@ export function serialOver(device: SerialPort, ports: PortInfo[] = [{ path: '/de
       done(null);
     }
 
-    /** Records DTR and RTS. */
-    set(wanted: { dtr?: boolean; rts?: boolean }, done: (error?: Error | null) => void): void {
+    /** Records DTR, RTS and break, and hands a break to the simulated radio. */
+    set(wanted: { dtr?: boolean; rts?: boolean; brk?: boolean }, done: (error?: Error | null) => void): void {
       signals.push(wanted);
-      done(null);
+      if (wanted.brk === undefined) return done(null);
+      device.setSignals({ break: wanted.brk }).then(() => done(null), done);
     }
 
     /** Registers a listener. */

@@ -64,6 +64,15 @@ describe('a TCP connection as a Web Serial port', () => {
     expect(device.readable).toBeNull();
   });
 
+  it('cannot hold a break', async () => {
+    const port = await serve(new SimId5100Main(simStock()));
+    const device = new NodeTcpPort(`tcp://127.0.0.1:${port}`);
+    await device.open({ baudRate: 38400 });
+    await device.setSignals({ dataTerminalReady: true, break: false });
+    await expect(device.setSignals({ break: true })).rejects.toThrow('cannot hold a break');
+    await device.close();
+  });
+
   it('says so when nothing listens', async () => {
     const port = new NodeTcpPort('tcp://127.0.0.1:1');
     await expect(port.open({ baudRate: 38400 })).rejects.toThrow();

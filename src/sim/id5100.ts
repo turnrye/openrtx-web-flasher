@@ -568,6 +568,8 @@ export interface SimId5100MainOptions extends SimId5100Faults {
   garbleDumps?: number;
   /** OpenRTX without the EEPROM commands. */
   noEepromCommands?: boolean;
+  /** OpenRTX that hangs before its console: only a [DATA] break held through a restart reaches the loader. */
+  hung?: boolean;
 }
 
 /** The main unit on its [DATA] jack. */
@@ -590,6 +592,10 @@ export class SimId5100Main extends FakeSerialPort {
   initialised = false;
   private app: 'stock' | 'openrtx' | 'erased';
   private loader: LoaderModel | null = null;
+  /** True while the computer holds the [DATA] line in break. */
+  private breaking = false;
+  /** Restarted with the line in break, then let go: OpenRTX's startup ran the boot block's loader. */
+  private bootLoader = false;
   private relaying = false;
   private recent: number[] = [];
   private line: number[] = [];
@@ -632,6 +638,17 @@ export class SimId5100Main extends FakeSerialPort {
     this.bauds.push(options.baudRate);
   }
 
+  /**
+   * SerialPort.setSignals(). A break let go on a main that runs OpenRTX models the person
+   * restarting the radio meanwhile: OpenRTX's startup then runs the boot block's loader.
+   */
+  override async setSignals(signals: SerialOutputSignals): Promise<void> {
+    await super.setSignals(signals);
+    if (signals.break === undefined) return;
+    if (this.breaking && !signals.break && this.app === 'openrtx') this.bootLoader = true;
+    this.breaking = signals.break;
+  }
+
   /** Starts the boot block's loader, as `34 84 00` does. */
   private startLoader(): void {
     this.loader = new LoaderModel(
@@ -654,6 +671,7 @@ export class SimId5100Main extends FakeSerialPort {
       this.loader.take(byte);
       if (this.loader.done) {
         this.loader = null;
+        this.bootLoader = false;
         // The new application: OpenRTX when it is not Icom's own image, nothing without a signature.
         const app = this.flash.subarray(0, MAIN_BOOT - MAIN_BASE);
         const stockApp = this.stock.main.subarray(0, MAIN_BOOT - MAIN_BASE);
@@ -666,8 +684,8 @@ export class SimId5100Main extends FakeSerialPort {
       }
       return;
     }
-    if (this.app === 'erased') {
-      // No signature: the boot block's own loop answers the update request.
+    if (this.app === 'erased' || this.bootLoader) {
+      // No signature, or OpenRTX's startup saw the break: the boot block's own loop answers.
       this.recent = [...this.recent, byte].slice(-3);
       if (this.recent.join() === '52,132,0') {
         this.recent = [];
@@ -676,6 +694,7 @@ export class SimId5100Main extends FakeSerialPort {
       }
       return;
     }
+    if (this.options.hung && this.app === 'openrtx') return;
     this.recent = [...this.recent, byte].slice(-3);
     if (this.recent.join() === '52,132,0') {
       this.recent = [];

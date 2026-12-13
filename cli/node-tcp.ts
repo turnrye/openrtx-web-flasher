@@ -103,9 +103,10 @@ export class NodeTcpPort {
     socket.destroy();
   }
 
-  /** SerialPort.setSignals(): a TCP line has none; ignored. */
-  async setSignals(_signals: SerialOutputSignals): Promise<void> {
+  /** SerialPort.setSignals(): a TCP line has none; DTR and RTS are ignored, a break cannot be sent. */
+  async setSignals(signals: SerialOutputSignals): Promise<void> {
     if (!this.socket) throw new DOMException('The port is closed.', 'InvalidStateError');
+    if (signals.break) throw new DOMException('A TCP line cannot hold a break.', 'NotSupportedError');
   }
 
   /** SerialPort.getInfo(); nothing is known. */
