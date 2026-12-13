@@ -63,7 +63,10 @@ const SYNC = 0x55;
 const BLOCK_OK = 0xfb;
 const CMD_WRITE = 0x00;
 const CMD_SUM = 0x01;
+const CMD_QUERY_VERSIONS = 0x04;
 const CMD_RESET = 0x0f;
+const VERSION_FIELD_BYTES = 8;
+const VERSION_REPLY_BYTES = VERSION_FIELD_BYTES * 4;
 /** The scramble's counter at the start, the same for every CPU. */
 const SCRAMBLE_SEED = 0x54;
 /** The loader-generation code for the 10-byte tag at the start of the main unit's boot block. */
@@ -176,6 +179,66 @@ export function sum16(bytes: Uint8Array): number {
   let sum = 0;
   for (const b of bytes) sum += b;
   return sum & 0xffff;
+}
+
+/** The four firmware versions reported by Icom's read-only version query. */
+export interface Id5100Versions {
+  main: string;
+  controller: string;
+  sub: string;
+  dsp: string;
+}
+
+/** Options for the read-only version query. */
+export interface Id5100VersionOptions {
+  /** How long to wait for the full 32-byte reply, in milliseconds. */
+  responseTimeoutMs?: number;
+}
+
+/**
+ * Reads the MAIN, controller, SUB and DSP version strings from Icom's update service.
+ * The radio must already be in firmware-update mode. This sends only 34 84 04 and
+ * never enters the loader handshake or sends a flash command.
+ */
+export async function readId5100Versions(
+  port: SerialPort,
+  options: Id5100VersionOptions = {},
+): Promise<Id5100Versions> {
+  const responseTimeoutMs = options.responseTimeoutMs ?? 5000;
+  return withSerial(port, { baudRate: ID5100_BAUD_RATE }, async (input, output) => {
+    await output.write(Uint8Array.of(0x34, 0x84, CMD_QUERY_VERSIONS));
+    const reply = new Uint8Array(VERSION_REPLY_BYTES);
+    const received = await input.read(reply, 0, responseTimeoutMs);
+    if (received === 0) {
+      throw flashError(
+        msg('The radio did not answer the version query. Is it in Icom firmware-update mode?'),
+      );
+    }
+    if (received !== VERSION_REPLY_BYTES) {
+      throw flashError(
+        msg('The radio sent an incomplete version reply ({received} of {total} bytes).', {
+          received,
+          total: VERSION_REPLY_BYTES,
+        }),
+      );
+    }
+    const field = (index: number): string => {
+      const bytes = reply.subarray(index * VERSION_FIELD_BYTES, (index + 1) * VERSION_FIELD_BYTES);
+      let end = bytes.length;
+      while (end > 0 && (bytes[end - 1] === 0 || bytes[end - 1] === 0x20)) end--;
+      const value = ascii(bytes.subarray(0, end));
+      if (!value || [...value].some((char) => char.charCodeAt(0) < 0x20 || char.charCodeAt(0) > 0x7e)) {
+        throw flashError(msg('The radio returned an invalid firmware version string.'));
+      }
+      return value;
+    };
+    return {
+      main: field(0),
+      controller: field(1),
+      sub: field(2),
+      dsp: field(3),
+    };
+  });
 }
 
 /** The running scramble of everything sent from the RAM flasher download on. */

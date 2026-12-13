@@ -2,8 +2,8 @@
 /**
  * `id5100`: the Icom ID-5100 from the command line. It is not in the page's catalogue:
  * it has two CPUs to flash, Icom's own loader to go through and an EEPROM that OpenRTX
- * backs up itself. Everything here is experimental: the protocol was run against Icom's
- * loaders in an emulator, not yet on a radio.
+ * backs up itself. The main-unit loader check and version query were tested on one radio;
+ * firmware writes, head flashing and EEPROM operations remain untested on hardware.
  *
  * Safety: without --write nothing is sent (a dry run that shows what would be written
  * and what never is); --check connects and stops after the loader's checks; images that
@@ -28,6 +28,7 @@ import {
   mainPlan,
   mainProblems,
   mainVersion,
+  readId5100Versions,
   sum16,
   type HeadEntry,
   type Id5100Stock,
@@ -63,6 +64,7 @@ const ACTIONS: Record<string, 'file' | 'none'> = {
   'flash-main': 'file',
   'flash-head': 'file',
   'restore-stock': 'file',
+  versions: 'none',
   backup: 'none',
   'restore-backup': 'file',
   eeinit: 'file',
@@ -197,8 +199,8 @@ function refused(problems: string[], label: string, io: Io): boolean {
 }
 
 /**
- * The person's go-ahead to talk to a real ID-5100 at all: nobody has checked this on
- * one. True when simulated, with --experimental, or when they say so.
+ * The person's go-ahead to talk to a real ID-5100. True when simulated, with
+ * --experimental, or when they say so.
  */
 async function allowed(options: Options, io: Io): Promise<boolean> {
   if (options.sim !== undefined) {
@@ -207,9 +209,9 @@ async function allowed(options: Options, io: Io): Promise<boolean> {
   }
   io.say(
     t(
-      'Nobody has checked this on a real ID-5100 yet: it was run against Icom’s own loaders in an emulator. ' +
-        'Icom’s update loader and its boot code are never written, so Icom’s updater can always put the ' +
-        'stock firmware back.',
+      'The main-unit loader check and version query were tested on one real ID-5100. Firmware writes, head ' +
+        'flashing and EEPROM commands have not been tested on a radio. Icom’s update loader and boot code are ' +
+        'never written, so Icom’s updater can put the stock firmware back.',
     ),
   );
   if (options.experimental || (await io.confirm(t('I can recover my radio: go on?')))) return true;
@@ -242,10 +244,36 @@ function sayMainSetup(io: Io): void {
   io.say(t('Connect the radio’s [DATA] jack (RS-232) to the computer through a USB-serial adapter.'));
   io.say(
     t(
-      'A main unit with Icom’s firmware must be switched on in update mode, as Icom’s update instructions say; ' +
-        'one that runs OpenRTX, or whose update was interrupted, takes the update at any time.',
+      'With Icom firmware, enter firmware-update mode: set both sides’ VOL and SQL controls to 9 o’clock, ' +
+        'touch and hold QUICK, then hold Power to turn on; the backlight blinks. A main unit running OpenRTX, ' +
+        'or one whose update was interrupted, takes the update at any time.',
     ),
   );
+}
+
+/** Reads the four Icom firmware versions without erasing or writing anything. */
+async function versions(options: Options, host: Host): Promise<number> {
+  const { io } = host;
+  io.say(t('Reading firmware versions from the ID-5100 update service.'));
+  sayMainSetup(io);
+  if (!(await allowed(options, io))) return 1;
+  try {
+    const found = await readId5100Versions(await rigFor(options, host, false).main());
+    io.say(t('Firmware versions reported by the radio:'));
+    io.say(`  ${t('Main unit (RX610): {version}', { version: found.main })}`);
+    io.say(`  ${t('Controller head (STM32F101): {version}', { version: found.controller })}`);
+    io.say(`  ${t('SUB (H8S/2000): {version}', { version: found.sub })}`);
+    io.say(`  ${t('DSP (TMS320C5517): {version}', { version: found.dsp })}`);
+    io.say(t('Read-only query complete. Nothing was erased or written.'));
+    return 0;
+  } catch (e) {
+    io.say(
+      t('Could not read the firmware versions: {message} Nothing was erased or written.', {
+        message: messageOf(e),
+      }),
+    );
+    return 1;
+  }
 }
 
 /** How the head is connected for `route`. */
@@ -718,6 +746,8 @@ export async function id5100(
       if (file === 'main') return flashMain(null, options, host);
       if (file === 'head') return flashHead(null, options, host);
       throw new UsageError(t('"id5100 restore-stock" takes main or head.'));
+    case 'versions':
+      return versions(options, host);
     case 'backup':
       return backup(options, host);
     case 'restore-backup':

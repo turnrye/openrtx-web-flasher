@@ -568,7 +568,11 @@ export interface SimId5100MainOptions extends SimId5100Faults {
   garbleDumps?: number;
   /** OpenRTX without the EEPROM commands. */
   noEepromCommands?: boolean;
+  /** Optional reply to the read-only Icom version query. */
+  versionReply?: Uint8Array;
 }
+
+const SIM_ID5100_VERSIONS = new TextEncoder().encode('1.20-E001.00-E001.20-0001.11-000');
 
 /** The main unit on its [DATA] jack. */
 export class SimId5100Main extends FakeSerialPort {
@@ -578,6 +582,8 @@ export class SimId5100Main extends FakeSerialPort {
   readonly bauds: number[] = [];
   /** Every loader session, oldest first. */
   readonly sessions: LoaderModel[] = [];
+  /** Number of read-only version queries received. */
+  versionQueries = 0;
   /** Lines the console received, oldest first. */
   readonly commands: string[] = [];
   /** The EEPROM, 0x00000-0x3FFFF. */
@@ -632,6 +638,12 @@ export class SimId5100Main extends FakeSerialPort {
     this.bauds.push(options.baudRate);
   }
 
+  /** Answers the update service's read-only `34 84 04` version query. */
+  private answerVersions(): void {
+    this.versionQueries++;
+    this.respond(this.options.versionReply ?? SIM_ID5100_VERSIONS);
+  }
+
   /** Starts the boot block's loader, as `34 84 00` does. */
   private startLoader(): void {
     this.loader = new LoaderModel(
@@ -667,8 +679,12 @@ export class SimId5100Main extends FakeSerialPort {
       return;
     }
     if (this.app === 'erased') {
-      // No signature: the boot block's own loop answers the update request.
+      // No signature: the boot block's own loop answers update and version requests.
       this.recent = [...this.recent, byte].slice(-3);
+      if (this.recent.join() === '52,132,4') {
+        this.recent = [];
+        return this.answerVersions();
+      }
       if (this.recent.join() === '52,132,0') {
         this.recent = [];
         this.respond([0xaa]);
@@ -677,6 +693,10 @@ export class SimId5100Main extends FakeSerialPort {
       return;
     }
     this.recent = [...this.recent, byte].slice(-3);
+    if (this.recent.join() === '52,132,4' && this.app === 'stock') {
+      this.recent = [];
+      return this.answerVersions();
+    }
     if (this.recent.join() === '52,132,0') {
       this.recent = [];
       this.line = [];

@@ -69,8 +69,19 @@ afterAll(removeFolders);
 describe('id5100: what it is told', () => {
   it('is in the help, marked experimental', async () => {
     const { text } = await run(['--help']);
-    expect(text).toContain('id5100 <action> (experimental');
+    expect(text).toContain('id5100 <action> (main-unit loader check and version query tested on a radio');
     expect(text).toContain('restore-stock main|head');
+    expect(text).toContain('versions');
+  });
+
+  it('reads the four firmware versions without writing', async () => {
+    const { code, text } = await run(['id5100', 'versions', '--sim']);
+    expect(code).toBe(0);
+    expect(text).toContain('Main unit (RX610): 1.20-E00');
+    expect(text).toContain('Controller head (STM32F101): 1.00-E00');
+    expect(text).toContain('SUB (H8S/2000): 1.20-000');
+    expect(text).toContain('DSP (TMS320C5517): 1.11-000');
+    expect(text).toContain('Read-only query complete. Nothing was erased or written.');
   });
 
   it('refuses what it does not understand', async () => {
@@ -252,7 +263,9 @@ describe('id5100: on the way to a real radio', () => {
     const out = folder();
     const { code, text } = await run(['id5100', 'backup', '--out', out]);
     expect(code).toBe(1);
-    expect(text).toContain('Nobody has checked this on a real ID-5100 yet');
+    expect(text).toContain(
+      'Firmware writes, head flashing and EEPROM commands have not been tested on a radio.',
+    );
     expect(text).toContain('add --experimental');
     expect(readdirSync(out)).toEqual([]);
   });

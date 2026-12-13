@@ -199,12 +199,13 @@ nightly.link.
   why. On macOS the CS7000-M17 Plus in robot mode needs `sudo` in front of the command,
   because macOS keeps USB drives to itself.
 
-The Icom ID-5100 is not in the page's catalogue. `id5100 install`, `flash-main`,
-`flash-head`, `restore-stock`, `backup`, `restore-backup` and `eeinit` flash its main unit
-and head through Icom's own loader, back up the main unit's EEPROM through OpenRTX, and
-put Icom's firmware back. They are dry runs until `--write`, and experimental: checked in
-an emulator against Icom's loaders, not yet on a radio. Icom's updater is downloaded from
-Icom when it is needed. [docs/id5100.md](docs/id5100.md) has the cables and the steps.
+The Icom ID-5100 is not in the page's catalogue. `id5100 versions` reads its four
+firmware versions through Icom's update service; `install`, `flash-main`, `flash-head`,
+`restore-stock`, `backup`, `restore-backup` and `eeinit` handle firmware and EEPROM. The
+MAIN loader check and version query have passed on one real radio; firmware writes, head
+flashing and EEPROM operations remain untested on hardware. Icom's updater is downloaded
+from Icom when it is needed. [docs/id5100.md](docs/id5100.md) has the commands, cables and
+steps.
 
 ### Linux: one setup, then no sudo
 

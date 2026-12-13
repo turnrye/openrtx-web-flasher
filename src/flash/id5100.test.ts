@@ -18,6 +18,7 @@ import {
   mainPlan,
   mainProblems,
   parseVersion,
+  readId5100Versions,
   sum16,
   type Id5100Options,
 } from './id5100.ts';
@@ -128,6 +129,36 @@ describe('main unit images', () => {
       expect(block.wire + 0xff).toBeLessThanOrEqual(0xffbfff);
       expect(block.data.every((b) => b === 0xff)).toBe(false);
     }
+  });
+});
+
+describe('readId5100Versions', () => {
+  it('reads the four version strings at 38400 without starting a loader session', async () => {
+    const sim = new SimId5100Main(stock);
+    await expect(readId5100Versions(sim)).resolves.toEqual({
+      main: '1.20-E00',
+      controller: '1.00-E00',
+      sub: '1.20-000',
+      dsp: '1.11-000',
+    });
+    expect(sim.bauds).toEqual([38400]);
+    expect(sim.versionQueries).toBe(1);
+    expect(sim.sessions).toHaveLength(0);
+    expect(Array.from(sim.flash)).toEqual(Array.from(sim.before));
+    expect(sim.opened).toBe(false);
+  });
+
+  it('reports no reply, a truncated reply and non-printable version data', async () => {
+    const silent = new SimId5100Main(stock, { silent: true });
+    await expect(readId5100Versions(silent, { responseTimeoutMs: 10 })).rejects.toThrow(/did not answer/);
+
+    const partial = new SimId5100Main(stock, { versionReply: new Uint8Array(31).fill(0x31) });
+    await expect(readId5100Versions(partial, { responseTimeoutMs: 10 })).rejects.toThrow(
+      /incomplete version reply/,
+    );
+
+    const invalid = new SimId5100Main(stock, { versionReply: new Uint8Array(32).fill(0xff) });
+    await expect(readId5100Versions(invalid)).rejects.toThrow(/invalid firmware version string/);
   });
 });
 

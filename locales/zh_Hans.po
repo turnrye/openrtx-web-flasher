@@ -1348,6 +1348,18 @@ msgid "This updater is not Icom’s Release E7, the one this tool was made for. 
 msgstr ""
 
 #: src/flash/id5100.ts
+msgid "The radio did not answer the version query. Is it in Icom firmware-update mode?"
+msgstr ""
+
+#: src/flash/id5100.ts
+msgid "The radio sent an incomplete version reply ({received} of {total} bytes)."
+msgstr ""
+
+#: src/flash/id5100.ts
+msgid "The radio returned an invalid firmware version string."
+msgstr ""
+
+#: src/flash/id5100.ts
 msgid "This image changes Icom’s boot block (first at {address}). This tool never writes 0xFFFFC000-0xFFFFFFFF. Nothing was sent to the radio."
 msgstr ""
 
@@ -3007,9 +3019,8 @@ msgstr "这台电脑上的串口"
 msgid "let this computer reach radios without sudo (Linux)"
 msgstr "让这台电脑无需 sudo 即可访问电台（Linux）"
 
-#. "id5100" is a word of the command line and stays as it is
 #: cli/args.ts
-msgid "the Icom ID-5100: flash, back up, go back to stock; see below"
+msgid "the Icom ID-5100: read versions, flash, back up or restore stock; see below"
 msgstr ""
 
 #: cli/args.ts
@@ -3078,8 +3089,8 @@ msgid "do not ask before writing"
 msgstr "写入前不询问"
 
 #: cli/args.ts
-msgid "go on with a radio nobody has checked this tool on"
-msgstr "对尚无人用本工具验证过的电台继续操作"
+msgid "go on with an experimental radio operation"
+msgstr ""
 
 #: cli/args.ts
 msgid "where firmware comes from (default OpenRTX/OpenRTX)"
@@ -3100,7 +3111,7 @@ msgstr "“setup”：只打印 udev 规则文件，不做任何更改"
 
 #. heads the list of what "id5100" does; the words in the list stay as they are
 #: cli/args.ts
-msgid "id5100 <action> (experimental: checked in an emulator, not yet on a radio):"
+msgid "id5100 <action> (main-unit loader check and version query tested on a radio; writes remain experimental):"
 msgstr ""
 
 #: cli/args.ts
@@ -3117,6 +3128,10 @@ msgstr ""
 
 #: cli/args.ts
 msgid "put Icom’s firmware back"
+msgstr ""
+
+#: cli/args.ts
+msgid "read four firmware version strings in update mode; writes nothing"
 msgstr ""
 
 #: cli/args.ts
@@ -3316,7 +3331,7 @@ msgid "Simulator: this goes to a simulated radio. Nothing is sent to real hardwa
 msgstr "模拟器：操作的对象是模拟电台，不会向真实硬件发送任何数据。"
 
 #: cli/id5100.ts
-msgid "Nobody has checked this on a real ID-5100 yet: it was run against Icom’s own loaders in an emulator. Icom’s update loader and its boot code are never written, so Icom’s updater can always put the stock firmware back."
+msgid "The main-unit loader check and version query were tested on one real ID-5100. Firmware writes, head flashing and EEPROM commands have not been tested on a radio. Icom’s update loader and boot code are never written, so Icom’s updater can put the stock firmware back."
 msgstr ""
 
 #: cli/id5100.ts
@@ -3348,7 +3363,39 @@ msgid "Connect the radio’s [DATA] jack (RS-232) to the computer through a USB-
 msgstr ""
 
 #: cli/id5100.ts
-msgid "A main unit with Icom’s firmware must be switched on in update mode, as Icom’s update instructions say; one that runs OpenRTX, or whose update was interrupted, takes the update at any time."
+msgid "With Icom firmware, enter firmware-update mode: set both sides’ VOL and SQL controls to 9 o’clock, touch and hold QUICK, then hold Power to turn on; the backlight blinks. A main unit running OpenRTX, or one whose update was interrupted, takes the update at any time."
+msgstr ""
+
+#: cli/id5100.ts
+msgid "Reading firmware versions from the ID-5100 update service."
+msgstr ""
+
+#: cli/id5100.ts
+msgid "Firmware versions reported by the radio:"
+msgstr ""
+
+#: cli/id5100.ts
+msgid "Main unit (RX610): {version}"
+msgstr ""
+
+#: cli/id5100.ts
+msgid "Controller head (STM32F101): {version}"
+msgstr ""
+
+#: cli/id5100.ts
+msgid "SUB (H8S/2000): {version}"
+msgstr ""
+
+#: cli/id5100.ts
+msgid "DSP (TMS320C5517): {version}"
+msgstr ""
+
+#: cli/id5100.ts
+msgid "Read-only query complete. Nothing was erased or written."
+msgstr ""
+
+#: cli/id5100.ts
+msgid "Could not read the firmware versions: {message} Nothing was erased or written."
 msgstr ""
 
 #: cli/id5100.ts

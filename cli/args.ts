@@ -24,7 +24,10 @@ export function usage(): string {
     ['openrtx-flasher ports', t('the serial ports on this computer')],
     ['openrtx-flasher setup', t('let this computer reach radios without sudo (Linux)')],
     // i18n: "id5100" is a word of the command line and stays as it is
-    ['openrtx-flasher id5100 <action>', t('the Icom ID-5100: flash, back up, go back to stock; see below')],
+    [
+      'openrtx-flasher id5100 <action>',
+      t('the Icom ID-5100: read versions, flash, back up or restore stock; see below'),
+    ],
   ];
   const wide = Math.max(...commands.map(([command]) => command.length)) + 3;
   return [
@@ -50,7 +53,7 @@ export function usage(): string {
     row('--out <folder>', t('where "backup" and "fetch" save (default: this folder)')),
     row('--again', t('back up a radio that already has a backup in --out')),
     row('--yes', t('do not ask before writing')),
-    row('--experimental', t('go on with a radio nobody has checked this tool on')),
+    row('--experimental', t('go on with an experimental radio operation')),
     row('--repo <owner/repo>', t('where firmware comes from (default OpenRTX/OpenRTX)')),
     row('--cskburn <file>', t('use this cskburn for the C62 instead of the pinned download')),
     // i18n: fail, protected, wrongmode and slow are values to type and stay as they are
@@ -58,11 +61,14 @@ export function usage(): string {
     row('--print', t('"setup": print the udev rule file and change nothing')),
     '',
     // i18n: heads the list of what "id5100" does; the words in the list stay as they are
-    t('id5100 <action> (experimental: checked in an emulator, not yet on a radio):'),
+    t(
+      'id5100 <action> (main-unit loader check and version query tested on a radio; writes remain experimental):',
+    ),
     row('install <main.bin>', t('the first install: flash the main unit, back up its EEPROM, set it up')),
     row('flash-main <main.bin>', t('write OpenRTX to the main unit, over the [DATA] jack')),
     row('flash-head <head.bin>', t('write OpenRTX to the head, over its cable or through the main unit')),
     row('restore-stock main|head', t('put Icom’s firmware back')),
+    row('versions', t('read four firmware version strings in update mode; writes nothing')),
     row('backup', t('save the main unit’s EEPROM into a backup zip in --out')),
     row('restore-backup <file>', t('write such a backup back to the EEPROM')),
     row('eeinit <backup>', t('let OpenRTX set up its part of the EEPROM, once it is backed up')),

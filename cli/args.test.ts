@@ -64,6 +64,11 @@ describe('command line arguments', () => {
       action: 'backup',
       file: undefined,
     });
+    expect(parse(['id5100', 'versions']).command).toEqual({
+      name: 'id5100',
+      action: 'versions',
+      file: undefined,
+    });
     expect(() => parse(['id5100'])).toThrow('needs an action');
   });
 
