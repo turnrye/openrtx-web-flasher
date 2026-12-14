@@ -76,7 +76,7 @@ export function usage(): string {
     row('--check', t('id5100: connect and run the loader’s checks, erase nothing')),
     row('--updater <file>', t('id5100: Icom’s updater (zip or .exe) instead of downloading it')),
     row('--cable', t('id5100 flash-head: over the head cable (the default)')),
-    row('--via-main', t('id5100 flash-head: through a main unit that runs Icom’s firmware')),
+    row('--via-main', t('id5100 flash-head: through the main unit’s [DATA] jack')),
     row('--enter-loader <how>', t('id5100 flash-head --cable: none, openrtx or stock (default none)')),
     row('', t('id5100 flash-main, restore-stock main, install: none or break (default none)')),
     row(

@@ -2,7 +2,7 @@
 /**
  * Firmware flasher for the Icom ID-5100 over a serial line, through Icom's own update
  * loader: the main unit (Renesas RX610) over its [DATA] jack, the controller head
- * (STM32F101) over its 6P6C cable or relayed by a stock main unit.
+ * (STM32F101) over its 6P6C cable or relayed by the main unit.
  *
  * The protocol is Icom's firmware updater (5100_fu_release_e7.exe), reverse engineered
  * from both ends and run against Icom's loaders and RAM flashers in QEMU: 38400 8N1, a
@@ -93,7 +93,7 @@ export interface Id5100Stock {
 export type HeadRoute =
   /** The 6P6C head cable with a 3.3 V USB-TTL adapter. */
   | 'cable'
-  /** The main unit's [DATA] jack: a stock main unit relays to the head after `34 84 02`. */
+  /** The main unit's [DATA] jack: the main (stock or OpenRTX) relays to the head after `34 84 02`. */
   | 'main';
 
 /** What sends a running head to its loader over the cable first. */
@@ -768,7 +768,7 @@ export async function flashId5100Main(
 }
 
 /**
- * Flashes the head through Icom's head loader: over its cable, or relayed by a stock main
+ * Flashes the head through Icom's head loader: over its cable, or relayed by the main
  * unit. `image` is what headImage() made. Takes a closed port.
  */
 export async function flashId5100Head(

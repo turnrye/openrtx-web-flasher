@@ -302,6 +302,15 @@ describe('flashId5100Head', () => {
     expect(Array.from(main.flash)).toEqual(Array.from(stock.main));
   });
 
+  it('reaches either head through an OpenRTX main unit’s relay', async () => {
+    for (const app of ['openrtx', 'stock'] as const) {
+      const main = new SimId5100Main(stock, { app: 'openrtx', head: { app } });
+      await flashId5100Head(main, simHeadImage(6), stock, 'main', 'none', quietContext(), fast);
+      expect(main.errors).toEqual([]);
+      expect(main.head.updates).toBe(1);
+    }
+  });
+
   it('says ERROR comes back as a failed block', async () => {
     const sim = new SimId5100Head(stock, { app: 'loader', failAt: 0x08004200 });
     await expect(

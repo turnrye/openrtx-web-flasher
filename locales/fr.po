@@ -3163,7 +3163,7 @@ msgid "id5100 flash-head: over the head cable (the default)"
 msgstr ""
 
 #: cli/args.ts
-msgid "id5100 flash-head: through a main unit that runs Icom’s firmware"
+msgid "id5100 flash-head: through the main unit’s [DATA] jack"
 msgstr ""
 
 #: cli/args.ts
@@ -3404,7 +3404,7 @@ msgid "Could not read the firmware versions: {message} Nothing was erased or wri
 msgstr ""
 
 #: cli/id5100.ts
-msgid "The head stays on the main unit, whose [DATA] jack goes to the computer through a USB-serial adapter. The main unit must run Icom’s firmware, switched on in update mode: it passes everything on to the head."
+msgid "The head stays on the main unit, whose [DATA] jack goes to the computer through a USB-serial adapter. The main unit must be switched on and run Icom’s firmware or OpenRTX: it passes everything on to the head, then restarts."
 msgstr ""
 
 #: cli/id5100.ts

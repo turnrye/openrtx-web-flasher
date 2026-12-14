@@ -723,11 +723,18 @@ export class SimId5100Main extends FakeSerialPort {
       this.respond([0xaa]);
       return this.startLoader();
     }
-    if (this.recent.join() === '52,132,2' && this.app === 'stock') {
+    if (this.recent.join() === '52,132,2') {
+      // Both relay: stock sends its frame, OpenRTX ENTER_LOADER and then the
+      // stock frame, so either head goes to its loader (link_main.cpp)
       this.recent = [];
+      this.line = [];
       this.respond([0xaa]);
       this.relaying = true;
-      for (const b of enterLoaderMessage('stock')) this.head.take(b);
+      const enter =
+        this.app === 'openrtx'
+          ? [enterLoaderMessage('openrtx'), enterLoaderMessage('stock')]
+          : [enterLoaderMessage('stock')];
+      for (const message of enter) for (const b of message) this.head.take(b);
       return;
     }
     if (this.app === 'openrtx') this.console(byte);

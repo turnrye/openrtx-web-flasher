@@ -292,7 +292,8 @@ function sayHeadSetup(io: Io, viaMain: boolean): void {
     io.say(
       t(
         'The head stays on the main unit, whose [DATA] jack goes to the computer through a USB-serial adapter. ' +
-          'The main unit must run Icom’s firmware, switched on in update mode: it passes everything on to the head.',
+          'The main unit must be switched on and run Icom’s firmware or OpenRTX: it passes everything on to the head, ' +
+          'then restarts.',
       ),
     );
     return;
