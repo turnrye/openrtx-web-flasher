@@ -78,7 +78,7 @@ export function usage(): string {
     row('--cable', t('id5100 flash-head: over the head cable (the default)')),
     row('--via-main', t('id5100 flash-head: through the main unit’s [DATA] jack')),
     row('--enter-loader <how>', t('id5100 flash-head --cable: none, openrtx or stock (default none)')),
-    row('', t('id5100 flash-main, restore-stock main, install: none or break (default none)')),
+    row('', t('id5100 flash-main, restore-stock main, install: none, cat, or break (default none)')),
     row(
       '--lang <code>',
       // i18n: {languages} is a list of language codes: en, es, fr

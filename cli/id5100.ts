@@ -17,6 +17,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from '
 import { basename, join } from 'node:path';
 import { isBundle, makeBundle, openBundle } from '../src/backup/bundle.ts';
 import { fingerprintUnlessBlank, sha256Hex } from '../src/bytes.ts';
+import { withSerial } from '../src/flash/serial.ts';
 import {
   flashId5100Head,
   flashId5100Main,
@@ -72,8 +73,9 @@ const ACTIONS: Record<string, 'file' | 'none'> = {
   eeinit: 'file',
 };
 
-/** What sends the main unit to Icom's loader first: nothing, or a [DATA] break held through a restart. */
-type MainEntry = 'none' | 'break';
+/** What sends the main unit to Icom's loader first: nothing, a CAT command to the running
+ * OpenRTX, or a [DATA] break held through a restart. */
+type MainEntry = 'none' | 'cat' | 'break';
 
 /** How long the break stays on after the person says the radio is plugged in again. */
 const BREAK_HOLD_MS = 2000;
@@ -363,8 +365,8 @@ function imageOf(file: string): { data: Uint8Array; label: string } {
 /** The --enter-loader of an action on the main unit. */
 function mainEntry(options: Options): MainEntry {
   const entry = options.enterLoader ?? 'none';
-  if (entry !== 'none' && entry !== 'break') {
-    throw new UsageError(t('--enter-loader for the main unit is none or break.'));
+  if (entry !== 'none' && entry !== 'cat' && entry !== 'break') {
+    throw new UsageError(t('--enter-loader for the main unit is none, cat, or break.'));
   }
   if (entry === 'break' && options.port && tcpAddress(options.port)) {
     throw new UsageError(t('--enter-loader break needs a serial port: a tcp:// line cannot hold a break.'));
@@ -410,6 +412,23 @@ async function breakIntoLoader(port: SerialPort, io: Io): Promise<boolean> {
   return true;
 }
 
+/**
+ * Sends OpenRTX's CAT 'LD;' over the [DATA] line: the running firmware resets itself into
+ * Icom's loader, the same handoff its console 'bootloader' command makes. The radio's own
+ * CAT answers it, so this needs no break and no restart -- but only a main unit that runs
+ * OpenRTX knows the command.
+ */
+async function catIntoLoader(port: SerialPort, io: Io): Promise<boolean> {
+  const ctx = contextFor(io);
+  await withSerial(port, { baudRate: ID5100_BAUD_RATE }, async (_input, output) => {
+    await output.write(new TextEncoder().encode('LD;'));
+    return null;
+  });
+  io.say(t('CAT LD; sent: OpenRTX resets into Icom’s loader.'));
+  await ctx.sleep(2000); // the watchdog reset and the loader's start
+  return true;
+}
+
 /** Writes (or checks) the main unit; true when it worked. Says what it is about to do first. */
 async function writeMain(
   image: Uint8Array,
@@ -428,7 +447,9 @@ async function writeMain(
     return false;
   }
   try {
-    if (mainEntry(options) === 'break' && !(await breakIntoLoader(await rig.main(), io))) return false;
+    const entry = mainEntry(options);
+    if (entry === 'cat' && !(await catIntoLoader(await rig.main(), io))) return false;
+    if (entry === 'break' && !(await breakIntoLoader(await rig.main(), io))) return false;
     if (options.write) io.say(t('Do not unplug or switch off the radio.'));
     await flashId5100Main(await rig.main(), image, stock, contextFor(io), { checkOnly: !options.write });
   } catch (e) {
@@ -440,8 +461,8 @@ async function writeMain(
         { message: messageOf(e) },
       ),
     );
-    if (options.enterLoader !== 'break') {
-      io.say(t('If the main unit runs OpenRTX and does not answer, add --enter-loader break.'));
+    if (options.enterLoader !== 'break' && options.enterLoader !== 'cat') {
+      io.say(t('If the main unit runs OpenRTX and does not answer, add --enter-loader cat (or break).'));
     }
     return false;
   }
