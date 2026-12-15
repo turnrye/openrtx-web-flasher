@@ -95,7 +95,7 @@ describe('id5100: what it is told', () => {
     expect((await run(['id5100', 'flash-head', HEAD, '--enter-loader', 'x', '--sim'])).code).toBe(2);
     const main = await run(['id5100', 'flash-main', MAIN, '--enter-loader', 'stock', '--sim']);
     expect(main.code).toBe(2);
-    expect(main.text).toContain('none or break');
+    expect(main.text).toContain('none, cat, or break');
   });
 });
 

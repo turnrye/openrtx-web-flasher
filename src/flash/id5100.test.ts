@@ -87,9 +87,14 @@ describe('the wire format', () => {
 
   it('builds OpenRTX’s ENTER_LOADER and the stock main’s frame', () => {
     expect(Array.from(enterLoaderMessage('stock'))).toEqual([0xfe, 0x00, 0x00, 0x01, 0xfd]);
-    const cobs = enterLoaderMessage('openrtx');
+    const both = enterLoaderMessage('openrtx');
+    // link v1's ENTER_LOADER, with no SOH for a core/peer head to take up
+    const cobs = both.subarray(0, -6);
     expect(cobs[cobs.length - 1]).toBe(0);
     expect(cobs.subarray(0, -1).includes(0)).toBe(false);
+    expect(cobs.includes(1)).toBe(false);
+    // then core/peer's loader frame (rtxlink: SOH, port 0x20, length 0, CRC-16/AUG-CCITT)
+    expect(Array.from(both.subarray(-6))).toEqual([0x01, 0x20, 0x00, 0x00, 0x97, 0xca]);
   });
 });
 

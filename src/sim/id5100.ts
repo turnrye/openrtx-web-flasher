@@ -523,7 +523,7 @@ export class SimHeadCore {
       }
       return;
     }
-    this.recent = [...this.recent, byte].slice(-8);
+    this.recent = [...this.recent, byte].slice(-16);
     const wanted = enterLoaderMessage(this.app === 'stock' ? 'stock' : 'openrtx');
     const tail = this.recent.slice(-wanted.length);
     if (tail.length === wanted.length && tail.every((b, i) => b === wanted[i])) {
@@ -725,7 +725,7 @@ export class SimId5100Main extends FakeSerialPort {
     }
     if (this.recent.join() === '52,132,2') {
       // Both relay: stock sends its frame, OpenRTX ENTER_LOADER and then the
-      // stock frame, so either head goes to its loader (link_main.cpp)
+      // stock frame, so either head goes to its loader (head_relay.cpp)
       this.recent = [];
       this.line = [];
       this.respond([0xaa]);

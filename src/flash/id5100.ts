@@ -533,9 +533,30 @@ function crc16(bytes: number[]): number {
   return crc;
 }
 
-/** What sends a running head to its loader: OpenRTX's ENTER_LOADER (COBS, 00 at the end) or the stock main's frame. */
+/** CRC-16/AUG-CCITT, as rtxlink frames carry it. */
+function crcAug(bytes: number[]): number {
+  let crc = 0x1d0f;
+  for (const b of bytes) {
+    crc ^= b << 8;
+    for (let i = 0; i < 8; i++) crc = (crc & 0x8000 ? (crc << 1) ^ 0x1021 : crc << 1) & 0xffff;
+  }
+  return crc;
+}
+
+/** The ID-5100's loader port on the core/peer link (id5100_ports.h). */
+const PEER_PORT_LOADER = 0x20;
+
+/**
+ * What sends a running head to its loader: the stock main's frame, or OpenRTX's
+ * loader message, in both forms OpenRTX heads have used, each ignored by the other
+ * head: link v1's ENTER_LOADER (COBS, 00 at the end, no 01 in it) and then the
+ * core/peer link's (an rtxlink frame: SOH 01, port, length, CRC).
+ */
 export function enterLoaderMessage(kind: 'openrtx' | 'stock'): Uint8Array {
   if (kind === 'stock') return Uint8Array.of(0xfe, 0x00, 0x00, 0x01, 0xfd);
+  const body = [PEER_PORT_LOADER, 0x00, 0x00];
+  const aug = crcAug(body);
+  const peer = [0x01, ...body, aug >> 8, aug & 0xff];
   const raw = [0x88, 0x00];
   const crc = crc16(raw);
   const data = [...raw, crc & 0xff, crc >> 8];
@@ -550,7 +571,7 @@ export function enterLoaderMessage(kind: 'openrtx' | 'stock'): Uint8Array {
     }
   }
   out.push(block.length + 1, ...block, 0);
-  return Uint8Array.from(out);
+  return Uint8Array.from([...out, ...peer]);
 }
 
 /** What one CPU's loader needs to know. */
