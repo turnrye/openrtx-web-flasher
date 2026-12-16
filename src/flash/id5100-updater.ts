@@ -13,10 +13,14 @@
  * over a fixed 27-byte table, restarted for every image.
  */
 import { unzipSync } from 'fflate';
+import pins from '../../vendor.json' with { type: 'json' };
 import { sha256Hex } from '../bytes.ts';
 import { msg } from '../i18n/index.ts';
 import type { Id5100Stock } from './id5100.ts';
 import { flashError } from './types.ts';
+
+/** Icom's updater as vendor.json pins it: where Icom offers it, and the zip's SHA-256. */
+export const ICOM_UPDATER = pins.downloads['icom-id5100-updater'];
 
 /** The image keystream's table. */
 const KEY = new TextEncoder().encode('printf.sprintf.fopen.fclose');

@@ -12,9 +12,9 @@ import { simMainImage, simStock, SimId5100Main } from '../src/sim/id5100.ts';
 import { main, type Host } from './main.ts';
 import { fakeIo, folder, removeFolders, serialOver } from './test-support.ts';
 
-vi.mock('../src/flash/id5100-updater.ts', async () => {
+vi.mock(import('../src/flash/id5100-updater.ts'), async (importOriginal) => {
   const sim = await import('../src/sim/id5100.ts');
-  return { stockFromUpdater: () => Promise.resolve(sim.simStock()) };
+  return { ...(await importOriginal()), stockFromUpdater: () => Promise.resolve(sim.simStock()) };
 });
 
 afterAll(removeFolders);

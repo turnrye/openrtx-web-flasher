@@ -15,9 +15,8 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
-import { isBundle, makeBundle, openBundle } from '../src/backup/bundle.ts';
-import { fingerprintUnlessBlank, sha256Hex } from '../src/bytes.ts';
-import { withSerial } from '../src/flash/serial.ts';
+import { makeBundle, openBundle } from '../src/backup/bundle.ts';
+import { sha256Hex } from '../src/bytes.ts';
 import {
   flashId5100Head,
   flashId5100Main,
@@ -25,7 +24,6 @@ import {
   headPlan,
   headProblems,
   headVersionSent,
-  ID5100_BAUD_RATE,
   mainImage,
   mainPlan,
   mainProblems,
@@ -35,19 +33,19 @@ import {
   type HeadEntry,
   type Id5100Stock,
 } from '../src/flash/id5100.ts';
+import { initEeprom, readEeprom, restoreEeprom, waitForOpenRtx } from '../src/flash/id5100-eeprom.ts';
 import {
-  calibrationOf,
-  EEPROM_SIZE,
-  initEeprom,
-  readEeprom,
-  restoreEeprom,
-  waitForOpenRtx,
-} from '../src/flash/id5100-eeprom.ts';
-import { stockFromUpdater } from '../src/flash/id5100-updater.ts';
+  breakIntoLoader as holdBreak,
+  catIntoLoader as sendCat,
+  eepromBackup,
+  eepromOf as eepromIn,
+  ID5100,
+  type MainEntry,
+} from '../src/flash/id5100-flow.ts';
+import { ICOM_UPDATER, stockFromUpdater } from '../src/flash/id5100-updater.ts';
 import { messageOf, WrongRadioError, type FlashContext } from '../src/flash/types.ts';
 import { t } from '../src/i18n/index.ts';
 import { expectedHeadFlash, simStock, SimId5100Head, SimId5100Main } from '../src/sim/id5100.ts';
-import pins from '../vendor.json' with { type: 'json' };
 import { UsageError, type Options } from './args.ts';
 import { checkWritable, saveBackup } from './backups.ts';
 import { formatSize, type Io } from './io.ts';
@@ -55,11 +53,8 @@ import type { Host } from './main.ts';
 import { nodeEnv } from './node-env.ts';
 import { tcpAddress } from './node-tcp.ts';
 
-/** The radio, as a backup names it. */
-export const ID5100 = { id: 'id5100', name: 'Icom ID-5100' };
-
 /** Icom's updater as vendor.json pins it. */
-export const UPDATER_PIN = pins.downloads['icom-id5100-updater'];
+export const UPDATER_PIN = ICOM_UPDATER;
 
 /** The actions of `id5100`, and whether each takes a word after it. */
 const ACTIONS: Record<string, 'file' | 'none'> = {
@@ -73,12 +68,6 @@ const ACTIONS: Record<string, 'file' | 'none'> = {
   eeinit: 'file',
 };
 
-/** What sends the main unit to Icom's loader first: nothing, a CAT command to the running
- * OpenRTX, or a [DATA] break held through a restart. */
-type MainEntry = 'none' | 'cat' | 'break';
-
-/** How long the break stays on after the person says the radio is plugged in again. */
-const BREAK_HOLD_MS = 2000;
 /** How long the break stays on when there is nobody to ask. */
 const BREAK_UNATTENDED_MS = 120_000;
 
@@ -381,29 +370,18 @@ function mainEntry(options: Options): MainEntry {
  */
 async function breakIntoLoader(port: SerialPort, io: Io): Promise<boolean> {
   const ctx = contextFor(io);
-  await port.open({ baudRate: ID5100_BAUD_RATE });
-  let held = false;
-  let go = true;
-  try {
-    await port.setSignals({ break: true });
-    held = true;
+  const go = await holdBreak(port, ctx, async () => {
     io.say(
       t(
         'The [DATA] line is held in break. Unplug the radio’s DC cable, wait a minute (the main unit runs on ' +
           'for a while), and plug it in again.',
       ),
     );
-    if (io.interactive) {
-      go = await io.confirm(t('Is the DC cable plugged in again?'));
-    } else {
-      io.say(t('The break is held for 2 minutes.'));
-      await ctx.sleep(BREAK_UNATTENDED_MS);
-    }
-    if (go) await ctx.sleep(BREAK_HOLD_MS);
-  } finally {
-    if (held) await port.setSignals({ break: false });
-    await port.close();
-  }
+    if (io.interactive) return io.confirm(t('Is the DC cable plugged in again?'));
+    io.say(t('The break is held for 2 minutes.'));
+    await ctx.sleep(BREAK_UNATTENDED_MS);
+    return true;
+  });
   if (!go) {
     io.say(t('Stopped. Nothing was sent to the radio.'));
     return false;
@@ -414,18 +392,11 @@ async function breakIntoLoader(port: SerialPort, io: Io): Promise<boolean> {
 
 /**
  * Sends OpenRTX's CAT 'LD;' over the [DATA] line: the running firmware resets itself into
- * Icom's loader, the same handoff its console 'bootloader' command makes. The radio's own
- * CAT answers it, so this needs no break and no restart -- but only a main unit that runs
- * OpenRTX knows the command.
+ * Icom's loader. Only a main unit that runs OpenRTX knows the command.
  */
 async function catIntoLoader(port: SerialPort, io: Io): Promise<boolean> {
-  const ctx = contextFor(io);
-  await withSerial(port, { baudRate: ID5100_BAUD_RATE }, async (_input, output) => {
-    await output.write(new TextEncoder().encode('LD;'));
-    return null;
-  });
+  await sendCat(port, contextFor(io));
   io.say(t('CAT LD; sent: OpenRTX resets into Icom’s loader.'));
-  await ctx.sleep(2000); // the watchdog reset and the loader's start
   return true;
 }
 
@@ -591,28 +562,8 @@ async function saveEeprom(
   const { io } = host;
   io.say(t('Reading the EEPROM twice, to compare: about 2½ minutes at 38400 baud.'));
   const eeprom = await readEeprom(port, contextFor(io), true);
-  const radioId = await fingerprintUnlessBlank(calibrationOf(eeprom));
-  const { name, zip } = await makeBundle(
-    ID5100,
-    {
-      radioId,
-      idKind: radioId ? 'fingerprint' : null,
-      parts: [
-        {
-          file: 'eeprom.bin',
-          kind: 'eeprom',
-          address: 0,
-          data: eeprom,
-          complete: true,
-          note: 'M24M02 on the main unit, 0x00000-0x3FFFF; Icom calibration at 0x3FB80 (588 bytes).',
-        },
-      ],
-      notes: ['Read twice through OpenRTX on the main unit; both reads were the same.'],
-      simulated: options.sim !== undefined || undefined,
-    },
-    'openrtx-firmware',
-    host.now(),
-  );
+  const read = await eepromBackup(eeprom, options.sim !== undefined);
+  const { name, zip } = await makeBundle(ID5100, read, 'openrtx-firmware', host.now());
   const path = saveBackup(options.out, name, zip);
   // What is on disk is what was read: opened again and compared.
   const back = await openBundle(new Uint8Array(readFileSync(path)));
@@ -623,7 +574,7 @@ async function saveEeprom(
   }
   // i18n: {path} is the backup file's path and {size} is such as "1.2 MB"
   io.say(t('Saved {path} ({size}).', { path, size: formatSize(zip.length) }));
-  if (radioId) io.say(`  ${t('Radio ID: {id}', { id: radioId })}`);
+  if (read.radioId) io.say(`  ${t('Radio ID: {id}', { id: read.radioId })}`);
   io.say(t('Keep it, and keep it private: it is specific to your radio.'));
   return { path, eeprom };
 }
@@ -645,27 +596,15 @@ async function backup(options: Options, host: Host): Promise<number> {
   return 0;
 }
 
-/** The EEPROM image of a backup zip, or of a raw 256 KB file. */
-async function eepromOf(file: string): Promise<Uint8Array> {
-  const data = new Uint8Array(readFileSync(file));
-  if (!isBundle(data)) {
-    if (data.length === EEPROM_SIZE) return data;
-    throw new Error(t('This is not a backup of an ID-5100’s EEPROM.'));
-  }
-  const { manifest, parts } = await openBundle(data);
-  if (manifest.simulated)
-    throw new Error(t('This backup is of a simulated radio. It is only written to a simulated one.'));
-  const part = parts.find((p) => p.kind === 'eeprom');
-  if (manifest.radio !== ID5100.id || part?.data.length !== EEPROM_SIZE) {
-    throw new Error(t('This is not a backup of an ID-5100’s EEPROM.'));
-  }
-  return part.data;
+/** The EEPROM image of a backup zip, or of a raw 256 KB file; with --sim, of a simulated radio's backup too. */
+function eepromOf(file: string, options: Options): Promise<Uint8Array> {
+  return eepromIn(new Uint8Array(readFileSync(file)), options.sim !== undefined);
 }
 
 /** `restore-backup`: an EEPROM backup back to the main unit. */
 async function restoreBackup(file: string, options: Options, host: Host): Promise<number> {
   const { io } = host;
-  const eeprom = options.sim !== undefined ? await simEepromOf(file) : await eepromOf(file);
+  const eeprom = await eepromOf(file, options);
   io.say(
     // i18n: {file} is the backup's file name
     t('{file}: the main unit’s EEPROM, SHA-256 {hash}.', {
@@ -706,16 +645,6 @@ async function restoreBackup(file: string, options: Options, host: Host): Promis
   return 0;
 }
 
-/** A backup for the simulated radio: the file's EEPROM, simulated or not. */
-async function simEepromOf(file: string): Promise<Uint8Array> {
-  const data = new Uint8Array(readFileSync(file));
-  if (!isBundle(data)) return eepromOf(file);
-  const { parts } = await openBundle(data);
-  const part = parts.find((p) => p.kind === 'eeprom');
-  if (!part) throw new Error(t('This is not a backup of an ID-5100’s EEPROM.'));
-  return part.data;
-}
-
 /** Runs eeinit on the radio whose calibration `eeprom` holds. */
 async function setUp(port: SerialPort, eeprom: Uint8Array, io: Io): Promise<void> {
   io.say(t('Reading the EEPROM once more, to check it still matches the backup: about a minute.'));
@@ -726,7 +655,7 @@ async function setUp(port: SerialPort, eeprom: Uint8Array, io: Io): Promise<void
 /** `eeinit`: OpenRTX may now use its part of the EEPROM. */
 async function eeinit(file: string, options: Options, host: Host): Promise<number> {
   const { io } = host;
-  const eeprom = options.sim !== undefined ? await simEepromOf(file) : await eepromOf(file);
+  const eeprom = await eepromOf(file, options);
   io.say(
     t(
       'This lets OpenRTX write its settings and memories over the lower half of the EEPROM, where Icom’s are. ' +

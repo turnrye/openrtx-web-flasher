@@ -1339,6 +1339,14 @@ msgstr ""
 msgid "OpenRTX refused to set up the EEPROM: \"{answer}\"."
 msgstr ""
 
+#: src/flash/id5100-flow.ts
+msgid "This is not a backup of an ID-5100’s EEPROM."
+msgstr ""
+
+#: src/flash/id5100-flow.ts
+msgid "This backup is of a simulated radio. It is only written to a simulated one."
+msgstr ""
+
 #: src/flash/id5100-updater.ts
 msgid "This is not Icom’s ID-5100 firmware updater, or not a release this tool knows."
 msgstr ""
@@ -3171,7 +3179,7 @@ msgid "id5100 flash-head --cable: none, openrtx or stock (default none)"
 msgstr ""
 
 #: cli/args.ts
-msgid "id5100 flash-main, restore-stock main, install: none or break (default none)"
+msgid "id5100 flash-main, restore-stock main, install: none, cat, or break (default none)"
 msgstr ""
 
 #. {languages} is a list of language codes: en, es, fr
@@ -3444,7 +3452,7 @@ msgid "Never writes 0x08000000-0x08003FFF (Icom’s loader) or 0x080BF800 on (th
 msgstr ""
 
 #: cli/id5100.ts
-msgid "--enter-loader for the main unit is none or break."
+msgid "--enter-loader for the main unit is none, cat, or break."
 msgstr ""
 
 #: cli/id5100.ts
@@ -3468,6 +3476,10 @@ msgid "Break released: OpenRTX’s startup hands over to Icom’s loader."
 msgstr ""
 
 #: cli/id5100.ts
+msgid "CAT LD; sent: OpenRTX resets into Icom’s loader."
+msgstr ""
+
+#: cli/id5100.ts
 msgid "Write {file} to the main unit now?"
 msgstr ""
 
@@ -3477,7 +3489,7 @@ msgid "Failed: {message} Icom’s boot code is untouched. Switch the radio off a
 msgstr ""
 
 #: cli/id5100.ts
-msgid "If the main unit runs OpenRTX and does not answer, add --enter-loader break."
+msgid "If the main unit runs OpenRTX and does not answer, add --enter-loader cat (or break)."
 msgstr ""
 
 #: cli/id5100.ts
@@ -3546,14 +3558,6 @@ msgstr "Se guardó {path} ({size})."
 
 #: cli/id5100.ts
 msgid "Backing up the main unit’s EEPROM (256 KB): Icom’s settings, memories and calibration. It is read through OpenRTX on the main unit, so flash that first."
-msgstr ""
-
-#: cli/id5100.ts
-msgid "This is not a backup of an ID-5100’s EEPROM."
-msgstr ""
-
-#: cli/id5100.ts
-msgid "This backup is of a simulated radio. It is only written to a simulated one."
 msgstr ""
 
 #. {file} is the backup's file name
