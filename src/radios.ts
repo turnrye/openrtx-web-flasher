@@ -81,6 +81,7 @@ export const MAKERS = [
   'Radtel',
   'LILYGO',
   'M17 Project',
+  'Icom',
 ] as const;
 
 /** One of {@link MAKERS}. */
@@ -626,6 +627,44 @@ export const RADIOS: Radio[] = [
     },
     // docs/verification.md, 2026-11-21.
     verified: { version: 'a CI build of 20 Nov 2026', platform: 'Chrome 156, macOS', date: '2026-11-21' },
+  },
+  {
+    id: 'id5100',
+    heldKeysDrawn: true,
+    name: 'Icom ID-5100',
+    maker: 'Icom',
+    m17: { need: 'unknown' },
+    // Two parts, each written through Icom's loader with Icom's updater at hand, and an
+    // EEPROM backed up once OpenRTX runs on the main unit: the flash step is the ID-5100's
+    // own (src/ui/Id5100Step.tsx). The build has openrtx_id5100_main… and _head… files.
+    method: 'id5100-serial',
+    ext: 'bin',
+    enter: [
+      msg('Connect the radio’s [DATA] jack (RS-232) to the computer through a USB-serial adapter.'),
+      msg(
+        'Set both sides’ VOL and SQL controls to 9 o’clock, touch and hold QUICK, then hold Power to turn the radio on.',
+      ),
+      msg(
+        'The backlight blinks: the radio is in flashing mode (Icom calls it firmware-update mode). A main unit that runs OpenRTX does not need this.',
+      ),
+    ],
+    after: msg('The main unit and the head restart by themselves.'),
+    flashNotes: [
+      msg(
+        'Icom’s boot code, its loaders and the head’s calibration are never written, so Icom’s updater can put the original firmware back.',
+      ),
+      msg(
+        'The main unit and the head are written one at a time. The first install also backs up the main unit’s EEPROM (Icom’s settings, memories and calibration) before OpenRTX may use it.',
+      ),
+    ],
+    manual: {
+      tool: msg('Icom’s firmware updater'),
+      windows: msg(
+        'Icom’s updater runs on Windows and puts the original firmware back on the main unit and the head.',
+      ),
+      url: 'https://www.icomamerica.com/support/firmware_driver/2589/',
+    },
+    verified: null,
   },
 ];
 

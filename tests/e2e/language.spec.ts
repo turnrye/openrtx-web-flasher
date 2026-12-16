@@ -32,7 +32,7 @@ test.describe('in a French browser', () => {
     // The other pages are reached in French from there.
     await page.getByTestId('site-nav').locator('a').nth(1).click();
     await expect(page).toHaveURL(/\/fr\/radios\/$/);
-    await expect(page.getByTestId('radio-table').locator('tbody tr')).toHaveCount(13);
+    await expect(page.getByTestId('radio-table').locator('tbody tr')).toHaveCount(14);
   });
 
   test('English chosen from the menu stays chosen', async ({ page, baseURL }) => {

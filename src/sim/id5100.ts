@@ -543,10 +543,14 @@ export class SimId5100Head extends FakeSerialPort {
     this.core = new SimHeadCore(stock, (b) => this.respond(b), options);
   }
 
-  /** SerialPort.open(); the speed is kept to check. */
+  /**
+   * SerialPort.open(); the speed is kept to check. A loader left after its checks, before
+   * it erased anything, waits for the model tag again by the time the port is opened again.
+   */
   override async open(options: SerialOptions): Promise<void> {
     await super.open(options);
     this.bauds.push(options.baudRate);
+    if (this.core.loader && !this.core.loader.erased) this.core.startLoader();
   }
 
   protected onData(bytes: Uint8Array): void {
@@ -638,10 +642,23 @@ export class SimId5100Main extends FakeSerialPort {
     return this.app;
   }
 
-  /** SerialPort.open(); the speed is kept to check. */
+  /**
+   * SerialPort.open(); the speed is kept to check. A loader that was left after its
+   * checks, before it erased anything, has given up by the time the port is opened again,
+   * as the radio's does: the main unit runs its application again, and stops relaying to
+   * a head whose loader did the same.
+   */
   override async open(options: SerialOptions): Promise<void> {
     await super.open(options);
     this.bauds.push(options.baudRate);
+    if (this.loader && !this.loader.erased) {
+      this.loader = null;
+      this.bootLoader = false;
+    }
+    if (this.relaying && !this.head.loader?.erased) {
+      this.relaying = false;
+      this.head.loader = null;
+    }
   }
 
   /** Answers the update service's read-only `34 84 04` version query. */
@@ -678,7 +695,13 @@ export class SimId5100Main extends FakeSerialPort {
   /** One byte from the computer. */
   private take(byte: number): void {
     if (this.options.silent) return;
-    if (this.relaying) return this.head.take(byte);
+    if (this.relaying) {
+      const updates = this.head.updates;
+      this.head.take(byte);
+      // The head is done: the main unit restarts, and listens to the computer again.
+      if (this.head.updates > updates) this.relaying = false;
+      return;
+    }
     if (this.loader) {
       this.loader.take(byte);
       if (this.loader.done) {

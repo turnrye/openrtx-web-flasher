@@ -11,6 +11,7 @@ import type { Radio } from '../radios.ts';
 import { cs7000Robot } from './cs7000-robot.ts';
 import { cskSerial } from './csk-serial.ts';
 import { gd77Hid } from './gd77-hid.ts';
+import { id5100Serial } from './id5100-serial.ts';
 import { rt4dSerial } from './rt4d-serial.ts';
 import { rt950Serial } from './rt950-serial.ts';
 import { stm32Dfu } from './stm32-dfu.ts';
@@ -27,6 +28,7 @@ export const DRIVERS = {
   'rt4d-serial': rt4dSerial,
   'rt950-serial': rt950Serial,
   'csk-serial': cskSerial,
+  'id5100-serial': id5100Serial,
   'uf2-copy': uf2Copy,
 } satisfies Record<string, Driver>;
 

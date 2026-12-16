@@ -35,9 +35,10 @@ More: [choosing firmware](docs/screenshots/2-firmware.png),
 | Radtel RT-950 Pro                                      | Web Serial, Radtel's bootloader            | rt950_flash.py           |
 | Retevis C62 / C2                                       | Web Serial, cskburn as WebAssembly         | cskburn                  |
 | T-TWR Plus                                             | — (download the UF2, copy it to the drive) | file manager             |
+| Icom ID-5100 (main unit and head)                      | Web Serial, Icom's loader                  | `openrtx-flasher id5100` |
 
 Radios with a file in the current OpenRTX release are listed first. The others (today
-the MD-9600, RT-4D, RT-950 Pro, T-TWR Plus and C62) are in a second list, "No release
+the MD-9600, RT-4D, RT-950 Pro, T-TWR Plus, C62 and ID-5100) are in a second list, "No release
 yet", folded until asked for; they take a development build or a file you bring. The
 RT-950 Pro has no OpenRTX build upstream yet: its port is on a
 [branch](https://github.com/Marko13-dev/OpenRTX/tree/rt950pro), and the page takes the
@@ -45,7 +46,9 @@ RT-950 Pro has no OpenRTX build upstream yet: its port is on a
 
 The page is five steps, one open at a time; a finished step folds to its bar and opens
 again from there. Radio and Firmware come first, then Back up, Flashing mode and Flash
-in the order they happen for the chosen radio.
+in the order they happen for the chosen radio. The ID-5100 has three: its Flash step
+does what the command line's `id5100` does, with the backup of its EEPROM inside the
+first install ([docs/id5100.md](docs/id5100.md)).
 
 A link can lead straight to a radio and a firmware choice. The radio is the address's
 `#…`, the firmware its `?…`, and the address follows what is chosen on the page, so it
@@ -199,13 +202,13 @@ nightly.link.
   why. On macOS the CS7000-M17 Plus in robot mode needs `sudo` in front of the command,
   because macOS keeps USB drives to itself.
 
-The Icom ID-5100 is not in the page's catalogue. `id5100 versions` reads its four
-firmware versions through Icom's update service; `install`, `flash-main`, `flash-head`,
-`restore-stock`, `backup`, `restore-backup` and `eeinit` handle firmware and EEPROM. The
-MAIN loader check and version query have passed on one real radio; firmware writes, head
-flashing and EEPROM operations remain untested on hardware. Icom's updater is downloaded
-from Icom when it is needed. [docs/id5100.md](docs/id5100.md) has the commands, cables and
-steps.
+The Icom ID-5100 has a command of its own, as on the page it has a step of its own.
+`id5100 versions` reads its four firmware versions through Icom's update service;
+`install`, `flash-main`, `flash-head`, `restore-stock`, `backup`, `restore-backup` and
+`eeinit` handle firmware and EEPROM. The MAIN loader check and version query have passed
+on one real radio; firmware writes, head flashing and EEPROM operations remain untested
+on hardware. Icom's updater is downloaded from Icom when it is needed.
+[docs/id5100.md](docs/id5100.md) has the commands, cables and steps.
 
 ### Linux: one setup, then no sudo
 

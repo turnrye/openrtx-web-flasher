@@ -177,6 +177,7 @@ describe('backup coverage', () => {
       mod17: '',
       ttwrplus: 'other-tool, dumper',
       c62: '',
+      id5100: 'dumper',
     });
   });
 

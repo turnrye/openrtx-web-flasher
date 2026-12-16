@@ -655,6 +655,18 @@ function simVerdict(io: Io, problems: string[], good: string): number {
 /** `flash`: writes a build, or a backup, to the radio. */
 async function flash(radio: Radio, what: string, options: Options, host: Host): Promise<number> {
   const { io } = host;
+  if (radio.method === 'id5100-serial') {
+    io.say(
+      // i18n: {radio} is the radio's name; the parts in quotes are commands to type and stay as they are
+      t(
+        'The {radio} has two parts and Icom’s updater to go through, so it has a command of its own: ' +
+          '"openrtx-flasher id5100 install <main.bin>", then "openrtx-flasher id5100 flash-head <head.bin>". ' +
+          '"openrtx-flasher --help" lists its actions.',
+        { radio: radio.name },
+      ),
+    );
+    return 1;
+  }
   if (apiFor(radio.method) === null) {
     io.say(t('The {radio} is flashed by copying a file onto its USB drive:', { radio: radio.name }));
     sayEnter(radio, io);
@@ -821,6 +833,8 @@ async function backup(radio: Radio, options: Options, host: Host): Promise<numbe
   const info = backupFor(radio);
   if (info.how !== 'read') {
     io.say(info.text);
+    // i18n: the part in quotes is a command to type and stays as it is
+    if (radio.method === 'id5100-serial') io.say(t('To back it up now: "openrtx-flasher id5100 backup".'));
     sayGaps(radio, io, '', false);
     return info.how === 'copy' ? 0 : 1;
   }

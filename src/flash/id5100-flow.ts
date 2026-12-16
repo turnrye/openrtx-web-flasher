@@ -3,13 +3,36 @@
  * What the command line and the page both do with an Icom ID-5100 around the flashers:
  * send a running main unit to Icom's loader, tell a build's main-unit image from its head
  * image, and turn an EEPROM read into a backup and a backup back into an EEPROM image.
+ * And the page's actions, one per command of the command line's `id5100`, in the same
+ * order of steps (`runId5100`).
  */
 import { isBundle, openBundle } from '../backup/bundle.ts';
 import type { RadioBackup } from '../backup/types.ts';
 import { fingerprintUnlessBlank } from '../bytes.ts';
+import type { Id5100Ports } from '../drivers/id5100-serial.ts';
 import { msg } from '../i18n/index.ts';
-import { ID5100_BAUD_RATE } from './id5100.ts';
-import { calibrationOf, EEPROM_SIZE } from './id5100-eeprom.ts';
+import {
+  flashId5100Head,
+  flashId5100Main,
+  headImage,
+  headProblems,
+  ID5100_BAUD_RATE,
+  mainImage,
+  mainProblems,
+  readId5100Versions,
+  type HeadEntry,
+  type HeadRoute,
+  type Id5100Stock,
+  type Id5100Versions,
+} from './id5100.ts';
+import {
+  calibrationOf,
+  EEPROM_SIZE,
+  initEeprom,
+  readEeprom,
+  restoreEeprom,
+  waitForOpenRtx,
+} from './id5100-eeprom.ts';
 import { withSerial } from './serial.ts';
 import { flashError, type FlashContext } from './types.ts';
 
@@ -134,4 +157,149 @@ export async function eepromOf(data: Uint8Array, forSimulated: boolean): Promise
   }
   if (manifest.radio !== ID5100.id || part?.data.length !== EEPROM_SIZE) throw notEeprom();
   return part.data;
+}
+
+/** What the page can do with an ID-5100: the command line's `id5100` actions. */
+export type Id5100Action =
+  /** `install`: the main unit, then its EEPROM backed up and set up for OpenRTX. */
+  | 'install'
+  | 'flash-main'
+  | 'flash-head'
+  /** `restore-stock main` and `restore-stock head`: Icom's firmware from the updater. */
+  | 'stock-main'
+  | 'stock-head'
+  | 'versions'
+  /** The main unit's EEPROM, through OpenRTX. */
+  | 'backup'
+  | 'restore-backup'
+  | 'eeinit';
+
+/** True for the actions that write the main unit's flash. */
+export function writesMain(action: Id5100Action): boolean {
+  return action === 'install' || action === 'flash-main' || action === 'stock-main';
+}
+
+/** True for the actions that write the head's flash. */
+export function writesHead(action: Id5100Action): boolean {
+  return action === 'flash-head' || action === 'stock-head';
+}
+
+/** One action as the person set it up. */
+export interface Id5100Job {
+  action: Id5100Action;
+  /** Connect and run the loader's checks only, erasing nothing (`--check`); for the flash actions but `install`. */
+  checkOnly: boolean;
+  /** What sends the main unit to Icom's loader, for the actions that write it. */
+  mainEntry: MainEntry;
+  /** How the head is reached, for the actions that write it. */
+  headRoute: HeadRoute;
+  /** What sends the head to its loader over its cable. */
+  headEntry: HeadEntry;
+  /** Icom's images and RAM flashers, for the actions that write a flash. */
+  stock: Id5100Stock | null;
+  /** The file to write for `install`, `flash-main` and `flash-head`, as it was given. */
+  image: Uint8Array | null;
+  /** The EEPROM image for `restore-backup` and `eeinit`. */
+  eeprom: Uint8Array | null;
+}
+
+/** What `runId5100` needs from whoever runs it. */
+export interface Id5100Hooks {
+  ctx: FlashContext;
+  ports: Id5100Ports;
+  /** Asked while the [DATA] line is held in break: true once the radio was restarted, false to stop. */
+  restarted: () => Promise<boolean>;
+  /**
+   * `install` read the EEPROM: keep it as a backup before anything else. Resolves to
+   * whether to set the EEPROM up for OpenRTX now.
+   */
+  backedUp: (eeprom: Uint8Array) => Promise<boolean>;
+}
+
+/** How an action ended. */
+export type Id5100Outcome =
+  /** The person stopped while the break was held: nothing was sent. */
+  | { kind: 'stopped' }
+  /** The loader accepted the image; nothing was erased. */
+  | { kind: 'checked' }
+  | { kind: 'written' }
+  /** `install`: written and backed up; `setUp` when the EEPROM was set up as well. */
+  | { kind: 'installed'; setUp: boolean }
+  | { kind: 'versions'; versions: Id5100Versions }
+  | { kind: 'backed-up'; eeprom: Uint8Array }
+  | { kind: 'restored'; lines: number }
+  | { kind: 'set-up' };
+
+/** What is missing from `job` for its action, as a FlashError; nothing is sent then. */
+function needed<T>(value: T | null): T {
+  if (value === null)
+    throw flashError(msg('Something this needs is missing. Nothing was sent to the radio.'));
+  return value;
+}
+
+/** Throws the first of `problems` (English that `msg()` marked) as a FlashError, when there is one. */
+function refuse(problems: string[]): void {
+  if (problems.length > 0) throw flashError(problems[0]);
+}
+
+/**
+ * Runs one action on the radio, step by step as the command line's `id5100` does:
+ * `install` flashes the main unit, waits for OpenRTX, reads the EEPROM twice and hands
+ * it to `hooks.backedUp` before it is set up for OpenRTX. An image Icom's loader or boot
+ * block would not take is refused before a port is asked for. Throws FlashError (WrongRadioError for a backup of
+ * another radio).
+ */
+export async function runId5100(job: Id5100Job, hooks: Id5100Hooks): Promise<Id5100Outcome> {
+  const { ctx, ports } = hooks;
+  const { action } = job;
+  if (writesMain(action)) {
+    const stock = needed(job.stock);
+    const image = mainImage(action === 'stock-main' ? stock.main : needed(job.image), stock.main);
+    refuse(mainProblems(image, stock.main));
+    const port = await ports.main();
+    if (job.mainEntry === 'cat') {
+      await catIntoLoader(port, ctx);
+      ctx.log('CAT LD; sent: OpenRTX resets into Icom’s loader');
+    }
+    if (job.mainEntry === 'break') {
+      ctx.log('The [DATA] line is held in break');
+      if (!(await breakIntoLoader(port, ctx, hooks.restarted))) {
+        ctx.log('Stopped before anything was sent');
+        return { kind: 'stopped' };
+      }
+      ctx.log('Break released: OpenRTX’s startup hands over to Icom’s loader');
+    }
+    const checkOnly = job.checkOnly && action !== 'install';
+    await flashId5100Main(port, image, stock, ctx, { checkOnly });
+    if (checkOnly) return { kind: 'checked' };
+    if (action !== 'install') return { kind: 'written' };
+    await waitForOpenRtx(port, ctx);
+    const eeprom = await readEeprom(port, ctx, true);
+    if (!(await hooks.backedUp(eeprom))) return { kind: 'installed', setUp: false };
+    await initEeprom(port, eeprom, ctx);
+    return { kind: 'installed', setUp: true };
+  }
+  if (writesHead(action)) {
+    const stock = needed(job.stock);
+    const image = headImage(action === 'stock-head' ? stock.head : needed(job.image), stock.head);
+    refuse(headProblems(image, stock.head));
+    const viaMain = job.headRoute === 'main';
+    const port = viaMain ? await ports.main() : await ports.head(job.headEntry);
+    await flashId5100Head(port, image, stock, job.headRoute, viaMain ? 'none' : job.headEntry, ctx, {
+      checkOnly: job.checkOnly,
+    });
+    return { kind: job.checkOnly ? 'checked' : 'written' };
+  }
+  const port = await ports.main();
+  switch (action) {
+    case 'versions':
+      return { kind: 'versions', versions: await readId5100Versions(port) };
+    case 'backup':
+      return { kind: 'backed-up', eeprom: await readEeprom(port, ctx, true) };
+    case 'restore-backup':
+      return { kind: 'restored', lines: await restoreEeprom(port, needed(job.eeprom), ctx) };
+    default:
+      await initEeprom(port, needed(job.eeprom), ctx);
+      return { kind: 'set-up' };
+  }
 }

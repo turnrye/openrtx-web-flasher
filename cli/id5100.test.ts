@@ -84,6 +84,15 @@ describe('id5100: what it is told', () => {
     expect(text).toContain('Read-only query complete. Nothing was erased or written.');
   });
 
+  it('sends "flash id5100" and "backup id5100" to its own command, before anything is fetched', async () => {
+    const flash = await run(['flash', 'id5100', 'master']);
+    expect(flash.code).toBe(1);
+    expect(flash.text).toContain('"openrtx-flasher id5100 install <main.bin>"');
+    const backup = await run(['backup', 'id5100', '--out', folder()]);
+    expect(backup.code).toBe(1);
+    expect(backup.text).toContain('"openrtx-flasher id5100 backup"');
+  });
+
   it('refuses what it does not understand', async () => {
     expect((await run(['id5100'])).code).toBe(2);
     expect((await run(['id5100', 'nope'])).text).toContain('no action "nope"');

@@ -35,6 +35,7 @@ import { formatDateTime, Notice, Step, type StepMode } from './ui/common.tsx';
 import { EnterStep } from './ui/EnterStep.tsx';
 import { FirmwareStep } from './ui/FirmwareStep.tsx';
 import { FlashStep } from './ui/FlashStep.tsx';
+import { Id5100Step } from './ui/Id5100Step.tsx';
 import { ProgressRail, type RailStep } from './ui/ProgressRail.tsx';
 import { RadioPicker } from './ui/RadioPicker.tsx';
 import { ReportLink } from './ui/Report.tsx';
@@ -60,8 +61,17 @@ function backupFirst(radio: Radio | null): boolean {
   return !radio || readThroughOriginal(radio);
 }
 
+/**
+ * True when `radio` is flashed in a step of its own instead of the usual backup, flashing
+ * mode and flash steps: the ID-5100, whose step backs up and connects as each action needs.
+ */
+function ownSteps(radio: Radio | null): boolean {
+  return radio?.method === 'id5100-serial';
+}
+
 /** The steps in the order they happen for `radio`. */
 function stepsFor(radio: Radio | null): StepId[] {
+  if (ownSteps(radio)) return ['radio', 'firmware', 'flash'];
   return [
     'radio',
     'firmware',
@@ -490,16 +500,31 @@ export function App() {
             )}
           </Step>
 
-          {backupFirst(radio) ? [backupStep, enterStep] : [enterStep, backupStep]}
+          {!ownSteps(radio) && (backupFirst(radio) ? [backupStep, enterStep] : [enterStep, backupStep])}
 
           <Step
-            num={5}
+            num={number('flash')}
             title={titleOf('flash')}
             id="step-flash"
             mode={mode('flash')}
             onOpen={opener('flash')}
           >
-            {radio && build && file && env && (
+            {radio && build && file && env && ownSteps(radio) && (
+              <Id5100Step
+                key={`${round}:${build.id}`}
+                radio={radio}
+                build={build}
+                env={env}
+                supported={supported}
+                allowed={allowed}
+                onExperimental={setExperimental}
+                onBusy={setBusy}
+                store={store}
+                records={records}
+                onStored={refreshRecords}
+              />
+            )}
+            {radio && build && file && env && !ownSteps(radio) && (
               <FlashStep
                 key={round}
                 radio={radio}

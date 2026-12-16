@@ -57,6 +57,9 @@ describe('radio catalogue', () => {
     expect(radioForFile('openrtx_md9600_fix-cal.bin')?.id).toBe('md9600');
     expect(radioForFile('openrtx_ttwrplus.uf2')?.id).toBe('ttwrplus');
     expect(radioForFile('build/zephyr/zephyr.bin')?.id).toBe('c62');
+    expect(radioForFile('openrtx_id5100_main_ci-id5100_app.bin')?.id).toBe('id5100');
+    expect(radioForFile('openrtx_id5100_head_ci-id5100.bin')?.id).toBe('id5100');
+    expect(radioForFile('openrtx_id5100_main.map')).toBeUndefined();
     expect(radioForFile('openrtx_linux_v0.4.5')).toBeUndefined();
     expect(radioForFile('notes.txt')).toBeUndefined();
   });
@@ -85,6 +88,8 @@ describe('radio catalogue', () => {
       mod17: 'flashing, restorable',
       ttwrplus: 'copy',
       c62: 'flashing, restorable',
+      // Its EEPROM is read in its own steps, once OpenRTX runs on the main unit.
+      id5100: 'none',
     });
   });
 
@@ -100,7 +105,7 @@ describe('radio catalogue', () => {
     }).map((r) => r.id);
     // docs/bench-notes.md: only the C62 has been read from the page on a real radio.
     expect(unchecked).toEqual(
-      RADIOS.filter((r) => r.method !== 'uf2-copy' && r.id !== 'c62').map((r) => r.id),
+      RADIOS.filter((r) => backupFor(r).how === 'read' && r.id !== 'c62').map((r) => r.id),
     );
     // Each of those reads names what it leaves out, or leaves nothing out.
     const silent = RADIOS.filter((r) => {
@@ -136,7 +141,12 @@ describe('radio catalogue', () => {
   it('keeps warnings where they apply, not in a block before flashing', () => {
     expect(radioById('cs7000p')!.flashNotes).toHaveLength(3);
     expect(radioById('ttwrplus')!.flashNotes).toHaveLength(2);
-    expect(RADIOS.filter((r) => r.flashNotes).map((r) => r.id)).toEqual(['cs7000p', 'rt950pro', 'ttwrplus']);
+    expect(RADIOS.filter((r) => r.flashNotes).map((r) => r.id)).toEqual([
+      'cs7000p',
+      'rt950pro',
+      'ttwrplus',
+      'id5100',
+    ]);
   });
 
   it('names the maker of every radio, as its name does', () => {

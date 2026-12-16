@@ -8,46 +8,49 @@ OpenRTX is on the radio, what was not saved may be gone for good. Where neither 
 radio's bootloader nor its original firmware gives a memory up, the gap needs a dumper;
 [dumper.md](dumper.md) says what that is.
 
-Of the 13 radios, 2 are backed up whole: the Module 17 and Retevis C62 / C2.
-The other 11 have at least one critical gap.
+Of the 14 radios, 2 are backed up whole: the Module 17 and Retevis C62 / C2.
+The other 12 have at least one critical gap.
 
 The hardware facts are from a backup-coverage audit of 2026-11-26 and from the sources each
 reader names. "Not confirmed" marks what nobody has checked on a radio.
 
 ## Every memory
 
-| Radio                           | Memory                               | Size           | Saved    | Run on a real radio    | To close the gap |
-| ------------------------------- | ------------------------------------ | -------------- | -------- | ---------------------- | ---------------- |
-| Tytera MD-380 / MD-390          | program memory (STM32F405)           | 1 MiB          | **part** | no                     | needs a dumper   |
-| Tytera MD-380 / MD-390          | memory chip (W25Q128)                | 16 MiB         | all      | no                     | nothing to close |
-| Tytera MD-380 / MD-390          | the memory chip's security registers | 768 bytes      | **none** | nothing is read        | needs a dumper   |
-| Tytera MD-UV380 / MD-UV390      | program memory (STM32F405)           | 1 MiB          | **part** | no                     | needs a dumper   |
-| Tytera MD-UV380 / MD-UV390      | memory chip (W25Q128)                | 16 MiB         | all      | no                     | nothing to close |
-| Tytera MD-UV380 / MD-UV390      | the memory chip's security registers | 768 bytes      | **none** | nothing is read        | needs a dumper   |
-| Tytera MD-9600                  | program memory (STM32F405)           | 1 MiB          | **part** | with another tool only | needs a dumper   |
-| Tytera MD-9600                  | memory chip (W25Q128)                | 16 MiB         | all      | with another tool only | nothing to close |
-| Tytera MD-9600                  | the memory chip's security registers | 768 bytes      | **none** | nothing is read        | needs a dumper   |
-| Baofeng DM-1701                 | program memory (STM32F405)           | 1 MiB          | **part** | no                     | needs a dumper   |
-| Baofeng DM-1701                 | memory chip (W25Q128)                | 16 MiB         | all      | no                     | nothing to close |
-| Baofeng DM-1701                 | the memory chip's security registers | 768 bytes      | **none** | nothing is read        | needs a dumper   |
-| Radioddity GD-77                | program memory (MK22FN512)           | 512 KiB        | **none** | nothing is read        | needs a dumper   |
-| Radioddity GD-77                | EEPROM                               | 64 KiB         | **part** | no                     | needs a dumper   |
-| Radioddity GD-77                | memory chip                          | 1 MiB          | **part** | no                     | needs a dumper   |
-| Baofeng DM-1801                 | program memory (MK22FN512)           | 512 KiB        | **none** | nothing is read        | needs a dumper   |
-| Baofeng DM-1801                 | EEPROM                               | 64 KiB         | **part** | no                     | needs a dumper   |
-| Baofeng DM-1801                 | memory chip                          | 1 MiB          | **part** | no                     | needs a dumper   |
-| Connect Systems CS7000-M17      | program memory (STM32F405)           | 1 MiB          | all      | no                     | nothing to close |
-| Connect Systems CS7000-M17      | memory chip (W25Q128)                | 16 MiB         | **none** | nothing is read        | needs a dumper   |
-| Connect Systems CS7000-M17 Plus | program memory (STM32H743)           | 2 MiB          | **part** | no                     | needs a dumper   |
-| Connect Systems CS7000-M17 Plus | memory chip                          | 32 MiB         | **none** | nothing is read        | needs a dumper   |
-| Radtel RT-4D                    | program memory (AT32F423)            | 256 KiB        | **none** | nothing is read        | needs a dumper   |
-| Radtel RT-4D                    | memory chip                          | 16 MiB         | all      | no                     | nothing to close |
-| Radtel RT-950 Pro               | program memory                       | 1 MiB          | **none** | nothing is read        | needs a dumper   |
-| Radtel RT-950 Pro               | memory chip                          | 4 MiB          | **part** | no                     | needs a dumper   |
-| Module 17                       | program memory (STM32F405)           | 1 MiB          | all      | no                     | nothing to close |
-| Lilygo T-TWR Plus               | flash of the ESP32-S3                | 16 MiB         | **part** | no                     | esptool reads it |
-| Lilygo T-TWR Plus               | the radio module (SA868S)            | size not known | **none** | nothing is read        | needs a dumper   |
-| Retevis C62 / C2                | flash of the CSK6 module             | 4 MiB          | all      | yes                    | nothing to close |
+| Radio                           | Memory                                  | Size           | Saved    | Run on a real radio    | To close the gap |
+| ------------------------------- | --------------------------------------- | -------------- | -------- | ---------------------- | ---------------- |
+| Tytera MD-380 / MD-390          | program memory (STM32F405)              | 1 MiB          | **part** | no                     | needs a dumper   |
+| Tytera MD-380 / MD-390          | memory chip (W25Q128)                   | 16 MiB         | all      | no                     | nothing to close |
+| Tytera MD-380 / MD-390          | the memory chip's security registers    | 768 bytes      | **none** | nothing is read        | needs a dumper   |
+| Tytera MD-UV380 / MD-UV390      | program memory (STM32F405)              | 1 MiB          | **part** | no                     | needs a dumper   |
+| Tytera MD-UV380 / MD-UV390      | memory chip (W25Q128)                   | 16 MiB         | all      | no                     | nothing to close |
+| Tytera MD-UV380 / MD-UV390      | the memory chip's security registers    | 768 bytes      | **none** | nothing is read        | needs a dumper   |
+| Tytera MD-9600                  | program memory (STM32F405)              | 1 MiB          | **part** | with another tool only | needs a dumper   |
+| Tytera MD-9600                  | memory chip (W25Q128)                   | 16 MiB         | all      | with another tool only | nothing to close |
+| Tytera MD-9600                  | the memory chip's security registers    | 768 bytes      | **none** | nothing is read        | needs a dumper   |
+| Baofeng DM-1701                 | program memory (STM32F405)              | 1 MiB          | **part** | no                     | needs a dumper   |
+| Baofeng DM-1701                 | memory chip (W25Q128)                   | 16 MiB         | all      | no                     | nothing to close |
+| Baofeng DM-1701                 | the memory chip's security registers    | 768 bytes      | **none** | nothing is read        | needs a dumper   |
+| Radioddity GD-77                | program memory (MK22FN512)              | 512 KiB        | **none** | nothing is read        | needs a dumper   |
+| Radioddity GD-77                | EEPROM                                  | 64 KiB         | **part** | no                     | needs a dumper   |
+| Radioddity GD-77                | memory chip                             | 1 MiB          | **part** | no                     | needs a dumper   |
+| Baofeng DM-1801                 | program memory (MK22FN512)              | 512 KiB        | **none** | nothing is read        | needs a dumper   |
+| Baofeng DM-1801                 | EEPROM                                  | 64 KiB         | **part** | no                     | needs a dumper   |
+| Baofeng DM-1801                 | memory chip                             | 1 MiB          | **part** | no                     | needs a dumper   |
+| Connect Systems CS7000-M17      | program memory (STM32F405)              | 1 MiB          | all      | no                     | nothing to close |
+| Connect Systems CS7000-M17      | memory chip (W25Q128)                   | 16 MiB         | **none** | nothing is read        | needs a dumper   |
+| Connect Systems CS7000-M17 Plus | program memory (STM32H743)              | 2 MiB          | **part** | no                     | needs a dumper   |
+| Connect Systems CS7000-M17 Plus | memory chip                             | 32 MiB         | **none** | nothing is read        | needs a dumper   |
+| Radtel RT-4D                    | program memory (AT32F423)               | 256 KiB        | **none** | nothing is read        | needs a dumper   |
+| Radtel RT-4D                    | memory chip                             | 16 MiB         | all      | no                     | nothing to close |
+| Radtel RT-950 Pro               | program memory                          | 1 MiB          | **none** | nothing is read        | needs a dumper   |
+| Radtel RT-950 Pro               | memory chip                             | 4 MiB          | **part** | no                     | needs a dumper   |
+| Module 17                       | program memory (STM32F405)              | 1 MiB          | all      | no                     | nothing to close |
+| Lilygo T-TWR Plus               | flash of the ESP32-S3                   | 16 MiB         | **part** | no                     | esptool reads it |
+| Lilygo T-TWR Plus               | the radio module (SA868S)               | size not known | **none** | nothing is read        | needs a dumper   |
+| Retevis C62 / C2                | flash of the CSK6 module                | 4 MiB          | all      | yes                    | nothing to close |
+| Icom ID-5100                    | program memory of the main unit (RX610) | 1 MiB          | **none** | nothing is read        | needs a dumper   |
+| Icom ID-5100                    | EEPROM of the main unit (M24M02)        | 256 KiB        | all      | no                     | nothing to close |
+| Icom ID-5100                    | flash of the head (STM32F101)           | 768 KiB        | **none** | nothing is read        | needs a dumper   |
 
 "Run on a real radio" is about this tool's own read. [bench-notes.md](bench-notes.md) and
 [verification.md](verification.md) have the record.
@@ -156,6 +159,18 @@ Ordered by what is lost for good and how soon flashing loses it.
   - To close it, a dumper: A reader loaded like firmware through the bootloader that sends the program memory over the programming cable.
   - Limits of that dumper: The original firmware: the bootloader puts the dumper in its place. Only the bootloader would be gained.
 
+### 9. Icom ID-5100
+
+- **Program memory of the main unit (RX610)** (1 MiB), not saved. It holds Icom's boot code and update loader (the top 16 KiB, which flashing never writes) and Icom's firmware.
+  - Saved: Nothing: Icom’s loader cannot read it out.
+  - Lost without it: Icom’s firmware as this radio had it. Flashing replaces it; Icom’s updater (Release E7) puts it back, and so can this tool from that updater.
+  - To close it, a dumper: OpenRTX on the main unit could send it as it sends the EEPROM. Not built.
+  - Limits of that dumper: Icom’s firmware, which OpenRTX takes the place of. That comes back from Icom’s updater.
+- **Flash of the head (STM32F101)** (768 KiB), not saved. It holds Icom's head loader (the first 16 KiB), Icom's head firmware, and the head's touch calibration in the last 2 KiB, which flashing never writes.
+  - Saved: Nothing.
+  - Lost without it: Icom’s head firmware as this radio had it; Icom’s updater puts it back. The calibration stays.
+  - To close it, a dumper: Not built: nothing reads the head’s flash yet.
+
 ## What is saved whole
 
 - **Tytera MD-380 / MD-390**, memory chip (W25Q128) (16 MiB): all 16 MiB. It holds channels, contacts and settings, and the fonts and other resources of the original firmware. Not confirmed: What the original firmware answers was measured on an MD-9600 only; this model is assumed to answer the same. Some early VHF MD-380s have a 1 MB memory chip, and what the read does past its end is not known.
@@ -166,6 +181,7 @@ Ordered by what is lost for good and how soon flashing loses it.
 - **Radtel RT-4D**, memory chip (16 MiB): all 16 MiB, one 1,024-byte block at a time. It holds calibration, settings, channels, zones, contacts, the boot logo, fonts and voices in the first 4 MiB; the address book above it. Not confirmed: The tool this read follows stops at 4 MiB. That the original firmware also answers for the blocks above is taken from the block numbering and from open firmware for a sibling radio, not from an RT-4D. A read that stops there keeps the first 4 MiB and is marked incomplete.
 - **Module 17**, program memory (STM32F405) (1 MiB): all 1 MiB, in flashing mode; the page can write it back. It holds the firmware, and settings and calibration in the last sector.
 - **Retevis C62 / C2**, flash of the CSK6 module (4 MiB): all 4 MiB, checked against an MD5 the chip computes; the page can write it back. It holds firmware, DSP image, calibration, channels and settings. Not confirmed: Writing a backup back from the page has not been tried on a radio.
+- **Icom ID-5100**, EEPROM of the main unit (M24M02) (256 KiB): all 256 KiB, read twice through OpenRTX on the main unit right after the first flash; the page can write it back. It holds Icom's settings and memories, and the radio's calibration at 0x3FB80.
 
 ## Radios that already run OpenRTX
 

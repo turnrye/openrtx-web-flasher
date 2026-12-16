@@ -168,8 +168,8 @@ test('every radio card says what the radio needs for M17, and none says whether 
 }) => {
   await page.goto('');
   const cards = radioCards(page);
-  await expect(cards).toHaveCount(13);
-  await expect(cards.getByTestId('m17-badge')).toHaveCount(13);
+  await expect(cards).toHaveCount(14);
+  await expect(cards.getByTestId('m17-badge')).toHaveCount(14);
   await expect(cards.getByText(/checked/i)).toHaveCount(0);
   // The website's M17 page: the CS7000s as they come, the TYT radios after a mod, the GD-77 never.
   await expect(page.getByTestId('radio-cs7000').getByTestId('m17-badge')).toHaveText('M17 built in');

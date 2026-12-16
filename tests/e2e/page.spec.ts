@@ -36,7 +36,7 @@ test('the flasher’s other pages load from the same sub-path', async ({ page })
 test('every radio has a drawing, and one showing how to enter flashing mode', async ({ page }) => {
   await page.goto('');
   const cards = radioCards(page);
-  await expect(cards).toHaveCount(13);
+  await expect(cards).toHaveCount(14);
   // Each card's own drawing, and the one beside it that shows the keys to hold.
   const drawings = await cards.evaluateAll((all) =>
     all.flatMap((card) => {
@@ -44,7 +44,7 @@ test('every radio has a drawing, and one showing how to enter flashing mode', as
       return [shown, shown.replace(/\.svg$/, '-enter.svg')];
     }),
   );
-  expect(drawings).toHaveLength(26);
+  expect(drawings).toHaveLength(28);
   // A drawing that failed to load or parse has no natural size.
   const broken = await page.evaluate(async (addresses) => {
     const bad: string[] = [];

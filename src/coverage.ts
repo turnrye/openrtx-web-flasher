@@ -517,6 +517,60 @@ export const COVERAGE: Readonly<Record<string, RadioCoverage>> = {
       },
     ],
   },
+  id5100: {
+    needsOriginalFirmware: false,
+    memories: [
+      {
+        kind: 'internal-flash',
+        name: msg('program memory of the main unit (RX610)'),
+        bytes: MIB,
+        holds: msg(
+          "Icom's boot code and update loader (the top 16 KiB, which flashing never writes) and Icom's firmware",
+        ),
+        saved: 'none',
+        savedText: msg('nothing: Icom’s loader cannot read it out'),
+        lost: msg(
+          'Icom’s firmware as this radio had it. Flashing replaces it; Icom’s updater (Release E7) puts it back, and so can this tool from that updater.',
+        ),
+        close: {
+          how: 'dumper',
+          does: msg('OpenRTX on the main unit could send it as it sends the EEPROM. Not built.'),
+          cannot: msg(
+            'Icom’s firmware, which OpenRTX takes the place of. That comes back from Icom’s updater.',
+          ),
+        },
+      },
+      {
+        kind: 'eeprom',
+        name: msg('EEPROM of the main unit (M24M02)'),
+        bytes: 256 * KIB,
+        holds: msg("Icom's settings and memories, and the radio's calibration at 0x3FB80"),
+        saved: 'all',
+        savedText: msg(
+          'all 256 KiB, read twice through OpenRTX on the main unit right after the first flash; the page can write it back',
+        ),
+        check: 'unchecked',
+        close: WHOLE,
+      },
+      {
+        kind: 'other',
+        name: msg('flash of the head (STM32F101)'),
+        bytes: 768 * KIB,
+        holds: msg(
+          "Icom's head loader (the first 16 KiB), Icom's head firmware, and the head's touch calibration in the last 2 KiB, which flashing never writes",
+        ),
+        saved: 'none',
+        savedText: msg('nothing'),
+        lost: msg(
+          'Icom’s head firmware as this radio had it; Icom’s updater puts it back. The calibration stays.',
+        ),
+        close: {
+          how: 'dumper',
+          does: msg('Not built: nothing reads the head’s flash yet.'),
+        },
+      },
+    ],
+  },
 };
 
 /**
@@ -536,6 +590,7 @@ export const WORST_FIRST: readonly string[] = [
   'dm1801',
   'ttwrplus',
   'rt4d',
+  'id5100',
 ];
 
 /** The coverage record of `radio`. Every radio in the catalogue has one. */

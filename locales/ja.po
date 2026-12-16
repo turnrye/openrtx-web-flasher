@@ -599,6 +599,58 @@ msgstr "4 MiB すべて（チップが計算する MD5 と照合済み）。こ�
 msgid "Writing a backup back from the page has not been tried on a radio."
 msgstr "このページからバックアップを書き戻す操作は、まだ実機で試されていません。"
 
+#: src/coverage.ts
+msgid "program memory of the main unit (RX610)"
+msgstr ""
+
+#: src/coverage.ts
+msgid "Icom's boot code and update loader (the top 16 KiB, which flashing never writes) and Icom's firmware"
+msgstr ""
+
+#: src/coverage.ts
+msgid "nothing: Icom’s loader cannot read it out"
+msgstr ""
+
+#: src/coverage.ts
+msgid "Icom’s firmware as this radio had it. Flashing replaces it; Icom’s updater (Release E7) puts it back, and so can this tool from that updater."
+msgstr ""
+
+#: src/coverage.ts
+msgid "OpenRTX on the main unit could send it as it sends the EEPROM. Not built."
+msgstr ""
+
+#: src/coverage.ts
+msgid "Icom’s firmware, which OpenRTX takes the place of. That comes back from Icom’s updater."
+msgstr ""
+
+#: src/coverage.ts
+msgid "EEPROM of the main unit (M24M02)"
+msgstr ""
+
+#: src/coverage.ts
+msgid "Icom's settings and memories, and the radio's calibration at 0x3FB80"
+msgstr ""
+
+#: src/coverage.ts
+msgid "all 256 KiB, read twice through OpenRTX on the main unit right after the first flash; the page can write it back"
+msgstr ""
+
+#: src/coverage.ts
+msgid "flash of the head (STM32F101)"
+msgstr ""
+
+#: src/coverage.ts
+msgid "Icom's head loader (the first 16 KiB), Icom's head firmware, and the head's touch calibration in the last 2 KiB, which flashing never writes"
+msgstr ""
+
+#: src/coverage.ts
+msgid "Icom’s head firmware as this radio had it; Icom’s updater puts it back. The calibration stays."
+msgstr ""
+
+#: src/coverage.ts
+msgid "Not built: nothing reads the head’s flash yet."
+msgstr ""
+
 #. {radio} is a radio's short id, such as "md9600".
 #: src/coverage.ts
 msgid "No backup coverage is recorded for \"{radio}\"."
@@ -815,6 +867,14 @@ msgstr "この方法でキャリブレーションデータを読み出せない
 #: src/drivers/gd77-hid.ts
 msgid "Not in the backup: the radio's firmware (the program memory is not read at all) and the rest of the 1 MB memory chip. See"
 msgstr "バックアップに含まれないもの：無線機のファームウェア（プログラムメモリーはまったく読み出しません）と、1 MB のメモリーチップの残りの部分。参照："
+
+#: src/drivers/id5100-serial.ts
+msgid "Icom’s settings, memories and calibration are in the main unit’s EEPROM, which only OpenRTX on the main unit can read out. The first install backs it up right after it flashes the main unit, before OpenRTX may write there; OpenRTX leaves it alone until then. Icom’s firmware itself comes back with Icom’s updater."
+msgstr ""
+
+#: src/drivers/id5100-serial.ts
+msgid "The ID-5100 has two parts to write and Icom’s updater to go through: it is written in steps of its own."
+msgstr ""
 
 #: src/drivers/rt4d-serial.ts
 msgid "about half an hour"
@@ -1345,6 +1405,10 @@ msgstr ""
 
 #: src/flash/id5100-flow.ts
 msgid "This backup is of a simulated radio. It is only written to a simulated one."
+msgstr ""
+
+#: src/flash/id5100-flow.ts
+msgid "Something this needs is missing. Nothing was sent to the radio."
 msgstr ""
 
 #: src/flash/id5100-updater.ts
@@ -2060,6 +2124,40 @@ msgstr "セカンダリ PTT（下側のサイドボタン）を押したまま�
 msgid "The screen stays dark: the radio is in flashing mode (LISTENAI calls it burn mode). Do not press the main PTT while flashing."
 msgstr "画面は暗いままです。これで無線機は書き込みモードです（LISTENAI は「バーンモード」と呼んでいます）。書き込み中はメイン PTT を押さないでください。"
 
+#: src/radios.ts
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "Connect the radio’s [DATA] jack (RS-232) to the computer through a USB-serial adapter."
+msgstr ""
+
+#: src/radios.ts
+msgid "Set both sides’ VOL and SQL controls to 9 o’clock, touch and hold QUICK, then hold Power to turn the radio on."
+msgstr ""
+
+#: src/radios.ts
+msgid "The backlight blinks: the radio is in flashing mode (Icom calls it firmware-update mode). A main unit that runs OpenRTX does not need this."
+msgstr ""
+
+#: src/radios.ts
+msgid "The main unit and the head restart by themselves."
+msgstr ""
+
+#: src/radios.ts
+msgid "Icom’s boot code, its loaders and the head’s calibration are never written, so Icom’s updater can put the original firmware back."
+msgstr ""
+
+#: src/radios.ts
+msgid "The main unit and the head are written one at a time. The first install also backs up the main unit’s EEPROM (Icom’s settings, memories and calibration) before OpenRTX may use it."
+msgstr ""
+
+#: src/radios.ts
+msgid "Icom’s firmware updater"
+msgstr ""
+
+#: src/radios.ts
+msgid "Icom’s updater runs on Windows and puts the original firmware back on the main unit and the head."
+msgstr ""
+
 #: src/ui/Activity.tsx
 #: cli/io.ts
 msgid "Connecting to the radio"
@@ -2217,11 +2315,13 @@ msgstr "この無線機（{id}）は {date} にこのブラウザーでバック
 
 #. {file} is the backup's file name, {size} its size ("1.2 MB").
 #: src/ui/BackupStep.tsx
+#: src/ui/Id5100Step.tsx
 msgid "Saved <b>{file}</b> ({size}) to your downloads, and kept a copy in this browser. <a>Save it again</a>"
 msgstr "<b>{file}</b>（{size}）をダウンロードフォルダーに保存し、このブラウザーにもコピーを残しました。<a>もう一度保存</a>"
 
 #. {file} is the backup's file name, {size} its size ("1.2 MB").
 #: src/ui/BackupStep.tsx
+#: src/ui/Id5100Step.tsx
 msgid "Saved <b>{file}</b> ({size}) to your downloads. <a>Save it again</a>"
 msgstr "<b>{file}</b>（{size}）をダウンロードフォルダーに保存しました。<a>もう一度保存</a>"
 
@@ -2277,6 +2377,7 @@ msgid "Try again"
 msgstr "もう一度試す"
 
 #: src/ui/BackupStep.tsx
+#: src/ui/Id5100Step.tsx
 msgid "Back up now"
 msgstr "今すぐバックアップ"
 
@@ -2294,6 +2395,7 @@ msgid "Unchecked on this model"
 msgstr "このモデルでは未確認"
 
 #: src/ui/BackupStep.tsx
+#: src/ui/Id5100Step.tsx
 #: cli/id5100.ts
 #: cli/main.ts
 msgid "Do not unplug or switch off the radio."
@@ -2325,6 +2427,7 @@ msgid "The page cannot write it back. It is a record of what the page could read
 msgstr "このページから書き戻すことはできません。これは、このページが無線機から読み出せた内容の記録であり、無線機の中身すべての記録ではありません。"
 
 #: src/ui/BackupStep.tsx
+#: src/ui/Id5100Step.tsx
 #: cli/id5100.ts
 #: cli/main.ts
 msgid "Keep it, and keep it private: it is specific to your radio."
@@ -2573,11 +2676,13 @@ msgid "Not usable"
 msgstr "使用不可"
 
 #: src/ui/FirmwareStep.tsx
+#: src/ui/Id5100Step.tsx
 msgctxt "badge on a file that was loaded"
 msgid "Loaded"
 msgstr "読み込み済み"
 
 #: src/ui/FirmwareStep.tsx
+#: src/ui/Id5100Step.tsx
 msgid "Choose another"
 msgstr "別のファイルを選ぶ"
 
@@ -2763,6 +2868,7 @@ msgstr "{file} をダウンロード"
 #. {build} is a build's name ("v0.4.2", "PR #588"), {radio} a radio model.
 #. heads what is about to be written: {build} names a release or a build ("v0.4.5"), {radio} is the radio's name
 #: src/ui/FlashStep.tsx
+#: src/ui/Id5100Step.tsx
 #: cli/main.ts
 msgid "{build} for the {radio}"
 msgstr "{radio} 用の {build}"
@@ -2798,6 +2904,7 @@ msgstr "ファイルをダウンロードし、表示された USB ドライブ�
 
 #. {api} is the name of a browser feature: WebUSB, Web Serial or WebHID.
 #: src/ui/FlashStep.tsx
+#: src/ui/Id5100Step.tsx
 msgid "This browser has no {api}, which the page needs to talk to this radio. Use Chrome or Edge on a computer, or flash it yourself with the file below."
 msgstr "このブラウザーには、このページがこの無線機と通信するために必要な {api} がありません。パソコンの Chrome または Edge を使うか、下のファイルを使って自分で書き込んでください。"
 
@@ -2812,15 +2919,18 @@ msgid "Checked on a real radio: {details}."
 msgstr "実機で確認済み：{details}。"
 
 #: src/ui/FlashStep.tsx
+#: src/ui/Id5100Step.tsx
 msgctxt "badge: flashing this radio was not checked on hardware"
 msgid "Not checked yet"
 msgstr "未確認"
 
 #: src/ui/FlashStep.tsx
+#: src/ui/Id5100Step.tsx
 msgid "Experimental flashing is on."
 msgstr "実験的な書き込みが有効です。"
 
 #: src/ui/FlashStep.tsx
+#: src/ui/Id5100Step.tsx
 msgctxt "button: turn experimental flashing off"
 msgid "Turn off"
 msgstr "無効にする"
@@ -2907,6 +3017,7 @@ msgid "Report a problem"
 msgstr "問題を報告"
 
 #: src/ui/FlashStep.tsx
+#: src/ui/Id5100Step.tsx
 msgid "Use another tool instead"
 msgstr "代わりに別のツールを使う"
 
@@ -2918,6 +3029,493 @@ msgstr ".bin ファイルをダウンロードし、次のいずれかで書き�
 #: src/ui/FlashStep.tsx
 msgid "Download the file and write it with <a>{tool}</a>."
 msgstr "ファイルをダウンロードし、<a>{tool}</a> で書き込んでください。"
+
+#: src/ui/Id5100Step.tsx
+msgctxt "what the ID-5100 step does"
+msgid "First install on the main unit"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Flashes the main unit, then backs up its EEPROM and lets OpenRTX use it."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgctxt "what the ID-5100 step does"
+msgid "Main unit"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Flashes the main unit only."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgctxt "what the ID-5100 step does"
+msgid "Head"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Flashes the controller head."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgctxt "what the ID-5100 step does"
+msgid "Read the firmware versions"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Asks Icom’s update service on the main unit; writes nothing."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgctxt "what the ID-5100 step does"
+msgid "Back up the EEPROM"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Reads it through OpenRTX on the main unit, twice, and saves it."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgctxt "what the ID-5100 step does"
+msgid "Write an EEPROM backup back"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Never writes Icom’s calibration page."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgctxt "what the ID-5100 step does"
+msgid "Set up the EEPROM for OpenRTX"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Lets OpenRTX use it, once it matches a backup."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgctxt "what the ID-5100 step does"
+msgid "Icom’s firmware back on the main unit"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "From Icom’s updater."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgctxt "what the ID-5100 step does"
+msgid "Icom’s firmware back on the head"
+msgstr ""
+
+#. {file} is the image's file name, or "Icom's firmware"
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "Main unit (RX610): {file}"
+msgstr ""
+
+#. {sum} is four hex digits, {version} a version such as "1.21-E00"
+#: src/ui/Id5100Step.tsx
+msgid "Sum {sum}, version for the loader \"{version}\""
+msgstr ""
+
+#. {blocks} is a number of blocks, {size} such as "237 KB"
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "Writes {blocks} blocks of 256 bytes ({size}) in 0xFFF00000-0xFFFFBFFF; blank blocks stay erased."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "Never writes 0xFFFFC000-0xFFFFFFFF: Icom’s boot code and update loader."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "Head (STM32F101): {file}"
+msgstr ""
+
+#. {blocks} is a number of blocks, {size} such as "237 KB"
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "Writes {blocks} blocks of 128 bytes ({size}) in 0x08004000-0x080BF7FF; blank blocks stay erased."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "Never writes 0x08000000-0x08003FFF (Icom’s loader) or 0x080BF800 on (the head’s calibration)."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "Icom’s firmware"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Main unit (RX610)"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Head (STM32F101)"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "not in this build"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Icom’s updater"
+msgstr ""
+
+#. {file} is the name of the file the person gave, {version} Icom's name for the release ("Release E7")
+#: src/ui/Id5100Step.tsx
+msgid "{file}: Icom’s {version}, checked. Its images and the programs Icom’s loader runs are ready."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Simulator: stand-ins take the place of Icom’s updater. Nothing of Icom’s is used."
+msgstr ""
+
+#. {version} is Icom's name for the release ("Release E7"), {file} the name of Icom's zip
+#: src/ui/Id5100Step.tsx
+msgid "Writing either part needs Icom’s ID-5100 firmware updater ({version}): the programs Icom’s loader runs, its boot block and its stock firmware come from it, and nothing of Icom’s is on this page. Download <b>{file}</b> from <a>Icom’s download page</a>, under the terms there (you use it at your own risk), and give it to the page here. It stays on this computer."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Drop {file} here"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "What to do"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "This build has no file for it."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "The first install on the main unit, in four steps:"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "flash {file} through Icom’s loader"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "wait for OpenRTX to start"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "read the EEPROM twice and save it as a backup zip in your downloads"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "let OpenRTX set up its part of the EEPROM"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Then flash the head."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "How the main unit gets to Icom’s loader"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "It is in update mode already"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Icom’s firmware, put in firmware-update mode with QUICK and Power; or a main unit whose update was cut short."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Send CAT LD; to OpenRTX"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "The main unit runs OpenRTX: it restarts into Icom’s loader by itself."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Hold a break through a restart"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "The main unit runs an OpenRTX that does not answer. The page holds the [DATA] line in break while you unplug the DC cable and plug it in again. The USB-serial adapter must be able to send a break."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "How the head is reached"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Through the main unit"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "The head stays on the main unit; the same [DATA] cable as for the main unit."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Over the head’s own cable"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "A 3.3 V USB-TTL adapter on the head’s 6P6C jack."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "What the head runs now"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "It is in its loader already"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "An erased head, or one whose update was cut short."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "OpenRTX"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "The EEPROM backup"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "Sends it in 64-byte lines; the radio rewrites only those that differ. Then reads it all back. Never sends 0x3FB00-0x3FFFF, Icom’s calibration page."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "This lets OpenRTX write its settings and memories over the lower half of the EEPROM, where Icom’s are. The backup named is the way back; it must be of this radio, which is checked by its calibration."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "A backup kept in this browser"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Choose a backup…"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Drop an EEPROM backup here: the zip this page or the command line saved"
+msgstr ""
+
+#. {file} is the image's file name, or "Icom's firmware"
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "Refused: {file} would not work with Icom’s loader. Nothing was sent to the radio."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "The [DATA] line is held in break. Unplug the radio’s DC cable, wait a minute (the main unit runs on for a while), and plug it in again."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "It is plugged in again"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Stop"
+msgstr ""
+
+#. {path} is the backup file's name
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "The backup is in {path}. Set up the EEPROM for OpenRTX now?"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Set it up now"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Later"
+msgstr ""
+
+#. {message} is a sentence or more saying what went wrong
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "Failed: {message} Icom’s boot code is untouched. Switch the radio off and on and run this again: a main unit whose update was cut short starts in Icom’s loader and takes the next one."
+msgstr ""
+
+#. {message} is a sentence or more saying what went wrong
+#: src/ui/Id5100Step.tsx
+msgid "Failed: {message} Icom’s head loader is untouched. Switch the head off and on and run this again with “It is in its loader already”: a head whose update was cut short starts in its loader."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "If the main unit runs OpenRTX and does not answer, choose “Send CAT LD; to OpenRTX” (or the break) above."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Next: the head"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Working…"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Check with the loader only"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Give the page Icom’s updater first."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Choose the EEPROM backup first."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Checking connects and runs the loader’s checks (model, loader generation, version), then stops before anything is erased."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "The command line does the same, with the same checks: <a>openrtx-flasher id5100</a>."
+msgstr ""
+
+#. {tool} is the name of Icom's program
+#: src/ui/Id5100Step.tsx
+msgid "<a>{tool}</a> puts the original firmware back."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Install"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Write to the radio"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Write Icom’s firmware"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Read the versions"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Write the backup"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Set up the EEPROM"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "The head stays on the main unit, whose [DATA] jack goes to the computer through a USB-serial adapter. The main unit must be switched on and run Icom’s firmware or OpenRTX: it passes everything on to the head, then restarts."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "Unplug the head from the main unit and connect its 6P6C jack to a 3.3 V USB-TTL adapter: pin 4 (head TX) to the adapter’s RX, pin 5 (head RX) to its TX, pin 3 to ground, and 8 V from a bench supply on pin 6. Check the pins with a meter first: which end of the jack is pin 1 is not yet confirmed."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "With Icom firmware, enter firmware-update mode: set both sides’ VOL and SQL controls to 9 o’clock, touch and hold QUICK, then hold Power to turn on; the backlight blinks. A main unit running OpenRTX, or one whose update was interrupted, takes the update at any time."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "The main unit runs OpenRTX, switched on as usual."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Connect the radio"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+#: cli/main.ts
+msgid "Stopped. Nothing was sent to the radio."
+msgstr "中止しました。無線機には何も送信していません。"
+
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "The loader accepted the image. Nothing was erased; switch the head off and on to leave its loader."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "The loader accepted the image. Nothing was erased; the radio leaves its loader by itself."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "Done. The head restarts with the new firmware."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "Done. The main unit restarts in about 2 seconds."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "Before anything else writes its EEPROM, back it up: choose “Back up the EEPROM” above. OpenRTX leaves Icom’s data alone until it is set up."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "OpenRTX set up its part of the EEPROM. Icom’s calibration page is untouched."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "The EEPROM was not set up: OpenRTX leaves it alone. Choose “Set up the EEPROM for OpenRTX” with this backup when you are ready."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+msgid "The main unit is done. Next, the head."
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "Firmware versions reported by the radio:"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "Main unit (RX610): {version}"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "Controller head (STM32F101): {version}"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "SUB (H8S/2000): {version}"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "DSP (TMS320C5517): {version}"
+msgstr ""
+
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "Read-only query complete. Nothing was erased or written."
+msgstr ""
+
+#. {lines} is a number of lines of the backup
+#: src/ui/Id5100Step.tsx
+#: cli/id5100.ts
+msgid "Done: {lines} lines of 64 bytes rewritten, and the EEPROM holds the backup. Switch the radio off and on."
+msgstr ""
 
 #. where the reader is, on a narrow screen: "Step 2 of 5 · Firmware"; {title} is the step's name
 #: src/ui/ProgressRail.tsx
@@ -3334,10 +3932,6 @@ msgid "The download from Icom is not the release this tool was made for, so it w
 msgstr ""
 
 #: cli/id5100.ts
-msgid "Refused: {file} would not work with Icom’s loader. Nothing was sent to the radio."
-msgstr ""
-
-#: cli/id5100.ts
 #: cli/main.ts
 msgid "Simulator: this goes to a simulated radio. Nothing is sent to real hardware."
 msgstr "シミュレーター：書き込み先はシミュレートされた無線機です。実機には何も送信されません。"
@@ -3350,11 +3944,6 @@ msgstr ""
 #: cli/main.ts
 msgid "I can recover my radio: go on?"
 msgstr "自分で無線機を復旧できます。続行しますか？"
-
-#: cli/id5100.ts
-#: cli/main.ts
-msgid "Stopped. Nothing was sent to the radio."
-msgstr "中止しました。無線機には何も送信していません。"
 
 #: cli/id5100.ts
 #: cli/main.ts
@@ -3371,83 +3960,16 @@ msgid "Dry run: nothing was sent. --check connects and runs the loader’s check
 msgstr ""
 
 #: cli/id5100.ts
-msgid "Connect the radio’s [DATA] jack (RS-232) to the computer through a USB-serial adapter."
-msgstr ""
-
-#: cli/id5100.ts
-msgid "With Icom firmware, enter firmware-update mode: set both sides’ VOL and SQL controls to 9 o’clock, touch and hold QUICK, then hold Power to turn on; the backlight blinks. A main unit running OpenRTX, or one whose update was interrupted, takes the update at any time."
-msgstr ""
-
-#: cli/id5100.ts
 msgid "Reading firmware versions from the ID-5100 update service."
-msgstr ""
-
-#: cli/id5100.ts
-msgid "Firmware versions reported by the radio:"
-msgstr ""
-
-#: cli/id5100.ts
-msgid "Main unit (RX610): {version}"
-msgstr ""
-
-#: cli/id5100.ts
-msgid "Controller head (STM32F101): {version}"
-msgstr ""
-
-#: cli/id5100.ts
-msgid "SUB (H8S/2000): {version}"
-msgstr ""
-
-#: cli/id5100.ts
-msgid "DSP (TMS320C5517): {version}"
-msgstr ""
-
-#: cli/id5100.ts
-msgid "Read-only query complete. Nothing was erased or written."
 msgstr ""
 
 #: cli/id5100.ts
 msgid "Could not read the firmware versions: {message} Nothing was erased or written."
 msgstr ""
 
-#: cli/id5100.ts
-msgid "The head stays on the main unit, whose [DATA] jack goes to the computer through a USB-serial adapter. The main unit must be switched on and run Icom’s firmware or OpenRTX: it passes everything on to the head, then restarts."
-msgstr ""
-
-#: cli/id5100.ts
-msgid "Unplug the head from the main unit and connect its 6P6C jack to a 3.3 V USB-TTL adapter: pin 4 (head TX) to the adapter’s RX, pin 5 (head RX) to its TX, pin 3 to ground, and 8 V from a bench supply on pin 6. Check the pins with a meter first: which end of the jack is pin 1 is not yet confirmed."
-msgstr ""
-
-#. {file} is the image's file name, or "Icom's firmware"
-#: cli/id5100.ts
-msgid "Main unit (RX610): {file}"
-msgstr ""
-
 #. {hash} is 64 hex digits, {sum} four, {version} a version such as "1.21-E00"
 #: cli/id5100.ts
 msgid "SHA-256 {hash}, sum {sum}, version for the loader \"{version}\""
-msgstr ""
-
-#. {blocks} is a number of blocks, {size} such as "237 KB"
-#: cli/id5100.ts
-msgid "Writes {blocks} blocks of 256 bytes ({size}) in 0xFFF00000-0xFFFFBFFF; blank blocks stay erased."
-msgstr ""
-
-#: cli/id5100.ts
-msgid "Never writes 0xFFFFC000-0xFFFFFFFF: Icom’s boot code and update loader."
-msgstr ""
-
-#: cli/id5100.ts
-msgid "Head (STM32F101): {file}"
-msgstr ""
-
-#. {blocks} is a number of blocks, {size} such as "237 KB"
-#: cli/id5100.ts
-msgid "Writes {blocks} blocks of 128 bytes ({size}) in 0x08004000-0x080BF7FF; blank blocks stay erased."
-msgstr ""
-
-#: cli/id5100.ts
-msgid "Never writes 0x08000000-0x08003FFF (Icom’s loader) or 0x080BF800 on (the head’s calibration)."
 msgstr ""
 
 #: cli/id5100.ts
@@ -3456,10 +3978,6 @@ msgstr ""
 
 #: cli/id5100.ts
 msgid "--enter-loader break needs a serial port: a tcp:// line cannot hold a break."
-msgstr ""
-
-#: cli/id5100.ts
-msgid "The [DATA] line is held in break. Unplug the radio’s DC cable, wait a minute (the main unit runs on for a while), and plug it in again."
 msgstr ""
 
 #: cli/id5100.ts
@@ -3482,31 +4000,14 @@ msgstr ""
 msgid "Write {file} to the main unit now?"
 msgstr ""
 
-#. {message} is a sentence or more saying what went wrong
-#: cli/id5100.ts
-msgid "Failed: {message} Icom’s boot code is untouched. Switch the radio off and on and run this again: a main unit whose update was cut short starts in Icom’s loader and takes the next one."
-msgstr ""
-
 #: cli/id5100.ts
 msgid "If the main unit runs OpenRTX and does not answer, add --enter-loader cat (or break)."
-msgstr ""
-
-#: cli/id5100.ts
-msgid "The loader accepted the image. Nothing was erased; the radio leaves its loader by itself."
 msgstr ""
 
 #: cli/id5100.ts
 #: cli/main.ts
 msgid "Simulator: the simulated radio holds exactly what was written."
 msgstr "シミュレーター：シミュレートされた無線機には、書き込んだ内容がそのまま入っています。"
-
-#: cli/id5100.ts
-msgid "Icom’s firmware"
-msgstr ""
-
-#: cli/id5100.ts
-msgid "Done. The main unit restarts in about 2 seconds."
-msgstr ""
 
 #: cli/id5100.ts
 msgid "Before anything else writes its EEPROM, back it up: \"openrtx-flasher id5100 backup\". OpenRTX leaves Icom’s data alone until \"eeinit\"."
@@ -3534,14 +4035,6 @@ msgid "Failed: {message} Icom’s head loader is untouched. Switch the head off 
 msgstr ""
 
 #: cli/id5100.ts
-msgid "The loader accepted the image. Nothing was erased; switch the head off and on to leave its loader."
-msgstr ""
-
-#: cli/id5100.ts
-msgid "Done. The head restarts with the new firmware."
-msgstr ""
-
-#: cli/id5100.ts
 msgid "Reading the EEPROM twice, to compare: about 2½ minutes at 38400 baud."
 msgstr ""
 
@@ -3565,10 +4058,6 @@ msgid "{file}: the main unit’s EEPROM, SHA-256 {hash}."
 msgstr ""
 
 #: cli/id5100.ts
-msgid "Sends it in 64-byte lines; the radio rewrites only those that differ. Then reads it all back. Never sends 0x3FB00-0x3FFFF, Icom’s calibration page."
-msgstr ""
-
-#: cli/id5100.ts
 msgid "Dry run: nothing was sent. --write writes."
 msgstr ""
 
@@ -3576,21 +4065,8 @@ msgstr ""
 msgid "Write the backup to the EEPROM now?"
 msgstr ""
 
-#. {lines} is a number of lines of the backup
-#: cli/id5100.ts
-msgid "Done: {lines} lines of 64 bytes rewritten, and the EEPROM holds the backup. Switch the radio off and on."
-msgstr ""
-
 #: cli/id5100.ts
 msgid "Reading the EEPROM once more, to check it still matches the backup: about a minute."
-msgstr ""
-
-#: cli/id5100.ts
-msgid "OpenRTX set up its part of the EEPROM. Icom’s calibration page is untouched."
-msgstr ""
-
-#: cli/id5100.ts
-msgid "This lets OpenRTX write its settings and memories over the lower half of the EEPROM, where Icom’s are. The backup named is the way back; it must be of this radio, which is checked by its calibration."
 msgstr ""
 
 #: cli/id5100.ts
@@ -3598,23 +4074,7 @@ msgid "Set up the EEPROM for OpenRTX now?"
 msgstr ""
 
 #: cli/id5100.ts
-msgid "The first install on the main unit, in four steps:"
-msgstr ""
-
-#: cli/id5100.ts
-msgid "flash {file} through Icom’s loader"
-msgstr ""
-
-#: cli/id5100.ts
-msgid "wait for OpenRTX to start"
-msgstr ""
-
-#: cli/id5100.ts
 msgid "read the EEPROM twice and save it as a backup zip in {folder}"
-msgstr ""
-
-#: cli/id5100.ts
-msgid "let OpenRTX set up its part of the EEPROM"
 msgstr ""
 
 #: cli/id5100.ts
@@ -3635,10 +4095,6 @@ msgstr ""
 
 #: cli/id5100.ts
 msgid "Set up the EEPROM for OpenRTX"
-msgstr ""
-
-#: cli/id5100.ts
-msgid "The backup is in {path}. Set up the EEPROM for OpenRTX now?"
 msgstr ""
 
 #. {path} is the backup file's path; the part in quotes is a command
@@ -3993,6 +4449,11 @@ msgstr "ウェブページはこの機種で確認済みです。このツール
 msgid "Read the radio all the same?"
 msgstr "それでも無線機を読み出しますか？"
 
+#. {radio} is the radio's name; the parts in quotes are commands to type and stay as they are
+#: cli/main.ts
+msgid "The {radio} has two parts and Icom’s updater to go through, so it has a command of its own: \"openrtx-flasher id5100 install <main.bin>\", then \"openrtx-flasher id5100 flash-head <head.bin>\". \"openrtx-flasher --help\" lists its actions."
+msgstr ""
+
 #: cli/main.ts
 msgid "The {radio} is flashed by copying a file onto its USB drive:"
 msgstr "{radio} への書き込みは、USB ドライブにファイルをコピーして行います："
@@ -4063,6 +4524,11 @@ msgstr "いいえ："
 #: cli/main.ts
 msgid "A link opens the issue tracker with the report filled in, for you to read and send. Nothing is sent by itself."
 msgstr "リンクを開くと、レポートが入力された状態で課題トラッカーが開きます。内容を読んでから送信できます。自動的には何も送信されません。"
+
+#. the part in quotes is a command to type and stays as it is
+#: cli/main.ts
+msgid "To back it up now: \"openrtx-flasher id5100 backup\"."
+msgstr ""
 
 #. {holds} is what the backup holds ("the whole internal flash (1 MB)"), {time} how long it takes ("about 2 minutes")
 #: cli/main.ts

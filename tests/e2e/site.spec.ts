@@ -12,7 +12,7 @@ test('the radios page lists every radio from the catalogue, with its checks and 
 }) => {
   await page.goto('radios/');
   const rows = page.getByTestId('radio-table').locator('tbody tr');
-  await expect(rows).toHaveCount(13);
+  await expect(rows).toHaveCount(14);
   const c62 = rows.filter({ hasText: 'Retevis C62' });
   await expect(c62).toContainText('Yes, 2026-11-21');
   await expect(c62).toContainText('Everything');
@@ -33,7 +33,7 @@ test('the backups page says, from the record the flasher reads, what each backup
   await expect(page.getByTestId('backups-whole')).toContainText('Module 17');
   // The worst first, one section for each radio with a gap.
   const sections = page.locator('section[data-testid^="backups-"]');
-  await expect(sections).toHaveCount(11);
+  await expect(sections).toHaveCount(12);
   await expect(sections.first()).toHaveAttribute('data-testid', 'backups-cs7000');
   await expect(page.getByTestId('backups-cs7000')).toContainText('factory calibration');
   // A radio's backup gaps in the radios table lead to its section here.
@@ -122,7 +122,7 @@ test('radios.json at the top of the site lists every radio, for the OpenRTX webs
   const top = new URL(doc.flasher, baseURL);
   expect(top.pathname).toBe(new URL(baseURL!).pathname);
   if (process.env.SITE_URL) expect(doc.flasher).toBe(new URL(top.pathname, process.env.SITE_URL).href);
-  expect(doc.radios).toHaveLength(13);
+  expect(doc.radios).toHaveLength(14);
   const uv = doc.radios.find((r) => r.id === 'mduv3x0')!;
   expect(uv).toMatchObject({ m17: { need: 'mod' }, art: 'art/mduv3x0.svg', flash: '#mduv3x0' });
   // The drawing it names is there, next to it, on the server under test.

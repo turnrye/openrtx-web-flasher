@@ -28,7 +28,7 @@ test('a maker narrows both groups of radios, and opens the folded one when it ho
   page,
 }) => {
   await page.goto('?sim=1');
-  await expect(radioCards(page)).toHaveCount(13);
+  await expect(radioCards(page)).toHaveCount(14);
   await expect(page.getByTestId('maker-all')).toHaveAttribute('aria-pressed', 'true');
 
   await page.getByTestId('maker-tytera').click();
@@ -47,7 +47,7 @@ test('a maker narrows both groups of radios, and opens the folded one when it ho
   await expect(group).toHaveCount(0);
 
   await page.getByTestId('maker-all').click();
-  await expect(radioCards(page)).toHaveCount(13);
+  await expect(radioCards(page)).toHaveCount(14);
 });
 
 test('"M17 without a hardware mod" keeps the radios that do M17 as they come', async ({ page }) => {
@@ -58,7 +58,7 @@ test('"M17 without a hardware mod" keeps the radios that do M17 as they come', a
   await expect(radioCards(page).locator('[data-m17]:not([data-m17="built-in"])')).toHaveCount(0);
   await expect(page.getByTestId('no-release')).toHaveCount(0);
   await page.getByTestId('m17-ready').uncheck();
-  await expect(radioCards(page)).toHaveCount(13);
+  await expect(radioCards(page)).toHaveCount(14);
 });
 
 test('a maker also finds the radios it sells under its own name', async ({ page }) => {
@@ -82,7 +82,7 @@ test('when nothing matches, the picker says so and one click shows every radio a
 
   await page.getByTestId('show-all').click();
   await expect(page.getByTestId('no-match')).toHaveCount(0);
-  await expect(radioCards(page)).toHaveCount(13);
+  await expect(radioCards(page)).toHaveCount(14);
   await expect(page.getByTestId('m17-ready')).not.toBeChecked();
   await expect(page.getByTestId('maker-all')).toHaveAttribute('aria-pressed', 'true');
 });

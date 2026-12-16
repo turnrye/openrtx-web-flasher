@@ -409,4 +409,33 @@ export const SPECS = [
       ];
     },
   },
+  {
+    id: 'id5100',
+    name: 'Icom ID-5100',
+    canvas: [1240, 560],
+    held: ['quick', 'power'],
+    // The controller head, the part with the keys; the main unit has none. Update mode is
+    // QUICK, a key on the touch screen, held while Power switches the radio on.
+    draw: (t) => {
+      const face = 'fill:#161616;stroke:#4f4f4f;stroke-width:4';
+      /** The VOL knob of one band with the SQL ring round it, and its pointer. */
+      const knobs = (cx) => [
+        t.circle(cx, 205, 80, face),
+        t.circle(cx, 205, 48, face),
+        t.rect(cx - 5, 165, 10, 36, 0, `fill:${t.STYLE.ink}`),
+      ];
+      return [
+        t.rect(30, 70, 1180, 420, 46, t.STYLE.body),
+        t.rect(58, 98, 1124, 364, 34, t.STYLE.panel),
+        ...knobs(170),
+        t.key(110, 348, 120, 64, { main: 'POWER', size: 0.55, id: 'power' }),
+        t.screen({ x: 290, y: 118, w: 660, h: 324, kind: 'colour' }),
+        // Touch keys along the foot of the screen: MENU at the left, QUICK at the right.
+        t.key(312, 374, 132, 50, { main: 'MENU', size: 0.55 }),
+        t.key(796, 374, 132, 50, { main: 'QUICK', size: 0.55, id: 'quick' }),
+        ...knobs(1070),
+        t.plate({ x: 1000, y: 356, w: 140, h: 44, size: 26 }),
+      ];
+    },
+  },
 ];

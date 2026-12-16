@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 /**
- * `id5100`: the Icom ID-5100 from the command line. It is not in the page's catalogue:
- * it has two CPUs to flash, Icom's own loader to go through and an EEPROM that OpenRTX
- * backs up itself. The main-unit loader check and version query were tested on one radio;
- * firmware writes, head flashing and EEPROM operations remain untested on hardware.
+ * `id5100`: the Icom ID-5100 from the command line. It has a command of its own, as it
+ * has a step of its own on the page (src/ui/Id5100Step.tsx): two CPUs to flash, Icom's
+ * own loader to go through and an EEPROM that OpenRTX backs up itself. The main-unit
+ * loader check and version query were tested on one radio; firmware writes, head
+ * flashing and EEPROM operations remain untested on hardware.
  *
  * Safety: without --write nothing is sent (a dry run that shows what would be written
  * and what never is); --check connects and stops after the loader's checks; images that

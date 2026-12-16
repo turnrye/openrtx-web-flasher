@@ -65,7 +65,7 @@ const API_NAME = { usb: 'WebUSB', serial: 'Web Serial', hid: 'WebHID' } as const
 const ACTIONS = 'flex flex-wrap items-center gap-x-4 gap-y-2';
 
 /** A download link for a mirrored file, or a button for one that only exists in memory. */
-function Download({ file, primary }: { file: BuildFile; primary?: boolean }) {
+export function Download({ file, primary }: { file: BuildFile; primary?: boolean }) {
   const cls = `btn h-auto min-h-(--size) py-1 break-all ${primary ? 'btn-primary' : ''}`;
   const text = t('Download {file}', { file: file.name });
   if (file.path) {

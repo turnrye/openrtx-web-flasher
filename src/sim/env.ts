@@ -30,6 +30,7 @@ import type { Radio } from '../radios.ts';
 export { cs7000RobotSim } from '../drivers/cs7000-robot.sim.ts';
 export { cskSerialSim } from '../drivers/csk-serial.sim.ts';
 export { gd77HidSim } from '../drivers/gd77-hid.sim.ts';
+export { id5100SerialSim, simulatedId5100Head, simulatedId5100Stock } from '../drivers/id5100-serial.sim.ts';
 export { rt4dSerialSim } from '../drivers/rt4d-serial.sim.ts';
 export { rt950SerialSim } from '../drivers/rt950-serial.sim.ts';
 export { stm32DfuSim } from '../drivers/stm32-dfu.sim.ts';
